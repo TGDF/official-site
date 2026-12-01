@@ -104,7 +104,7 @@ ALL migrations use groups for consistent behavior. Multi-model groups must be mi
 | 7 | game | Game (+IndieSpace::Game, NightMarket::Game STI) | thumbnail | ✅ Complete — [runbook](tenant/migrate_game.md) |
 | 8 | agenda | AgendaDay, AgendaTime, Room, AgendaTag, Speaker, Agenda, AgendasSpeaker, AgendasTagging | avatar | ✅ Complete — [runbook](tenant/migrate_agenda.md) |
 | 9 | news | News | thumbnail | ✅ Complete — [runbook](tenant/migrate_news.md) |
-| 10 | attachment | Attachment (+Image STI) | file | Not moved — retires after rich text moves to ActionText |
+| 10 | attachment | Attachment (+Image STI) | file | Not moved — rich text is on ActionText since 2026-12-01; retires with the tenant schemas |
 
 ### Migration Dependencies
 
@@ -147,13 +147,13 @@ Rich text can embed an upload's URL as inline HTML, which is not a foreign key a
 
 These URLs stay as they are and resolve as they do today: the CDN serves them straight from S3, and `uploads/` is never deleted. No move or phase rewrites them. Eight in news named the retired `https://tgdf.tw` host and were corrected to `files.tgdf.tw` as a content edit ([news runbook](tenant/migrate_news.md#embedded-urls)).
 
-| Stage | CKEditor upload lands in | Embedded url |
+| Stage | Editor upload lands in | Embedded url |
 |---|---|---|
-| Today | `Attachment` (`Image`), CarrierWave | `/uploads/image/file/{id}/…` |
-| Rich text on ActionText | the record's ActionText embeds | ActionText's own |
+| CKEditor (until 2026-12-01) | `Attachment` (`Image`), CarrierWave | `/uploads/image/file/{id}/…` |
+| Rich text on ActionText (now) | the record's ActionText embeds | ActionText's own |
 | Attachment retired | — | old ones still `/uploads/…` |
 
-Rich text moves to ActionText, with Lexxy in place of CKEditor, in its own round ([design](tenant/migrate_rich_text.md)). Attachment retires after that, since nothing writes to it any more.
+Rich text moved to ActionText, with Lexxy in place of CKEditor, on 2026-12-01 ([runbook](tenant/migrate_rich_text.md)). Nothing writes to Attachment any more; it retires with the tenant schemas.
 
 ### Critical Constraints
 

@@ -4,6 +4,8 @@ Rich text moves from CKEditor HTML in Mobility JSONB columns to Action Text, edi
 
 **Parent document:** [../tenant_consolidation.md](../tenant_consolidation.md)
 
+**Status: ✅ Complete (2026-12-01).** Beta and production each ran the [environment run](#environment-run). Production copied 2,258 rich texts, and `rich_text:verify` printed `0 difference(s).` The document is kept as the record of how the move ran.
+
 | Part | Before | After |
 |---|---|---|
 | Storage | JSONB column per field | `action_text_rich_texts` row per locale |
@@ -138,7 +140,7 @@ Each environment switches and moves in one sitting, beta first. Production's dep
 2. Take an RDS snapshot as the restore point.
 3. Deploy the switch: pushing to main for beta, approving the deploy for production.
 4. Run `rich_text:move[true]`, `rich_text:move`, then `rich_text:verify`.
-5. Check one page per template and locale, every page embedding an image, and one edit, upload and cleared locale.
+5. Check one page per template and locale, and every page embedding an image. On beta, also check one edit, upload and cleared locale; production is only read, since an edit there changes live content.
 
 ## Recovery
 
