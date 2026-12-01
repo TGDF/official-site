@@ -153,7 +153,7 @@ These URLs stay as they are and resolve as they do today: the CDN serves them st
 | Rich text on ActionText | the record's ActionText embeds | ActionText's own |
 | Attachment retired | — | old ones still `/uploads/…` |
 
-Rich text moves to ActionText, with Lexxy in place of CKEditor, in its own round with its own design document under `docs/tenant/`. Attachment retires after that, since nothing writes to it any more.
+Rich text moves to ActionText, with Lexxy in place of CKEditor, in its own round ([design](tenant/migrate_rich_text.md)). Attachment retires after that, since nothing writes to it any more.
 
 ### Critical Constraints
 
