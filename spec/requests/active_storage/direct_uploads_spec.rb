@@ -2,8 +2,9 @@
 
 require 'rails_helper'
 
-# Every upload on this site goes through the server, so Active Storage's direct-upload
-# endpoint has no caller. Left open, it lets any visitor create a blob and receive its
+# Uploads go through the server or, for the rich text editor, through the admin-only
+# Admin::DirectUploadsController, so Active Storage's public direct-upload endpoint has no
+# caller. Left open, it lets any visitor create a blob and receive its
 # signed id, which a variation key copied from any public image turns into a request
 # that makes the server process attacker-chosen content.
 RSpec.describe('ActiveStorage direct uploads') do

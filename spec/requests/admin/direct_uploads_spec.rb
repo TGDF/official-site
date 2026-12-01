@@ -43,10 +43,4 @@ RSpec.describe('Admin::DirectUploads') do
       expect(ActiveStorage::Blob.count).to(eq(0))
     end
   end
-
-  it 'keeps the public direct upload route closed' do
-    post('/rails/active_storage/direct_uploads', params: blob_params, as: :json)
-
-    expect(response).to(have_http_status(:not_found))
-  end
 end
