@@ -14,5 +14,7 @@ Capybara.register_driver(:headless_chrome) do |app|
 end
 
 Capybara.javascript_driver = :headless_chrome
+# A browser works asynchronously; on a loaded CI runner two seconds is not always enough.
+Capybara.default_max_wait_time = 5
 Capybara.app_host = 'http://www.example.com'
 Capybara.always_include_port = true
