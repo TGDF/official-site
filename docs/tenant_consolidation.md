@@ -15,16 +15,15 @@ Every content group lives in the public schema and every upload is on Active Sto
 | Groups consolidated into public | ✅ 2026-11-26 |
 | Rich text on Action Text ([runbook](tenant/migrate_rich_text.md)) | ✅ 2026-12-01 |
 | CarrierWave retired, round A | ✅ 2026-12-01 |
-| CarrierWave columns dropped, round B | ✅ code, deploy pending |
-| Apartment removed, Phase 4 | ⏳ after round B |
+| CarrierWave columns dropped, round B | ✅ 2026-12-01 |
+| Apartment removed, Phase 4 | ⏳ next |
 
 ## Remaining Order
 
 Each stage waits for the one before it to be live in production.
 
-1. Deploy round B on beta, then production.
-2. Settle the Phase 4 decisions.
-3. Remove Apartment in Phase 4.
+1. Settle the Phase 4 decisions.
+2. Remove Apartment in Phase 4.
 
 The destructive steps avoid the annual event.
 
