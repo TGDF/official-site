@@ -29,7 +29,7 @@ Also, install JavaScript dependencies:
 $ yarn install
 ```
 
-Notice that this project use [carrierwave](https://github.com/carrierwaveuploader/carrierwave#adding-versions) gem as file uploader, make sure you have installed its dependency imagemagick [mentioned here](https://github.com/carrierwaveuploader/carrierwave#adding-versions)
+Notice that this project processes images with Active Storage, make sure you have installed [libvips](https://www.libvips.org/install.html).
 
 ### Starting Server
 

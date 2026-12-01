@@ -6,7 +6,6 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
-# Use Settings.s3 for AWS credentials (same as CarrierWave configuration)
 amazon:
   service: S3
   access_key_id: <%= Settings.s3.access_key_id %>

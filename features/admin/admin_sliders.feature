@@ -22,7 +22,7 @@ Feature: Admin Sliders Management
     And I click admin sidebar "New" in "Slider"
     And I attach files in the "slider" form
       | field            | value    |
-      | image_attachment | TGDF.png |
+      | image | TGDF.png |
     And I select options in the "slider" form
       | field    | value    |
       | language | 繁體中文 |

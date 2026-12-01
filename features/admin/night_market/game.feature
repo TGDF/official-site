@@ -26,7 +26,7 @@ Feature: Manage Night Market Games
       | team        | 玄武工作室              |
     And I attach files in the "night_market_game" form
       | field                | value    |
-      | thumbnail_attachment | TGDF.png |
+      | thumbnail | TGDF.png |
     And I click "新增Game" button
     Then I can see these items in table
       | text     |

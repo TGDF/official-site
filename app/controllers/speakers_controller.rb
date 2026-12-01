@@ -2,7 +2,7 @@
 
 class SpeakersController < ApplicationController
   def index
-    @speakers = Speaker.with_attached_avatar_attachment
+    @speakers = Speaker.with_attached_avatar
   end
 
   def show

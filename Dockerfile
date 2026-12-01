@@ -28,7 +28,7 @@ FROM ruby:${RUBY_VERSION}-alpine
 ARG APP_ROOT
 
 RUN apk upgrade --no-cache && \
-    apk add --no-cache curl shared-mime-info tzdata postgresql-libs imagemagick imagemagick-jpeg libexpat vips
+    apk add --no-cache curl shared-mime-info tzdata postgresql-libs libexpat vips
 
 COPY --from=base /usr/local/bundle/config /usr/local/bundle/config
 COPY --from=base /usr/local/bundle /usr/local/bundle

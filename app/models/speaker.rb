@@ -2,15 +2,15 @@
 
 class Speaker < ApplicationRecord
   extend FriendlyId
-  include HasMigratedUpload
+  include HasImageAttachment
 
   acts_as_tenant :site
   translates :name, :title
   translates :description, backend: Mobility::Backends::ActiveRecord::RichText
   friendly_id :name, use: :slugged
 
-  mount_uploader :avatar, AvatarUploader
-  has_migrated_upload :avatar, variants: ImageVariants::AVATAR, validates_presence: true
+  self.ignored_columns += %w[avatar]
+  has_one_image :avatar, variants: ImageVariants::AVATAR, validates_presence: true
 
   has_many :agendas_speakers, dependent: :destroy
   has_many :agendas, through: :agendas_speakers

@@ -25,7 +25,7 @@
 
       <div class="space-y-2">
         <%= f.label :logo, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.file_field upload_field_for(@site, :logo), class: 'mt-1 block w-full text-sm text-gray-900' %>
+        <%= f.file_field :logo, class: 'mt-1 block w-full text-sm text-gray-900' %>
       </div>
 
       <% if @site.new_record? %>
@@ -42,7 +42,7 @@
 
       <div class="space-y-2">
         <%= f.label :figure, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.file_field upload_field_for(@site, :figure), class: 'mt-1 block w-full text-sm text-gray-900' %>
+        <%= f.file_field :figure, class: 'mt-1 block w-full text-sm text-gray-900' %>
       </div>
     </div>
 

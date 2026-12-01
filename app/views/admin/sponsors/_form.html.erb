@@ -36,8 +36,8 @@
       </div>
       <div class="space-y-2">
         <%= f.label :logo, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.file_field upload_field_for(@sponsor, :logo), class: 'block w-full text-sm text-gray-900 mt-1' %>
-        <% if @sponsor.logo_present? %>
+        <%= f.file_field :logo, class: 'block w-full text-sm text-gray-900 mt-1' %>
+        <% if @sponsor.logo.attached? %>
           <div class="mt-2">
             <%= image_tag @sponsor.logo_url, class: 'h-16 w-auto rounded-md' %>
             <div class="flex items-center mt-2">

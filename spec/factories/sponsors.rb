@@ -3,7 +3,7 @@
 FactoryBot.define do
   factory :sponsor do
     name { Faker::Name.name }
-    logo_attachment do
+    logo do
       Rack::Test::UploadedFile.new(
         Rails.root.join('spec/support/brands/logos/TGDF.png'),
         'image/jpeg'

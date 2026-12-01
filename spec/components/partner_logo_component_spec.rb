@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe PartnerLogoComponent, type: :component do
-  let(:partner) { create(:partner, name: '唯晶科技', url: 'https://www.winkingworks.com/zh-TW/') }
+  let(:partner) { create(:sponsor, name: '唯晶科技', url: 'https://www.winkingworks.com/zh-TW/') }
 
   given_a_component { described_class.new(partner:) }
   when_rendered

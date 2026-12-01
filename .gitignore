@@ -43,7 +43,7 @@ yarn-error.log
 /app/assets/builds/*
 !/app/assets/builds/.keep
 
-# CarrierWave uploads and sitemaps generated in development.
+# Legacy uploads that old rich text still links to, and sitemaps generated in development.
 /public/uploads
 /public/sitemaps
 

@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe PartnerGroupComponent, type: :component do
-  let(:group) { create(:partner_type, name: '媒體夥伴') }
+  let(:group) { create(:sponsor_level, name: '媒體夥伴') }
 
   given_a_component { described_class.new(group:) }
   when_rendered

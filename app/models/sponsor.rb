@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Sponsor < ApplicationRecord
-  include HasMigratedUpload
+  include HasImageAttachment
 
   acts_as_tenant :site
 
@@ -10,8 +10,8 @@ class Sponsor < ApplicationRecord
   translates :name
   translates :description, backend: Mobility::Backends::ActiveRecord::RichText
 
-  mount_uploader :logo, LogoUploader
-  has_migrated_upload :logo, variants: ImageVariants::LOGO, validates_presence: true
+  self.ignored_columns += %w[logo]
+  has_one_image :logo, variants: ImageVariants::LOGO, validates_presence: true
 
   validates :name, presence: true
 

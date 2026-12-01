@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Setup and Dependencies
 - `./bin/setup` - Complete setup script for development environment (also sets `core.hooksPath` to `.githooks`)
 - `yarn install` - Install JavaScript dependencies
-- **Requires**: ImageMagick (CarrierWave) and libvips (ActiveStorage) for image processing
+- **Requires**: libvips (ActiveStorage variants) for image processing
 
 ### Development Server
 - `./bin/dev` - Start all development processes (Rails server, CSS/JS builders)
@@ -35,14 +35,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bin/rails db:migrate` - Run migrations
 - `bin/rails db:seed` - Seed database
 
-### Tenant Consolidation (Migration in Progress)
-```bash
-bin/rails tenant_consolidation:status                          # Check migration status
-bin/rails "tenant_consolidation:consolidate[slider]"           # Migrate group to public schema
-bin/rails "tenant_consolidation:consolidate[slider,true]"      # Dry run
-bin/rails "tenant_consolidation:verify[slider]"                # Verify migration
-```
-See `docs/tenant_consolidation.md` for full migration guide.
+### Tenant Migration
+Every group is consolidated into the public schema. What remains (dropping the CarrierWave columns, removing Apartment) is in `docs/tenant_consolidation.md`.
 
 ## Architecture Overview
 
@@ -56,16 +50,14 @@ Rails 8.1.2 application for conference/gaming event websites (TGDF - Taipei Game
 - Tenants switch based on domain via `Middleware::FullHostElevators`
 - Models use `acts_as_tenant :site, optional: true`
 
-**File Uploads (dual system during migration)**:
-- **CarrierWave**: Original system for tenant-schema models
-- **ActiveStorage**: Target system for public-schema models
-- `HasMigratedUpload` concern handles URL routing based on model schema location
-- See `docs/tenant/dual_system.md` for implementation details
+**File Uploads**:
+- **ActiveStorage** only; `HasImageAttachment#has_one_image` declares each image with named variants from `ImageVariants`
+- `<field>_url(variant)` serves the image or its default asset; `remove_<field>` purges it after commit
 
 **Core Domain Models**:
 - **Event Management**: `Agenda` → `Speaker` → `Room`/`AgendaTime` with multi-language support
 - **Gaming Content**: `Game` with STI variants (`IndieSpace::Game`, `NightMarket::Game`)
-- **Partnerships**: `Partner`/`PartnerType` and `Sponsor`/`SponsorLevel` hierarchies
+- **Partnerships**: `Sponsor`/`SponsorLevel` hierarchy
 - **CMS**: `News`, `Block`, `Slider`, `Plan` for dynamic content
 - **Configuration**: `Site` with `SiteOption` for dynamic settings via `store_attribute`
 
@@ -73,7 +65,7 @@ Rails 8.1.2 application for conference/gaming event websites (TGDF - Taipei Game
 
 - **Backend**: Rails 8.1.2 + Ruby 3.3.2 + PostgreSQL
 - **Frontend**: Turbo + Stimulus + TailwindCSS 4.0 + esbuild
-- **File Uploads**: CarrierWave (legacy) + ActiveStorage (target)
+- **File Uploads**: ActiveStorage
 - **Internationalization**: Mobility gem with zh-TW (default)/en locales, fallbacks enabled
 - **Authentication**: Devise for admin users
 - **View Layer**: ERB templates + ViewComponent
@@ -120,8 +112,7 @@ Uses TailwindCSS 4.0 with ERB templates. See `docs/ADMIN_UI_COMPONENTS.md` for d
 ### Key Files
 
 - `app/components/` - ViewComponent-based UI components (test in `spec/components/`, preview at `/lookbook` in dev)
-- `app/uploaders/` - CarrierWave file upload configurations (legacy)
-- `app/models/concerns/has_migrated_upload.rb` - Dual storage system routing
+- `app/models/concerns/has_image_attachment.rb` - Image uploads, variants and removal
 - `lib/middleware/full_host_elevators.rb` - Domain-to-tenant routing
 - `docs/ADMIN_UI_COMPONENTS.md` - Admin design system
 - `docs/tenant_consolidation.md` - Tenant migration guide

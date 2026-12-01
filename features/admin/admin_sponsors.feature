@@ -34,7 +34,7 @@ Feature: Admin manage Sponsors
       | level_id | 白金級 |
     And I attach files in the "sponsor" form
       | field           | value    |
-      | logo_attachment | TGDF.png |
+      | logo  | TGDF.png |
     And I click "新增Sponsor" button
     Then I can see these items in table
       | text    |

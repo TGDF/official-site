@@ -1,17 +1,15 @@
 # frozen_string_literal: true
 
 class Site < ApplicationRecord
-  include HasMigratedUpload
+  include HasImageAttachment
 
   translates :name
   translates :description, :indie_space_description, backend: Mobility::Backends::ActiveRecord::RichText
   has_rich_text :cfp_description
 
-  mount_uploader :logo, SiteLogoUploader
-  mount_uploader :figure, SiteFigureUploader
-
-  has_migrated_upload :logo, variants: ImageVariants::SITE_LOGO
-  has_migrated_upload :figure, variants: ImageVariants::SITE_FIGURE
+  self.ignored_columns += %w[logo figure]
+  has_one_image :logo, variants: ImageVariants::SITE_LOGO, default: "logo.png"
+  has_one_image :figure, variants: ImageVariants::SITE_FIGURE, default: "about/about-img.jpg"
 
   SiteOption.each do |option|
     store_attribute :options, option[:name], option[:type]

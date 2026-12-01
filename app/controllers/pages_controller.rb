@@ -3,11 +3,11 @@
 class PagesController < ApplicationController
   def index
     @news = News.published.latest
-                .with_attached_thumbnail_attachment
+                .with_attached_thumbnail
                 .limit(Settings.news.latest.size)
-    @sliders = Slider.localized.home.with_attached_image_attachment
+    @sliders = Slider.localized.home.with_attached_image
     @plans = Plan.ordered
-    @partners_and_sponsors = Sponsor.with_attached_logo_attachment.to_a
+    @sponsors = Sponsor.with_attached_logo.to_a
   end
 
   def coc; end

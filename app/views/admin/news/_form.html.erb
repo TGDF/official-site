@@ -31,8 +31,8 @@
       </div>
       <div class="space-y-2">
         <%= f.label :thumbnail, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.file_field upload_field_for(@news, :thumbnail), class: 'block w-full text-sm text-gray-900 mt-1' %>
-        <% if @news.thumbnail_present? %>
+        <%= f.file_field :thumbnail, class: 'block w-full text-sm text-gray-900 mt-1' %>
+        <% if @news.thumbnail.attached? %>
           <div class="mt-2">
             <%= image_tag @news.thumbnail_url(:thumb), class: "h-20 w-auto object-cover rounded-md" %>
             <div class="mt-1 flex items-center">

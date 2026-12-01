@@ -46,9 +46,6 @@ Rails.application.routes.draw do
     resources :blocks, except: :show
     resources :plans, except: :show
 
-    resources :partner_types, except: :show
-    resources :partners, except: :show
-
     resources :sponsor_levels, except: :show
     resources :sponsors, except: :show
 

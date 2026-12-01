@@ -9,10 +9,4 @@ class PartnerItemComponent < ViewComponent::Base
     super()
     @item = item
   end
-
-  # A sponsor's description is rich text; a partner still holds the plain text this page
-  # has always formatted into paragraphs.
-  def description_html
-    @item.is_a?(Partner) ? helpers.simple_format(helpers.sanitize(@item.description)) : @item.description
-  end
 end

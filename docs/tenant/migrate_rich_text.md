@@ -1,6 +1,6 @@
 # Migrate: Rich Text
 
-Rich text moves from CKEditor HTML in Mobility JSONB columns to Action Text, edited with Lexxy. Action Text tracks each uploaded image as an attachment of its rich text. Uploads then stop landing in the CarrierWave `Attachment` model, which can retire.
+Rich text moves from CKEditor HTML in Mobility JSONB columns to Action Text, edited with Lexxy. Action Text tracks each uploaded image as an attachment of its rich text. Uploads then stop landing in the CarrierWave `Attachment` model, which has since been removed with CarrierWave.
 
 **Parent document:** [../tenant_consolidation.md](../tenant_consolidation.md)
 

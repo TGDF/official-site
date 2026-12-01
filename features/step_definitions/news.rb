@@ -5,7 +5,7 @@ Given('there are some news') do |table|
 
   table.hashes.each do |attributes|
     attributes.delete('thumbnail')
-    News.create!(**attributes, author:, thumbnail_attachment: uploaded_thumbnail)
+    News.create!(**attributes, author:, thumbnail: uploaded_thumbnail)
   end
 end
 

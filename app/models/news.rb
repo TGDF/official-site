@@ -2,7 +2,7 @@
 
 class News < ApplicationRecord
   extend FriendlyId
-  include HasMigratedUpload
+  include HasImageAttachment
 
   acts_as_tenant :site
   belongs_to :author, polymorphic: true
@@ -11,8 +11,8 @@ class News < ApplicationRecord
   translates :content, backend: Mobility::Backends::ActiveRecord::RichText
   friendly_id :title, use: :slugged
 
-  mount_uploader :thumbnail, ThumbnailUploader
-  has_migrated_upload :thumbnail, variants: ImageVariants::NEWS_THUMBNAIL, validates_presence: true
+  self.ignored_columns += %w[thumbnail]
+  has_one_image :thumbnail, variants: ImageVariants::NEWS_THUMBNAIL, validates_presence: true
 
   enum :status, {
     draft: 0,

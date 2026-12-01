@@ -2,11 +2,11 @@
 
 class Slider < ApplicationRecord
   include HasTranslation
-  include HasMigratedUpload
+  include HasImageAttachment
 
   acts_as_tenant :site
-  mount_uploader :image, SliderUploader
-  has_migrated_upload :image, variants: ImageVariants::SLIDER, validates_presence: true
+  self.ignored_columns += %w[image]
+  has_one_image :image, variants: ImageVariants::SLIDER, validates_presence: true
 
   enum :language, {
     'zh-TW': 0,

@@ -5,7 +5,7 @@ module Admin
     before_action :find_slider, except: %i[index new create]
 
     def index
-      @sliders = Slider.with_attached_image_attachment
+      @sliders = Slider.with_attached_image
     end
 
     def new
@@ -37,7 +37,7 @@ module Admin
     def permitted_params
       params
         .require(:slider)
-        .permit(:image, :image_attachment, :remove_image, :language, :page, :interval)
+        .permit(:image, :remove_image, :language, :page, :interval)
     end
 
     def find_slider

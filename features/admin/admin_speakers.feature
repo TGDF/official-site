@@ -34,7 +34,7 @@ Feature: Admin manage speakers
       | description | Example Content   |
     And I attach files in the "speaker" form
       | field             | value    |
-      | avatar_attachment | TGDF.png |
+      | avatar | TGDF.png |
     And I click "新增Speaker" button
     Then I can see these items in table
       | text    |
