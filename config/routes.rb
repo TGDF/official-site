@@ -69,6 +69,7 @@ Rails.application.routes.draw do
     end
 
     resources :images, only: %i[create]
+    resources :direct_uploads, only: %i[create]
 
     constraints ->(_req) { Apartment::Tenant.current != "public" } do
       resource :options, only: %w[edit update]
