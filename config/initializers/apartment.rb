@@ -32,6 +32,7 @@ Apartment.configure do |config|
     ActiveStorage::Blob
     ActiveStorage::Attachment
     ActiveStorage::VariantRecord
+    ActionText::RichText
   ]
 
   config.tenant_names = -> { Site.pluck(:tenant_name) }
