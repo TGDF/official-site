@@ -1,6 +1,6 @@
 <tr class="border-b border-gray-200">
   <td class="py-3 px-4 text-sm font-medium"><%= block.id %></td>
-  <td class="py-3 px-4 text-sm"><%= strip_tags(block.content).truncate_words(10) %></td>
+  <td class="py-3 px-4 text-sm"><%= block.content.to_plain_text.truncate_words(10) %></td>
   <td class="py-3 px-4 text-sm text-gray-600"><%= t("locale.name.#{block.language}") %></td>
   <td class="py-3 px-4 text-sm text-gray-600"><%= t("block_types.#{block.page}") %></td>
   <td class="py-3 px-4 text-sm">

@@ -3,7 +3,8 @@
 class Plan < ApplicationRecord
   acts_as_tenant :site
 
-  translates :name, :content, :button_label, :button_target
+  translates :name, :button_label, :button_target
+  translates :content, backend: Mobility::Backends::ActiveRecord::RichText
 
   validates :name, presence: true
 

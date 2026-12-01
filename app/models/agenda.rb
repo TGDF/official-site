@@ -3,7 +3,8 @@
 class Agenda < ApplicationRecord
   acts_as_tenant :site
 
-  translates :subject, :description
+  translates :subject
+  translates :description, backend: Mobility::Backends::ActiveRecord::RichText
 
   has_many :agendas_speakers, dependent: :destroy
   has_many :speakers, through: :agendas_speakers

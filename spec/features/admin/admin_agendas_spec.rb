@@ -17,20 +17,26 @@ RSpec.describe('Admin::Agendas') do
     end
   end
 
-  describe '#new' do
+  describe '#new', :js do
+    # The browser submits asynchronously; the record exists once the list is shown.
+    def create_agenda
+      click_on '新增Agenda'
+      expect(page).to(have_current_path(admin_agendas_path))
+    end
+
     it 'can add new agenda' do
       visit new_admin_agenda_path
       fill_in 'agenda_subject', with: 'Example'
-      fill_in 'agenda_description', with: 'Example Content'
-      click_on '新增Agenda'
-      expect(page).to(have_text('Example'))
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      create_agenda
+      expect(page).to(have_table(text: 'Example'))
     end
 
     it 'does not assign a translation when none is selected' do
       visit new_admin_agenda_path
       fill_in 'agenda_subject', with: 'Example'
-      fill_in 'agenda_description', with: 'Example Content'
-      click_on '新增Agenda'
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      create_agenda
       expect(Agenda.last.translated?).to(be(false))
     end
 
@@ -38,9 +44,9 @@ RSpec.describe('Admin::Agendas') do
       time = create(:agenda_time)
       visit new_admin_agenda_path
       fill_in 'agenda_subject', with: 'Example'
-      fill_in 'agenda_description', with: 'Example Content'
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
       select time.label, from: 'agenda[time_id]'
-      click_on '新增Agenda'
+      create_agenda
       expect(Agenda.last.time).to(eq(time))
     end
 
@@ -48,8 +54,8 @@ RSpec.describe('Admin::Agendas') do
       create(:room)
       visit new_admin_agenda_path
       fill_in 'agenda_subject', with: 'Example'
-      fill_in 'agenda_description', with: 'Example Content'
-      click_on '新增Agenda'
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      create_agenda
       expect(Agenda.last.room).to(be_nil)
     end
 
@@ -57,8 +63,8 @@ RSpec.describe('Admin::Agendas') do
       create(:agenda_time)
       visit new_admin_agenda_path
       fill_in 'agenda_subject', with: 'Example'
-      fill_in 'agenda_description', with: 'Example Content'
-      click_on '新增Agenda'
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      create_agenda
       expect(Agenda.last.time).to(be_nil)
     end
 
@@ -75,10 +81,10 @@ RSpec.describe('Admin::Agendas') do
     it 'keeps only the clock part of a submitted time' do # rubocop:disable RSpec/ExampleLength
       visit new_admin_agenda_path
       fill_in 'agenda_subject', with: 'Example'
-      fill_in 'agenda_description', with: 'Example Content'
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
       fill_in 'agenda_begin_at', with: '2026-07-16 16:30'
       fill_in 'agenda_end_at', with: '2026-07-16 17:00'
-      click_on '新增Agenda'
+      create_agenda
       expect(Agenda.last).to(have_attributes(begin_at: '16:30', end_at: '17:00'))
     end
   end

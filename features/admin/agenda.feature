@@ -244,6 +244,7 @@ Feature: Manage Agenda
       | text                    |
       | The Game and AI in 2024 |
 
+  @javascript
   Scenario: Admin User can create a new agenda item
     When I visit "/admin"
     And I click admin sidebar "New" in "Agenda"
@@ -256,6 +257,7 @@ Feature: Manage Agenda
       | text                    |
       | The Game and AI in 2024 |
 
+  @javascript
   Scenario: Admin User can edit an agenda item
     Given there are some agenda
       | subject                 | description                     |

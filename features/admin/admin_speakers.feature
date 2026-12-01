@@ -21,6 +21,7 @@ Feature: Admin manage speakers
       | Speaker4  |
       | Speaker5  |
 
+  @javascript
   Scenario: Admin User can create a speaker
     When I visit "/admin"
     And I click admin sidebar "New" in "Speaker"

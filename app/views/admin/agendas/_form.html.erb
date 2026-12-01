@@ -18,7 +18,7 @@
       </div>
       <div class="space-y-2">
         <%= f.label :description, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.text_area :description, rows: 6, data: { editor: true }, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.description_placeholder', default: 'Enter agenda description') %>
+        <%= rich_textarea_for(f, :description, placeholder: t('.description_placeholder', default: 'Enter agenda description')) %>
       </div>
       <div class="space-y-2">
         <%= f.label :speakers, class: 'text-sm font-medium text-gray-900' %>

@@ -15,90 +15,15 @@ application.register("sidebar", SidebarController)
 application.register("flash-message", FlashMessageController)
 application.register("dropdown", DropdownController)
 
-// CKEditor
-import {
-  ClassicEditor,
-  Essentials,
-  Bold,
-  Italic,
-  Heading,
-  Link,
-  List,
-  Paragraph,
-  BlockQuote,
-  Image,
-  ImageUpload,
-  ImageInsert,
-  Table,
-  TableToolbar,
-  MediaEmbed,
-  Autoformat,
-  PasteFromOffice,
-  SimpleUploadAdapter
-} from 'ckeditor5';
-import 'ckeditor5/ckeditor5.css';
-import '../assets/stylesheets/ckeditor-tailwind-fix.css';
+// Lexxy, the Action Text editor; its toolbar keeps to what CKEditor offered
+import * as Lexxy from "@37signals/lexxy"
+import "@37signals/lexxy/stylesheets/lexxy.css"
+import "../assets/stylesheets/lexxy-toolbar.css"
 
-const editors = [];
-
-const setupCKEditors = () => {
-  document.querySelectorAll("[data-editor=true]").forEach($el => {
-    $el.required = false;
-    ClassicEditor.create($el, {
-      licenseKey: 'GPL',
-      plugins: [
-        Essentials,
-        Bold,
-        Italic,
-        Heading,
-        Link,
-        List,
-        Paragraph,
-        BlockQuote,
-        Image,
-        ImageUpload,
-        ImageInsert,
-        Table,
-        TableToolbar,
-        MediaEmbed,
-        Autoformat,
-        PasteFromOffice,
-        SimpleUploadAdapter
-      ],
-      toolbar: [
-        'heading',
-        '|',
-        'bold',
-        'italic',
-        'link',
-        'bulletedList',
-        'numberedList',
-        '|',
-        'insertImage',
-        'blockQuote',
-        'insertTable',
-        'mediaEmbed',
-        '|',
-        'undo',
-        'redo'
-      ],
-      simpleUpload: {
-        uploadUrl: "/admin/images",
-        headers: {
-          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content
-        }
-      },
-      table: {
-        contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells']
-      }
-    }).then(editor => editors.push(editor));
-  });
-};
-
-const destroyCKEditors = () => {
-  editors.forEach(editor => editor.destroy());
-};
-
-document.addEventListener("turbo:load", () => {
-  setupCKEditors();
-});
+Lexxy.configure({
+  default: {
+    codeBlocks: false,
+    inlineCode: false,
+    toolbar: { upload: "image" }
+  }
+})

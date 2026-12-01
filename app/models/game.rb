@@ -4,7 +4,7 @@ class Game < ApplicationRecord
   include HasMigratedUpload
 
   translates :name
-  translates :description
+  translates :description, backend: Mobility::Backends::ActiveRecord::RichText
   translates :team
 
   acts_as_tenant :site

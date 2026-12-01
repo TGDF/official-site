@@ -15,6 +15,7 @@ Feature: Manage News
       | News 1    |
       | News 2    |
 
+  @javascript
   Scenario: Admin User can create a news
     When I visit "/admin"
     And I click admin sidebar "New" in "News"
@@ -31,6 +32,7 @@ Feature: Manage News
       | text      |
       | News 3    |
 
+  @javascript
   Scenario: Admin User can update a news
     Given there are some news
       | title  | slug   | content   | status    | thumbnail |

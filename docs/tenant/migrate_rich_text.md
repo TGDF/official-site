@@ -84,7 +84,7 @@ end
 
 ## Editor Toolbar
 
-Lexxy's toolbar is limited to what CKEditor offered, through a custom `<lexxy-toolbar>` and its configuration. Wider formatting can be opened later as its own decision.
+Lexxy's toolbar is limited to what CKEditor offered. Configuration turns off code and file upload; a stylesheet hides the remaining extras by button name, as Lexxy's own CSS does. Wider formatting can be opened later as its own decision.
 
 | CKEditor | Lexxy |
 |---|---|
@@ -110,13 +110,45 @@ Each bucket's CORS rule allows `PUT` only, from the site origins of its environm
 
 ## Legacy Content
 
-Existing HTML moves verbatim. Images inserted by CKEditor stay plain `<img src="/uploads/...">` tags that the CDN serves, so they keep displaying without any file move.
+Existing HTML moves as Action Text stores it. Images inserted by CKEditor stay plain `<img src="/uploads/...">` tags that the CDN serves, so they keep displaying without any file move.
 
 | Content | This round | Later round |
 |---|---|---|
 | Legacy `<img>` | Kept as HTML | Convert to attachments |
 | New uploads | Attachments | — |
 | `Attachment` rows | Left in place | Removed with tenant schemas |
+
+## Data Move
+
+`LegacyRichText` copies every non-blank legacy value into a rich text row, as Action Text stores it: line endings normalized. Sponsor descriptions were shown through `simple_format`, mostly as plain text, so they move as those paragraphs. The old columns stay untouched, so switching back needs no data move.
+
+| Task | Effect |
+|---|---|
+| `rich_text:move[true]` | Counts the rows it would write |
+| `rich_text:move` | Writes missing rows; keeps rows that exist |
+| `rich_text:verify` | Lists rows missing or different; exits 1 when any |
+
+The move runs right after the switch deploy, so an edit made in the editor meanwhile is kept, and `verify` lists it as different.
+
+## Environment Run
+
+Each environment switches and moves in one sitting, beta first. Production's deploy waits for approval until beta checks out.
+
+1. Allow `PUT` from the environment's site origins in its bucket CORS, then preflight each origin.
+2. Take an RDS snapshot as the restore point.
+3. Deploy the switch: pushing to main for beta, approving the deploy for production.
+4. Run `rich_text:move[true]`, `rich_text:move`, then `rich_text:verify`.
+5. Check one page per template and locale, every page embedding an image, and one edit, upload and cleared locale.
+
+## Recovery
+
+The legacy columns stay untouched, so a failed switch rolls back by code alone.
+
+| Where it stopped | What to do |
+|---|---|
+| move or verify failed | fix, run move again |
+| Pages wrong after the move | revert the switch commit and deploy |
+| Anything worse | restore step 2's snapshot |
 
 ## Rejected Options
 

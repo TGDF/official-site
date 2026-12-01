@@ -15,6 +15,7 @@ Feature: Manage Plans
       | 自訂票 |
       | 學生票 |
 
+  @javascript
   Scenario: Admin User can add new plan
     When I visit "/admin"
     And I click admin sidebar "New" in "Plans"

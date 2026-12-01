@@ -5,6 +5,8 @@ class Block < ApplicationRecord
 
   acts_as_tenant :site
 
+  has_rich_text :content
+
   enum :language, {
     'zh-TW': "zh-TW",
     en: "en"

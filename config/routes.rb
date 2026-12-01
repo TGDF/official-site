@@ -68,7 +68,6 @@ Rails.application.routes.draw do
       resources :games, except: :show
     end
 
-    resources :images, only: %i[create]
     resources :direct_uploads, only: %i[create]
 
     constraints ->(_req) { Apartment::Tenant.current != "public" } do

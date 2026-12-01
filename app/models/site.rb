@@ -3,7 +3,9 @@
 class Site < ApplicationRecord
   include HasMigratedUpload
 
-  translates :name, :description, :indie_space_description
+  translates :name
+  translates :description, :indie_space_description, backend: Mobility::Backends::ActiveRecord::RichText
+  has_rich_text :cfp_description
 
   mount_uploader :logo, SiteLogoUploader
   mount_uploader :figure, SiteFigureUploader

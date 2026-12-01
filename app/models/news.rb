@@ -7,7 +7,8 @@ class News < ApplicationRecord
   acts_as_tenant :site
   belongs_to :author, polymorphic: true
 
-  translates :title, :content
+  translates :title
+  translates :content, backend: Mobility::Backends::ActiveRecord::RichText
   friendly_id :title, use: :slugged
 
   mount_uploader :thumbnail, ThumbnailUploader

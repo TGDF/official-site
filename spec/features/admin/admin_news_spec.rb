@@ -17,12 +17,12 @@ RSpec.describe('Admin::News') do
     end
   end
 
-  describe '#new' do
+  describe '#new', :js do
     before do
       visit new_admin_news_path
       fill_in 'news_title', with: 'Example'
       fill_in 'news_slug', with: 'example'
-      fill_in 'news_content', with: 'Example Content'
+      fill_in_rich_text 'news_content', with: 'Example Content'
       attach_file(
         'news_thumbnail_attachment',
         Rails.root.join('spec/support/brands/logos/TGDF.png')
@@ -30,7 +30,7 @@ RSpec.describe('Admin::News') do
       click_on '新增News'
     end
 
-    it { expect(page).to(have_text('Example')) }
+    it { expect(page).to(have_table(text: 'Example')) }
   end
 
   describe '#edit' do

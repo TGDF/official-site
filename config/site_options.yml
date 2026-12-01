@@ -5,8 +5,6 @@ default: &default
   cfp:
     - name: form_url
       type: string
-    - name: description
-      type: text
     - name: only_mode
       type: boolean
     - name: on_agenda_mode

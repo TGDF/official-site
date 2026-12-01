@@ -15,6 +15,7 @@ Feature: Manage Night Market Games
       | 遠古神話 |
       | 九日     |
 
+  @javascript
   Scenario: Admin User can add new Night Market Game
     When I visit "/admin"
     And I click admin sidebar "New" in "Night Market"

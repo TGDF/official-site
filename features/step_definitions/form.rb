@@ -22,7 +22,13 @@ end
 
 When('I fill the {string} form') do |form, table|
   table.rows.each do |key, value|
-    fill_in "#{form}_#{key}", with: value
+    field = "#{form}_#{key}"
+
+    if find("##{field}").tag_name == 'lexxy-editor'
+      fill_in_rich_text field, with: value
+    else
+      fill_in field, with: value
+    end
   end
 end
 

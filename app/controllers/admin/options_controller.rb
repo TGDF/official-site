@@ -15,7 +15,7 @@ module Admin
     def permitted_params
       params
         .require(:site)
-        .permit(*SiteOption.attribute_names)
+        .permit(*SiteOption.attribute_names, :cfp_description)
     end
   end
 end

@@ -17,11 +17,11 @@ RSpec.describe('Admin::IndieSpace::Games', level: :feature) do
     end
   end
 
-  describe '#new' do
+  describe '#new', :js do
     before do
       visit new_admin_indie_space_game_path
       fill_in 'indie_space_game_name', with: 'Example'
-      fill_in 'indie_space_game_description', with: 'Example Description'
+      fill_in_rich_text 'indie_space_game_description', with: 'Example Description'
       fill_in 'indie_space_game_team', with: 'Team'
       attach_file(
         'indie_space_game_thumbnail_attachment',
@@ -30,7 +30,7 @@ RSpec.describe('Admin::IndieSpace::Games', level: :feature) do
       click_on '新增Game'
     end
 
-    it { expect(page).to(have_text('Example')) }
+    it { expect(page).to(have_table(text: 'Example')) }
   end
 
   describe '#edit' do

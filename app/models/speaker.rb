@@ -5,7 +5,8 @@ class Speaker < ApplicationRecord
   include HasMigratedUpload
 
   acts_as_tenant :site
-  translates :name, :title, :description
+  translates :name, :title
+  translates :description, backend: Mobility::Backends::ActiveRecord::RichText
   friendly_id :name, use: :slugged
 
   mount_uploader :avatar, AvatarUploader

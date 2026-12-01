@@ -15,6 +15,7 @@ Feature: Manage Blocks
       | Section 1 |
       | Section 2 |
 
+  @javascript
   Scenario: Admin User can add new block
     When I visit "/admin"
     And I click admin sidebar "New" in "Blocks"
@@ -32,6 +33,7 @@ Feature: Manage Blocks
       | text        |
       | Hello World |
 
+  @javascript
   Scenario: Admin User can edit block
     Given there are some block in "night_market"
       | content   | language | component_type |
@@ -58,6 +60,7 @@ Feature: Manage Blocks
       | text      |
       | Section 1 |
 
+  @javascript
   Scenario: Admin User can add Twitch Live block
     When I visit "/admin"
     And I click admin sidebar "New" in "Blocks"

@@ -1,0 +1,9 @@
+/* Formatting CKEditor never offered; Lexxy has no option to drop these buttons. */
+lexxy-toolbar {
+  button[name="strikethrough"],
+  button[name="underline"],
+  button[name="divider"],
+  lexxy-highlight-dropdown {
+    display: none;
+  }
+}
