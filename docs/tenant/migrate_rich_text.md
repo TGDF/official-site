@@ -16,7 +16,7 @@ Ten fields carry rich text, stored three ways today. Each way maps to one Action
 
 | Storage today | Fields | Action Text form |
 |---|---|---|
-| Mobility JSONB | `News#content`, `Speaker#description`, `Agenda#description`, `Plan#content`, `Sponsor#description`, `Game#description`, `Site#description`, `Site#indie_space_description` | `translates :x, backend: :rich_text` |
+| Mobility JSONB | `News#content`, `Speaker#description`, `Agenda#description`, `Plan#content`, `Sponsor#description`, `Game#description`, `Site#description`, `Site#indie_space_description` | `translates :x, backend: …RichText` |
 | `HasTranslation` row | `Block#content` | `has_rich_text :content` |
 | Site options store | `Site#cfp_description` | `has_rich_text :cfp_description` |
 
@@ -27,7 +27,7 @@ Block keeps one row per language, and `cfp_description` was never translated, so
 Mobility's key-value backend stores a translation as a row keyed by record, attribute, and locale. Its key, value, and owner columns are configurable, so it maps onto Action Text's own table.
 
 ```
-News#content (Mobility, backend: :rich_text)
+News#content (Mobility RichText backend)
         │ read / write per locale
         ▼
 action_text_rich_texts
@@ -41,11 +41,12 @@ Each row is a stock `ActionText::RichText`, so attachment tracking, rendering, `
 
 ## Backend Overrides
 
-`Mobility::Backends::RichText` subclasses the key-value backend and overrides two methods. Both are extension points Mobility provides for this case.
+`Mobility::Backends::ActiveRecord::RichText` subclasses the key-value backend and overrides two methods. Both are extension points Mobility provides for this case.
 
 | Method | Override | Reason |
 |---|---|---|
-| `read` | Returns the locale's `RichText` row | Forms, rendering, and blank checks then match stock `has_rich_text` |
+| `read` | Returns the locale's `RichText` row, or nil | Forms, rendering, and blank checks then match stock `has_rich_text` |
+| `read` | Never builds a row | Dirty tracking reads every locale while saving; a built row would be saved |
 | `define_after_destroy_callback` | Destroys only `RichText` rows | The default also queries Mobility's own translation tables, which do not exist here |
 
 Mobility made `define_after_destroy_callback` overridable for an Action Text backend ([mobility#528](https://github.com/shioyama/mobility/pull/528)).
