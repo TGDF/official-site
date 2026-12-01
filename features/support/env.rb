@@ -18,4 +18,5 @@ end
 require 'cucumber/rails'
 
 ActionController::Base.allow_rescue = false
-Cucumber::Rails::Database.javascript_strategy = :truncation
+# DatabaseRewinder cleans after every scenario (support/apartment.rb), JavaScript or not.
+Cucumber::Rails::Database.javascript_strategy = :none
