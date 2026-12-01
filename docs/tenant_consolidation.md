@@ -15,14 +15,14 @@ Every content group lives in the public schema and every upload is on Active Sto
 | Groups consolidated into public | ✅ 2026-11-26 |
 | Rich text on Action Text ([runbook](tenant/migrate_rich_text.md)) | ✅ 2026-12-01 |
 | CarrierWave retired, round A | ✅ 2026-12-01 |
-| CarrierWave columns dropped, round B | ⏳ after round A |
+| CarrierWave columns dropped, round B | ✅ code, deploy pending |
 | Apartment removed, Phase 4 | ⏳ after round B |
 
 ## Remaining Order
 
 Each stage waits for the one before it to be live in production.
 
-1. Drop the CarrierWave columns in round B.
+1. Deploy round B on beta, then production.
 2. Settle the Phase 4 decisions.
 3. Remove Apartment in Phase 4.
 
@@ -47,7 +47,7 @@ The beta Slider has a null `site_id`, so no site shows it.
 
 ## Round B Columns
 
-The models ignore their CarrierWave columns, so a migration can drop them once round A runs everywhere. Dropping them in round A would fail the inserts of containers still running the old code.
+Round B drops the CarrierWave columns from public and every tenant schema, and the models stop ignoring them. Round A ignored them first, so containers still running it insert no value into a dropped column.
 
 | Model | Columns |
 |---|---|
@@ -57,7 +57,7 @@ The models ignore their CarrierWave columns, so a migration can drop them once r
 | Speaker | `avatar` |
 | Game, News | `thumbnail` |
 
-Round B also removes the `ignored_columns` lines. No attachment points at the removed Partner, Attachment or Image models.
+Each environment's non-empty values were exported before the drop and kept outside the repository: 153 on beta, 1,930 on production. Rolling back restores the columns empty.
 
 ## Phase 4
 
@@ -106,7 +106,8 @@ Run the steps in order; the schema drop comes after the code no longer needs Apa
 3. Delete `config/initializers/apartment.rb` and `lib/middleware/full_host_elevators.rb`.
 4. Rebuild the test harness on `ActsAsTenant.with_tenant`.
 5. Drop the tenant schemas with an irreversible migration.
-6. Run `bundle remove ros-apartment`.
+6. Drop the `partners`, `partner_types` and `attachments` tables left in public.
+7. Run `bundle remove ros-apartment`.
 
 ```ruby
 class ApplicationController < ActionController::Base

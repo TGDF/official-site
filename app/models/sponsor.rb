@@ -10,7 +10,6 @@ class Sponsor < ApplicationRecord
   translates :name
   translates :description, backend: Mobility::Backends::ActiveRecord::RichText
 
-  self.ignored_columns += %w[logo]
   has_one_image :logo, variants: ImageVariants::LOGO, validates_presence: true
 
   validates :name, presence: true

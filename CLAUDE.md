@@ -36,7 +36,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bin/rails db:seed` - Seed database
 
 ### Tenant Migration
-Every group is consolidated into the public schema. What remains (dropping the CarrierWave columns, removing Apartment) is in `docs/tenant_consolidation.md`.
+Every group is consolidated into the public schema. What remains (removing Apartment) is in `docs/tenant_consolidation.md`.
 
 ## Architecture Overview
 

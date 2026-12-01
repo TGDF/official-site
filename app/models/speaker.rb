@@ -9,7 +9,6 @@ class Speaker < ApplicationRecord
   translates :description, backend: Mobility::Backends::ActiveRecord::RichText
   friendly_id :name, use: :slugged
 
-  self.ignored_columns += %w[avatar]
   has_one_image :avatar, variants: ImageVariants::AVATAR, validates_presence: true
 
   has_many :agendas_speakers, dependent: :destroy

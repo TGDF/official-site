@@ -7,7 +7,6 @@ class Site < ApplicationRecord
   translates :description, :indie_space_description, backend: Mobility::Backends::ActiveRecord::RichText
   has_rich_text :cfp_description
 
-  self.ignored_columns += %w[logo figure]
   has_one_image :logo, variants: ImageVariants::SITE_LOGO, default: "logo.png"
   has_one_image :figure, variants: ImageVariants::SITE_FIGURE, default: "about/about-img.jpg"
 

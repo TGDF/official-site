@@ -5,7 +5,6 @@ class Slider < ApplicationRecord
   include HasImageAttachment
 
   acts_as_tenant :site
-  self.ignored_columns += %w[image]
   has_one_image :image, variants: ImageVariants::SLIDER, validates_presence: true
 
   enum :language, {

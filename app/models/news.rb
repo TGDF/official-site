@@ -11,7 +11,6 @@ class News < ApplicationRecord
   translates :content, backend: Mobility::Backends::ActiveRecord::RichText
   friendly_id :title, use: :slugged
 
-  self.ignored_columns += %w[thumbnail]
   has_one_image :thumbnail, variants: ImageVariants::NEWS_THUMBNAIL, validates_presence: true
 
   enum :status, {

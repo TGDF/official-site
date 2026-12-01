@@ -8,7 +8,6 @@ class Game < ApplicationRecord
   translates :team
 
   acts_as_tenant :site
-  self.ignored_columns += %w[thumbnail]
   has_one_image :thumbnail, variants: ImageVariants::GAME_THUMBNAIL, validates_presence: { on: :create }
 
   validates :name, :description, :team, presence: true

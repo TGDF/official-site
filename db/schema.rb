@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -188,7 +188,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
     t.integer "order", default: 0
     t.bigint "site_id"
     t.jsonb "team", default: {}, null: false
-    t.string "thumbnail"
     t.string "type"
     t.datetime "updated_at", precision: nil, null: false
     t.string "video"
@@ -216,7 +215,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
     t.bigint "site_id"
     t.string "slug", null: false
     t.integer "status", default: 0
-    t.string "thumbnail"
     t.jsonb "title", default: {}, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.index ["author_type", "author_id"], name: "index_news_on_author_type_and_author_id"
@@ -270,9 +268,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
     t.datetime "created_at", precision: nil, null: false
     t.jsonb "description", default: {}
     t.string "domain", null: false
-    t.string "figure"
     t.jsonb "indie_space_description", default: {}
-    t.string "logo"
     t.jsonb "name", default: {}
     t.jsonb "options"
     t.string "tenant_name"
@@ -283,7 +279,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
 
   create_table "sliders", force: :cascade do |t|
     t.datetime "created_at", precision: nil, null: false
-    t.string "image"
     t.integer "interval", default: 5000
     t.integer "language", default: 0, null: false
     t.integer "page", default: 0, null: false
@@ -293,7 +288,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
   end
 
   create_table "speakers", force: :cascade do |t|
-    t.string "avatar"
     t.datetime "created_at", precision: nil, null: false
     t.jsonb "description", default: {}
     t.jsonb "name", default: {}
@@ -317,7 +311,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_130000) do
     t.datetime "created_at", precision: nil, null: false
     t.jsonb "description", default: {}
     t.bigint "level_id"
-    t.string "logo"
     t.jsonb "name", default: {}
     t.integer "order", default: 0
     t.bigint "site_id"
