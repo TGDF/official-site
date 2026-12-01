@@ -29,6 +29,11 @@ jobs:
 
   brakeman:
     runs-on: ubuntu-latest
+    env:
+      # bundler-audit and --ensure-latest judge main's lockfile and today's releases,
+      # not the change. Dependabot PRs and merge groups skip them so a new advisory
+      # does not block unrelated bumps; pushes to main still run both.
+      DRIFT_EXEMPT: ${{ github.event_name == 'merge_group' || github.event.pull_request.user.login == 'dependabot[bot]' }}
     steps:
     - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
     - name: Set up Ruby
@@ -37,8 +42,13 @@ jobs:
         ruby-version: ${{ env.RUBY_VERSION }}
         bundler-cache: true
     - name: Run Brakeman
+      if: env.DRIFT_EXEMPT != 'true'
       run: bin/brakeman --no-pager
+    - name: Run Brakeman without the latest-release check
+      if: env.DRIFT_EXEMPT == 'true'
+      run: bundle exec brakeman --no-pager
     - name: Run Bundler Audit
+      if: env.DRIFT_EXEMPT != 'true'
       run: bin/bundler-audit
 
   rspec:
