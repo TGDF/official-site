@@ -124,8 +124,6 @@ group :development do
   gem "lookbook"
   gem "web-console", ">= 3.3.0"
 
-  gem "overcommit", require: false
-
   gem "amazing_print"
 
   gem "boxing"

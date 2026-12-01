@@ -18,6 +18,9 @@ FileUtils.chdir APP_ROOT do
   # Install JavaScript dependencies
   system("yarn install --check-files")
 
+  # A checkout (not an image build) runs the versioned hooks in .githooks
+  system!("git config core.hooksPath .githooks") if File.exist?(".git")
+
   # puts "\n== Copying sample files =="
   # unless File.exist?("config/database.yml")
   #   FileUtils.cp "config/database.yml.sample", "config/database.yml"

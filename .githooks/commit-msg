@@ -1,0 +1,13 @@
+#!/bin/sh
+# The subject stays a single line without a trailing period.
+subject=$(sed -n 1p "$1")
+second=$(sed -n 2p "$1")
+
+case "$subject" in
+  *.) echo "commit-msg: the subject must not end with a period" >&2; exit 1 ;;
+esac
+
+if [ -n "$second" ]; then
+  echo "commit-msg: separate the subject from the body with a blank line" >&2
+  exit 1
+fi

@@ -5,9 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 ### Setup and Dependencies
-- `./bin/setup` - Complete setup script for development environment
+- `./bin/setup` - Complete setup script for development environment (also sets `core.hooksPath` to `.githooks`)
 - `yarn install` - Install JavaScript dependencies
-- `bundle exec overcommit --install` - Setup git hooks for code quality
 - **Requires**: ImageMagick (CarrierWave) and libvips (ActiveStorage) for image processing
 
 ### Development Server
@@ -28,7 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bundle exec rubocop -A` - Auto-fix Ruby style issues (run this first)
 - `bundle exec rubocop` - Check Ruby style without fixing
 - `bundle exec brakeman` - Security analysis
-- **Overcommit hooks**: PreCommit runs RuboCop (warnings are failures), PrePush runs Brakeman
+- **Git hooks** (`.githooks/`): pre-commit runs `git diff --cached --check` and RuboCop on staged files, commit-msg keeps the subject one line without a trailing period, pre-push runs `bin/ci`
 - **Claude Code hooks**: `.claude/hooks/edit.sh` checks each edited file (RuboCop, its spec or feature); `.claude/hooks/stop.sh` runs `bin/ci` when the tree has changes
 - **Coverage floors**: under `CI` each suite must meet its own `minimum_coverage` (`spec/rails_helper.rb`, `features/support/env.rb`)
 

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Fast checks on what is being committed; pre-push runs the full bin/ci.
+set -e
+
+git diff --cached --check
+git diff --cached --name-only --diff-filter=ACMR -z |
+  xargs -0 -r bin/rubocop --force-exclusion --only-recognized-file-types

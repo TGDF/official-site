@@ -41,13 +41,10 @@ $ ./bin/dev
 
 ### Style Guide
 
-To keep the code quality before you commit and push code please running the lint script.
-
-
-We use `overcommit` gem to automatic hook on git, please run above commit after setup.
+`./bin/setup` points git at the hooks in `.githooks`: each commit runs RuboCop on the staged files, and each push runs the full local CI.
 
 ```
-$ bundle exec overcommit --install
+$ bin/ci
 ```
 
 ## Contribute

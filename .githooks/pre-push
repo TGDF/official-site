@@ -1,0 +1,3 @@
+#!/bin/sh
+# Every push passes the same local CI that config/ci.rb defines.
+exec bin/ci
