@@ -23,7 +23,6 @@ RSpec.configure do |config|
   end
 
   config.after do
-    DatabaseRewinder.clean
     # Reset tentant back to `public`
     Apartment::Tenant.reset
     ActsAsTenant.current_tenant = nil

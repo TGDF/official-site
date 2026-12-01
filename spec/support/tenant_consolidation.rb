@@ -30,6 +30,7 @@ RSpec.shared_context 'with consolidation tenants' do
       ActiveStorage::Attachment.where(record_type: seeded_models.map(&:name)).delete_all
       ActiveStorage::Blob.where.missing(:attachments).delete_all
       Site.where(tenant_name: extra_tenants).delete_all
+      AdminUser.delete_all
     end
     within_tenant(main_site) { seeded_models.each { |model| model.unscoped.delete_all } }
     extra_tenants.each { |name| drop_tenant(name) }
