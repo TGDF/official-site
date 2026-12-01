@@ -11,8 +11,10 @@ RSpec.configure do |config|
 
     DatabaseRewinder.clean_all
     # Create the default tenant for our tests
-    Site.create!(name: 'Main Site', domain: 'www.example.com', tenant_name: 'main')
+    Site.create!(name: 'Main Site', domain: TEST_SITE_DOMAIN, tenant_name: 'main')
   end
+
+  config.before(type: :request) { host!(TEST_SITE_DOMAIN) }
 
   config.before do
     # Switch into the default tenant

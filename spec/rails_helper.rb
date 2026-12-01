@@ -77,9 +77,5 @@ RSpec.configure do |config|
 
   # rspec-rails system specs: rack_test unless an example needs a browser.
   config.before(type: :system) { driven_by :rack_test }
-  config.before(type: :system, js: true) do
-    driven_by :selenium, using: :headless_chrome do |options|
-      options.add_argument(TEST_SITE_HOST_RESOLVER)
-    end
-  end
+  config.before(type: :system, js: true) { driven_by :selenium, using: :headless_chrome }
 end
