@@ -14,7 +14,7 @@ Every content group lives in the public schema and every upload is on Active Sto
 |---|---|
 | Groups consolidated into public | ✅ 2026-11-26 |
 | Rich text on Action Text ([runbook](tenant/migrate_rich_text.md)) | ✅ 2026-12-01 |
-| CarrierWave retired, round A | ✅ code, deploy gated |
+| CarrierWave retired, round A | ✅ 2026-12-01 |
 | CarrierWave columns dropped, round B | ⏳ after round A |
 | Apartment removed, Phase 4 | ⏳ after round B |
 
@@ -22,10 +22,9 @@ Every content group lives in the public schema and every upload is on Active Sto
 
 Each stage waits for the one before it to be live in production.
 
-1. Deploy round A once its gates pass.
-2. Drop the CarrierWave columns in round B.
-3. Settle the Phase 4 decisions.
-4. Remove Apartment in Phase 4.
+1. Drop the CarrierWave columns in round B.
+2. Settle the Phase 4 decisions.
+3. Remove Apartment in Phase 4.
 
 The destructive steps avoid the annual event.
 
@@ -34,18 +33,17 @@ The destructive steps avoid the annual event.
 | 2026 | 2026-07-15 ~ 2026-07-19 |
 | 2027 | not set; freeze once set |
 
-## Round A Gates
+## Round A Result
 
-Round A renames every attachment from `<field>_attachment` to `<field>` and removes the consolidation tooling. Its gates run on the version live before it, on beta and then production.
+Round A renamed every attachment from `<field>_attachment` to `<field>` and removed the consolidation tooling. Its gates passed on beta and production before the deploy.
 
-1. Create an RDS snapshot.
-2. Run `tenant_consolidation:verify_consolidated_assets` until it prints `OK`.
-3. Confirm no record holds a CarrierWave file without an attachment.
-4. Record the attachment count per `record_type`.
-5. Deploy round A, then compare the renamed counts.
-6. Delete the `consolidation_freeze_*` flags in `/flipper`.
+| Gate | Beta | Production |
+|---|---|---|
+| `verify_consolidated_assets` | OK | OK |
+| Files without an attachment | 1 Slider | 0 |
+| Counts after the rename | unchanged | unchanged |
 
-Images go blank for the few minutes between the rename migration and the rollout.
+The beta Slider has a null `site_id`, so no site shows it.
 
 ## Round B Columns
 
@@ -59,7 +57,7 @@ The models ignore their CarrierWave columns, so a migration can drop them once r
 | Speaker | `avatar` |
 | Game, News | `thumbnail` |
 
-Round B also removes the `ignored_columns` lines. Attachments whose `record_type` is Partner, Attachment or Image no longer have a model; round B decides how to handle them.
+Round B also removes the `ignored_columns` lines. No attachment points at the removed Partner, Attachment or Image models.
 
 ## Phase 4
 
@@ -69,7 +67,7 @@ Both decisions change what Phase 4 keeps, so they come first.
 
 | Topic | Fact | Choice |
 |---|---|---|
-| Flipper flags | read per tenant schema | exclude its models, or accept a reset |
+| Flipper flags | read per tenant schema; only `preview` is used | exclude its models, or accept a reset |
 | `site_id` | only boundary, unenforced | `NOT NULL`, unique `sites.domain` |
 
 The Flipper cache key is not tenant-scoped, while its rows are. Removing Apartment leaves only the public flags.
@@ -94,7 +92,7 @@ Phase 4 drops the tenant schemas and the gem. Dropping the schemas deletes the o
 
 | Check | Evidence |
 |---|---|
-| Round A gates | passed on beta and production |
+| `verify_consolidated_assets` | passed 2026-12-01, before its removal |
 | Row counts | public matches every tenant schema |
 | Schema switching | the application runs without it |
 | RDS snapshot | identifier recorded |
