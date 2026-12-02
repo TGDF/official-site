@@ -1,13 +1,13 @@
 # Data Sharing
 
-Each year's data was copied into public with its site, so a type that is one list across years now exists once per year. This document sorts the per-site tables by where their year comes from, as the basis for constraining `site_id` and merging shared types.
+Each year's data lives in public with its site, and only a few types serve every year. This document sorts the per-site tables by where their year comes from, as the basis for constraining `site_id`.
 
 A table belongs to a year when it describes that year's venue or holds information only that year has.
 
 | Belongs to a year by | Example |
 |---|---|
 | The year's venue | `rooms` |
-| Information only that year has | `news`, `sponsor_levels` |
+| Information only that year has | `news`, `sponsor_levels`, `speakers` |
 | Neither | `agenda_tags` |
 
 ## Relationships
@@ -45,9 +45,10 @@ The diagram shows how each table reaches its year.
 
 | Class | Tables | Year comes from |
 |---|---|---|
-| Year root | `agenda_days`, `rooms`, `sponsor_levels`, `news`, `blocks`, `sliders`, `menu_items`, `plans`, `games` | its own `site_id` |
+| Year root | `agenda_days`, `rooms`, `speakers`, `sponsor_levels`, `news`, `blocks`, `sliders`, `menu_items`, `plans`, `games` | its own `site_id` |
 | Derivable | `agenda_times`, `agendas`, `agendas_speakers`, `agendas_taggings`, `sponsors` | its parent row |
-| Shared candidate | `speakers` | the agendas it joins |
 | Shared | `agenda_tags` | none |
+
+Speakers and sponsors stay per year even when the same person or organisation returns. Titles, backgrounds, logos and links change between years, so each year keeps what it published.
 
 Derivable tables keep `site_id`. Admin reads them directly with `.all` and `.find`, so scoping through a join would let a missed condition reach another year.
