@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Action Text's own table, with a locale column so Mobility can keep one rich text per
-# locale (see docs/tenant/migrate_rich_text.md).
+# locale (see docs/rich-text.md).
 #
 # Rows written through `has_rich_text` carry no locale, so the column stays nullable and
 # the uniqueness index treats NULL as a value; one index then covers both kinds of row.

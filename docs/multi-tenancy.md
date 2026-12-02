@@ -1,0 +1,40 @@
+# Multi-Tenancy
+
+Each year's event is one `Site`, and every site shares the public schema. A request finds its site by host, and `acts_as_tenant` scopes each query to that site through a `site_id` column.
+
+```
+request.host ──▶ Site (domain) ──▶ ActsAsTenant.current_tenant ──▶ WHERE site_id = ?
+```
+
+## Site Resolution
+
+`TenantSite` looks up the site whose `domain` equals `request.host` and sets it as the current tenant. Routing runs before any controller filter, so route constraints call `Site.exists?(domain:)` themselves.
+
+| Host | Public pages | Admin |
+|---|---|---|
+| Owned by a site | that site | that site's content and options |
+| Owned by no site | 404 | site list only |
+
+On a host without a site, admin site content redirects to the dashboard.
+
+## Tenant Scope
+
+Models that belong to one year declare `acts_as_tenant :site`, so their queries and new rows take the current site. The association is required, so a row without a site fails validation.
+
+| Kind | Models |
+|---|---|
+| Per site | Agenda, AgendaDay, AgendaTime, AgendasSpeaker, AgendasTagging, Block, Game, MenuItem, News, Plan, Room, Slider, Speaker, Sponsor, SponsorLevel |
+| Shared | AgendaTag, AdminUser, Site |
+
+`AgendaTag` is one vocabulary for every year, so no tenant scope may hide it. Which other models should be shared is analysed in [data-sharing.md](data-sharing.md).
+
+## Uniqueness Rules
+
+Uniqueness follows the table's tenancy. A per-site value is unique within its site, and a shared value is unique everywhere.
+
+| Value | Scope | Enforced by |
+|---|---|---|
+| `sites.domain` | global | unique index, validation |
+| `news.slug`, `speakers.slug` | per site | `(site_id, slug)` unique index, `validates_uniqueness_to_tenant` |
+
+`site_id` has no `NOT NULL` or foreign key.

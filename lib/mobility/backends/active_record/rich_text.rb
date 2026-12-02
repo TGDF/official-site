@@ -7,7 +7,7 @@ module Mobility
     module ActiveRecord
       # Stores each locale of a translated attribute as an ActionText::RichText row, so the
       # attribute behaves like +has_rich_text+ per locale while Mobility keeps fallbacks and
-      # locale accessors. See docs/tenant/migrate_rich_text.md.
+      # locale accessors. See docs/rich-text.md.
       #
       #   translates :content, backend: Mobility::Backends::ActiveRecord::RichText
       class RichText < KeyValue

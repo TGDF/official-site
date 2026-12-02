@@ -35,19 +35,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bin/rails db:migrate` - Run migrations
 - `bin/rails db:seed` - Seed database
 
-### Tenant Migration
-Every group is consolidated into the public schema and Apartment is removed. The tenant schemas are dropped by the schema deploy in `docs/tenant_consolidation.md`; it is done once that deploy is live in production.
-
 ## Architecture Overview
 
 ### Multi-Tenant SaaS Platform
-Rails 8.1.2 application for conference/gaming event websites (TGDF - Taipei Game Developer Forum).
+Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game Developer Forum).
 
 **Tenant System**:
 - **acts_as_tenant gem**: Column-based isolation by `site_id`
 - Each `Site` model represents a tenant with isolated data
 - `TenantSite` sets the tenant from the `Site` whose `domain` matches `request.host`; a host without a site serves the site list in admin
-- Models use `acts_as_tenant :site, optional: true`
+- Per-site models use `acts_as_tenant :site`, which requires a site; shared models (`AgendaTag`) have none. See `docs/multi-tenancy.md`
 
 **File Uploads**:
 - **ActiveStorage** only; `HasImageAttachment#has_one_image` declares each image with named variants from `ImageVariants`
@@ -62,7 +59,7 @@ Rails 8.1.2 application for conference/gaming event websites (TGDF - Taipei Game
 
 ### Technology Stack
 
-- **Backend**: Rails 8.1.2 + Ruby 3.3.2 + PostgreSQL
+- **Backend**: Rails 8.1 + Ruby 3.3 + PostgreSQL
 - **Frontend**: Turbo + Stimulus + TailwindCSS 4.0 + esbuild
 - **File Uploads**: ActiveStorage
 - **Internationalization**: Mobility gem with zh-TW (default)/en locales, fallbacks enabled
@@ -94,7 +91,7 @@ end
 
 ### Admin Interface
 
-Uses TailwindCSS 4.0 with ERB templates. See `docs/ADMIN_UI_COMPONENTS.md` for design system.
+Uses TailwindCSS 4.0 with ERB templates.
 
 **Font Awesome 4.x**: Use `fa fa-*` class format (not `fas fa-*`). Reference https://fontawesome.com/v4/icons/
 
@@ -113,8 +110,9 @@ Uses TailwindCSS 4.0 with ERB templates. See `docs/ADMIN_UI_COMPONENTS.md` for d
 - `app/components/` - ViewComponent-based UI components (test in `spec/components/`, preview at `/lookbook` in dev)
 - `app/models/concerns/has_image_attachment.rb` - Image uploads, variants and removal
 - `app/controllers/concerns/tenant_site.rb` - Domain-to-tenant resolution
-- `docs/ADMIN_UI_COMPONENTS.md` - Admin design system
-- `docs/tenant_consolidation.md` - Tenant migration guide
+- `docs/multi-tenancy.md` - How a request finds its site and what is scoped to it
+- `docs/rich-text.md` - Action Text storage behind Mobility
+- `docs/data-sharing.md` - Which per-site data should be shared across years
 
 ### Development Notes
 

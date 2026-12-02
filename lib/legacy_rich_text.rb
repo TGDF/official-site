@@ -3,7 +3,7 @@
 # Copies rich text HTML from the columns it lived in before Action Text into
 # action_text_rich_texts, as Action Text stores it, so every page shows what it showed
 # before. The old columns are left untouched as the way back. See
-# docs/tenant/migrate_rich_text.md.
+# docs/rich-text.md.
 module LegacyRichText
   # Mobility JSONB columns, one HTML value per locale.
   TRANSLATED = {
