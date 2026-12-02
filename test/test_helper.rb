@@ -4,9 +4,8 @@ ENV["RAILS_ENV"] ||= "test"
 
 require "simplecov"
 
-# rspec-rails is loaded too, so name the suite; CI judges each suite on its own run.
-SimpleCov.command_name("Minitest")
-SimpleCov.merging false if ENV["CI"]
+# CI holds the suite to its coverage floor.
+SimpleCov.minimum_coverage 85 if ENV["CI"]
 SimpleCov.start("rails")
 
 require_relative "../config/environment"

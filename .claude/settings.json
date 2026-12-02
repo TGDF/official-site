@@ -2,9 +2,7 @@
   "permissions": {
     "allow": [
       "WebSearch",
-      "Bash(bundle exec rspec:*)",
       "Bash(bundle exec rubocop:*)",
-      "Bash(bundle exec cucumber:*)",
       "Bash(bundle exec rails routes:*)",
       "Bash(diff:*)",
       "Bash(find:*)",

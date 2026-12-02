@@ -11,8 +11,6 @@ CI.run do
   # pins swiper ^11, so the step could only fail. Dependabot alerts keep tracking JS advisories.
   # step "Security: Yarn vulnerability audit", "yarn audit"
   step "Security: Brakeman code analysis", "bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error"
-  step "Tests: RSpec", "bundle exec rspec"
-  step "Tests: Cucumber", "bundle exec cucumber"
   step "Tests: Minitest", "bin/rails test:all"
 
   # Optional: set a green GitHub commit status to unblock PR merge.

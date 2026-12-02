@@ -6,8 +6,8 @@ FactoryBot.define do
     description { Faker::Lorem.paragraph }
     avatar do
       Rack::Test::UploadedFile.new(
-        Rails.root.join('test/fixtures/files/Aotoki.jpg'),
-        'image/jpeg'
+        Rails.root.join("test/fixtures/files/Aotoki.jpg"),
+        "image/jpeg"
       )
     end
 

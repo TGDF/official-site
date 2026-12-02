@@ -2,8 +2,8 @@
 
 FactoryBot.define do
   factory :menu_item do
-    name { '' }
-    link { '' }
+    name { "" }
+    link { "" }
     visible { false }
   end
 end

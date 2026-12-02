@@ -8,8 +8,8 @@ FactoryBot.define do
     author { association :admin_user }
     thumbnail do
       Rack::Test::UploadedFile.new(
-        Rails.root.join('test/fixtures/files/TGDF.png'),
-        'image/jpeg'
+        Rails.root.join("test/fixtures/files/TGDF.png"),
+        "image/jpeg"
       )
     end
   end

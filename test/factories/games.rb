@@ -7,8 +7,8 @@ FactoryBot.define do
     team { Faker::Name.name }
     thumbnail do
       Rack::Test::UploadedFile.new(
-        Rails.root.join('test/fixtures/files/TGDF.png'),
-        'image/jpeg'
+        Rails.root.join("test/fixtures/files/TGDF.png"),
+        "image/jpeg"
       )
     end
   end

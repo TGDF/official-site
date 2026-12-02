@@ -94,11 +94,7 @@ group :development, :test do
 
   gem "factory_bot_rails", "~> 6.5.1"
   gem "faker"
-  gem "fuubar"
   gem "i18n-tasks", "~> 1.2", require: false
-  gem "rspec-rails"
-  gem "shoulda"
-  gem "shoulda-matchers"
   gem "simplecov", require: false
 
   gem "capybara", require: false
@@ -110,7 +106,6 @@ group :development, :test do
   gem "rubocop-capybara", require: false
   gem "rubocop-performance", require: false
   gem "rubocop-rails-omakase", require: false
-  gem "rubocop-rspec", require: false
 end
 
 group :development do
@@ -126,8 +121,6 @@ group :development do
 end
 
 group :test do
-  gem "cucumber-rails", require: false
-  gem "database_rewinder"
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem

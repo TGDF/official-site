@@ -142,36 +142,6 @@ GEM
       ssrf_filter (~> 1.5)
     cssbundling-rails (1.4.3)
       railties (>= 6.0.0)
-    cucumber (11.1.1)
-      base64 (~> 0.2)
-      builder (~> 3.2)
-      cucumber-ci-environment (> 9, < 12)
-      cucumber-core (>= 16.2.0, < 17)
-      cucumber-cucumber-expressions (> 17, < 20)
-      cucumber-html-formatter (> 21, < 24)
-      diff-lcs (~> 1.5)
-      logger (~> 1.6)
-      mini_mime (~> 1.1)
-      multi_test (~> 1.1)
-      sys-uname (~> 1.5)
-    cucumber-ci-environment (11.0.0)
-    cucumber-core (16.2.0)
-      cucumber-gherkin (> 36, < 40)
-      cucumber-messages (> 31, < 33)
-      cucumber-tag-expressions (> 6, < 9)
-    cucumber-cucumber-expressions (19.0.1)
-      bigdecimal
-    cucumber-gherkin (39.1.0)
-      cucumber-messages (>= 31, < 33)
-    cucumber-html-formatter (23.1.0)
-      cucumber-messages (> 23, < 33)
-    cucumber-messages (32.3.1)
-    cucumber-rails (4.1.0)
-      capybara (>= 3.25, < 4)
-      cucumber (>= 7, < 12)
-      railties (>= 6.1, < 9)
-    cucumber-tag-expressions (8.1.0)
-    database_rewinder (1.1.0)
     date (3.5.1)
     debug (1.11.1)
       irb (~> 1.10)
@@ -186,7 +156,6 @@ GEM
     devise-i18n (1.16.1)
       devise (>= 5.0.0)
       rails-i18n
-    diff-lcs (1.6.2)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
@@ -282,9 +251,6 @@ GEM
       sanitize (< 8)
     friendly_id (5.7.0)
       activerecord (>= 4.0.0)
-    fuubar (2.5.1)
-      rspec-core (~> 3.0)
-      ruby-progressbar (~> 1.4)
     globalid (1.4.0)
       activesupport (>= 6.1)
     gretel (5.1.0)
@@ -347,7 +313,6 @@ GEM
       net-smtp
     marcel (1.2.1)
     matrix (0.4.3)
-    memoist3 (1.0.0)
     meta-tags (2.24.0)
       actionpack (>= 6.0.0)
     mini_mime (1.1.5)
@@ -359,7 +324,6 @@ GEM
       i18n (>= 0.6.10, < 2)
       request_store (~> 1.0)
     msgpack (1.8.7)
-    multi_test (1.1.0)
     net-imap (0.6.7)
       date
       net-protocol
@@ -468,23 +432,6 @@ GEM
     rexml (3.4.4)
     rouge (5.1.0)
       strscan (~> 3.1)
-    rspec-core (3.13.6)
-      rspec-support (~> 3.13.0)
-    rspec-expectations (3.13.5)
-      diff-lcs (>= 1.2.0, < 2.0)
-      rspec-support (~> 3.13.0)
-    rspec-mocks (3.13.8)
-      diff-lcs (>= 1.2.0, < 2.0)
-      rspec-support (~> 3.13.0)
-    rspec-rails (8.1.0)
-      actionpack (>= 7.2)
-      activesupport (>= 7.2)
-      railties (>= 7.2)
-      rspec-core (>= 3.13.0, < 5.0.0)
-      rspec-expectations (>= 3.13.0, < 5.0.0)
-      rspec-mocks (>= 3.13.0, < 5.0.0)
-      rspec-support (>= 3.13.0, < 5.0.0)
-    rspec-support (3.13.7)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -518,10 +465,6 @@ GEM
       rubocop (>= 1.72)
       rubocop-performance (>= 1.24)
       rubocop-rails (>= 2.30)
-    rubocop-rspec (3.10.2)
-      lint_roller (~> 1.1)
-      regexp_parser (>= 2.0)
-      rubocop (~> 1.86, >= 1.86.2)
     ruby-lsp (0.26.11)
       language_server-protocol (~> 3.17.0)
       prism (>= 1.2, < 2.0)
@@ -549,9 +492,6 @@ GEM
       bigdecimal
       concurrent-ruby (~> 1.0, >= 1.0.2)
       logger
-    shoulda (2.11.3)
-    shoulda-matchers (8.0.1)
-      activesupport (>= 7.2)
     simple_form (5.4.1)
       actionpack (>= 7.0)
       activemodel (>= 7.0)
@@ -569,9 +509,6 @@ GEM
     store_attribute (2.2.0)
       activerecord (>= 7.2)
     strscan (3.1.8)
-    sys-uname (1.5.1)
-      ffi (~> 1.1)
-      memoist3 (~> 1.0.0)
     terminal-table (4.1.0)
       unicode-display_width (>= 1.1.1, < 4)
     thor (1.5.0)
@@ -626,8 +563,6 @@ DEPENDENCIES
   capybara-selenium
   config
   cssbundling-rails
-  cucumber-rails
-  database_rewinder
   debug
   devise
   devise-i18n
@@ -641,7 +576,6 @@ DEPENDENCIES
   flipper-active_support_cache_store
   flipper-ui
   friendly_id (~> 5.7.0)
-  fuubar
   gretel
   i18n-tasks (~> 1.2)
   image_processing (~> 2.0)
@@ -659,19 +593,15 @@ DEPENDENCIES
   rack-utf8_sanitizer
   rails (~> 8.1.4)
   rails-i18n
-  rspec-rails
   rubocop (~> 1.93.0)
   rubocop-capybara
   rubocop-performance
   rubocop-rails-omakase
-  rubocop-rspec
   ruby-lsp
   ruby-vips (~> 2.3)
   select2-rails
   sentry-rails
   sentry-ruby
-  shoulda
-  shoulda-matchers
   simple_form
   simplecov
   sprockets-rails

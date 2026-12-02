@@ -74,7 +74,7 @@ class SiteTest < ActiveSupport::TestCase
 
   private
 
-  # The errors the attribute gets when it holds the value, as shoulda's allow_value reads them.
+  # The errors the attribute gets when it holds the value.
   def errors_for(**attributes)
     attribute, = attributes.keys
     Site.new(attributes).tap(&:validate).errors[attribute]

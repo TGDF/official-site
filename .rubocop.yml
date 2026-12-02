@@ -1,6 +1,5 @@
 plugins:
   - rubocop-performance
-  - rubocop-rspec
   - rubocop-capybara
 
 inherit_gem:
