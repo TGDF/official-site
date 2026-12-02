@@ -133,7 +133,7 @@ The second deploy is irreversible, so it runs on beta before production.
 1. Pass the pre-removal checklist.
 2. Drop the tenant schemas with an irreversible migration.
 3. Drop the `partners`, `partner_types` and `attachments` tables left in public.
-4. Run `bundle remove ros-apartment`.
+4. Run `bundle remove ros-apartment` and drop `APARTMENT_DISABLE_INIT` from the `Dockerfile`.
 
 ### Post-Removal Verification
 

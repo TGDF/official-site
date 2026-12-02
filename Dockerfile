@@ -1,65 +1,101 @@
-ARG APP_ROOT=/src/app
+# syntax=docker/dockerfile:1
+# check=error=true
+
+# This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
+# docker build -t official-site .
+# docker run -d -p 80:3000 -e RAILS_MASTER_KEY=<value from config/master.key> --name official-site official-site
+
+# For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
+
+# Make sure RUBY_VERSION matches the Ruby version in .ruby-version
 ARG RUBY_VERSION=3.3
+FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
-FROM ruby:${RUBY_VERSION}-alpine AS base
-ARG APP_ROOT
+# Rails app lives here
+WORKDIR /rails
 
-RUN apk upgrade --no-cache && \
-    apk add --no-cache build-base postgresql-dev yaml-dev libffi-dev
+# Install base packages
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client && \
+    ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-RUN mkdir -p ${APP_ROOT}
-COPY Gemfile Gemfile.lock ${APP_ROOT}/
+# Set production environment variables and enable jemalloc for reduced memory usage and latency.
+ENV RAILS_ENV="production" \
+    BUNDLE_DEPLOYMENT="1" \
+    BUNDLE_PATH="/usr/local/bundle" \
+    BUNDLE_WITHOUT="development" \
+    LD_PRELOAD="/usr/local/lib/libjemalloc.so"
 
-WORKDIR ${APP_ROOT}
-RUN gem install bundler:2.3.14 \
-    && bundle config --local deployment 'true' \
-    && bundle config --local frozen 'true' \
-    && bundle config --local no-cache 'true' \
-    && bundle config --local without 'development test' \
-    && bundle install -j "$(getconf _NPROCESSORS_ONLN)" \
-    && find ${APP_ROOT}/vendor/bundle -type f -name '*.c' -delete \
-    && find ${APP_ROOT}/vendor/bundle -type f -name '*.h' -delete \
-    && find ${APP_ROOT}/vendor/bundle -type f -name '*.o' -delete \
-    && find ${APP_ROOT}/vendor/bundle -type f -name '*.gem' -delete
+# Throw-away build stage to reduce size of final image
+FROM base AS build
 
-RUN bundle exec bootsnap precompile --gemfile app/ lib/
+# Install packages needed to build gems and node modules
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y build-essential git libpq-dev libvips libyaml-dev node-gyp pkg-config python-is-python3 && \
+    rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
-FROM ruby:${RUBY_VERSION}-alpine
-ARG APP_ROOT
+# Install JavaScript dependencies
+ARG NODE_VERSION=24.22.3
+ARG YARN_VERSION=1.22.22
+ENV PATH=/usr/local/node/bin:$PATH
+RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ && \
+    /tmp/node-build-master/bin/node-build "${NODE_VERSION}" /usr/local/node && \
+    npm install -g yarn@$YARN_VERSION && \
+    rm -rf /tmp/node-build-master
 
-RUN apk upgrade --no-cache && \
-    apk add --no-cache curl shared-mime-info tzdata postgresql-libs libexpat vips
+# Install application gems
+COPY vendor/* ./vendor/
+COPY Gemfile Gemfile.lock ./
 
-COPY --from=base /usr/local/bundle/config /usr/local/bundle/config
-COPY --from=base /usr/local/bundle /usr/local/bundle
-COPY --from=base ${APP_ROOT}/vendor/bundle ${APP_ROOT}/vendor/bundle
-COPY --from=base ${APP_ROOT}/tmp/cache ${APP_ROOT}/tmp/cache
+RUN bundle install && \
+    rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
+    # -j 1 disable parallel compilation to avoid a QEMU bug: https://github.com/rails/bootsnap/issues/495
+    bundle exec bootsnap precompile -j 1 --gemfile
 
-RUN mkdir -p ${APP_ROOT}
+# Install node modules
+COPY package.json yarn.lock ./
+RUN yarn install --immutable
 
-ENV RAILS_ENV=production
-ENV RAILS_LOG_TO_STDOUT=true
-ENV RAILS_SERVE_STATIC_FILES=yes
-ENV APP_ROOT=$APP_ROOT
+# Copy application code
+COPY . .
 
-COPY . ${APP_ROOT}
+# The commit the image was built from, which Sentry reports as its release
+ARG REVISION
+RUN echo "${REVISION}" > REVISION
 
+# Precompile bootsnap code for faster boot times.
+# -j 1 disable parallel compilation to avoid a QEMU bug: https://github.com/rails/bootsnap/issues/495
+RUN bundle exec bootsnap precompile -j 1 app/ lib/
+
+# Precompiling assets for production without requiring secret RAILS_MASTER_KEY
+# Apartment connects to the database on boot unless told not to; drop the flag with the gem
+RUN SECRET_KEY_BASE_DUMMY=1 APARTMENT_DISABLE_INIT=1 ./bin/rails assets:precompile
+
+
+RUN rm -rf node_modules
+
+
+# Final stage for app image
+FROM base
+
+# Run and own only the runtime files as a non-root user for security
+RUN groupadd --system --gid 1000 rails && \
+    useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash
+USER 1000:1000
+
+# Copy built artifacts: gems, application
+COPY --chown=rails:rails --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
+COPY --chown=rails:rails --from=build /rails /rails
+
+# The admin shows the same commit
 ARG REVISION
 ENV REVISION=$REVISION
-ENV COMMIT_SHORT_SHA=$REVISION
-RUN echo "${REVISION}" > ${APP_ROOT}/REVISION
 
-# Apply Execute Permission
-RUN adduser -h ${APP_ROOT} -D -s /bin/nologin ruby ruby && \
-    chown ruby:ruby ${APP_ROOT} && \
-    chown -R ruby:ruby ${APP_ROOT}/log && \
-    chown -R ruby:ruby ${APP_ROOT}/tmp && \
-    chmod -R +r ${APP_ROOT}
+# Entrypoint prepares the database.
+ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-USER ruby
-WORKDIR ${APP_ROOT}
-
+# Start the server by default, this can be overwritten at runtime
 EXPOSE 3000
 HEALTHCHECK CMD curl -f http://localhost:3000/status || exit 1
-ENTRYPOINT ["bin/openbox"]
-CMD ["server"]
+CMD ["./bin/rails", "server"]

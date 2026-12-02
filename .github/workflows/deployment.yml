@@ -81,8 +81,7 @@ jobs:
           --overrides '{
             "containerOverrides": [{
               "name": "web",
-              "command": ["migrate"],
-              "environment": [{"name": "AUTO_MIGRATION", "value": "no"}]
+              "command": ["./bin/rails", "db:migrate"]
             }]
           }' \
           --query 'tasks[0].taskArn' --output text)
