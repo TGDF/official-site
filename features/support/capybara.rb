@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-require Rails.root.join('spec/support/capybara')
-require Rails.root.join('spec/support/capybara_chrome_reset')
+require Rails.root.join('test/support/capybara')
+require Rails.root.join('test/support/capybara_chrome_reset')
 
 # Capybara's headless Chrome, keeping the page's console output so a failed scenario can save it.
 Capybara.register_driver :headless_chrome_with_console do |app|

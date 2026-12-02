@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
+require "capybara"
+
 # The site under test is found by host. Browsers resolve *.localhost to loopback
 # (RFC 6761), so a browser reaches the test server under this domain on its own.
-TEST_SITE_DOMAIN = 'www.example.localhost'
+TEST_SITE_DOMAIN = "www.example.localhost"
 
 Capybara.app_host = "http://#{TEST_SITE_DOMAIN}"
 Capybara.always_include_port = true
