@@ -87,6 +87,13 @@ jobs:
         bundle exec rake db:migrate
     - name: Run RSpec
       run: bundle exec rspec
+    - name: Upload failure screenshots
+      if: failure()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: rspec-failures
+        path: tmp/screenshots
+        if-no-files-found: ignore
 
   cucumber:
     runs-on: ubuntu-latest
@@ -127,6 +134,13 @@ jobs:
         bundle exec rake db:migrate
     - name: Run Cucumber
       run: bundle exec cucumber -f json -o tmp/cucumber-report.json
+    - name: Upload failure evidence
+      if: failure()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: cucumber-failures
+        path: tmp/capybara
+        if-no-files-found: ignore
     - uses: deblockt/cucumber-report-annotations-action@6752fe2c8e2640f9c98687d7b1782e3755fbe434 # v1.16
       with:
         access-token: ${{ secrets.GITHUB_TOKEN }}
