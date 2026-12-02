@@ -47,7 +47,16 @@ end
 When('I click admin sidebar {string} in {string}') do |menu_item, menu_group|
   within 'nav[aria-label="Sidebar"]' do
     group_button = find('button', text: menu_group)
-    group_button.click unless group_button['aria-expanded'] == 'true'
+    expanded = -> { group_button['aria-expanded'] == 'true' }
+    if Capybara.current_driver == Capybara.javascript_driver
+      # admin.js loads deferred, so a click before Stimulus connects is lost; click until the group expands.
+      page.document.synchronize do
+        group_button.click unless expanded.call
+        raise Capybara::ExpectationNotMet, "#{menu_group} did not expand" unless expanded.call
+      end
+    else
+      group_button.click unless expanded.call
+    end
 
     # The submenu becomes visible once the group expands
     within "##{group_button['aria-controls']}" do
