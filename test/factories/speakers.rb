@@ -4,12 +4,7 @@ FactoryBot.define do
   factory :speaker do
     name { Faker::Name.name }
     description { Faker::Lorem.paragraph }
-    avatar do
-      Rack::Test::UploadedFile.new(
-        Rails.root.join("test/fixtures/files/Aotoki.jpg"),
-        "image/jpeg"
-      )
-    end
+    avatar { fixture_file("Aotoki.jpg") }
 
     trait :without_avatar do
       avatar { nil }

@@ -9,7 +9,6 @@ module Admin
     setup { sign_in_through_form }
 
     test "lists the sponsors" do
-      create_sponsor_levels "白金級"
       create_sponsor "Sponsor 1", level: "白金級"
       create_sponsor "Sponsor 2", level: "白金級"
       create_sponsor "Sponsor 3", level: "白金級"
@@ -44,7 +43,6 @@ module Admin
     end
 
     test "cannot remove the logo a sponsor requires" do
-      create_sponsor_levels "白金級"
       create_sponsor "雷亞遊戲", level: "白金級"
 
       visit_admin "列表", group: "合作夥伴"
@@ -58,7 +56,6 @@ module Admin
     end
 
     test "deletes a sponsor" do
-      create_sponsor_levels "白金級"
       create_sponsor "雷亞遊戲", level: "白金級"
 
       visit_admin "列表", group: "合作夥伴"

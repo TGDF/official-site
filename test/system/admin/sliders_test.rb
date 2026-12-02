@@ -4,8 +4,6 @@ require "application_system_test_case"
 
 module Admin
   class SlidersTest < ApplicationSystemTestCase
-    include System::Admin::SliderData
-
     setup { sign_in_through_form }
 
     test "lists the sliders" do
@@ -26,10 +24,7 @@ module Admin
     end
 
     test "edits a slider" do
-      create_home_slide "zh-TW"
-
-      visit_admin "列表", group: "輪播"
-      click_on "編輯"
+      open_home_slide_form
       select_in_form :slider, language: "English", page: "首頁"
       submit_with "更新輪播"
 
@@ -37,10 +32,7 @@ module Admin
     end
 
     test "cannot remove the image a slider requires" do
-      create_home_slide "zh-TW"
-
-      visit_admin "列表", group: "輪播"
-      click_on "編輯"
+      open_home_slide_form
       check_in_form :slider, :remove_image
       submit_with "更新輪播"
 
@@ -57,6 +49,18 @@ module Admin
       click_on_row "繁體中文", "刪除"
 
       assert_no_css "tr td", text: "繁體中文"
+    end
+
+    private
+
+    def create_home_slide(language)
+      Slider.create!(image: fixture_file_upload("TGDF.png"), language:, interval: "5000", page: "home")
+    end
+
+    def open_home_slide_form
+      create_home_slide "zh-TW"
+      visit_admin "列表", group: "輪播"
+      click_on "編輯"
     end
   end
 end

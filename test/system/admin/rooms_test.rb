@@ -4,8 +4,6 @@ require "application_system_test_case"
 
 module Admin
   class RoomsTest < ApplicationSystemTestCase
-    include System::Admin::RoomData
-
     setup { sign_in_through_form }
 
     test "lists all rooms" do
@@ -45,6 +43,13 @@ module Admin
       click_on_row "R101", "刪除"
 
       assert_css "tr td", text: "R102"
+    end
+
+    private
+
+    def create_rooms
+      Room.create!(name: "R101", order: 1)
+      Room.create!(name: "R102", order: 2)
     end
   end
 end

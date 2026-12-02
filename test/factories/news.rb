@@ -6,11 +6,6 @@ FactoryBot.define do
     sequence(:slug) { |id| "#{Faker::Lorem.word}_#{id}" }
     content { Faker::Lorem.paragraph }
     author { association :admin_user }
-    thumbnail do
-      Rack::Test::UploadedFile.new(
-        Rails.root.join("test/fixtures/files/TGDF.png"),
-        "image/jpeg"
-      )
-    end
+    thumbnail { fixture_file("TGDF.png") }
   end
 end

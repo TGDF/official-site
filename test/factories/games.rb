@@ -5,11 +5,6 @@ FactoryBot.define do
     name { Faker::Name.name }
     description { Faker::Lorem.paragraph }
     team { Faker::Name.name }
-    thumbnail do
-      Rack::Test::UploadedFile.new(
-        Rails.root.join("test/fixtures/files/TGDF.png"),
-        "image/jpeg"
-      )
-    end
+    thumbnail { fixture_file("TGDF.png") }
   end
 end

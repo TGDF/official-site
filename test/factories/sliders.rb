@@ -2,11 +2,6 @@
 
 FactoryBot.define do
   factory :slider do
-    image do
-      Rack::Test::UploadedFile.new(
-        Rails.root.join("test/fixtures/files/TGDF.png"),
-        "image/jpeg"
-      )
-    end
+    image { fixture_file("TGDF.png") }
   end
 end
