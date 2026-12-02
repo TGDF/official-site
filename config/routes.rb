@@ -16,6 +16,8 @@ Rails.application.routes.draw do
 
   mount Lookbook::Engine, at: "/lookbook" if Rails.env.development?
 
+  get "sitemap", to: "sitemaps#show", format: :xml, constraints: { format: :xml }
+
   scope "/(:lang)", lang: /#{I18n.available_locales.join('|')}/ do
     # TODO: Use get instead resources
     root to: "pages#index", format: false

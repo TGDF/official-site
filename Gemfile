@@ -54,7 +54,6 @@ gem "view_component"
 
 # SEO
 gem "meta-tags"
-gem "sitemap_generator"
 
 # Monitor
 gem "sentry-rails"

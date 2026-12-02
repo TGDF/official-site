@@ -43,9 +43,8 @@ yarn-error.log
 /app/assets/builds/*
 !/app/assets/builds/.keep
 
-# Legacy uploads that old rich text still links to, and sitemaps generated in development.
+# Legacy uploads that old rich text still links to.
 /public/uploads
-/public/sitemaps
 
 # Per-developer configuration.
 config/database.*.yml
