@@ -35,10 +35,9 @@ class PassComponent < ViewComponent::Base
     @site.send(:"ticket_early_#{@plan}_price").to_i
   end
 
+  # Extra lines a plan lists under ticket.info.<plan>.others; a plan may list none.
   def informations
-    others = t("ticket.info.#{@plan}.others")
-    return [] unless others.is_a?(Array)
-
-    others
+    key = "ticket.info.#{@plan}.others"
+    I18n.exists?(key) ? Array(t(key)) : []
   end
 end

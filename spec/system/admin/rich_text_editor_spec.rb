@@ -9,7 +9,7 @@ RSpec.describe('Admin rich text editor', :js) do
   before { sign_in admin }
 
   def save_news
-    click_on '更新News'
+    click_on '更新新聞'
     expect(page).to(have_current_path(admin_news_index_path))
   end
 

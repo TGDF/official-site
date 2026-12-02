@@ -6,8 +6,7 @@
   <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
     <div class="p-6">
       <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.edit_news', default: 'Edit News') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.edit_description', default: 'Update news content and properties') %></p>
+        <h3 class="text-base font-medium text-gray-900"><%= t('admin.shared.edit_title', model: News.model_name.human) %></h3>
       </div>
       <%= render 'form' %>
     </div>

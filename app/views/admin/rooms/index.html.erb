@@ -1,8 +1,8 @@
 <%# Admin Rooms Index - TailwindCSS v2 variant %>
 <div class="space-y-6">
   <div class="mb-6">
-    <h1 class="text-xl font-semibold text-gray-900 mb-2"><%= t('.rooms') %></h1>
-    <p class="text-gray-600 text-sm"><%= t('.description', default: 'Manage all rooms') %></p>
+    <h1 class="text-xl font-semibold text-gray-900 mb-2"><%= Room.model_name.human %></h1>
+    <p class="text-gray-600 text-sm"><%= t('admin.shared.index_description', model: Room.model_name.human) %></p>
   </div>
 
   <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
@@ -11,9 +11,9 @@
         <thead>
           <tr class="border-b border-gray-200">
             <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">#</th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.name') %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.order') %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.actions') %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Room.human_attribute_name(:name) %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Room.human_attribute_name(:order) %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('admin.shared.actions') %></th>
           </tr>
         </thead>
         <tbody>

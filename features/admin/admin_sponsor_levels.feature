@@ -20,7 +20,7 @@ Feature: Manage Sponsor Levels
     And I fill the "sponsor_level" form
       | field | value  |
       | name  | 白金級 |
-    And I click "新增Sponsor level" button
+    And I click "新增夥伴等級" button
     Then I can see these items in table
       | text   |
       | 白金級 |
@@ -32,11 +32,11 @@ Feature: Manage Sponsor Levels
       | 黃金級 |
     When I visit "/admin"
     And I click admin sidebar "夥伴等級" in "合作夥伴"
-    And I click "Edit" on row "白金級"
+    And I click "編輯" on row "白金級"
     And I fill the "sponsor_level" form
       | field | value  |
       | name  | 鑽石級 |
-    And I click "更新Sponsor level" button
+    And I click "更新夥伴等級" button
     Then I can see these items in table
       | text   |
       | 鑽石級 |
@@ -48,7 +48,7 @@ Feature: Manage Sponsor Levels
       | 白金級 |
     When I visit "/admin"
     And I click admin sidebar "夥伴等級" in "合作夥伴"
-    And I click "Destroy" on row "白金級"
+    And I click "刪除" on row "白金級"
     Then I should not see in the table
       | text   |
       | 白金級 |

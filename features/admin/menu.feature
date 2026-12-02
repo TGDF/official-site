@@ -22,7 +22,7 @@ Feature: Manage Menu
       | field | value                |
       | name  | 立即購票             |
       | link  | https://example.com |
-    And I click "新增Menu item" button
+    And I click "新增選單項目" button
     Then I can see these items in table
       | text     |
       | 立即購票 |
@@ -33,12 +33,12 @@ Feature: Manage Menu
       | 立即購票 | https://example.com | yes     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "選單"
-    And I click link "Edit"
+    And I click link "編輯"
     And I fill the "menu_item" form
       | field | value                |
       | name  | 會後問卷             |
       | link  | https://example.com |
-    And I click "更新Menu item" button
+    And I click "更新選單項目" button
     Then I can see these items in table
       | text     |
       | 會後問卷 |
@@ -50,7 +50,7 @@ Feature: Manage Menu
       | 立即購票 | https://example.com | yes     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "選單"
-    And I click "Destroy" on row "立即購票"
+    And I click "刪除" on row "立即購票"
     Then I should not see in the table
       | text     |
       | 立即購票 |

@@ -35,7 +35,7 @@ Feature: Admin manage Sponsors
     And I attach files in the "sponsor" form
       | field           | value    |
       | logo  | TGDF.png |
-    And I click "新增Sponsor" button
+    And I click "新增合作夥伴" button
     Then I can see these items in table
       | text    |
       | Example |
@@ -50,11 +50,11 @@ Feature: Admin manage Sponsors
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
     And I click admin sidebar "列表" in "合作夥伴"
-    And I click "Edit" on row "雷亞遊戲"
+    And I click "編輯" on row "雷亞遊戲"
     And I fill the "sponsor" form
       | field | value             |
       | name  | New sponsor Name |
-    And I click "更新Sponsor" button
+    And I click "更新合作夥伴" button
     Then I can see these items in table
       | text              |
       | New sponsor Name  |
@@ -68,12 +68,12 @@ Feature: Admin manage Sponsors
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
     And I click admin sidebar "列表" in "合作夥伴"
-    And I click "Edit" on row "雷亞遊戲"
+    And I click "編輯" on row "雷亞遊戲"
     And I check options in the "sponsor" form
       | field       |
       | remove_logo |
-    And I click "更新Sponsor" button
-    Then I can see "有1個錯誤發生使得「Sponsor」無法被儲存。"
+    And I click "更新合作夥伴" button
+    Then I can see "有1個錯誤發生使得「合作夥伴」無法被儲存。"
     And I can see "Logo不能為空白"
     And the sponsor "雷亞遊戲" keeps its logo
 
@@ -86,7 +86,7 @@ Feature: Admin manage Sponsors
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
     And I click admin sidebar "列表" in "合作夥伴"
-    And I click "Destroy" on row "雷亞遊戲"
+    And I click "刪除" on row "雷亞遊戲"
     Then I should not see in the table
       | text     |
       | 雷亞遊戲 |

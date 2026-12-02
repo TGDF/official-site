@@ -32,7 +32,7 @@ Feature: Admin manage Rooms
       | field | value |
       | name  | R103  |
       | order | 3     |
-    And I click "新增Room"
+    And I click "新增場地" button
     Then I can see these items in table
       | text |
       | R101 |
@@ -46,12 +46,12 @@ Feature: Admin manage Rooms
       | R102 | 2     |
     When I visit "/admin"
     And I click admin sidebar "場地" in "議程"
-    And I click "Edit" on row "R101"
+    And I click "編輯" on row "R101"
     And I fill the "room" form
       | field | value |
       | name  | R103  |
       | order | 1     |
-    And I click "更新Room"
+    And I click "更新場地" button
     Then I can see these items in table
       | text |
       | R103 |
@@ -64,7 +64,7 @@ Feature: Admin manage Rooms
       | R102 | 2     |
     When I visit "/admin"
     And I click admin sidebar "場地" in "議程"
-    And I click "Destroy" on row "R101"
+    And I click "刪除" on row "R101"
     Then I can see these items in table
       | text |
       | R102 |

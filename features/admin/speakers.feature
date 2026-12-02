@@ -29,7 +29,7 @@ Feature: Manage Speakers
     And I attach files in the "speaker" form
       | field             | value    |
       | avatar | TGDF.png |
-    And I click "新增Speaker" button
+    And I click "新增講者" button
     Then I can see these items in table
       | text |
       | John |
@@ -40,11 +40,11 @@ Feature: Manage Speakers
       | Jane | john | Sr. Game Engineer | 1     | Awesome speaker | TGDF.png |
     When I visit "/admin"
     And I click admin sidebar "列表" in "講者"
-    And I click link "Edit"
+    And I click link "編輯"
     And I fill the "speaker" form
       | field       | value           |
       | name        | John            |
-    And I click "更新Speaker" button
+    And I click "更新講者" button
     Then I can see these items in table
       | text |
       | John |
@@ -55,7 +55,7 @@ Feature: Manage Speakers
       | Jane | john | Sr. Game Engineer | 1     | Awesome speaker | TGDF.png |
     When I visit "/admin"
     And I click admin sidebar "列表" in "講者"
-    And I click link "Destroy"
+    And I click link "刪除"
     Then I should not see in the table
       | text |
       | Jane |

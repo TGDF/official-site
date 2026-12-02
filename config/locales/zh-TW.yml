@@ -28,15 +28,12 @@ zh-TW:
       student:
         origin_price: "原價為 NTD $%{price}"
         early_bird_price: "早鳥票優惠至 %{date} 截止"
-        others: ~
       group:
         origin_price: "原價為 NTD $%{price}"
         early_bird_price: "早鳥票優惠至 %{date} 截止"
-        others: ~
       personal:
         origin_price: "原價為 NTD $%{price}"
         early_bird_price: "早鳥票優惠至 %{date} 截止"
-        others: ~
   streaming:
     track_1:
       title: 議程軌一
@@ -133,3 +130,224 @@ zh-TW:
         night_market: 遊戲夜市
         options: 設定
         view_all_sites: 檢視全部網站
+      actions: 操作
+      edit: 編輯
+      destroy: 刪除
+      preview: 預覽
+      cancel: 取消
+      destroy_confirm: 確定要刪除嗎？
+      index_description: 管理所有%{model}
+      new_title: 新增%{model}
+      edit_title: 編輯%{model}
+      order_help: 數字越小越前面
+      "yes": 是
+      "no": 否
+    errors:
+      tenant_only: 請先選擇年度網站再操作
+    dashboard:
+      index:
+        dashboard: 總覽
+        welcome_message: 歡迎使用後台，這裡顯示網站概況與常用入口。
+        overview: 概況
+        system_status: 系統狀態與統計
+        total_content: 內容總數
+        active_users: 活躍使用者
+        recent_updates: 近期更新
+        system_health: 系統狀態
+    indie_spaces:
+      edit:
+        title: 獨立遊戲空間
+        description: 設定獨立遊戲空間的介紹
+    news:
+      preview:
+        latest_news: 最新新聞
+    options:
+      edit:
+        title: 年度設定
+        description: 設定這個年度網站的功能與連結
+      form:
+        general: 一般設定
+        general_description: 設定網站的基本資訊
+        ticket: 票券
+        ticket_description: 設定票價與購票連結
+        streaming: 直播
+        streaming_description: 設定直播與各軌連結
+        call_for_paper: 徵稿
+        cfp_description: 設定徵稿模式與表單
+        indie_space: 獨立遊戲空間
+        indie_space_description: 設定獨立遊戲空間的報名
+        night_market: 遊戲夜市
+        night_market_description: 設定遊戲夜市
+        survey: 問卷
+        survey_description: 設定問卷連結與開放時間
+    profiles:
+      edit:
+        title: 個人資料
+        description: 編輯個人資料與帳號設定
+  activerecord:
+    models:
+      admin_user: 管理員
+      agenda: 議程
+      agenda_day: 日期
+      agenda_tag: 標籤
+      agenda_time: 時段
+      block: 區塊
+      game: 遊戲
+      indie_space/game: 獨立遊戲
+      menu_item: 選單項目
+      news: 新聞
+      night_market/game: 夜市遊戲
+      plan: 方案
+      room: 場地
+      site: 網站
+      slider: 輪播
+      speaker: 講者
+      sponsor: 合作夥伴
+      sponsor_level: 夥伴等級
+    attributes:
+      admin_user:
+        email: 電子信箱
+        password: 密碼
+        password_confirmation: 確認密碼
+      agenda:
+        subject: 主題
+        description: 描述
+        language: 語言
+        translated_language: 翻譯語言
+        translated_type: 翻譯方式
+        room: 場地
+        time: 時段
+        begin_at: 開始時間
+        end_at: 結束時間
+        order: 排序
+        speakers: 講者
+        tags: 標籤
+      agenda_day:
+        date: 日期
+        label: 顯示名稱
+      agenda_tag:
+        name: 名稱
+      agenda_time:
+        label: 顯示名稱
+        day: 日期
+        order: 排序
+        single: 單一議程
+      block:
+        page: 頁面
+        language: 語言
+        component_type: 區塊類型
+        content: 內容
+        order: 排序
+      game:
+        name: 名稱
+        team: 團隊
+        description: 描述
+        thumbnail: 縮圖
+        remove_thumbnail: 移除縮圖
+        video: 影片
+        website: 網站
+        order: 排序
+      menu_item:
+        name: 名稱
+        link: 連結
+        visible: 顯示
+        menu: 選單
+      news:
+        title: 標題
+        slug: 網址代稱
+        status: 狀態
+        content: 內容
+        thumbnail: 縮圖
+        remove_thumbnail: 移除縮圖
+        author: 作者
+      plan:
+        name: 名稱
+        content: 內容
+        button_label: 按鈕文字
+        button_target: 按鈕連結
+        order: 排序
+      room:
+        name: 名稱
+        order: 排序
+      site:
+        name: 名稱
+        domain: 網域
+        tenant_name: 網站代號
+        description: 描述
+        logo: Logo
+        figure: 主視覺
+        indie_space_description: 獨立遊戲空間介紹
+        cfp_description: 徵稿說明
+        google_analytics_id: Google Analytics ID
+        cfp_form_url: 徵稿表單網址
+        cfp_only_mode: 只開放徵稿
+        cfp_on_agenda_mode: 議程頁改為徵稿
+        indie_space_disabled: 關閉獨立遊戲空間
+        indie_space_form_url: 報名表單網址
+        indie_space_apply_mode: 開放報名
+        night_market_enabled: 啟用遊戲夜市
+        ticket_student_price: 學生票價
+        ticket_personal_price: 一般票價
+        ticket_group_price: 團體票價
+        ticket_early_student_price: 學生早鳥票價
+        ticket_early_personal_price: 一般早鳥票價
+        ticket_early_group_price: 團體早鳥票價
+        ticket_buy_link: 購票連結
+        ticket_early_bird_due_to: 早鳥截止日
+        streaming_enabled: 啟用直播
+        streaming_track_1_url: 第一軌直播網址
+        streaming_track_2_url: 第二軌直播網址
+        streaming_track_3_url: 第三軌直播網址
+        survey_url: 問卷網址
+        survey_enabled_at: 問卷開放時間
+      slider:
+        page: 頁面
+        language: 語言
+        image: 圖片
+        remove_image: 移除圖片
+        interval: 輪播間隔（毫秒）
+      speaker:
+        name: 名稱
+        slug: 網址代稱
+        title: 職稱
+        description: 簡介
+        avatar: 頭像
+        remove_avatar: 移除頭像
+        order: 排序
+      sponsor:
+        name: 名稱
+        url: 網址
+        description: 描述
+        level: 夥伴等級
+        logo: Logo
+        remove_logo: 移除 Logo
+        order: 排序
+      sponsor_level:
+        name: 名稱
+        order: 排序
+      agenda/language:
+        ZH: 中文
+        EN: 英文
+        JP: 日文
+        KR: 韓文
+      agenda/translated_language:
+        ZH: 中文
+        EN: 英文
+        JP: 日文
+        KR: 韓文
+      agenda/translated_type:
+        sentence: 逐句翻譯
+        synchronize: 同步翻譯
+        subtitle: 字幕
+      block/component_type:
+        text: 文字
+        twitch_live: Twitch 直播
+      news/status:
+        draft: 草稿
+        published: 已發布
+        deleted: 已刪除
+  helpers:
+    placeholder:
+      agenda:
+        begin_at: 例如：10:00
+        end_at: 例如：11:00

@@ -19,7 +19,7 @@ Feature: Manage Agenda
     And I fill the "agenda_tag" form
       | field         | value            |
       | name          | Music            |
-    And I click "新增Agenda tag"
+    And I click "新增標籤" button
     Then I can see these items in table
       | text  |
       | Music |
@@ -30,11 +30,11 @@ Feature: Manage Agenda
       | Programming |
     When I visit "/admin"
     And I click admin sidebar "標籤" in "議程"
-    And I click link "Edit"
+    And I click link "編輯"
     And I fill the "agenda_tag" form
       | field         | value            |
       | name          | Music            |
-    And I click "更新Agenda tag"
+    And I click "更新標籤" button
     Then I can see these items in table
       | text  |
       | Music |
@@ -45,7 +45,7 @@ Feature: Manage Agenda
       | Programming |
     When I visit "/admin"
     And I click admin sidebar "標籤" in "議程"
-    And I click "Destroy" on row "Programming"
+    And I click "刪除" on row "Programming"
     Then I should not see in the table
       | text        |
       | Programming |
@@ -69,7 +69,7 @@ Feature: Manage Agenda
       | field         | value            |
       | name          | Room 3           |
       | order         | 3                |
-    And I click "新增Room"
+    And I click "新增場地" button
     Then I can see these items in table
       | text   |
       | Room 3 |
@@ -81,12 +81,12 @@ Feature: Manage Agenda
       | Room 2 | 2     |
     When I visit "/admin"
     And I click admin sidebar "場地" in "議程"
-    And I click "Edit" on row "Room 1"
+    And I click "編輯" on row "Room 1"
     And I fill the "room" form
       | field         | value            |
       | name          | Room 3           |
       | order         | 3                |
-    And I click "更新Room"
+    And I click "更新場地" button
     Then I can see these items in table
       | text   |
       | Room 3 |
@@ -98,7 +98,7 @@ Feature: Manage Agenda
       | Room 2 | 2     |
     When I visit "/admin"
     And I click admin sidebar "場地" in "議程"
-    And I click "Destroy" on row "Room 1"
+    And I click "刪除" on row "Room 1"
     Then I should not see in the table
       | text   |
       | Room 1 |
@@ -124,7 +124,7 @@ Feature: Manage Agenda
       | field | value      |
       | label | Day1       |
       | date  | 2024-07-10 |
-    And I click "新增Agenda day"
+    And I click "新增日期" button
     Then I can see these items in table
       | text       |
       | Day1       |
@@ -137,12 +137,12 @@ Feature: Manage Agenda
       | Day2  | 2024-07-11 |
     When I visit "/admin"
     And I click admin sidebar "日期" in "議程"
-    And I click "Edit" on row "Day1"
+    And I click "編輯" on row "Day1"
     And I fill the "agenda_day" form
       | field | value      |
       | label | Day3       |
       | date  | 2024-07-12 |
-    And I click "更新Agenda day"
+    And I click "更新日期" button
     Then I can see these items in table
       | text       |
       | Day3       |
@@ -155,7 +155,7 @@ Feature: Manage Agenda
       | Day2  | 2024-07-11 |
     When I visit "/admin"
     And I click admin sidebar "日期" in "議程"
-    And I click "Destroy" on row "Day1"
+    And I click "刪除" on row "Day1"
     Then I should not see in the table
       | text       |
       | Day1       |
@@ -189,7 +189,7 @@ Feature: Manage Agenda
     And I select options in the "agenda_time" form
       | field  | value             |
       | day_id | Day1 (2024-07-10) |
-    And I click "新增Agenda time"
+    And I click "新增時段" button
     Then I can see these items in table
       | text        |
       | 08:00-09:00 |
@@ -205,14 +205,14 @@ Feature: Manage Agenda
       | 09:00-10:00 | Day1 | 2     |
     When I visit "/admin"
     And I click admin sidebar "時段" in "議程"
-    And I click "Edit" on row "08:00-09:00"
+    And I click "編輯" on row "08:00-09:00"
     And I fill the "agenda_time" form
       | field | value      |
       | label | 10:00-11:00 |
     And I select options in the "agenda_time" form
       | field  | value             |
       | day_id | Day1 (2024-07-10) |
-    And I click "更新Agenda time"
+    And I click "更新時段" button
     Then I can see these items in table
       | text        |
       | 10:00-11:00 |
@@ -228,7 +228,7 @@ Feature: Manage Agenda
       | 09:00-10:00 | Day1 | 2     |
     When I visit "/admin"
     And I click admin sidebar "時段" in "議程"
-    And I click "Destroy" on row "08:00-09:00"
+    And I click "刪除" on row "08:00-09:00"
     Then I should not see in the table
       | text              |
       | 08:00-09:00       |
@@ -251,7 +251,7 @@ Feature: Manage Agenda
       | field       | value                           |
       | subject     | The Game and AI in 2024         |
       | description | Discuss the game and AI in 2024 |
-    And I click "新增Agenda"
+    And I click "新增議程" button
     Then I can see these items in table
       | text                    |
       | The Game and AI in 2024 |
@@ -263,12 +263,12 @@ Feature: Manage Agenda
       | The Game and AI in 2024 | Discuss the game and AI in 2024 |
     When I visit "/admin"
     And I click admin sidebar "列表" in "議程"
-    And I click "Edit" on row "The Game and AI in 2024"
+    And I click "編輯" on row "The Game and AI in 2024"
     And I fill the "agenda" form
       | field       | value                           |
       | subject     | The Game and AI in 2025         |
       | description | Discuss the game and AI in 2025 |
-    And I click "更新Agenda"
+    And I click "更新議程" button
     Then I can see these items in table
       | text                    |
       | The Game and AI in 2025 |
@@ -279,7 +279,7 @@ Feature: Manage Agenda
       | The Game and AI in 2024 | Discuss the game and AI in 2024 |
     When I visit "/admin"
     And I click admin sidebar "列表" in "議程"
-    And I click "Destroy" on row "The Game and AI in 2024"
+    And I click "刪除" on row "The Game and AI in 2024"
     Then I should not see in the table
       | text                    |
       | The Game and AI in 2024 |

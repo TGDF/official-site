@@ -36,7 +36,7 @@ Feature: Manage Agenda Times in Admin
     And I select options in the "agenda_time" form
       | field  | value             |
       | day_id | Day1 (2024-07-10) |
-    And I click "新增Agenda time"
+    And I click "新增時段" button
     Then I can see these items in table
       | text        |
       | Example Time |
@@ -51,14 +51,14 @@ Feature: Manage Agenda Times in Admin
       | Old Label  | Day1 | 1     |
     When I visit "/admin"
     And I click admin sidebar "時段" in "議程"
-    And I click "Edit" on row "Old Label"
+    And I click "編輯" on row "Old Label"
     And I fill the "agenda_time" form
       | field | value               |
       | label | New agenda_time Label |
     And I select options in the "agenda_time" form
       | field  | value             |
       | day_id | Day1 (2024-07-10) |
-    And I click "更新Agenda time"
+    And I click "更新時段" button
     Then I can see these items in table
       | text                 |
       | New agenda_time Label |
@@ -73,7 +73,7 @@ Feature: Manage Agenda Times in Admin
       | To be gone | Day1 | 1     |
     When I visit "/admin"
     And I click admin sidebar "時段" in "議程"
-    And I click "Destroy" on row "To be gone"
+    And I click "刪除" on row "To be gone"
     Then I should not see in the table
       | text        |
       | To be gone  |

@@ -27,8 +27,8 @@ Feature: Manage Blocks
       | field          | value        |
       | language       | 繁體中文     |
       | page           | 遊戲夜市     |
-      | component_type | text         |
-    And I click "新增Block" button
+      | component_type | 文字         |
+    And I click "新增區塊" button
     Then I can see these items in table
       | text        |
       | Hello World |
@@ -40,11 +40,11 @@ Feature: Manage Blocks
       | Section 1 | zh-TW    | text           |
     When I visit "/admin"
     And I click admin sidebar "列表" in "區塊"
-    And I click link "Edit"
+    And I click link "編輯"
     And I fill the "block" form
       | field   | value                 |
       | content | Night Market is Ready |
-    And I click "更新Block" button
+    And I click "更新區塊" button
     Then I can see these items in table
       | text                  |
       | Night Market is Ready |
@@ -55,7 +55,7 @@ Feature: Manage Blocks
       | Section 1 | zh-TW    | text           |
     When I visit "/admin"
     And I click admin sidebar "列表" in "區塊"
-    And I click "Destroy" on row "Section 1"
+    And I click "刪除" on row "Section 1"
     Then I should not see in the table
       | text      |
       | Section 1 |
@@ -70,8 +70,8 @@ Feature: Manage Blocks
       | order   | 1           |
     And I select options in the "block" form
       | field          | value       |
-      | component_type | twitch_live |
-    And I click "新增Block" button
+      | component_type | Twitch 直播 |
+    And I click "新增區塊" button
     Then I can see these items in table
       | text        |
       | Hello World |

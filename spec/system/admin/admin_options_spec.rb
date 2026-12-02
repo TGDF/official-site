@@ -11,7 +11,7 @@ RSpec.describe('Admin::Options', level: :feature) do
     it 'can edit ste options' do
       visit edit_admin_options_path
       fill_in 'site_ticket_personal_price', with: '1500'
-      click_on '更新Site', match: :first
+      click_on '更新網站', match: :first
       # TODO: Improve check to ensure correct field is shown
       visit root_path
       expect(page).to(have_text('1500'))

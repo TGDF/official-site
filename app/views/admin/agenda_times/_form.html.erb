@@ -13,24 +13,24 @@
   <div class="space-y-4">
     <div class="space-y-2">
       <%= f.label :label, class: 'text-sm font-medium text-gray-900' %>
-      <%= f.text_field :label, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.label_placeholder', default: 'Enter time label') %>
+      <%= f.text_field :label, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
     </div>
     <div class="space-y-2">
-      <%= f.label :day_id, t('.day'), class: 'text-sm font-medium text-gray-900' %>
-      <%= f.collection_select :day_id, AgendaDay.all, :id, :name, { prompt: t('.select_day', default: 'Select a day') }, { class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' } %>
+      <%= f.label :day_id, AgendaTime.human_attribute_name(:day), class: 'text-sm font-medium text-gray-900' %>
+      <%= f.collection_select :day_id, AgendaDay.all, :id, :name, { prompt: true }, { class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' } %>
     </div>
     <div class="space-y-2">
       <%= f.label :order, class: 'text-sm font-medium text-gray-900' %>
-      <%= f.number_field :order, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.order_placeholder', default: 'Enter display order') %>
-      <p class="text-sm text-gray-500 mt-1"><%= t('.order_help', default: 'Lower numbers appear first') %></p>
+      <%= f.number_field :order, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+      <p class="text-sm text-gray-500 mt-1"><%= t('admin.shared.order_help') %></p>
     </div>
     <div class="flex items-center">
       <%= f.check_box :single, class: 'h-4 w-4 text-blue-600 border border-gray-300 rounded focus:ring-blue-500 focus:ring-2' %>
-      <%= f.label :single, t('.single'), class: 'ml-2 text-sm font-medium text-gray-900' %>
+      <%= f.label :single, class: 'ml-2 text-sm font-medium text-gray-900' %>
     </div>
   </div>
   <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3">
     <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-    <%= link_to t('shared.cancel', default: 'Cancel'), admin_agenda_times_path, class: 'px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-50' %>
+    <%= link_to t('admin.shared.cancel'), admin_agenda_times_path, class: 'px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-50' %>
   </footer>
 <% end %>

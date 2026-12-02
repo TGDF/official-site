@@ -27,7 +27,7 @@ RSpec.describe('Admin::News') do
         'news_thumbnail',
         Rails.root.join('spec/support/brands/logos/TGDF.png')
       )
-      click_on '新增News'
+      click_on '新增新聞'
     end
 
     it { expect(page).to(have_table(text: 'Example')) }
@@ -37,7 +37,7 @@ RSpec.describe('Admin::News') do
     it 'can edit news' do
       visit edit_admin_news_path(news)
       fill_in 'news_title', with: 'New News Name'
-      click_on '更新News'
+      click_on '更新新聞'
       expect(page).to(have_text('New News Name'))
     end
   end
@@ -49,7 +49,7 @@ RSpec.describe('Admin::News') do
       visit admin_news_index_path
 
       within first('td', text: news.title).first(:xpath, './/..') do
-        click_on 'Destroy'
+        click_on '刪除'
       end
 
       expect(page).to(have_no_text(news.title))

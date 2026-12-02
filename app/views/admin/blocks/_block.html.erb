@@ -7,11 +7,11 @@
     <div class="flex items-center gap-2.5">
       <%= link_to edit_admin_block_path(block), class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100' do %>
         <i class="fa fa-edit w-4 h-4 mr-1"></i>
-        <span><%= t('.edit') %></span>
+        <span><%= t('admin.shared.edit') %></span>
       <% end %>
-      <%= button_to admin_block_path(block), method: :delete, data: { turbo_confirm: t('shared.destroy_confirm') }, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50', form_class: 'inline-block' do %>
+      <%= button_to admin_block_path(block), method: :delete, data: { turbo_confirm: t('admin.shared.destroy_confirm') }, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50', form_class: 'inline-block' do %>
         <i class="fa fa-trash w-4 h-4 mr-1"></i>
-        <span><%= t('.destroy') %></span>
+        <span><%= t('admin.shared.destroy') %></span>
       <% end %>
     </div>
   </td>

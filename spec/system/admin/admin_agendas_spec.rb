@@ -26,7 +26,7 @@ RSpec.describe('Admin::Agendas') do
 
     # The browser submits asynchronously; the record exists once the list is shown.
     def create_agenda
-      click_on '新增Agenda'
+      click_on '新增議程'
       expect(page).to(have_current_path(admin_agendas_path))
     end
 
@@ -87,7 +87,7 @@ RSpec.describe('Admin::Agendas') do
     it 'can edit agenda' do
       visit edit_admin_agenda_path(agenda)
       fill_in 'agenda_subject', with: 'New agenda Name'
-      click_on '更新Agenda'
+      click_on '更新議程'
       expect(page).to(have_text('New agenda Name'))
     end
 
@@ -95,7 +95,7 @@ RSpec.describe('Admin::Agendas') do
       time = create(:agenda_time)
       visit edit_admin_agenda_path(agenda)
       select time.label, from: 'agenda[time_id]'
-      click_on '更新Agenda'
+      click_on '更新議程'
       expect(agenda.reload.time).to(eq(time))
     end
   end
@@ -107,7 +107,7 @@ RSpec.describe('Admin::Agendas') do
       visit admin_agendas_path
 
       within first('td', text: agenda.subject).first(:xpath, './/..') do
-        click_on 'Destroy'
+        click_on '刪除'
       end
 
       expect(page).to(have_no_text(agenda.subject))

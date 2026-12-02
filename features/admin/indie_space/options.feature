@@ -10,6 +10,6 @@ Feature: Manage Indie Space Options
     And I fill the "site" form
       | field                   | value                       |
       | indie_space_description | The Indie Space Description |
-    And I click "更新Site" button
+    And I click "更新網站" button
     And I visit "/indie_spaces"
     Then I can see "The Indie Space Description"

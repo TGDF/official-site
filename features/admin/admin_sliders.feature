@@ -27,7 +27,7 @@ Feature: Admin Sliders Management
       | field    | value    |
       | language | 繁體中文 |
       | page     | 首頁     |
-    And I click "新增Slider" button
+    And I click "新增輪播" button
     Then I can see these items in table
       | text     |
       | 繁體中文 |
@@ -38,12 +38,12 @@ Feature: Admin Sliders Management
       | TGDF.png | zh-TW    | 5000     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "輪播"
-    And I click link "Edit"
+    And I click link "編輯"
     And I select options in the "slider" form
       | field    | value   |
       | language | English |
       | page     | 首頁    |
-    And I click "更新Slider" button
+    And I click "更新輪播" button
     Then I can see these items in table
       | text    |
       | English |
@@ -54,13 +54,13 @@ Feature: Admin Sliders Management
       | TGDF.png | zh-TW    | 5000     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "輪播"
-    And I click link "Edit"
+    And I click link "編輯"
     And I check options in the "slider" form
       | field        |
       | remove_image |
-    And I click "更新Slider" button
-    Then I can see "有1個錯誤發生使得「Slider」無法被儲存。"
-    And I can see "Image不能為空白"
+    And I click "更新輪播" button
+    Then I can see "有1個錯誤發生使得「輪播」無法被儲存。"
+    And I can see "圖片不能為空白"
     And the slider keeps its image
 
   Scenario: Admin can delete a slider
@@ -70,7 +70,7 @@ Feature: Admin Sliders Management
       | TGDF.png | en       | 5000     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "輪播"
-    And I click "Destroy" on row "繁體中文"
+    And I click "刪除" on row "繁體中文"
     Then I should not see in the table
       | text     |
       | 繁體中文 |

@@ -27,7 +27,7 @@ Feature: Manage News
     And I attach files in the "news" form
       | field                | value    |
       | thumbnail | TGDF.png |
-    And I click "新增News"
+    And I click "新增新聞" button
     Then I can see these items in table
       | text      |
       | News 3    |
@@ -46,7 +46,7 @@ Feature: Manage News
       | title   | News 3    |
       | slug    | news-3    |
       | content | content 3 |
-    And I click "更新News"
+    And I click "更新新聞" button
     Then I can see these items in table
       | text      |
       | News 3    |
@@ -59,7 +59,7 @@ Feature: Manage News
       | News 2 | news-2 | content 2 | published | TGDF.png  |
     When I visit "/admin"
     And I click admin sidebar "列表" in "新聞"
-    And I click "Destroy" on row "News 1"
+    And I click "刪除" on row "News 1"
     Then I can see these items in table
       | text      |
       | News 2    |

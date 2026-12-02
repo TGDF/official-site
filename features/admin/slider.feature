@@ -23,7 +23,7 @@ Feature: Manage Sliders
       | field    | value    |
       | language | 繁體中文 |
       | page     | 首頁     |
-    And I click "新增Slider" button
+    And I click "新增輪播" button
     Then I can see these items in table
       | text     |
       | 繁體中文 |
@@ -34,12 +34,12 @@ Feature: Manage Sliders
       | TGDF.png | zh-TW    | 5000     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "輪播"
-    And I click link "Edit"
+    And I click link "編輯"
     And I select options in the "slider" form
       | field    | value   |
       | language | English |
       | page     | 首頁    |
-    And I click "更新Slider" button
+    And I click "更新輪播" button
     Then I can see these items in table
       | text    |
       | English |
@@ -51,7 +51,7 @@ Feature: Manage Sliders
       | TGDF.png | en       | 5000     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "輪播"
-    And I click "Destroy" on row "繁體中文"
+    And I click "刪除" on row "繁體中文"
     Then I should not see in the table
       | text     |
       | 繁體中文 |

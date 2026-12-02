@@ -4,17 +4,17 @@
   <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
     <div class="p-6">
       <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.sliders') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.manage_sliders', default: 'View and manage sliders') %></p>
+        <h3 class="text-base font-medium text-gray-900"><%= Slider.model_name.human %></h3>
+        <p class="text-gray-600 text-sm"><%= t('admin.shared.index_description', model: Slider.model_name.human) %></p>
       </div>
       <table class="w-full border-collapse">
         <thead>
           <tr class="border-b border-gray-200">
             <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">#</th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.image') %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.language') %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.page') %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('.actions') %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Slider.human_attribute_name(:image) %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Slider.human_attribute_name(:language) %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Slider.human_attribute_name(:page) %></th>
+            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('admin.shared.actions') %></th>
           </tr>
         </thead>
         <tbody>

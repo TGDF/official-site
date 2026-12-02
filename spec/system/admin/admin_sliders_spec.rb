@@ -12,7 +12,7 @@ RSpec.describe('Admin::Sliders uploads') do
     before do
       visit edit_admin_slider_path(slider)
       check 'slider_remove_image'
-      click_on '更新Slider'
+      click_on '更新輪播'
     end
 
     it 'keeps the image attached' do
@@ -28,7 +28,7 @@ RSpec.describe('Admin::Sliders uploads') do
     before do
       visit edit_admin_slider_path(slider)
       select 'English', from: 'slider_language'
-      click_on '更新Slider'
+      click_on '更新輪播'
     end
 
     it 'keeps the image attached' do

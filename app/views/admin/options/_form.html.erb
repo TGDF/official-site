@@ -16,12 +16,12 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.general') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.general_description', default: 'Basic site configuration') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.general_description') %></p>
       </div>
       <div class="space-y-4">
         <div class="space-y-2">
           <%= f.label :google_analytics_id, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.text_field :google_analytics_id, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.analytics_placeholder', default: 'Enter Google Analytics ID') %>
+          <%= f.text_field :google_analytics_id, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
       </div>
       <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
@@ -35,7 +35,7 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.ticket') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.ticket_description', default: 'Configure ticket prices and options') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.ticket_description') %></p>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
@@ -50,7 +50,7 @@
         </div>
         <div class="space-y-2">
           <%= f.label :ticket_buy_link, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :ticket_buy_link, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.ticket_link_placeholder', default: 'Enter ticket purchase URL') %>
+          <%= f.url_field :ticket_buy_link, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
       </div>
       <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
@@ -64,17 +64,17 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.streaming') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.streaming_description', default: 'Configure livestreaming options') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.streaming_description') %></p>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="space-y-2">
           <%= f.label :streaming_enabled, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.select :streaming_enabled, [['No', false], ['Yes', true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+          <%= f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
         <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
           <div class="space-y-2">
             <%= f.label "streaming_#{track}", class: 'text-sm font-medium text-gray-900' %>
-            <%= f.url_field "streaming_#{track}", class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.stream_url_placeholder', default: 'Enter streaming URL') %>
+            <%= f.url_field "streaming_#{track}", class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
           </div>
         <% end %>
       </div>
@@ -89,22 +89,22 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.call_for_paper') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.cfp_description', default: 'Configure call for papers settings') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.cfp_description') %></p>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <% [:cfp_only_mode, :cfp_on_agenda_mode].each do |opt| %>
           <div class="space-y-2">
             <%= f.label opt, class: 'text-sm font-medium text-gray-900' %>
-            <%= f.select opt, [['No', false], ['Yes', true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+            <%= f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
           </div>
         <% end %>
         <div class="space-y-2 md:col-span-2">
           <%= f.label :cfp_form_url, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :cfp_form_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.cfp_url_placeholder', default: 'Enter CFP form URL') %>
+          <%= f.url_field :cfp_form_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
         <div class="space-y-2 md:col-span-2">
           <%= f.label :cfp_description, class: 'text-sm font-medium text-gray-900' %>
-          <%= rich_textarea_for(f, :cfp_description, placeholder: t('.cfp_content_placeholder', default: 'Enter CFP description')) %>
+          <%= rich_textarea_for(f, :cfp_description) %>
         </div>
       </div>
       <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
@@ -118,18 +118,18 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.indie_space') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.indie_space_description', default: 'Configure indie space options') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.indie_space_description') %></p>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <% [:indie_space_disabled, :indie_space_apply_mode].each do |opt| %>
           <div class="space-y-2">
             <%= f.label opt, class: 'text-sm font-medium text-gray-900' %>
-            <%= f.select opt, [['No', false], ['Yes', true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+            <%= f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
           </div>
         <% end %>
         <div class="space-y-2 md:col-span-2">
           <%= f.label :indie_space_form_url, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :indie_space_form_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.indie_space_url_placeholder', default: 'Enter application form URL') %>
+          <%= f.url_field :indie_space_form_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
       </div>
       <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
@@ -143,12 +143,12 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.night_market') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.night_market_description', default: 'Configure night market options') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.night_market_description') %></p>
       </div>
       <div class="grid grid-cols-1 gap-6">
         <div class="space-y-2">
           <%= f.label :night_market_enabled, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.select :night_market_enabled, [['No', false], ['Yes', true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+          <%= f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
       </div>
       <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
@@ -162,12 +162,12 @@
     <div class="p-6">
       <div class="mb-6">
         <h3 class="text-base font-medium text-gray-900"><%= t('.survey') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.survey_description', default: 'Configure survey options') %></p>
+        <p class="text-gray-600 text-sm"><%= t('.survey_description') %></p>
       </div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div class="space-y-2">
           <%= f.label :survey_url, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :survey_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent', placeholder: t('.survey_url_placeholder', default: 'Enter survey URL') %>
+          <%= f.url_field :survey_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
         <div class="space-y-2">
           <%= f.label :survey_enabled_at, class: 'text-sm font-medium text-gray-900' %>

@@ -27,7 +27,7 @@ Feature: Manage Indie Space Games
     And I attach files in the "indie_space_game" form
       | field                | value    |
       | thumbnail | TGDF.png |
-    And I click "新增Game" button
+    And I click "新增獨立遊戲" button
     Then I can see these items in table
       | text     |
       | 遠古神話 |
@@ -42,7 +42,7 @@ Feature: Manage Indie Space Games
     And I fill the "indie_space_game" form
       | field | value  |
       | name  | 新紀元 |
-    And I click "更新Game" button
+    And I click "更新獨立遊戲" button
     Then I can see these items in table
       | text   |
       | 新紀元 |
@@ -53,7 +53,7 @@ Feature: Manage Indie Space Games
       | 遠古神話 | 範例遊戲    | 玄武工作室 | TGDF.png  |
     When I visit "/admin"
     And I click admin sidebar "列表" in "獨立遊戲空間"
-    And I click "Destroy" on row "遠古神話"
+    And I click "刪除" on row "遠古神話"
     Then I should not see in the table
       | text     |
       | 遠古神話 |

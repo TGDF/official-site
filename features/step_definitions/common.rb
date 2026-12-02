@@ -12,7 +12,7 @@ When('I click {string} button') do |button_name|
   # A browser submits asynchronously: mark this page and wait for the next one to replace it.
   javascript = Capybara.current_driver == Capybara.javascript_driver
   execute_script('document.body.dataset.submitting = "true"') if javascript
-  click_on button_name
+  click_button button_name
   expect(page).to have_no_css('body[data-submitting]') if javascript
 end
 

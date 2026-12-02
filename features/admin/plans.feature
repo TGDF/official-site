@@ -26,7 +26,7 @@ Feature: Manage Plans
       | button_label  | 立即購票         |
       | button_target | https://tgdf.tw/ |
       | order         | 1                |
-    And I click "新增Plan" button
+    And I click "新增方案" button
     Then I can see these items in table
       | text   |
       | 學生票 |
@@ -37,11 +37,11 @@ Feature: Manage Plans
       | 自訂票 | <strong>強調顯示</strong> | 立即預留     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "方案"
-    And I click link "Edit"
+    And I click link "編輯"
     And I fill the "plan" form
       | field | value  |
       | name  | 學生票 |
-    And I click "更新Plan" button
+    And I click "更新方案" button
     Then I can see these items in table
       | text   |
       | 學生票 |
@@ -52,7 +52,7 @@ Feature: Manage Plans
       | 自訂票 | <strong>強調顯示</strong> | 立即預留     |
     When I visit "/admin"
     And I click admin sidebar "列表" in "方案"
-    And I click "Destroy" on row "自訂票"
+    And I click "刪除" on row "自訂票"
     Then I should not see in the table
       | text   |
       | 自訂票 |

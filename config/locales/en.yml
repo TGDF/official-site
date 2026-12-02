@@ -28,15 +28,12 @@ en:
       student:
         origin_price: "Full price NTD $%{price}"
         early_bird_price: "Early Bird period ends on %{date}"
-        others: ~
       group:
         origin_price: "Full price NTD $%{price}"
         early_bird_price: "Early Bird period ends on %{date}"
-        others: ~
       personal:
         origin_price: "Full price NTD $%{price}"
         early_bird_price: "Early Bird period ends on %{date}"
-        others: ~
   streaming:
     track_1:
       title: Track 1
@@ -100,6 +97,7 @@ en:
     sessions:
       new:
         hint: "Sign in to start your session"
+        login: Sign in
   admin:
     shared:
       sidebar:
