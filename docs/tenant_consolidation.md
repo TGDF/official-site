@@ -16,7 +16,8 @@ Every content group lives in the public schema and every upload is on Active Sto
 | Rich text on Action Text ([runbook](tenant/migrate_rich_text.md)) | ✅ 2026-12-01 |
 | CarrierWave retired, round A | ✅ 2026-12-01 |
 | CarrierWave columns dropped, round B | ✅ 2026-12-01 |
-| Apartment removed, Phase 4 | ⏳ next |
+| Apartment out of the code, Phase 4 | ✅ 2026-12-02 |
+| Tenant schemas and gem dropped, Phase 4 | ⏳ next |
 
 ## Remaining Order
 
@@ -122,7 +123,7 @@ Dropping the schemas deletes the only copy of the tenant data, so each check rea
 |---|---|
 | `verify_consolidated_assets` | passed 2026-12-01, before its removal |
 | Row counts | public matches every tenant schema |
-| Code deploy | live on beta and production |
+| Code deploy | live on beta and production 2026-12-02 |
 | RDS snapshot | identifier recorded |
 | Schema dumps | `pg_dump` of every tenant schema, kept locally |
 
