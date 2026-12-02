@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+require "application_system_test_case"
+
+class HomeTest < ApplicationSystemTestCase
+  # Uploads from test/fixtures/files, as the Cucumber steps did.
+  test "displays the latest news" do
+    News.create!(title: "Demo", content: "A news", slug: "demo", status: "published", author: create(:admin_user), thumbnail: fixture_file_upload("TGDF.png"))
+
+    visit "/"
+
+    assert_text "Demo"
+  end
+
+  test "shows a slide" do
+    Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "home")
+
+    visit "/"
+
+    assert_css "#slider .swiper-slide", count: 1
+  end
+end
