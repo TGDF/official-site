@@ -23,7 +23,7 @@ module Admin
         @news.author = current_admin_user
         return redirect_to(admin_news_index_path) if @news.save
 
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -31,7 +31,7 @@ module Admin
       Mobility.with_locale(admin_current_resource_locale) do
         return redirect_to(admin_news_index_path) if @news.update(news_params)
 
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

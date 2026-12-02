@@ -18,13 +18,13 @@ module Admin
       @slider = Slider.new(permitted_params)
       return redirect_to(admin_sliders_path) if @slider.save
 
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
 
     def update
       return redirect_to(admin_sliders_path) if @slider.update(permitted_params)
 
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
 
     def destroy

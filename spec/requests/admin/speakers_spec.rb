@@ -28,7 +28,7 @@ RSpec.describe('Admin::Speakers') do
 
     it 'refuses a speaker without an avatar' do
       post(admin_speakers_path, params: { speaker: fields })
-      expect(response).to(have_http_status(:unprocessable_entity))
+      expect(response).to(have_http_status(:unprocessable_content))
     end
   end
 

@@ -16,13 +16,13 @@ module Admin
       @block = Block.new(permitted_params)
       return redirect_to(admin_blocks_path) if @block.save
 
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
 
     def update
       return redirect_to(admin_blocks_path) if @block.update(permitted_params)
 
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
 
     def destroy

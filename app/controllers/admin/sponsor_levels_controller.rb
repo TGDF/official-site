@@ -19,7 +19,7 @@ module Admin
         @level = SponsorLevel.new(sponsor_level_params)
         return redirect_to(admin_sponsor_levels_path) if @level.save
 
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -27,7 +27,7 @@ module Admin
       Mobility.with_locale(admin_current_resource_locale) do
         return redirect_to(admin_sponsor_levels_path) if @level.update(sponsor_level_params)
 
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

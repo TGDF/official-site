@@ -19,7 +19,7 @@ module Admin
         @agenda_tag = AgendaTag.new(agenda_tag_params)
         return redirect_to(admin_agenda_tags_path) if @agenda_tag.save
 
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -27,7 +27,7 @@ module Admin
       Mobility.with_locale(admin_current_resource_locale) do
         return redirect_to(admin_agenda_tags_path) if @agenda_tag.update(agenda_tag_params)
 
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

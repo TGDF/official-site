@@ -20,7 +20,7 @@ module Admin
         @site = Site.new(site_params)
         return redirect_to(admin_sites_path) if @site.save
 
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -28,7 +28,7 @@ module Admin
       Mobility.with_locale(admin_current_resource_locale) do
         return redirect_to(admin_sites_path) if @site.update(site_params)
 
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 

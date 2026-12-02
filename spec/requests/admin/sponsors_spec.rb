@@ -27,7 +27,7 @@ RSpec.describe('Admin::Sponsors') do
 
     it 'refuses a sponsor without a logo' do
       post(admin_sponsors_path, params: { sponsor: { name: 'Rayark', level_id: level.id } })
-      expect(response).to(have_http_status(:unprocessable_entity))
+      expect(response).to(have_http_status(:unprocessable_content))
     end
   end
 

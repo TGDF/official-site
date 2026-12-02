@@ -18,13 +18,13 @@ module Admin
       @agenda_day = AgendaDay.new(agenda_day_params)
       return redirect_to(admin_agenda_days_path) if @agenda_day.save
 
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
 
     def update
       return redirect_to(admin_agenda_days_path) if @agenda_day.update(agenda_day_params)
 
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
 
     def destroy

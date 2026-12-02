@@ -12,7 +12,7 @@ module Admin
         return redirect_to(admin_root_path)
       end
 
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
 
     private
