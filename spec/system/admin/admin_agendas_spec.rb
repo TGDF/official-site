@@ -18,6 +18,12 @@ RSpec.describe('Admin::Agendas') do
   end
 
   describe '#new', :js do
+    def fill_new_agenda
+      visit new_admin_agenda_path
+      fill_in 'agenda_subject', with: 'Example'
+      fill_in_rich_text 'agenda_description', with: 'Example Content'
+    end
+
     # The browser submits asynchronously; the record exists once the list is shown.
     def create_agenda
       click_on '新增Agenda'
@@ -25,45 +31,35 @@ RSpec.describe('Admin::Agendas') do
     end
 
     it 'can add new agenda' do
-      visit new_admin_agenda_path
-      fill_in 'agenda_subject', with: 'Example'
-      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      fill_new_agenda
       create_agenda
       expect(page).to(have_table(text: 'Example'))
     end
 
     it 'does not assign a translation when none is selected' do
-      visit new_admin_agenda_path
-      fill_in 'agenda_subject', with: 'Example'
-      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      fill_new_agenda
       create_agenda
       expect(Agenda.last.translated?).to(be(false))
     end
 
-    it 'assigns the selected time on create' do # rubocop:disable RSpec/ExampleLength
+    it 'assigns the selected time on create' do
       time = create(:agenda_time)
-      visit new_admin_agenda_path
-      fill_in 'agenda_subject', with: 'Example'
-      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      fill_new_agenda
       select time.label, from: 'agenda[time_id]'
       create_agenda
       expect(Agenda.last.time).to(eq(time))
     end
 
-    it 'leaves the room unset when none is picked' do # rubocop:disable RSpec/ExampleLength
+    it 'leaves the room unset when none is picked' do
       create(:room)
-      visit new_admin_agenda_path
-      fill_in 'agenda_subject', with: 'Example'
-      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      fill_new_agenda
       create_agenda
       expect(Agenda.last.room).to(be_nil)
     end
 
-    it 'leaves the time unset when none is picked' do # rubocop:disable RSpec/ExampleLength
+    it 'leaves the time unset when none is picked' do
       create(:agenda_time)
-      visit new_admin_agenda_path
-      fill_in 'agenda_subject', with: 'Example'
-      fill_in_rich_text 'agenda_description', with: 'Example Content'
+      fill_new_agenda
       create_agenda
       expect(Agenda.last.time).to(be_nil)
     end
@@ -78,10 +74,8 @@ RSpec.describe('Admin::Agendas') do
       expect(page).to(have_field('agenda_end_at', type: 'text'))
     end
 
-    it 'keeps only the clock part of a submitted time' do # rubocop:disable RSpec/ExampleLength
-      visit new_admin_agenda_path
-      fill_in 'agenda_subject', with: 'Example'
-      fill_in_rich_text 'agenda_description', with: 'Example Content'
+    it 'keeps only the clock part of a submitted time' do
+      fill_new_agenda
       fill_in 'agenda_begin_at', with: '2026-07-16 16:30'
       fill_in 'agenda_end_at', with: '2026-07-16 17:00'
       create_agenda
