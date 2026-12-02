@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -142,17 +142,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
     t.index ["site_id"], name: "index_agendas_taggings_on_site_id"
   end
 
-  create_table "attachments", force: :cascade do |t|
-    t.string "type"
-    t.string "record_type"
-    t.bigint "record_id"
-    t.string "file"
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
-    t.index ["site_id"], name: "index_attachments_on_site_id"
-  end
-
   create_table "blocks", force: :cascade do |t|
     t.text "content"
     t.string "language", default: "zh-TW", null: false
@@ -220,28 +209,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
     t.index ["author_type", "author_id"], name: "index_news_on_author_type_and_author_id"
     t.index ["site_id", "slug"], name: "index_news_on_site_id_and_slug", unique: true
     t.index ["status"], name: "index_news_on_status"
-  end
-
-  create_table "partner_types", force: :cascade do |t|
-    t.jsonb "name", default: {}
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.integer "order", default: 0
-    t.bigint "site_id"
-  end
-
-  create_table "partners", force: :cascade do |t|
-    t.jsonb "name", default: {}
-    t.string "logo"
-    t.bigint "type_id"
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.string "url"
-    t.integer "order", default: 0
-    t.jsonb "description", default: {}
-    t.bigint "site_id"
-    t.index ["site_id", "type_id"], name: "index_partners_on_site_id_and_type_id"
-    t.index ["type_id"], name: "index_partners_on_type_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -327,6 +294,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
   add_foreign_key "agendas", "rooms"
   add_foreign_key "agendas_speakers", "agendas"
   add_foreign_key "agendas_speakers", "speakers"
-  add_foreign_key "partners", "partner_types", column: "type_id"
   add_foreign_key "sponsors", "sponsor_levels", column: "level_id"
 end
