@@ -17,8 +17,7 @@ module Admin
     test "edits a block" do
       Block.create!(content: "Section 1", language: "zh-TW", component_type: "text", page: "night_market")
 
-      visit admin_root_path
-      click_admin_sidebar "列表", group: "區塊"
+      visit_admin "列表", group: "區塊"
       click_on "編輯"
       fill_in_form :block, content: "Night Market is Ready"
       submit_with "更新區塊"
@@ -37,8 +36,7 @@ module Admin
     private
 
     def fill_in_new_block(content)
-      visit admin_root_path
-      click_admin_sidebar "新增", group: "區塊"
+      visit_admin "新增", group: "區塊"
       fill_in_form :block, content:, order: "1"
     end
   end

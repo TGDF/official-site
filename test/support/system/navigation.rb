@@ -18,6 +18,11 @@ module System
       within(:xpath, row) { click_on clickable }
     end
 
+    def visit_admin(item, group:)
+      visit admin_root_path
+      click_admin_sidebar item, group:
+    end
+
     def click_admin_sidebar(item, group:)
       within 'nav[aria-label="Sidebar"]' do
         group_button = find("button", text: group)

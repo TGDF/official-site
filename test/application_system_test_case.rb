@@ -3,6 +3,7 @@
 require "test_helper"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
+  include ActionDispatch::TestProcess::FixtureFile
   include Devise::Test::IntegrationHelpers
   include System::AdminSession
   include System::Navigation

@@ -10,8 +10,7 @@ module Admin
       create_text_block "Section 1"
       create_text_block "Section 2"
 
-      visit admin_root_path
-      click_admin_sidebar "列表", group: "區塊"
+      visit_admin "列表", group: "區塊"
 
       assert_css "tr td", text: "Section 1"
       assert_css "tr td", text: "Section 2"
@@ -20,8 +19,7 @@ module Admin
     test "deletes a block" do
       create_text_block "Section 1"
 
-      visit admin_root_path
-      click_admin_sidebar "列表", group: "區塊"
+      visit_admin "列表", group: "區塊"
       click_on_row "Section 1", "刪除"
 
       assert_no_css "tr td", text: "Section 1"
