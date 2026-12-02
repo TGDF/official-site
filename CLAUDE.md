@@ -59,7 +59,7 @@ Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game D
 
 ### Technology Stack
 
-- **Backend**: Rails 8.1 + Ruby 3.3 + PostgreSQL
+- **Backend**: Rails 8.1 + Ruby 3.4 + PostgreSQL
 - **Frontend**: Turbo + Stimulus + TailwindCSS 4.0 + esbuild
 - **File Uploads**: ActiveStorage
 - **Internationalization**: Mobility gem with zh-TW (default)/en locales, fallbacks enabled

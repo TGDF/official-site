@@ -6,7 +6,7 @@ This is a Rails application for [Taipei Game Developer Forum](https://tgdf.tw) t
 
 ## Requirements
 
-* Ruby ~> 3.3.0
+* Ruby ~> 3.4.0
 * Rails ~> 8.0.2
 * PostgreSQL 9.6+
 * Node.js (Latest LTS version recommended)
