@@ -8,8 +8,9 @@ module System
       fill_in "admin_user_email", with: admin.email
       fill_in "admin_user_password", with: password
       click_on "登入"
-      # A browser submits the form asynchronously; the session exists once the form is gone.
-      assert_no_field "admin_user_password"
+      # A browser submits the form asynchronously; the session exists once the browser leaves the
+      # sign-in page. Waiting on the URL keeps Chrome from querying a node the navigation is removing.
+      assert_no_current_path new_admin_user_session_path
       admin
     end
   end

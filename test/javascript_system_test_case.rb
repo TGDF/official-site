@@ -5,6 +5,9 @@ require "application_system_test_case"
 # System tests whose page needs JavaScript, run in headless Chrome.
 class JavaScriptSystemTestCase < ApplicationSystemTestCase
   driven_by :selenium, using: :headless_chrome do |options|
+    # Capybara's own headless Chrome passes this too: with site isolation on, Chrome can drop a node
+    # mid-query with "Node with given id does not belong to the document".
+    options.add_argument("--disable-site-isolation-trials")
     options.add_option("goog:loggingPrefs", { browser: "ALL" })
   end
 
