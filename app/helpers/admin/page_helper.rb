@@ -2,7 +2,7 @@
 
 module Admin
   module PageHelper
-    def admin_v2_locale_navtab
+    def admin_locale_navtab
       content_tag :div, class: "h-10 items-center justify-center rounded-md p-1 text-muted-foreground grid w-full auto-cols-fr grid-flow-col bg-gray-100 mb-6" do
         I18n.available_locales.each do |locale|
           is_active = locale.to_s == admin_current_resource_locale.to_s

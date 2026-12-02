@@ -21,13 +21,13 @@ module Admin
     end
 
     # V2 sidebar item helpers
-    def admin_v2_sidebar_section(name)
+    def admin_sidebar_section(name)
       content_tag :div, class: "px-2.5 py-1 text-xs font-medium uppercase text-gray-500 tracking-wide" do
         name
       end
     end
 
-    def admin_v2_sidebar_item(name, path, icon:)
+    def admin_sidebar_item(name, path, icon:)
       is_active = current_admin_path_under?(path)
       link_to path, class: "flex items-center gap-2.5 px-2.5 py-1.5 #{is_active ? 'text-gray-900 bg-gray-50' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'} rounded-md" do
         concat content_tag(:i, "", class: "fa fa-#{icon} w-4 h-4")
@@ -35,7 +35,7 @@ module Admin
       end
     end
 
-    def admin_v2_sidebar_treeview(name, icon:, submenu_id: nil)
+    def admin_sidebar_treeview(name, icon:, submenu_id: nil)
       submenu_id ||= name.to_s.downcase.gsub(/\s+/, "-").gsub(/[^a-z0-9\-]/, "")
 
       items = capture { yield if block_given? }

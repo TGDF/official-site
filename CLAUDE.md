@@ -97,7 +97,7 @@ Uses TailwindCSS 4.0 with ERB templates.
 
 **Stimulus Controllers**: Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/`
 
-**Sidebar Active State**: `admin_v2_sidebar_treeview` helper auto-expands parent menus when child items are active
+**Sidebar Active State**: `admin_sidebar_treeview` helper auto-expands parent menus when child items are active
 
 ### TailwindCSS 4.0
 
