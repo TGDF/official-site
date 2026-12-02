@@ -95,6 +95,7 @@ group :development, :test do
   gem "factory_bot_rails", "~> 6.5.1"
   gem "faker"
   gem "fuubar"
+  gem "i18n-tasks", "~> 1.2", require: false
   gem "rspec-rails"
   gem "shoulda"
   gem "shoulda-matchers"

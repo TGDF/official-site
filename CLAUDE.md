@@ -27,6 +27,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bundle exec rubocop -A` - Auto-fix Ruby style issues (run this first)
 - `bundle exec rubocop` - Check Ruby style without fixing
 - `bundle exec brakeman` - Security analysis
+- `bundle exec i18n-tasks missing` - Translation keys the code uses but the locale files lack (config in `config/i18n-tasks.yml`); tests also raise on a missing translation
 - **Git hooks** (`.githooks/`): pre-commit runs `git diff --cached --check` and RuboCop on staged files, commit-msg keeps the subject one line without a trailing period, pre-push runs `bin/ci`
 - **Claude Code hooks**: `.claude/hooks/edit.sh` checks each edited file (RuboCop, its spec or feature); `.claude/hooks/stop.sh` runs `bin/ci` when the tree has changes
 - **Coverage floors**: under `CI` each suite must meet its own `minimum_coverage` (`spec/rails_helper.rb`, `features/support/env.rb`)
@@ -118,5 +119,6 @@ Uses TailwindCSS 4.0 with ERB templates.
 
 - **Template preference**: Use ERB + ViewComponent for new features
 - **Translations**: Use Mobility for content models, `HasTranslation` concern for language-scoped models
+- **Admin text**: The admin is zh-TW only. Labels, table headers, titles and submit buttons come from `activerecord.models` / `activerecord.attributes` (`f.label :x`, `human_attribute_name`, `model_name.human`, `admin.shared.*`); give a page its own key only for text no model carries
 - **Testing multi-tenancy**: `spec/support/tenant.rb` and `features/support/tenant.rb` create the 'main' Site and set it as the current tenant
 - **Code style**: Run `bundle exec rubocop -A` to auto-fix before manual corrections

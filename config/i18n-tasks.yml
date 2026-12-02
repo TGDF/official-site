@@ -1,0 +1,31 @@
+# i18n-tasks finds translation keys the code uses but the locale files lack (`i18n-tasks missing`).
+base_locale: zh-TW
+locales: [zh-TW, en]
+
+data:
+  read:
+    - config/locales/%{locale}.yml
+    - config/locales/*.%{locale}.yml
+  # Translations the gems ship: used by the app, never written to.
+  external:
+    - "<%= %x[bundle info rails-i18n --path].chomp %>/rails/locale/%{locale}.yml"
+    - "<%= %x[bundle info devise-i18n --path].chomp %>/rails/locales/%{locale}.yml"
+
+search:
+  paths:
+    - app/
+  relative_roots:
+    - app/controllers
+    - app/helpers
+    - app/views
+    - app/components
+
+ignore_missing:
+  all:
+    # ViewComponent keeps a component's translations in its sidecar .yml, which i18n-tasks does not read.
+    - "*_component.*"
+  # The admin is served in zh-TW only.
+  en:
+    - "admin.*"
+    - "activerecord.*"
+    - "helpers.placeholder.*"

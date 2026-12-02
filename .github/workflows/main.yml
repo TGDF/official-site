@@ -26,6 +26,8 @@ jobs:
         bundler-cache: true
     - name: Run Rubocop
       run: bin/rubocop -f github
+    - name: Check missing translations
+      run: bundle exec i18n-tasks missing
 
   brakeman:
     runs-on: ubuntu-latest

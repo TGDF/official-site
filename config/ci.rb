@@ -4,6 +4,7 @@ CI.run do
   step "Setup", "bin/setup --skip-server"
 
   step "Style: Ruby", "bin/rubocop"
+  step "Translations: missing keys", "bundle exec i18n-tasks missing"
 
   step "Security: Gem audit", "bin/bundler-audit"
   # Yarn audit stays out while the swiper advisory is accepted: @stimulus-components/carousel
