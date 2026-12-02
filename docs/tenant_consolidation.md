@@ -117,24 +117,24 @@ The first deploy removes every use of Apartment but keeps the gem and the tenant
 
 ### Pre-Removal Checklist
 
-Dropping the schemas deletes the only copy of the tenant data, so each check reads the data, not the configuration.
+Dropping the schemas leaves the backup as the only copy of the tenant data, so each check reads the data, not the configuration. The backup holds a `pg_dump` of every tenant schema and of the three legacy tables.
 
 | Check | Evidence |
 |---|---|
 | `verify_consolidated_assets` | passed 2026-12-01, before its removal |
-| Row counts | public matches every tenant schema |
+| Row counts | verified per group as it moved, 2026-11-26 |
 | Code deploy | live on beta and production 2026-12-02 |
 | RDS snapshot | identifier recorded |
-| Schema dumps | `pg_dump` of every tenant schema, kept locally |
+| Backup restores | local restore matches sha256 and every row count |
 
 ### Schema Deploy
 
 The second deploy is irreversible, so it runs on beta before production.
 
-1. Pass the pre-removal checklist.
-2. Drop the tenant schemas with an irreversible migration.
-3. Drop the `partners`, `partner_types` and `attachments` tables left in public.
-4. Run `bundle remove ros-apartment` and drop `APARTMENT_DISABLE_INIT` from the `Dockerfile`.
+1. Pass the pre-removal checklist for both environments before pushing.
+2. Run `bundle remove ros-apartment` and drop `APARTMENT_DISABLE_INIT` from the `Dockerfile`.
+3. Drop the schemas named by `sites.tenant_name` with an irreversible migration.
+4. Drop the `partners`, `partner_types` and `attachments` tables left in public.
 
 ### Post-Removal Verification
 

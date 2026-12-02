@@ -36,7 +36,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bin/rails db:seed` - Seed database
 
 ### Tenant Migration
-Every group is consolidated into the public schema and the code no longer uses Apartment. What remains (dropping the tenant schemas and the gem) is in `docs/tenant_consolidation.md`.
+Every group is consolidated into the public schema and Apartment is removed. The tenant schemas are dropped by the schema deploy in `docs/tenant_consolidation.md`; it is done once that deploy is live in production.
 
 ## Architecture Overview
 
