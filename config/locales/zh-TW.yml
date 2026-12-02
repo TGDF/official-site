@@ -147,13 +147,7 @@ zh-TW:
     dashboard:
       index:
         dashboard: 總覽
-        welcome_message: 歡迎使用後台，這裡顯示網站概況與常用入口。
-        overview: 概況
-        system_status: 系統狀態與統計
-        total_content: 內容總數
-        active_users: 活躍使用者
-        recent_updates: 近期更新
-        system_health: 系統狀態
+        welcome_message: 歡迎使用後台，從左側選單管理網站內容。
     indie_spaces:
       edit:
         title: 獨立遊戲空間
