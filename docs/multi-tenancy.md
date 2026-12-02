@@ -37,4 +37,14 @@ Uniqueness follows the table's tenancy. A per-site value is unique within its si
 | `sites.domain` | global | unique index, validation |
 | `news.slug`, `speakers.slug` | per site | `(site_id, slug)` unique index, `validates_uniqueness_to_tenant` |
 
-`site_id` has no `NOT NULL` or foreign key.
+## Site Constraints
+
+Every per-site table requires `site_id` and references `sites` with a cascading foreign key. A row cannot point at a missing site, and deleting a site removes its year in the database.
+
+| Site deletion | Result |
+|---|---|
+| Per-site rows | deleted by the cascade |
+| Their images and rich texts | kept; the cascade runs no Rails callbacks |
+| Shared rows (`agenda_tags`) | untouched |
+
+Sites are rarely deleted, so their leftover files are cleaned up separately when needed.

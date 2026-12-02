@@ -6,6 +6,7 @@ RSpec.describe Mobility::Backends::ActiveRecord::RichText do
   let(:model) do
     stub_const('RichTextNote', Class.new(ApplicationRecord) do
       self.table_name = 'plans'
+      acts_as_tenant :site
       translates :content, backend: Mobility::Backends::ActiveRecord::RichText
     end)
   end

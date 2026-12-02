@@ -8,18 +8,14 @@ RSpec.describe(Speaker) do
   it { is_expected.to(validate_presence_of(:avatar)) }
 
   describe 'slug uniqueness' do
-    let(:main) { Site.find_by(tenant_name: 'main') }
-
-    # Each year is a tenant, so two years using the same speaker slug is normal and
-    # their URLs are told apart by domain. Production already has 39 such slugs.
+    # Each year is a site, so two years using the same speaker slug is normal and their
+    # URLs are told apart by domain. The row is written, not merely validated: only a
+    # write meets the database index.
     it 'lets two sites use the same slug' do
       create(:speaker, slug: 'shared-slug')
-      other = build(:speaker, slug: 'shared-slug', site_id: main.id + 1)
+      other = ActsAsTenant.with_tenant(create(:site)) { build(:speaker, slug: 'shared-slug') }
 
-      # A second site is expressed by its id — speakers.site_id carries no foreign key,
-      # and the write skips validation, which would ask for that site to exist. The row
-      # is written, not merely validated: only a write meets the database index.
-      ActsAsTenant.without_tenant { expect { other.save!(validate: false) }.not_to(raise_error) }
+      ActsAsTenant.with_tenant(other.site) { expect { other.save! }.not_to(raise_error) }
     end
 
     it 'refuses a duplicate slug within one site' do

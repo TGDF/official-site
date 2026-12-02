@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -79,7 +79,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.date "date", default: -> { "now()" }, null: false
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_agenda_days_on_site_id"
   end
 
@@ -87,8 +87,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.jsonb "name", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
-    t.index ["site_id"], name: "index_agenda_tags_on_site_id"
   end
 
   create_table "agenda_times", force: :cascade do |t|
@@ -98,7 +96,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.datetime "updated_at", precision: nil, null: false
     t.bigint "day_id"
     t.boolean "single"
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["day_id"], name: "index_agenda_times_on_day_id"
     t.index ["site_id"], name: "index_agenda_times_on_site_id"
   end
@@ -116,7 +114,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.integer "translated_type"
     t.string "begin_at"
     t.string "end_at"
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["room_id"], name: "index_agendas_on_room_id"
     t.index ["site_id"], name: "index_agendas_on_site_id"
     t.index ["time_id"], name: "index_agendas_on_time_id"
@@ -127,7 +125,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.bigint "speaker_id"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["agenda_id"], name: "index_agendas_speakers_on_agenda_id"
     t.index ["site_id"], name: "index_agendas_speakers_on_site_id"
     t.index ["speaker_id"], name: "index_agendas_speakers_on_speaker_id"
@@ -138,7 +136,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.bigint "agenda_tag_id"
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_agendas_taggings_on_site_id"
   end
 
@@ -150,7 +148,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "order", default: 0, null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_blocks_on_site_id"
   end
 
@@ -180,7 +178,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.string "website"
     t.integer "order", default: 0
     t.string "type"
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_games_on_site_id"
   end
 
@@ -192,7 +190,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.boolean "visible", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_menu_items_on_site_id"
   end
 
@@ -205,7 +203,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.integer "status", default: 0
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["author_type", "author_id"], name: "index_news_on_author_type_and_author_id"
     t.index ["site_id", "slug"], name: "index_news_on_site_id_and_slug", unique: true
     t.index ["status"], name: "index_news_on_status"
@@ -218,7 +216,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.jsonb "button_target", default: {}
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.integer "order", default: 0, null: false
     t.index ["site_id"], name: "index_plans_on_site_id"
   end
@@ -228,7 +226,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.integer "order", default: 0, null: false
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
   end
 
   create_table "sites", force: :cascade do |t|
@@ -250,7 +248,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.integer "language", default: 0, null: false
     t.integer "page", default: 0, null: false
     t.integer "interval", default: 5000
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_sliders_on_site_id"
   end
 
@@ -262,7 +260,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.jsonb "title", default: {}
     t.integer "order", default: 0
     t.string "slug"
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["site_id", "slug"], name: "index_speakers_on_site_id_and_slug", unique: true
   end
 
@@ -271,7 +269,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.integer "order", default: 0
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
   end
 
   create_table "sponsors", force: :cascade do |t|
@@ -282,17 +280,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_140000) do
     t.datetime "updated_at", precision: nil, null: false
     t.integer "order", default: 0
     t.jsonb "description", default: {}
-    t.bigint "site_id"
+    t.bigint "site_id", null: false
     t.index ["level_id"], name: "index_sponsors_on_level_id"
     t.index ["site_id", "level_id"], name: "index_sponsors_on_site_id_and_level_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "agenda_days", "sites", on_delete: :cascade
   add_foreign_key "agenda_times", "agenda_days", column: "day_id"
+  add_foreign_key "agenda_times", "sites", on_delete: :cascade
   add_foreign_key "agendas", "agenda_times", column: "time_id"
   add_foreign_key "agendas", "rooms"
+  add_foreign_key "agendas", "sites", on_delete: :cascade
   add_foreign_key "agendas_speakers", "agendas"
+  add_foreign_key "agendas_speakers", "sites", on_delete: :cascade
   add_foreign_key "agendas_speakers", "speakers"
+  add_foreign_key "agendas_taggings", "sites", on_delete: :cascade
+  add_foreign_key "blocks", "sites", on_delete: :cascade
+  add_foreign_key "games", "sites", on_delete: :cascade
+  add_foreign_key "menu_items", "sites", on_delete: :cascade
+  add_foreign_key "news", "sites", on_delete: :cascade
+  add_foreign_key "plans", "sites", on_delete: :cascade
+  add_foreign_key "rooms", "sites", on_delete: :cascade
+  add_foreign_key "sliders", "sites", on_delete: :cascade
+  add_foreign_key "speakers", "sites", on_delete: :cascade
+  add_foreign_key "sponsor_levels", "sites", on_delete: :cascade
+  add_foreign_key "sponsors", "sites", on_delete: :cascade
   add_foreign_key "sponsors", "sponsor_levels", column: "level_id"
 end

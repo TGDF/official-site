@@ -39,7 +39,7 @@ The diagram shows how each table reaches its year.
 
 - (a) A room is the year's venue, so it differs every year.
 - (b) Speakers join agendas through `AgendasSpeaker`.
-- (c) `AgendaTag` has no site; it becomes general-purpose tags.
+- (c) `AgendaTag` has no `site_id`; one vocabulary serves every year.
 
 ## Classification
 
@@ -50,4 +50,4 @@ The diagram shows how each table reaches its year.
 | Shared candidate | `speakers` | the agendas it joins |
 | Shared | `agenda_tags` | none |
 
-A derivable table can drop `site_id` only when every query reaches its year through a join. Removing it is decided per table, not by the class alone.
+Derivable tables keep `site_id`. Admin reads them directly with `.all` and `.find`, so scoping through a join would let a missed condition reach another year.
