@@ -73,9 +73,10 @@ gem "dry-transaction"
 # Utilities
 gem "aws-sdk-s3", require: false
 gem "gretel"
-# 1.x is the Rails 8.1 default: with 2.x, Active Storage 8.1 aborts boot wherever libvips
-# is missing (e.g. the asset build) instead of warning. Revisit when upgrading Rails.
-gem "image_processing", "~> 1.2"
+# Active Storage requires ruby-vips itself and tolerates a missing libvips, so the asset
+# build still boots without libvips.
+gem "image_processing", "~> 2.0"
+gem "ruby-vips", "~> 2.3", require: false
 gem "irb"
 gem "liveness"
 gem "oj"
