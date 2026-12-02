@@ -21,6 +21,7 @@ esac
 
 case "$file" in
   *_spec.rb) bundle exec rspec "$file" >&2 || exit 2 ;;
+  *_test.rb) bin/rails test "$file" >&2 || exit 2 ;;
   *.feature) bundle exec cucumber "$file" >&2 || exit 2 ;;
 esac
 
