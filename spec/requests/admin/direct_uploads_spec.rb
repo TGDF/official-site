@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe('Admin::DirectUploads') do
-  let(:file) { Rails.root.join('spec/support/brands/logos/TGDF.png') }
+  let(:file) { Rails.root.join('test/fixtures/files/TGDF.png') }
   let(:blob_params) do
     {
       blob: {

@@ -34,7 +34,7 @@ require 'rspec/rails'
 #
 Rails.root.glob('spec/support/**/*.rb').each { |f| require f }
 # Test setup shared with Minitest, which takes over the suites.
-Rails.root.glob('test/support/**/*.rb').each { |f| require f }
+Rails.root.glob('test/support/*.rb').each { |f| require f }
 
 # Checks for pending migration and applies them before tests are run.
 # If you are not using ActiveRecord, you can remove this line.

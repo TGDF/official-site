@@ -6,7 +6,7 @@ RSpec.describe('Admin::Speakers') do
   let(:speaker) { create(:speaker) }
 
   def upload(filename)
-    Rack::Test::UploadedFile.new(Rails.root.join('spec/support/avatars/Aotoki.jpg'), 'image/jpeg',
+    Rack::Test::UploadedFile.new(Rails.root.join('test/fixtures/files/Aotoki.jpg'), 'image/jpeg',
                                  original_filename: filename)
   end
 

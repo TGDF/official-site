@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.describe('Admin::IndieSpace::Games', level: :feature) do
   let(:admin) { create(:admin_user) }
   let(:game) { create(:game, type: 'IndieSpace::Game') }
-  let(:thumbnail) { Rails.root.join('spec/support/brands/logos/TGDF.png') }
+  let(:thumbnail) { Rails.root.join('test/fixtures/files/TGDF.png') }
 
   before { sign_in admin }
 

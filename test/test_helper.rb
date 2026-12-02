@@ -21,7 +21,24 @@ module ActiveSupport
     include FactoryBot::Syntax::Methods
 
     # Every per-site record belongs to the site the request host names; tests run inside the main one.
-    setup { ActsAsTenant.current_tenant = sites(:main) }
-    teardown { ActsAsTenant.current_tenant = nil }
+    setup do
+      ActsAsTenant.current_tenant = sites(:main)
+      # Feature flags live in memory, so a test's toggles never reach another test.
+      Flipper.instance = Flipper.new(Flipper::Adapters::Memory.new)
+    end
+
+    teardown do
+      ActsAsTenant.current_tenant = nil
+      I18n.locale = I18n.default_locale
+    end
+  end
+end
+
+module ActionDispatch
+  class IntegrationTest
+    include Devise::Test::IntegrationHelpers
+
+    # Integration sessions default to www.example.com; the main site is served under its own domain.
+    setup { host! TEST_SITE_DOMAIN }
   end
 end

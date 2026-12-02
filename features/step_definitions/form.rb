@@ -28,7 +28,7 @@ When('I attach files in the {string} form') do |form, table|
   table.rows.each do |key, value|
     attach_file(
       "#{form}_#{key}",
-      Rails.root.join("spec/support/brands/logos/#{value}")
+      Rails.root.join("test/fixtures/files/#{value}")
     )
   end
 end

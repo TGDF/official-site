@@ -34,7 +34,7 @@ RSpec.describe('Admin rich text editor', :js) do
 
     before do
       visit edit_admin_news_path(news)
-      attach_file(Rails.root.join('spec/support/brands/logos/TGDF.png')) { toolbar.find_button(name: 'image').click }
+      attach_file(Rails.root.join('test/fixtures/files/TGDF.png')) { toolbar.find_button(name: 'image').click }
       find('lexxy-editor#news_content figure img') # the upload has finished
     end
 

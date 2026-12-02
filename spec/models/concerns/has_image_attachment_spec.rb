@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe HasImageAttachment do
-  let(:image) { Rails.root.join('spec/support/brands/logos/TGDF.png') }
+  let(:image) { Rails.root.join('test/fixtures/files/TGDF.png') }
   let(:site) { Site.find_by(tenant_name: 'main') }
 
   def attach_logo(filename = 'logo.png')

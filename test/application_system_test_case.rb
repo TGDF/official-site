@@ -4,6 +4,10 @@ require "test_helper"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   include Devise::Test::IntegrationHelpers
+  include System::AdminSession
+  include System::Navigation
+  include System::Forms
+  include RichTextInputHelper
 
   driven_by :rack_test
 end

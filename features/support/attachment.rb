@@ -2,7 +2,7 @@
 
 module AttachmentHelper
   def uploaded_thumbnail(path = 'TGDF.png')
-    Rack::Test::UploadedFile.new(File.open(Rails.root.join("spec/support/brands/logos/#{path}")))
+    Rack::Test::UploadedFile.new(File.open(Rails.root.join("test/fixtures/files/#{path}")))
   end
 end
 

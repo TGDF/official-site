@@ -13,7 +13,7 @@ RSpec.describe Mobility::Backends::ActiveRecord::RichText do
 
   let(:blob) do
     ActiveStorage::Blob.create_and_upload!(
-      io: Rails.root.join('spec/support/brands/logos/TGDF.png').open, filename: 'TGDF.png', content_type: 'image/png'
+      io: Rails.root.join('test/fixtures/files/TGDF.png').open, filename: 'TGDF.png', content_type: 'image/png'
     )
   end
 

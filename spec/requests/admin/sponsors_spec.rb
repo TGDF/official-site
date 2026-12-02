@@ -7,7 +7,7 @@ RSpec.describe('Admin::Sponsors') do
   let(:sponsor) { create(:sponsor, level:) }
 
   def upload(filename)
-    Rack::Test::UploadedFile.new(Rails.root.join('spec/support/brands/logos/TGDF.png'), 'image/png',
+    Rack::Test::UploadedFile.new(Rails.root.join('test/fixtures/files/TGDF.png'), 'image/png',
                                  original_filename: filename)
   end
 
