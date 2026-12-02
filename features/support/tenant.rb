@@ -1,5 +1,10 @@
 # frozen_string_literal: true
 
+# Clean first so no data left by another run takes the main Site's domain
+BeforeAll do
+  DatabaseRewinder.clean_all
+end
+
 Before do |_scenario|
   ActsAsTenant.current_tenant = Site.create!(name: 'Main Site', domain: TEST_SITE_DOMAIN, tenant_name: 'main')
 end
