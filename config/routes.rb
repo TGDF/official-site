@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  site_host = ->(req) { Site.exists?(domain: req.host) }
+
   # Every upload goes through the server, so Active Storage's direct-upload endpoint has no
   # caller; open, it hands any visitor a signed blob id. Drawn before Active Storage's routes,
   # this one shadows it.
@@ -67,11 +69,11 @@ Rails.application.routes.draw do
 
     resources :direct_uploads, only: %i[create]
 
-    constraints ->(_req) { Apartment::Tenant.current != "public" } do
+    constraints site_host do
       resource :options, only: %w[edit update]
     end
 
-    constraints ->(_req) { Apartment::Tenant.current == "public" } do
+    constraints ->(req) { !site_host.call(req) } do
       resources :sites, except: :show
     end
   end

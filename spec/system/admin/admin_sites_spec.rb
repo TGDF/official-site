@@ -6,10 +6,7 @@ RSpec.describe('Admin::Sites') do
   let(:admin) { create(:admin_user) }
   let(:site) { create(:site) }
 
-  before do
-    Apartment::Tenant.reset
-    sign_in admin
-  end
+  before { sign_in admin }
 
   describe '#index' do
     let!(:sites) { create_list(:site, 5) }

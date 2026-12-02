@@ -36,18 +36,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `bin/rails db:seed` - Seed database
 
 ### Tenant Migration
-Every group is consolidated into the public schema. What remains (removing Apartment) is in `docs/tenant_consolidation.md`.
+Every group is consolidated into the public schema and the code no longer uses Apartment. What remains (dropping the tenant schemas and the gem) is in `docs/tenant_consolidation.md`.
 
 ## Architecture Overview
 
 ### Multi-Tenant SaaS Platform
 Rails 8.1.2 application for conference/gaming event websites (TGDF - Taipei Game Developer Forum).
 
-**Tenant System (dual implementation during migration)**:
-- **Apartment gem**: PostgreSQL schema-based isolation (being migrated away)
-- **acts_as_tenant gem**: Column-based isolation (migration target)
+**Tenant System**:
+- **acts_as_tenant gem**: Column-based isolation by `site_id`
 - Each `Site` model represents a tenant with isolated data
-- Tenants switch based on domain via `Middleware::FullHostElevators`
+- `TenantSite` sets the tenant from the `Site` whose `domain` matches `request.host`; a host without a site serves the site list in admin
 - Models use `acts_as_tenant :site, optional: true`
 
 **File Uploads**:
@@ -113,7 +112,7 @@ Uses TailwindCSS 4.0 with ERB templates. See `docs/ADMIN_UI_COMPONENTS.md` for d
 
 - `app/components/` - ViewComponent-based UI components (test in `spec/components/`, preview at `/lookbook` in dev)
 - `app/models/concerns/has_image_attachment.rb` - Image uploads, variants and removal
-- `lib/middleware/full_host_elevators.rb` - Domain-to-tenant routing
+- `app/controllers/concerns/tenant_site.rb` - Domain-to-tenant resolution
 - `docs/ADMIN_UI_COMPONENTS.md` - Admin design system
 - `docs/tenant_consolidation.md` - Tenant migration guide
 
@@ -121,5 +120,5 @@ Uses TailwindCSS 4.0 with ERB templates. See `docs/ADMIN_UI_COMPONENTS.md` for d
 
 - **Template preference**: Use ERB + ViewComponent for new features
 - **Translations**: Use Mobility for content models, `HasTranslation` concern for language-scoped models
-- **Testing multi-tenancy**: `spec/support/apartment.rb` handles tenant switching in tests (creates 'main' tenant)
+- **Testing multi-tenancy**: `spec/support/tenant.rb` and `features/support/tenant.rb` create the 'main' Site and set it as the current tenant
 - **Code style**: Run `bundle exec rubocop -A` to auto-fix before manual corrections

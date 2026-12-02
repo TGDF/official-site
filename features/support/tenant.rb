@@ -1,15 +1,7 @@
 # frozen_string_literal: true
 
 Before do |_scenario|
-  begin
-    Apartment::Tenant.drop('main')
-  rescue StandardError
-    nil
-  end
-
-  site = Site.create!(name: 'Main Site', domain: TEST_SITE_DOMAIN, tenant_name: 'main')
-  Apartment::Tenant.switch!('main')
-  ActsAsTenant.current_tenant = site
+  ActsAsTenant.current_tenant = Site.create!(name: 'Main Site', domain: TEST_SITE_DOMAIN, tenant_name: 'main')
 end
 
 # Ensure run after the main tenant is created
@@ -29,7 +21,6 @@ Before('@cfp_mode') do |_scenario|
 end
 
 After do
-  Apartment::Tenant.reset
   ActsAsTenant.current_tenant = nil
   DatabaseRewinder.clean_all
 end

@@ -14,5 +14,5 @@ SimpleCov.start('rails')
 require 'cucumber/rails'
 
 ActionController::Base.allow_rescue = false
-# DatabaseRewinder cleans after every scenario (support/apartment.rb), JavaScript or not.
+# DatabaseRewinder cleans after every scenario (support/tenant.rb), JavaScript or not.
 Cucumber::Rails::Database.javascript_strategy = :none

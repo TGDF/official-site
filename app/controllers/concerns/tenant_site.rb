@@ -19,12 +19,10 @@ module TenantSite
   end
 
   def current_site
-    return nil unless tenant_site?
-
-    @current_site ||= Site.find_by(tenant_name: Apartment::Tenant.current)
+    ActsAsTenant.current_tenant
   end
 
   def tenant_site?
-    Apartment::Tenant.current != "public"
+    current_site.present?
   end
 end

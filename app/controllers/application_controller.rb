@@ -62,7 +62,7 @@ class ApplicationController < ActionController::Base
 
   def track_current_site
     logger.info(
-      "Multi Tenant Status, apartment #{Apartment::Tenant.current}, acts_as_tenant: #{ActsAsTenant.current_tenant&.tenant_name}",
+      "Multi Tenant Status, acts_as_tenant: #{ActsAsTenant.current_tenant&.tenant_name}",
     )
   end
 end

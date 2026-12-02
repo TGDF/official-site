@@ -4,16 +4,8 @@ require 'rails_helper'
 
 RSpec.describe('Admin::Options', level: :feature) do
   let(:admin) { create(:admin_user) }
-  let(:site) { create(:site) }
 
-  before do
-    sign_in admin
-    Apartment::Tenant.switch!(site.tenant_name)
-  end
-
-  after do
-    Apartment::Tenant.reset
-  end
+  before { sign_in admin }
 
   describe '#edit' do
     it 'can edit ste options' do
