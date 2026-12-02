@@ -14,23 +14,25 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Individual processes: `bin/rails server`, `yarn build:css --watch`, `yarn build --watch`
 
 ### Testing
-- **Always run both RSpec and Cucumber** after code changes to verify behavior
-- `bundle exec rspec` - Run full RSpec test suite
-- `bundle exec rspec spec/path/to/file_spec.rb` - Run single spec file
-- `bundle exec rspec spec/path/to/file_spec.rb:42` - Run specific test at line 42
-- `bundle exec cucumber` - Run Cucumber feature tests (BDD)
-- `bundle exec rspec spec/components/` - Run ViewComponent tests
-- `bundle exec rake coverage` - Generate test coverage report
+New tests go in `test/` (Minitest). RSpec and Cucumber keep running until their tests move there, and take no new ones. Always run all three suites after code changes.
+
+| Suite | Directory | Run all | Run one |
+|---|---|---|---|
+| Minitest | `test/` | `bin/rails test:all` | `bin/rails test test/x_test.rb:42` |
+| RSpec | `spec/` | `bundle exec rspec` | `bundle exec rspec spec/x_spec.rb:42` |
+| Cucumber | `features/` | `bundle exec cucumber` | `bundle exec cucumber features/x.feature:10` |
+
+`bin/rails test` skips system tests, so run the suite with `test:all`. Each suite writes `coverage/index.html`, merged with the other suites' recent runs.
 
 ### Code Quality
-- `bin/ci` - Full local CI (setup, RuboCop, bundler-audit, Brakeman, RSpec, Cucumber); steps live in `config/ci.rb`
+- `bin/ci` - Full local CI (setup, RuboCop, i18n-tasks, bundler-audit, Brakeman, RSpec, Cucumber, Minitest); steps live in `config/ci.rb`
 - `bundle exec rubocop -A` - Auto-fix Ruby style issues (run this first)
 - `bundle exec rubocop` - Check Ruby style without fixing
 - `bundle exec brakeman` - Security analysis
 - `bundle exec i18n-tasks missing` - Translation keys the code uses but the locale files lack (config in `config/i18n-tasks.yml`); tests also raise on a missing translation
 - **Git hooks** (`.githooks/`): pre-commit runs `git diff --cached --check` and RuboCop on staged files, commit-msg keeps the subject one line without a trailing period, pre-push runs `bin/ci`
-- **Claude Code hooks**: `.claude/hooks/edit.sh` checks each edited file (RuboCop, its spec or feature); `.claude/hooks/stop.sh` runs `bin/ci` when the tree has changes
-- **Coverage floors**: under `CI` each suite must meet its own `minimum_coverage` (`spec/rails_helper.rb`, `features/support/env.rb`)
+- **Claude Code hooks**: `.claude/hooks/edit.sh` checks each edited file (RuboCop, its spec, feature or test); `.claude/hooks/stop.sh` runs `bin/ci` when the tree has changes
+- **Coverage floors**: under `CI` RSpec and Cucumber each meet their own `minimum_coverage` (`spec/rails_helper.rb`, `features/support/env.rb`). Minitest gets one once it carries as much as they do
 
 ### Database
 - `bin/rails db:migrate` - Run migrations
@@ -108,7 +110,7 @@ Uses TailwindCSS 4.0 with ERB templates.
 
 ### Key Files
 
-- `app/components/` - ViewComponent-based UI components (test in `spec/components/`, preview at `/lookbook` in dev)
+- `app/components/` - ViewComponent-based UI components (tests in `spec/components/`, new ones in `test/components/`; preview at `/lookbook` in dev)
 - `app/models/concerns/has_image_attachment.rb` - Image uploads, variants and removal
 - `app/controllers/concerns/tenant_site.rb` - Domain-to-tenant resolution
 - `docs/multi-tenancy.md` - How a request finds its site and what is scoped to it
@@ -120,5 +122,5 @@ Uses TailwindCSS 4.0 with ERB templates.
 - **Template preference**: Use ERB + ViewComponent for new features
 - **Translations**: Use Mobility for content models, `HasTranslation` concern for language-scoped models
 - **Admin text**: The admin is zh-TW only. Labels, table headers, titles and submit buttons come from `activerecord.models` / `activerecord.attributes` (`f.label :x`, `human_attribute_name`, `model_name.human`, `admin.shared.*`); give a page its own key only for text no model carries
-- **Testing multi-tenancy**: `spec/support/tenant.rb` and `features/support/tenant.rb` create the 'main' Site and set it as the current tenant
+- **Testing multi-tenancy**: the 'main' Site is the current tenant in every test. It comes from `test/fixtures/sites.yml`, `spec/support/tenant.rb` or `features/support/tenant.rb`. The site list is tested on a host no site owns
 - **Code style**: Run `bundle exec rubocop -A` to auto-fix before manual corrections
