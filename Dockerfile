@@ -69,8 +69,7 @@ RUN echo "${REVISION}" > REVISION
 RUN bundle exec bootsnap precompile -j 1 app/ lib/
 
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
-# Apartment connects to the database on boot unless told not to; drop the flag with the gem
-RUN SECRET_KEY_BASE_DUMMY=1 APARTMENT_DISABLE_INIT=1 ./bin/rails assets:precompile
+RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
 
 RUN rm -rf node_modules
