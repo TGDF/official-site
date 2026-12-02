@@ -8,14 +8,14 @@ Feature: Manage Sliders
       | image    | language | interval |
       | TGDF.png | zh-TW    | 5000     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Slider"
+    And I click admin sidebar "列表" in "輪播"
     Then I can see these items in table
       | text     |
       | 繁體中文 |
 
   Scenario: Admin User can add new slider
     When I visit "/admin"
-    And I click admin sidebar "New" in "Slider"
+    And I click admin sidebar "新增" in "輪播"
     And I attach files in the "slider" form
       | field            | value    |
       | image | TGDF.png |
@@ -33,7 +33,7 @@ Feature: Manage Sliders
       | image    | language | interval |
       | TGDF.png | zh-TW    | 5000     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Slider"
+    And I click admin sidebar "列表" in "輪播"
     And I click link "Edit"
     And I select options in the "slider" form
       | field    | value   |
@@ -50,7 +50,7 @@ Feature: Manage Sliders
       | TGDF.png | zh-TW    | 5000     |
       | TGDF.png | en       | 5000     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Slider"
+    And I click admin sidebar "列表" in "輪播"
     And I click "Destroy" on row "繁體中文"
     Then I should not see in the table
       | text     |

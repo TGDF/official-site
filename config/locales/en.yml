@@ -103,4 +103,32 @@ en:
   admin:
     shared:
       sidebar:
+        dashboard: Dashboard
+        system: System
+        sites: Sites
+        general: General
+        tenant_features: Event Features
+        list: List
+        new: New
+        news: News
+        slider: Sliders
+        blocks: Blocks
+        menus: Menus
+        plans: Plans
+        sponsor: Sponsors
+        levels: Levels
+        new_level: New Level
+        speaker: Speakers
+        agenda: Agenda
+        rooms: Rooms
+        new_room: New Room
+        days: Days
+        new_day: New Day
+        times: Time Slots
+        new_time: New Time Slot
+        tags: Tags
+        new_tag: New Tag
+        indie_space: Indie Space
+        night_market: Night Market
+        options: Options
         view_all_sites: View all sites

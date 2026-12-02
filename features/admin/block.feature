@@ -9,7 +9,7 @@ Feature: Manage Blocks
       | Section 1 | zh-TW    | text           |
       | Section 2 | zh-TW    | text           |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Blocks"
+    And I click admin sidebar "列表" in "區塊"
     Then I can see these items in table
       | text      |
       | Section 1 |
@@ -18,7 +18,7 @@ Feature: Manage Blocks
   @javascript
   Scenario: Admin User can add new block
     When I visit "/admin"
-    And I click admin sidebar "New" in "Blocks"
+    And I click admin sidebar "新增" in "區塊"
     And I fill the "block" form
       | field   | value       |
       | content | Hello World |
@@ -39,7 +39,7 @@ Feature: Manage Blocks
       | content   | language | component_type |
       | Section 1 | zh-TW    | text           |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Blocks"
+    And I click admin sidebar "列表" in "區塊"
     And I click link "Edit"
     And I fill the "block" form
       | field   | value                 |
@@ -54,7 +54,7 @@ Feature: Manage Blocks
       | content   | language | component_type |
       | Section 1 | zh-TW    | text           |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Blocks"
+    And I click admin sidebar "列表" in "區塊"
     And I click "Destroy" on row "Section 1"
     Then I should not see in the table
       | text      |
@@ -63,7 +63,7 @@ Feature: Manage Blocks
   @javascript
   Scenario: Admin User can add Twitch Live block
     When I visit "/admin"
-    And I click admin sidebar "New" in "Blocks"
+    And I click admin sidebar "新增" in "區塊"
     And I fill the "block" form
       | field   | value       |
       | content | Hello World |

@@ -20,7 +20,6 @@ module Admin
       (URI.decode_www_form(uri.query || "") - request.params.to_a).empty?
     end
 
-    # V2 sidebar item helpers
     def admin_sidebar_section(name)
       content_tag :div, class: "px-2.5 py-1 text-xs font-medium uppercase text-gray-500 tracking-wide" do
         name
@@ -35,8 +34,11 @@ module Admin
       end
     end
 
-    def admin_sidebar_treeview(name, icon:, submenu_id: nil)
-      submenu_id ||= name.to_s.downcase.gsub(/\s+/, "-").gsub(/[^a-z0-9\-]/, "")
+    # A group of sidebar items under the label admin.shared.sidebar.<key>. The key, not the
+    # translated label, names the submenu so every group keeps a distinct id in any locale.
+    def admin_sidebar_treeview(key, icon:)
+      name = t("admin.shared.sidebar.#{key}")
+      submenu_id = "#{key}-submenu"
 
       items = capture { yield if block_given? }
       is_expanded = items.to_str.match?(/class="[^"]*text-gray-900 bg-gray-50[^"]*"/)
@@ -51,12 +53,12 @@ module Admin
         concat content_tag(:button, button_content.html_safe,
           class: "flex items-center justify-between w-full px-2.5 py-1.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500",
           "aria-expanded": is_expanded,
-          "aria-controls": "#{submenu_id}-submenu",
+          "aria-controls": submenu_id,
           "data-sidebar-target": "button",
           "data-action": "click->sidebar#toggle"
         )
         concat content_tag(:div, items,
-          id: "#{submenu_id}-submenu",
+          id: submenu_id,
           class: "ml-6 mt-1 space-y-0.5 transition-all duration-200 overflow-hidden #{is_expanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}"
         )
       end

@@ -9,7 +9,7 @@ Feature: Manage Speakers
       | John | john | Sr. Game Engineer | 1     | Awesome speaker | TGDF.png |
       | Jane | jane | Sr. Game Designer | 2     | Awesome speaker | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Speaker"
+    And I click admin sidebar "列表" in "講者"
     Then I can see these items in table
       | text   |
       | John   |
@@ -18,7 +18,7 @@ Feature: Manage Speakers
   @javascript
   Scenario: Admin User can create a speaker
     When I visit "/admin"
-    And I click admin sidebar "New" in "Speaker"
+    And I click admin sidebar "新增" in "講者"
     And I fill the "speaker" form
       | field       | value             |
       | name        | John              |
@@ -39,7 +39,7 @@ Feature: Manage Speakers
       | name | slug | title             | order | description     | avatar   |
       | Jane | john | Sr. Game Engineer | 1     | Awesome speaker | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Speaker"
+    And I click admin sidebar "列表" in "講者"
     And I click link "Edit"
     And I fill the "speaker" form
       | field       | value           |
@@ -54,7 +54,7 @@ Feature: Manage Speakers
       | name | slug | title             | order | description     | avatar   |
       | Jane | john | Sr. Game Engineer | 1     | Awesome speaker | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Speaker"
+    And I click admin sidebar "列表" in "講者"
     And I click link "Destroy"
     Then I should not see in the table
       | text |

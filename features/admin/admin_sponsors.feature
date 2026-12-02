@@ -13,7 +13,7 @@ Feature: Admin manage Sponsors
       | Sponsor 2  | 白金級 | TGDF.png |
       | Sponsor 3  | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     Then I can see these items in table
       | text      |
       | Sponsor 1 |
@@ -25,7 +25,7 @@ Feature: Admin manage Sponsors
       | name   |
       | 白金級 |
     When I visit "/admin"
-    And I click admin sidebar "New" in "Sponsor"
+    And I click admin sidebar "新增" in "合作夥伴"
     And I fill the "sponsor" form
       | field | value   |
       | name  | Example |
@@ -49,7 +49,7 @@ Feature: Admin manage Sponsors
       | name     | level  | logo     |
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     And I click "Edit" on row "雷亞遊戲"
     And I fill the "sponsor" form
       | field | value             |
@@ -67,7 +67,7 @@ Feature: Admin manage Sponsors
       | name     | level  | logo     |
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     And I click "Edit" on row "雷亞遊戲"
     And I check options in the "sponsor" form
       | field       |
@@ -85,7 +85,7 @@ Feature: Admin manage Sponsors
       | name     | level  | logo     |
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     And I click "Destroy" on row "雷亞遊戲"
     Then I should not see in the table
       | text     |

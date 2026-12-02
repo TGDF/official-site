@@ -9,7 +9,7 @@ Feature: Manage News
       | News 1 | news-1 | content 1 | published | TGDF.png |
       | News 2 | news-2 | content 2 | published | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "News"
+    And I click admin sidebar "列表" in "新聞"
     Then I can see these items in table
       | text      |
       | News 1    |
@@ -18,7 +18,7 @@ Feature: Manage News
   @javascript
   Scenario: Admin User can create a news
     When I visit "/admin"
-    And I click admin sidebar "New" in "News"
+    And I click admin sidebar "新增" in "新聞"
     And I fill the "news" form
       | field   | value     |
       | title   | News 3    |
@@ -39,7 +39,7 @@ Feature: Manage News
       | News 1 | news-1 | content 1 | published | TGDF.png  |
       | News 2 | news-2 | content 2 | published | TGDF.png  |
     When I visit "/admin"
-    And I click admin sidebar "List" in "News"
+    And I click admin sidebar "列表" in "新聞"
     And I click link "News 1"
     And I fill the "news" form
       | field   | value     |
@@ -58,7 +58,7 @@ Feature: Manage News
       | News 1 | news-1 | content 1 | published | TGDF.png  |
       | News 2 | news-2 | content 2 | published | TGDF.png  |
     When I visit "/admin"
-    And I click admin sidebar "List" in "News"
+    And I click admin sidebar "列表" in "新聞"
     And I click "Destroy" on row "News 1"
     Then I can see these items in table
       | text      |

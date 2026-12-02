@@ -9,7 +9,7 @@ Background:
       | 白金級 |
       | 鑽石級 |
     When I visit "/admin"
-    And I click admin sidebar "Levels" in "Sponsor"
+    And I click admin sidebar "夥伴等級" in "合作夥伴"
     Then I can see these items in table
       | text   |
       | 白金級 |
@@ -23,14 +23,14 @@ Background:
       | name     | level  | logo     |
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     Then I can see these items in table
       | text     |
       | 雷亞遊戲 |
 
   Scenario: Admin User can add new sponsor level
     When I visit "/admin"
-    And I click admin sidebar "New Level" in "Sponsor"
+    And I click admin sidebar "新增等級" in "合作夥伴"
     And I fill the "sponsor_level" form
       | field | value  |
       | name  | 白金級 |
@@ -45,7 +45,7 @@ Background:
       | 白金級 |
       | 黃金級 |
     When I visit "/admin"
-    And I click admin sidebar "Levels" in "Sponsor"
+    And I click admin sidebar "夥伴等級" in "合作夥伴"
     And I click "Edit" on row "白金級"
     And I fill the "sponsor_level" form
       | field | value  |
@@ -61,7 +61,7 @@ Background:
       | name   |
       | 白金級 |
     When I visit "/admin"
-    And I click admin sidebar "Levels" in "Sponsor"
+    And I click admin sidebar "夥伴等級" in "合作夥伴"
     And I click "Destroy" on row "白金級"
     Then I should not see in the table
       | text   |
@@ -72,7 +72,7 @@ Background:
       | name   |
       | 白金級 |
     When I visit "/admin"
-    And I click admin sidebar "New" in "Sponsor"
+    And I click admin sidebar "新增" in "合作夥伴"
     And I fill the "sponsor" form
       | field | value    |
       | name  | 雷亞遊戲 |
@@ -96,7 +96,7 @@ Background:
       | name     | level  | logo     |
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     And I click "Edit" on row "雷亞遊戲"
     And I fill the "sponsor" form
       | field | value              |
@@ -114,7 +114,7 @@ Background:
       | name     | level  | logo     |
       | 雷亞遊戲 | 白金級 | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Sponsor"
+    And I click admin sidebar "列表" in "合作夥伴"
     And I click "Destroy" on row "雷亞遊戲"
     Then I should not see in the table
       | text     |

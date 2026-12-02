@@ -45,26 +45,12 @@ When('I click {string} in menu') do |menu_item|
 end
 
 When('I click admin sidebar {string} in {string}') do |menu_item, menu_group|
-  # Try V2 structure first (default)
-  if has_css?('nav[aria-label="Sidebar"]')
-    within 'nav[aria-label="Sidebar"]' do
-      # Find the group button and get its submenu ID
-      group_button = find('button', text: menu_group)
-      submenu_id = group_button['aria-controls']
+  within 'nav[aria-label="Sidebar"]' do
+    group_button = find('button', text: menu_group)
+    group_button.click unless group_button['aria-expanded'] == 'true'
 
-      # Click the group button to expand if not already expanded
-      unless group_button['aria-expanded'] == 'true'
-        group_button.click
-      end
-
-      # Wait for submenu to be visible and click the menu item within it
-      within "##{submenu_id}" do
-        click_on menu_item
-      end
-    end
-  else
-    # Fallback to V1 structure for legacy support
-    within :xpath, "//aside[contains(@class, 'c-sidebar')]/ul/li[contains(., '#{menu_group}')]" do
+    # The submenu becomes visible once the group expands
+    within "##{group_button['aria-controls']}" do
       click_on menu_item
     end
   end

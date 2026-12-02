@@ -12,7 +12,7 @@ Feature: Admin manage speakers
       | Speaker4  | speaker4  | Artist              | 4     | Awesome speaker | TGDF.png |
       | Speaker5  | speaker5  | Designer            | 5     | Awesome speaker | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Speaker"
+    And I click admin sidebar "列表" in "講者"
     Then I can see these items in table
       | text      |
       | Speaker1  |
@@ -24,7 +24,7 @@ Feature: Admin manage speakers
   @javascript
   Scenario: Admin User can create a speaker
     When I visit "/admin"
-    And I click admin sidebar "New" in "Speaker"
+    And I click admin sidebar "新增" in "講者"
     And I fill the "speaker" form
       | field       | value             |
       | name        | Example           |
@@ -45,7 +45,7 @@ Feature: Admin manage speakers
       | name | slug | title | order | description     | avatar   |
       | OldName | oldname | Speaker | 1 | Old description | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Speaker"
+    And I click admin sidebar "列表" in "講者"
     And I click link "Edit"
     And I fill the "speaker" form
       | field | value           |
@@ -60,7 +60,7 @@ Feature: Admin manage speakers
       | name | slug | title | order | description     | avatar   |
       | ToDelete | todelete | Speaker | 1 | Old description | TGDF.png |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Speaker"
+    And I click admin sidebar "列表" in "講者"
     And I click "Destroy" on row "ToDelete"
     Then I should not see in the table
       | text     |

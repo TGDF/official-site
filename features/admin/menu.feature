@@ -9,7 +9,7 @@ Feature: Manage Menu
       | 立即購票 | https://example.com | yes     |
       | 會後問卷 | https://example.com | no      |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Menus"
+    And I click admin sidebar "列表" in "選單"
     Then I can see these items in table
       | text     |
       | 立即購票 |
@@ -17,7 +17,7 @@ Feature: Manage Menu
 
   Scenario: Admin can create a new menu item
     When I visit "/admin"
-    And I click admin sidebar "New" in "Menus"
+    And I click admin sidebar "新增" in "選單"
     And I fill the "menu_item" form
       | field | value                |
       | name  | 立即購票             |
@@ -32,7 +32,7 @@ Feature: Manage Menu
       | name     | link                | visible |
       | 立即購票 | https://example.com | yes     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Menus"
+    And I click admin sidebar "列表" in "選單"
     And I click link "Edit"
     And I fill the "menu_item" form
       | field | value                |
@@ -49,7 +49,7 @@ Feature: Manage Menu
       | name     | link                | visible |
       | 立即購票 | https://example.com | yes     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Menus"
+    And I click admin sidebar "列表" in "選單"
     And I click "Destroy" on row "立即購票"
     Then I should not see in the table
       | text     |

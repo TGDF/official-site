@@ -104,4 +104,32 @@ zh-TW:
   admin:
     shared:
       sidebar:
-        view_all_sites: 查看全部網站
+        dashboard: 總覽
+        system: 系統
+        sites: 網站
+        general: 一般
+        tenant_features: 年度功能
+        list: 列表
+        new: 新增
+        news: 新聞
+        slider: 輪播
+        blocks: 區塊
+        menus: 選單
+        plans: 方案
+        sponsor: 合作夥伴
+        levels: 夥伴等級
+        new_level: 新增等級
+        speaker: 講者
+        agenda: 議程
+        rooms: 場地
+        new_room: 新增場地
+        days: 日期
+        new_day: 新增日期
+        times: 時段
+        new_time: 新增時段
+        tags: 標籤
+        new_tag: 新增標籤
+        indie_space: 獨立遊戲空間
+        night_market: 遊戲夜市
+        options: 設定
+        view_all_sites: 檢視全部網站

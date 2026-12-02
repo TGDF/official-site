@@ -9,14 +9,14 @@ Feature: Manage Sponsor Levels
       | 白金級 |
       | 鑽石級 |
     When I visit "/admin"
-    And I click admin sidebar "Levels" in "Sponsor"
+    And I click admin sidebar "夥伴等級" in "合作夥伴"
     Then I can see these items in table
       | text   |
       | 白金級 |
 
   Scenario: Admin User can add new sponsor level
     When I visit "/admin"
-    And I click admin sidebar "New Level" in "Sponsor"
+    And I click admin sidebar "新增等級" in "合作夥伴"
     And I fill the "sponsor_level" form
       | field | value  |
       | name  | 白金級 |
@@ -31,7 +31,7 @@ Feature: Manage Sponsor Levels
       | 白金級 |
       | 黃金級 |
     When I visit "/admin"
-    And I click admin sidebar "Levels" in "Sponsor"
+    And I click admin sidebar "夥伴等級" in "合作夥伴"
     And I click "Edit" on row "白金級"
     And I fill the "sponsor_level" form
       | field | value  |
@@ -47,7 +47,7 @@ Feature: Manage Sponsor Levels
       | name   |
       | 白金級 |
     When I visit "/admin"
-    And I click admin sidebar "Levels" in "Sponsor"
+    And I click admin sidebar "夥伴等級" in "合作夥伴"
     And I click "Destroy" on row "白金級"
     Then I should not see in the table
       | text   |

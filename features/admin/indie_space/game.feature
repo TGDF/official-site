@@ -9,7 +9,7 @@ Feature: Manage Indie Space Games
       | 遠古神話 | 範例遊戲    | 玄武工作室 | TGDF.png  |
       | 九日     | 範例遊戲    | 赤燭       | TGDF.png  |
     When I visit "/admin/news"
-    And I click admin sidebar "List" in "Indie Space"
+    And I click admin sidebar "列表" in "獨立遊戲空間"
     Then I can see these items in table
       | text     |
       | 遠古神話 |
@@ -18,7 +18,7 @@ Feature: Manage Indie Space Games
   @javascript
   Scenario: Admin User can add new Indie Space Game
     When I visit "/admin"
-    And I click admin sidebar "New" in "Indie Space"
+    And I click admin sidebar "新增" in "獨立遊戲空間"
     And I fill the "indie_space_game" form
       | field       | value                   |
       | name        | 遠古神話                |
@@ -37,7 +37,7 @@ Feature: Manage Indie Space Games
       | name     | description | team       | thumbnail |
       | 遠古神話 | 範例遊戲    | 玄武工作室 | TGDF.png  |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Indie Space"
+    And I click admin sidebar "列表" in "獨立遊戲空間"
     And I click link "遠古神話"
     And I fill the "indie_space_game" form
       | field | value  |
@@ -52,7 +52,7 @@ Feature: Manage Indie Space Games
       | name     | description | team       | thumbnail |
       | 遠古神話 | 範例遊戲    | 玄武工作室 | TGDF.png  |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Indie Space"
+    And I click admin sidebar "列表" in "獨立遊戲空間"
     And I click "Destroy" on row "遠古神話"
     Then I should not see in the table
       | text     |

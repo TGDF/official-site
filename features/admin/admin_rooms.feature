@@ -12,7 +12,7 @@ Feature: Admin manage Rooms
       | Room 4 | 4     |
       | Room 5 | 5     |
     When I visit "/admin"
-    And I click admin sidebar "Rooms" in "Agenda"
+    And I click admin sidebar "場地" in "議程"
     Then I can see these items in table
       | text   |
       | Room 1 |
@@ -27,7 +27,7 @@ Feature: Admin manage Rooms
       | R101 | 1     |
       | R102 | 2     |
     When I visit "/admin"
-    And I click admin sidebar "New Room" in "Agenda"
+    And I click admin sidebar "新增場地" in "議程"
     And I fill the "room" form
       | field | value |
       | name  | R103  |
@@ -45,7 +45,7 @@ Feature: Admin manage Rooms
       | R101 | 1     |
       | R102 | 2     |
     When I visit "/admin"
-    And I click admin sidebar "Rooms" in "Agenda"
+    And I click admin sidebar "場地" in "議程"
     And I click "Edit" on row "R101"
     And I fill the "room" form
       | field | value |
@@ -63,7 +63,7 @@ Feature: Admin manage Rooms
       | R101 | 1     |
       | R102 | 2     |
     When I visit "/admin"
-    And I click admin sidebar "Rooms" in "Agenda"
+    And I click admin sidebar "場地" in "議程"
     And I click "Destroy" on row "R101"
     Then I can see these items in table
       | text |

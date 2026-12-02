@@ -15,7 +15,7 @@ Feature: Manage Agenda Times in Admin
       | Time 4  | Day1 | 4     |
       | Time 5  | Day1 | 5     |
     When I visit "/admin"
-    And I click admin sidebar "Times" in "Agenda"
+    And I click admin sidebar "時段" in "議程"
     Then I can see these items in table
       | text   |
       | Time 1 |
@@ -29,7 +29,7 @@ Feature: Manage Agenda Times in Admin
       | label | date       |
       | Day1  | 2024-07-10 |
     When I visit "/admin"
-    And I click admin sidebar "New Time" in "Agenda"
+    And I click admin sidebar "新增時段" in "議程"
     And I fill the "agenda_time" form
       | field | value        |
       | label | Example Time |
@@ -50,7 +50,7 @@ Feature: Manage Agenda Times in Admin
       | label      | day  | order |
       | Old Label  | Day1 | 1     |
     When I visit "/admin"
-    And I click admin sidebar "Times" in "Agenda"
+    And I click admin sidebar "時段" in "議程"
     And I click "Edit" on row "Old Label"
     And I fill the "agenda_time" form
       | field | value               |
@@ -72,7 +72,7 @@ Feature: Manage Agenda Times in Admin
       | label      | day  | order |
       | To be gone | Day1 | 1     |
     When I visit "/admin"
-    And I click admin sidebar "Times" in "Agenda"
+    And I click admin sidebar "時段" in "議程"
     And I click "Destroy" on row "To be gone"
     Then I should not see in the table
       | text        |

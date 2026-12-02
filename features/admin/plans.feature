@@ -9,7 +9,7 @@ Feature: Manage Plans
       | 自訂票 | <strong>強調顯示</strong> | 立即預留     | 1     |
       | 學生票 | <strong>強調顯示</strong> | 立即預留     | 2     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Plans"
+    And I click admin sidebar "列表" in "方案"
     Then I can see these items in table
       | text   |
       | 自訂票 |
@@ -18,7 +18,7 @@ Feature: Manage Plans
   @javascript
   Scenario: Admin User can add new plan
     When I visit "/admin"
-    And I click admin sidebar "New" in "Plans"
+    And I click admin sidebar "新增" in "方案"
     And I fill the "plan" form
       | field         | value            |
       | name          | 學生票           |
@@ -36,7 +36,7 @@ Feature: Manage Plans
       | name   | content                   | button_label |
       | 自訂票 | <strong>強調顯示</strong> | 立即預留     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Plans"
+    And I click admin sidebar "列表" in "方案"
     And I click link "Edit"
     And I fill the "plan" form
       | field | value  |
@@ -51,7 +51,7 @@ Feature: Manage Plans
       | name   | content                   | button_label |
       | 自訂票 | <strong>強調顯示</strong> | 立即預留     |
     When I visit "/admin"
-    And I click admin sidebar "List" in "Plans"
+    And I click admin sidebar "列表" in "方案"
     And I click "Destroy" on row "自訂票"
     Then I should not see in the table
       | text   |
