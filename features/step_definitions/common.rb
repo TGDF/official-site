@@ -17,13 +17,13 @@ When('I click {string} button') do |button_name|
 end
 
 When('I click {string} on row {string}') do |clickable_name, text_in_row|
-  # Try to find row with exact text match first (V1 style)
+  # An exact cell match first, so a row whose text contains another row's text is not picked
   if has_xpath?("//tr[td='#{text_in_row}']")
     within :xpath, "//tr[td='#{text_in_row}']" do
       click_on clickable_name
     end
   else
-    # Try to find row containing the text (V2 style with links)
+    # A cell whose text includes more than the given text, such as a link with an icon
     within :xpath, "//tr[td[contains(., '#{text_in_row}')]]" do
       click_on clickable_name
     end

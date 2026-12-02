@@ -1,4 +1,3 @@
-<%# Admin Agendas Form - TailwindCSS v2 variant %>
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, @agenda], local: true, html: { class: 'space-y-6' } do |f| %>
     <% if @agenda.errors.any? %>

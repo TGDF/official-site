@@ -1,4 +1,3 @@
-<%# Admin Night Market Games Form - TailwindCSS v2 variant %>
 <%# Scoped to selected locale via Mobility %>
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, @game], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
