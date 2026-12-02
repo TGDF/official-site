@@ -14,7 +14,7 @@
     <div class="space-y-4">
       <div class="space-y-2">
         <%= f.label :name, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.text_field :name, placeholder: "Site name", class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+        <%= f.text_field :name, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
       </div>
 
       <div class="space-y-2">
@@ -30,13 +30,13 @@
       <% if @site.new_record? %>
         <div class="space-y-2">
           <%= f.label :tenant_name, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.text_field :tenant_name, placeholder: "Tenant identifier", class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+          <%= f.text_field :tenant_name, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
         </div>
       <% end %>
 
       <div class="space-y-2">
         <%= f.label :description, class: 'text-sm font-medium text-gray-900' %>
-        <%= rich_textarea_for(f, :description, placeholder: "Site description") %>
+        <%= rich_textarea_for(f, :description) %>
       </div>
 
       <div class="space-y-2">
