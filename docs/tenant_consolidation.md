@@ -22,8 +22,8 @@ Every content group lives in the public schema and every upload is on Active Sto
 
 Each stage waits for the one before it to be live in production.
 
-1. Settle the Phase 4 decisions.
-2. Remove Apartment in Phase 4.
+1. Ship the code that no longer needs Apartment.
+2. Drop the tenant schemas and the gem in a later deploy.
 
 The destructive steps avoid the annual event.
 
@@ -60,16 +60,22 @@ Each environment's non-empty values were exported before the drop and kept outsi
 
 ## Phase 4
 
-### Open Decisions
+### Decisions
 
-Both decisions change what Phase 4 keeps, so they come first.
+These choices were settled on 2026-12-02 and shape every step below.
 
-| Topic | Fact | Choice |
+| # | Topic | Choice |
 |---|---|---|
-| Flipper flags | read per tenant schema; only `preview` is used | exclude its models, or accept a reset |
-| `site_id` | only boundary, unenforced | `NOT NULL`, unique `sites.domain` |
+| D1 | Flipper flags | accept the reset; flags become site-wide |
+| D2 | Site boundary | unique `sites.domain` now; `site_id` `NOT NULL` and FK later |
+| D3 | `sites.tenant_name` | keep; decide later |
+| D4 | Schema backup | RDS snapshot plus `pg_dump` of every schema |
+| D5 | Deploy split | code first, schema drop in a later deploy |
+| D6 | `upgrade/indie_space.rake` | delete; it already ran |
 
-The Flipper cache key is not tenant-scoped, while its rows are. Removing Apartment leaves only the public flags.
+Flipper rows live in each tenant schema, while its cache key is shared. Only `preview` is read, so the reset loses nothing today. A follow-up checks which features need a per-site toggle.
+
+`site_id` stays the only boundary with nothing enforcing it. Rows with a null `site_id` must be handled before `NOT NULL` can land.
 
 ### Call Sites
 
@@ -78,51 +84,56 @@ These places read `Apartment::Tenant.current` or call into the gem, and each nee
 | Where | Replacement |
 |---|---|
 | `config/routes.rb` constraints | resolve from `request.host` |
-| `TenantSite#current_site`, `tenant_site?` | resolve from the request site |
+| `TenantSite#current_site`, `tenant_site?` | read `current_tenant` |
+| `ApplicationController#track_current_site` | drop the Apartment part |
 | `Site` create and destroy hooks | remove the schema calls |
 | `config/sitemap.rb` | `ActsAsTenant.with_tenant` |
-| `lib/tasks/upgrade/indie_space.rake` | `ActsAsTenant.with_tenant` |
+| `lib/tasks/upgrade/indie_space.rake` | delete (D6) |
 
-Routing runs before any controller filter, so a constraint cannot read `ActsAsTenant.current_tenant`.
+Routing runs before any controller filter, so a constraint cannot read `ActsAsTenant.current_tenant`. `TenantSite` already sets the tenant from `request.host`, so requests need no new filter.
 
-### Pre-Removal Checklist
-
-Phase 4 drops the tenant schemas and the gem. Dropping the schemas deletes the only copy of the tenant data, so each check reads the data, not the configuration.
-
-| Check | Evidence |
-|---|---|
-| `verify_consolidated_assets` | passed 2026-12-01, before its removal |
-| Row counts | public matches every tenant schema |
-| Schema switching | the application runs without it |
-| RDS snapshot | identifier recorded |
-
-### Removal Steps
-
-Run the steps in order; the schema drop comes after the code no longer needs Apartment.
-
-1. Replace every call site above.
-2. Set the tenant from the request in `ApplicationController`.
-3. Delete `config/initializers/apartment.rb` and `lib/middleware/full_host_elevators.rb`.
-4. Rebuild the test harness on `ActsAsTenant.with_tenant`.
-5. Drop the tenant schemas with an irreversible migration.
-6. Drop the `partners`, `partner_types` and `attachments` tables left in public.
-7. Run `bundle remove ros-apartment`.
-
-```ruby
-class ApplicationController < ActionController::Base
-  set_current_tenant_through_filter
-  before_action { set_current_tenant(Site.find_by(domain: request.host)) }
-end
-```
+The sitemap switches schema but never sets the tenant. Since news moved, each site's sitemap likely lists every site's news; `with_tenant` scopes it again.
 
 ### Test Harness
 
-`spec/support/apartment.rb` creates a `main` schema and switches into it before each example. Phase 4 replaces it with a `main` Site in public under `ActsAsTenant.with_tenant`. The planned Minitest migration touches the same helper, so the two coordinate.
+`spec/support/apartment.rb` and `features/support/apartment.rb` create a `main` schema and switch into it before each example. Phase 4 replaces them with a `main` Site in public under `ActsAsTenant.with_tenant`. The planned Minitest migration touches the same helpers, so the two coordinate.
 
 | Today | After Phase 4 |
 |---|---|
 | `Apartment::Tenant.switch!` | `ActsAsTenant.current_tenant =` |
 | schema per test site | row per test site |
+| `@apartment` feature tag | removed; no hook reads it |
+
+### Code Deploy
+
+The first deploy removes every use of Apartment but keeps the gem and the tenant schemas (D5). The schemas stay untouched as a fallback until the schema deploy.
+
+1. Replace every call site above.
+2. Confirm no two sites share a domain.
+3. Add a unique index on `sites.domain`.
+4. Delete `config/initializers/apartment.rb` and `lib/middleware/full_host_elevators.rb`.
+5. Rebuild the test harness on `ActsAsTenant.with_tenant`.
+
+### Pre-Removal Checklist
+
+Dropping the schemas deletes the only copy of the tenant data, so each check reads the data, not the configuration.
+
+| Check | Evidence |
+|---|---|
+| `verify_consolidated_assets` | passed 2026-12-01, before its removal |
+| Row counts | public matches every tenant schema |
+| Code deploy | live on beta and production |
+| RDS snapshot | identifier recorded |
+| Schema dumps | `pg_dump` of every tenant schema, kept locally |
+
+### Schema Deploy
+
+The second deploy is irreversible, so it runs on beta before production.
+
+1. Pass the pre-removal checklist.
+2. Drop the tenant schemas with an irreversible migration.
+3. Drop the `partners`, `partner_types` and `attachments` tables left in public.
+4. Run `bundle remove ros-apartment`.
 
 ### Post-Removal Verification
 
