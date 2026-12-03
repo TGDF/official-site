@@ -4,7 +4,7 @@
     <%= link_to image_tag(logo_url(:v1)), url, target: '_blank', class: 'inline-block w-full' %>
   </div>
   <div class="flex-1 space-y-4">
-    <%= link_to url, target: '_blank', class: 'text-primary hover:text-link-hover' do %>
+    <%= render Ui::LinkComponent.new(href: url, variant: :emphasis, target: '_blank') do %>
       <h1 class="font-semibold text-xl"><%= name %></h1>
     <% end %>
     <%= description %>

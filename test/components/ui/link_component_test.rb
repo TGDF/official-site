@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Ui
+  class LinkComponentTest < ViewComponent::TestCase
+    test "underlines on hover by default" do
+      render_inline(LinkComponent.new(href: "/news/1")) { "Read" }
+
+      assert_selector "a[href='/news/1'].text-primary.hover\\:underline", text: "Read"
+    end
+
+    test "keeps extra classes and attributes" do
+      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, class: "underline", target: "_blank")) { "Mail" }
+
+      assert_selector "a.underline.hover\\:text-link-hover[target=_blank]", text: "Mail"
+    end
+  end
+end

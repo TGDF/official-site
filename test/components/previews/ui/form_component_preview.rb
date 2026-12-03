@@ -9,5 +9,9 @@ module Ui
       room.errors.add(:name, :blank)
       render_with_template(locals: { room: })
     end
+
+    def image_field
+      render_with_template(locals: { speaker: Speaker.new })
+    end
   end
 end

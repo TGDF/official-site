@@ -7,7 +7,7 @@
       所有參與本次論壇的聽眾、講者、贊助商代表與志工朋友們，均應同意遵守下列的行為規範。主辦單位對於本守則說明之事項，在本論壇過程中將確實執行。我們期望所有參與者共同合作，提供一個安全的環境給大家。
     </p>
     <h2 class="my-4 font-semibold text-2xl">需要協助？</h2>
-    <p class="my-4">若要回報違反本守則之情事，或有與守則內容相關之疑義、建議等，請來信 <%= link_to "coc-help@tgdf.tw", "mailto:coc-help@tgdf.tw", class: 'underline text-primary hover:text-link-hover' %>。</p>
+    <p class="my-4">若要回報違反本守則之情事，或有與守則內容相關之疑義、建議等，請來信 <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", variant: :emphasis, class: 'underline')) { "coc-help@tgdf.tw" } %>。</p>
 
     <h2 class="my-4 font-semibold text-2xl">守則內容</h2>
     <p class="my-4">騷擾包括了針對性別、性別認同與表現、年紀、性傾向、殘疾、外貌、體格大小、種族、文化、信仰（無論有無）、政治觀點、個人好惡或是採用技術的口頭冒犯言詞；於公共場所展示過度露骨或明顯帶有性暗示的圖片；故意恐嚇、跟蹤、騷擾式的拍照或攝影；持續干擾講座或是其他活動；不適當的肢體接觸；以及未經同意、過分的性關注。</p>
@@ -32,7 +32,7 @@
   <p class="my-4">本活動有影像紀錄需求，現場工作人員拍攝之影像與照片，可能會包含現場會眾，並因宣傳、報導或活動紀錄用途而公開發布，敬請理解。</p>
 
     <footer>
-      <p class="my-4">This CoC is adapted from <%= link_to "http://confcodeofconduct.com/", "http://confcodeofconduct.com/", target: "_blank", class: 'underline text-primary hover:text-link-hover' %> under a Creative Commons Attribution 3.0 Unported License.</p>
+      <p class="my-4">This CoC is adapted from <%= render(Ui::LinkComponent.new(href: "http://confcodeofconduct.com/", variant: :emphasis, target: "_blank", class: 'underline')) { "http://confcodeofconduct.com/" } %> under a Creative Commons Attribution 3.0 Unported License.</p>
     </footer>
   </article>
 </section>

@@ -3,7 +3,7 @@
   <div class="flex-1">
     <h2 class="mb-1 font-semibold text-lg text-primary hover:text-link-hover"><%= link_to @news.title, @news %></h2>
     <span>
-      <i class="fa fa-calendar mr-2"></i>
+      <%= render Ui::IconComponent.new(name: "calendar", size: :none, class: "mr-2") %>
       <time datetime="<%= created_at.iso8601 %>"><%= l created_at, format: :short, class: 'datetime' %></time>
     </span>
   </div>
