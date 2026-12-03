@@ -3,8 +3,8 @@
     <%= link_to root_path, class: 'inline-block mr-4' do %>
       <%= image_tag current_site.logo_url, class: 'min-h-full' %>
     <% end %>
-    <button class="px-3 py-1 border border-border rounded lg:hidden" type="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none, class: "text-lg") %></button>
-    <div data-navbar-target="collapse" class="hidden grow basis-full lg:block lg:flex lg:basis-auto lg:items-center">
+    <button class="px-3 py-1 border border-border rounded lg:hidden" type="button" aria-label="<%= t('.menu') %>" aria-expanded="false" aria-controls="main-menu-items" data-navbar-target="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none, class: "text-lg") %></button>
+    <div id="main-menu-items" data-navbar-target="collapse" class="hidden grow basis-full lg:block lg:flex lg:basis-auto lg:items-center">
       <ul class="flex flex-col lg:flex-row">
         <% primary_items.each do |item| %>
           <%= item %>
