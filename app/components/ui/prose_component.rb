@@ -1,0 +1,21 @@
+# frozen_string_literal: true
+
+module Ui
+  # Rich text set with the typography plugin.
+  class ProseComponent < ViewComponent::Base
+    WIDTHS = { readable: nil, full: "max-w-none" }.freeze
+    TONES = { default: nil, inverse: "prose-white" }.freeze
+
+    def initialize(width: :full, tone: :default, tag: :div, **html)
+      super()
+      @width = width
+      @tone = tone
+      @tag = tag
+      @html = html
+    end
+
+    def call
+      content_tag(@tag, content, **@html, class: class_names("prose", WIDTHS.fetch(@width), TONES.fetch(@tone), @html[:class]))
+    end
+  end
+end

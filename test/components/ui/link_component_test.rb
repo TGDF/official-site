@@ -15,5 +15,11 @@ module Ui
 
       assert_selector "a.underline.hover\\:text-link-hover[target=_blank]", text: "Mail"
     end
+
+    test "underlines an inline link" do
+      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :inline)) { "Mail" }
+
+      assert_selector "a.underline.text-primary", text: "Mail"
+    end
   end
 end

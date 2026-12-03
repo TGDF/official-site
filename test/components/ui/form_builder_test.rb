@@ -59,6 +59,12 @@ module Ui
       assert_no_selector "img"
     end
 
+    test "sends a form with a file input as multipart" do
+      render_form(Speaker.new) { |f| f.image_field :avatar }
+
+      assert_selector "form[enctype='multipart/form-data']"
+    end
+
     private
 
     def render_form(record, &block)

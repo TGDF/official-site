@@ -5,7 +5,8 @@ module Ui
   class LinkComponent < ViewComponent::Base
     VARIANTS = {
       underline: "text-primary hover:underline",
-      emphasis: "text-primary hover:text-link-hover"
+      emphasis: "text-primary hover:text-link-hover",
+      inline: "text-primary underline hover:text-link-hover"
     }.freeze
 
     def initialize(href:, variant: :underline, **html)

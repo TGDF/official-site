@@ -1,7 +1,7 @@
 <%= content %>
 <% if @url %>
   <div class="mt-2">
-    <%= image_tag @url, alt: "", class: "h-16 w-auto rounded-md" %>
+    <%= render Ui::ImagePreviewComponent.new(src: @url, alt: "") %>
     <% if remove? %>
       <div class="mt-2"><%= remove %></div>
     <% end %>
