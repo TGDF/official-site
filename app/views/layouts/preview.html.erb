@@ -1,3 +1,5 @@
+<% theme = params.dig(:lookbook, :display, :theme) || "front" %>
+<% bundle = theme == "admin" ? "admin" : "application" %>
 <!DOCTYPE html>
 <html style="background-color: <%= params.dig(:lookbook, :display, :bg_color) || "white" %>">
 <head>
@@ -6,10 +8,10 @@
   <%= stylesheet_link_tag    'https://use.fontawesome.com/b2e3e84e95.css', media: 'all' %>
   <%= stylesheet_link_tag    'https://fonts.googleapis.com/css?family=Noto+Sans+TC:400,900&amp;subset=chinese-traditional' %>
   <%= stylesheet_link_tag    'theme', media: 'all', 'data-turbo-track': 'reload' %>
-  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbo-track': 'reload' %>
-  <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
+  <%= stylesheet_link_tag    bundle, media: 'all', 'data-turbo-track': 'reload' %>
+  <%= javascript_include_tag bundle, 'data-turbo-track': 'reload', defer: true %>
 </head>
-<body data-theme="<%= params.dig(:lookbook, :display, :theme) || "front" %>" style="padding: 20px">
+<body data-theme="<%= theme %>" style="padding: 20px">
   <div style="
     margin-left: auto;
     margin-right: auto;
