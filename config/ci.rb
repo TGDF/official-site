@@ -7,9 +7,7 @@ CI.run do
   step "Translations: missing keys", "bundle exec i18n-tasks missing"
 
   step "Security: Gem audit", "bin/bundler-audit"
-  # pnpm audit stays out while the swiper advisory is accepted: @stimulus-components/carousel
-  # pins swiper ^11, so the step could only fail. Dependabot alerts keep tracking JS advisories.
-  # step "Security: pnpm vulnerability audit", "pnpm audit"
+  step "Security: JavaScript package audit", "pnpm audit"
   step "Security: Brakeman code analysis", "bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error"
   step "Tests: Minitest", "bin/rails test:all"
 

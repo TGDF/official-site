@@ -1,3 +1,10 @@
 allowBuilds:
   '@parcel/watcher': false
   esbuild: false
+
+audit:
+  ignore:
+    # @tailwindcss/typography 0.5.20 pins postcss-selector-parser 6.0.10 and parses only its own
+    # selectors while Tailwind builds the CSS, so no visitor input reaches it. Drop this once a
+    # typography release moves past 6.1.5.
+    - GHSA-rj75-hqrm-r3gf
