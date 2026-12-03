@@ -43,6 +43,12 @@ class AgendaComponentTest < ViewComponent::TestCase
     assert_link "廖元瑜"
   end
 
+  test "separates the speakers of a session with commas" do
+    render_agenda(sessions: [ SESSION.merge(speaker: [ "廖元瑜", "Ray Hung" ]) ])
+
+    assert_text "廖元瑜, Ray Hung"
+  end
+
   test "shows the session language" do
     render_agenda
 
@@ -125,7 +131,7 @@ class AgendaComponentTest < ViewComponent::TestCase
   def create_session(attributes, order:, time:)
     agenda = Agenda.create!(subject: attributes[:subject], description: "<p>議程介紹</p>", language: :ZH, order:,
                             time:, room: @room, begin_at: attributes[:begin_at], end_at: attributes[:end_at])
-    create_speaker(agenda, attributes[:speaker]) if attributes[:speaker].present?
+    Array(attributes[:speaker]).each_with_index { |name, index| create_speaker(agenda, name, index) }
     AgendasTagging.create!(agenda:, tag: agenda_tags(:game_design))
   end
 
@@ -133,8 +139,8 @@ class AgendaComponentTest < ViewComponent::TestCase
     AgendaTime.create!(day: @day, label:, order: 1, single:)
   end
 
-  def create_speaker(agenda, name)
-    speaker = Speaker.create!(name:, slug: "speaker-#{agenda.order}", description: "<p>講者介紹</p>",
+  def create_speaker(agenda, name, index)
+    speaker = Speaker.create!(name:, slug: "speaker-#{agenda.order}-#{index}", description: "<p>講者介紹</p>",
                               avatar: fixture_file_upload("Aotoki.jpg"))
     AgendasSpeaker.create!(agenda:, speaker:)
   end

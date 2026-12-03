@@ -17,6 +17,20 @@ class AgendaTest < ActiveSupport::TestCase
     assert agenda.errors.added?(:description, :blank)
   end
 
+  test "requires an end time once a begin time is given" do
+    agenda = Agenda.new(begin_at: "16:30")
+
+    assert_not agenda.valid?
+    assert agenda.errors.added?(:end_at, :blank)
+  end
+
+  test "requires a begin time once an end time is given" do
+    agenda = Agenda.new(end_at: "17:00")
+
+    assert_not agenda.valid?
+    assert agenda.errors.added?(:begin_at, :blank)
+  end
+
   test "is translated when the translated language differs from the original language" do
     assert_equal true, Agenda.new(language: "ZH", translated_language: "EN").translated?
   end

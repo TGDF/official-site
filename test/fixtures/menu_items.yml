@@ -1,0 +1,6 @@
+hidden_link:
+  site: main
+  menu_id: secondary
+  name: { zh-TW: 隱藏連結 }
+  link: { zh-TW: https://example.com }
+  visible: false

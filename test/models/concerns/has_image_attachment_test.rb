@@ -31,6 +31,12 @@ class HasImageAttachmentTest < ActiveSupport::TestCase
   end
 
   # Site's logo carries no presence validation, so a removal goes through end to end.
+  test "saves a removal of an image that was never attached" do
+    @site.update!(remove_logo: "1")
+
+    assert_not @site.reload.logo.attached?
+  end
+
   test "purges a removed image once saved" do
     attach_logo
     @site.update!(remove_logo: "1")
