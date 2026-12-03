@@ -55,5 +55,7 @@ module Tgdf
     end
 
     config.middleware.insert(0, Rack::UTF8Sanitizer)
+
+    config.view_component.previews.default_layout = "preview"
   end
 end

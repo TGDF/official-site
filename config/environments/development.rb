@@ -71,6 +71,4 @@ Rails.application.configure do
 
 
   # config.generators.apply_rubocop_autocorrect_after_generate!
-
-  config.view_component.default_preview_layout = "preview"
 end
