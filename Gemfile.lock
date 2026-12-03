@@ -485,9 +485,6 @@ GEM
       bigdecimal
       concurrent-ruby (~> 1.0, >= 1.0.2)
       logger
-    simple_form (5.4.1)
-      actionpack (>= 7.0)
-      activemodel (>= 7.0)
     simplecov (1.3.2)
     sprockets (4.4.1)
       concurrent-ruby (~> 1.1)
@@ -593,7 +590,6 @@ DEPENDENCIES
   select2-rails
   sentry-rails
   sentry-ruby
-  simple_form
   simplecov
   sprockets-rails
   stackprof

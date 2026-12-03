@@ -48,7 +48,6 @@ gem "friendly_id", "~> 5.7.0"
 gem "jsbundling-rails"
 gem "mobility", "~> 1.3"
 gem "select2-rails"
-gem "simple_form"
 gem "turbo-rails"
 gem "view_component"
 

@@ -19,11 +19,17 @@ class GameComponent < ViewComponent::Base
 
   def link_with_icon(link, label, icon_name)
     link_to_if link.present?,
-               helpers.label_with_icon(label, icon_name),
+               label_with_icon(label, icon_name),
                link, target: "_blank", class: "text-primary hover:underline", rel: "noopener" do
       content_tag :div, class: "text-primary" do
-        helpers.label_with_icon(label, icon_name)
+        label_with_icon(label, icon_name)
       end
     end
+  end
+
+  private
+
+  def label_with_icon(label, icon_name)
+    render(Ui::IconComponent.new(name: icon_name, size: :none, class: "mr-2")) + label
   end
 end
