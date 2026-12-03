@@ -16,7 +16,8 @@ module Admin
 
     def create
       Mobility.with_locale(I18n.default_locale) do
-        return redirect_to(index_path) if resource.create(game_params)
+        @game = resource.new(game_params)
+        return redirect_to(index_path) if @game.save
 
         render :new, status: :unprocessable_content
       end
