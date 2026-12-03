@@ -205,6 +205,7 @@ zh-TW:
     attributes:
       admin_user:
         email: 電子信箱
+        current_password: 目前密碼
         password: 密碼
         password_confirmation: 確認密碼
       agenda:
