@@ -20,5 +20,6 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5"
-  }
+  },
+  "packageManager": "pnpm@11.27.0"
 }
