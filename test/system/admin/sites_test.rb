@@ -48,7 +48,7 @@ module Admin
       create(:site, name: "Removed Site")
 
       visit admin_sites_path
-      within(:xpath, "//tr[td[text()='Removed Site']]") { click_on "刪除" }
+      click_on_row "Removed Site", "刪除"
 
       assert_current_path admin_sites_path
       within("table") { assert_no_text "Removed Site" }

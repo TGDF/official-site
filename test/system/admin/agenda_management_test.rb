@@ -26,7 +26,7 @@ module Admin
       AgendaTag.create!(name: "Programming")
 
       visit_admin "標籤", group: "議程"
-      click_on "編輯"
+      click_on_row "Programming", "編輯"
       fill_in_form :agenda_tag, name: "Music"
       submit_with "更新標籤"
 

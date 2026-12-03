@@ -39,9 +39,7 @@ module Admin
       agenda = create(:agenda)
 
       visit admin_agendas_path
-      within first("td", text: agenda.subject).first(:xpath, ".//..") do
-        click_on "刪除"
-      end
+      click_on_row agenda.subject, "刪除"
 
       assert_no_text agenda.subject
     end

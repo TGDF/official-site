@@ -30,9 +30,7 @@ module Admin
         game = create(:game, type: "IndieSpace::Game")
 
         visit admin_indie_space_games_path
-        within first("td", text: game.name).first(:xpath, ".//..") do
-          click_on "刪除"
-        end
+        click_on_row game.name, "刪除"
 
         assert_no_text game.name
       end

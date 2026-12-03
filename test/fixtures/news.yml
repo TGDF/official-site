@@ -1,0 +1,13 @@
+published:
+  site: main
+  title: { zh-TW: 報名開始 }
+  slug: registration-opens
+  status: published
+  author: admin (AdminUser)
+
+draft:
+  site: main
+  title: { zh-TW: 議程草稿 }
+  slug: agenda-draft
+  status: draft
+  author: admin (AdminUser)

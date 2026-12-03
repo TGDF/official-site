@@ -1,0 +1,34 @@
+published_news_thumbnail:
+  name: thumbnail
+  record: published (News)
+  blob: published_news_image
+
+draft_news_thumbnail:
+  name: thumbnail
+  record: draft (News)
+  blob: draft_news_image
+
+speaker_avatar:
+  name: avatar
+  record: speaker (Speaker)
+  blob: speaker_avatar
+
+partner_logo:
+  name: logo
+  record: partner (Sponsor)
+  blob: partner_image
+
+indie_game_thumbnail:
+  name: thumbnail
+  record: indie_game (Game)
+  blob: indie_game_image
+
+night_market_game_thumbnail:
+  name: thumbnail
+  record: night_market_game (Game)
+  blob: night_market_game_image
+
+home_slide_image:
+  name: image
+  record: home_slide (Slider)
+  blob: home_slide_image

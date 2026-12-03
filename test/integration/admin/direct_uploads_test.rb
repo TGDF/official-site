@@ -25,9 +25,9 @@ module Admin
     end
 
     test "creates no blob when no one is signed in" do
-      request_upload
-
-      assert_equal 0, ActiveStorage::Blob.count
+      assert_no_difference -> { ActiveStorage::Blob.count } do
+        request_upload
+      end
     end
 
     private

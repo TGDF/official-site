@@ -26,7 +26,7 @@ module Admin
       create_speaker(name: "OldName", slug: "oldname", title: "Speaker", order: 1, description: "Old description")
 
       visit_admin "列表", group: "講者"
-      click_on "編輯"
+      click_on_row "OldName", "編輯"
       fill_in_form :speaker, name: "New speaker Name"
       submit_with "更新講者"
 

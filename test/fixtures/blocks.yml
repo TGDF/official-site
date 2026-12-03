@@ -1,0 +1,5 @@
+night_market_text:
+  site: main
+  page: night_market
+  language: zh-TW
+  component_type: text

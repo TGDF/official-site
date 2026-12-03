@@ -28,7 +28,7 @@ module Admin
       create_secondary_menu_item "立即購票", visible: true
 
       visit_admin "列表", group: "選單"
-      click_on "編輯"
+      click_on_row "立即購票", "編輯"
       fill_in_form :menu_item, name: "會後問卷", link: "https://example.com"
       submit_with "更新選單項目"
 

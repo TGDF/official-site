@@ -18,7 +18,7 @@ module Admin
       Block.create!(content: "Section 1", language: "zh-TW", component_type: "text", page: "night_market")
 
       visit_admin "列表", group: "區塊"
-      click_on "編輯"
+      click_on_row "Section 1", "編輯"
       fill_in_form :block, content: "Night Market is Ready"
       submit_with "更新區塊"
 

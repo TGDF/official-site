@@ -1,0 +1,4 @@
+<% %w[published_news draft_news partner indie_game night_market_game home_slide].each do |label| %>
+<%= label %>_image: <%= ActiveStorage::FixtureSet.blob filename: "TGDF.png", service_name: "test" %>
+<% end %>
+speaker_avatar: <%= ActiveStorage::FixtureSet.blob filename: "Aotoki.jpg", service_name: "test" %>

@@ -38,7 +38,7 @@ module Admin
 
       assert_text "有1個錯誤發生使得「輪播」無法被儲存。"
       assert_text "圖片不能為空白"
-      assert Slider.sole.image.attached?
+      assert Slider.find_by!(language: "zh-TW").image.attached?
     end
 
     test "deletes a slider" do
@@ -60,7 +60,7 @@ module Admin
     def open_home_slide_form
       create_home_slide "zh-TW"
       visit_admin "列表", group: "輪播"
-      click_on "編輯"
+      click_on_row "繁體中文", "編輯"
     end
   end
 end

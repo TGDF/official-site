@@ -20,7 +20,7 @@ module Admin
       create_plan "自訂票"
 
       visit_admin "列表", group: "方案"
-      click_on "編輯"
+      click_on_row "自訂票", "編輯"
       fill_in_form :plan, name: "學生票"
       submit_with "更新方案"
 

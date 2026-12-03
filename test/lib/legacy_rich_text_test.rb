@@ -61,9 +61,9 @@ class LegacyRichTextTest < ActiveSupport::TestCase
   end
 
   test "a dry run writes nothing" do
-    LegacyRichText.move!(dry_run: true)
-
-    assert_equal 0, ActionText::RichText.count
+    assert_no_difference -> { ActionText::RichText.count } do
+      LegacyRichText.move!(dry_run: true)
+    end
   end
 
   test "a dry run counts what it would write" do

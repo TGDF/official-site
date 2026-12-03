@@ -1,0 +1,40 @@
+published_news_content:
+  record: published (News)
+  name: content
+  locale: zh-TW
+  body: <p>歡迎報名</p>
+
+draft_news_content:
+  record: draft (News)
+  name: content
+  locale: zh-TW
+  body: <p>議程整理中</p>
+
+speaker_description:
+  record: speaker (Speaker)
+  name: description
+  locale: zh-TW
+  body: <p>講者介紹</p>
+
+keynote_description:
+  record: keynote (Agenda)
+  name: description
+  locale: zh-TW
+  body: <p>議程介紹</p>
+
+indie_game_description:
+  record: indie_game (Game)
+  name: description
+  locale: zh-TW
+  body: <p>獨立遊戲介紹</p>
+
+night_market_game_description:
+  record: night_market_game (Game)
+  name: description
+  locale: zh-TW
+  body: <p>夜市遊戲介紹</p>
+
+night_market_text_content:
+  record: night_market_text (Block)
+  name: content
+  body: <p>夜市介紹</p>

@@ -13,6 +13,9 @@ require "rails/test_help"
 
 Rails.root.glob("test/support/**/*.rb").each { |f| require f }
 
+# Blob fixtures upload their files from test/fixtures/files when the fixtures load.
+ActiveStorage::FixtureSet.file_fixture_path = Rails.root.join("test/fixtures/files")
+
 module ActiveSupport
   class TestCase
     fixtures :all

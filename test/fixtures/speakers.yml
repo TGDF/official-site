@@ -1,0 +1,5 @@
+speaker:
+  site: main
+  name: { zh-TW: 範例講者 }
+  title: { zh-TW: 遊戲設計師 }
+  slug: sample-speaker

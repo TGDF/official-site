@@ -1,0 +1,5 @@
+partner:
+  site: main
+  level: platinum
+  name: { zh-TW: 範例夥伴 }
+  url: https://partner.example.com

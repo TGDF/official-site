@@ -28,9 +28,7 @@ module Admin
       news = create(:news)
 
       visit admin_news_index_path
-      within first("td", text: news.title).first(:xpath, ".//..") do
-        click_on "刪除"
-      end
+      click_on_row news.title, "刪除"
 
       assert_no_text news.title
     end

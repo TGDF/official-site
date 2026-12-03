@@ -1,0 +1,11 @@
+indie_game:
+  site: main
+  type: IndieSpace::Game
+  name: { zh-TW: 獨立遊戲 }
+  team: { zh-TW: 獨立工作室 }
+
+night_market_game:
+  site: main
+  type: NightMarket::Game
+  name: { zh-TW: 夜市遊戲 }
+  team: { zh-TW: 夜市工作室 }

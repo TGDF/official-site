@@ -20,7 +20,7 @@ module Admin
       create_speaker(name: "Jane", slug: "john", title: "Sr. Game Engineer", order: 1)
 
       visit_admin "列表", group: "講者"
-      click_on "編輯"
+      click_on_row "Jane", "編輯"
       fill_in_form :speaker, name: "John"
       submit_with "更新講者"
 
@@ -31,7 +31,7 @@ module Admin
       create_speaker(name: "Jane", slug: "john", title: "Sr. Game Engineer", order: 1)
 
       visit_admin "列表", group: "講者"
-      click_on "刪除"
+      click_on_row "Jane", "刪除"
 
       assert_no_css "tr td", text: "Jane"
     end

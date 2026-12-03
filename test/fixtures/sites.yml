@@ -2,3 +2,8 @@ main:
   name: { zh-TW: Main Site }
   domain: <%= TEST_SITE_DOMAIN %>
   tenant_name: main
+
+other:
+  name: { zh-TW: Other Site }
+  domain: other.example.localhost
+  tenant_name: other
