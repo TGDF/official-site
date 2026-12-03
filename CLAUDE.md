@@ -40,6 +40,7 @@ Tests are Minitest under `test/`, Rails' default layout. Always run the suite af
 | Command | Checks |
 |---|---|
 | `bundle exec rubocop -A` | Fixes Ruby style; run it before fixing by hand |
+| `pnpm exec herb-lint` | ERB markup and the design system rules (`.herb.yml`) |
 | `bundle exec brakeman` | Security analysis |
 | `bundle exec i18n-tasks missing` | Translation keys the locale files lack (`config/i18n-tasks.yml`) |
 
@@ -114,11 +115,12 @@ end
 **STI Pattern**: Game models use Single Table Inheritance (`IndieSpace::Game`, `NightMarket::Game`)
 
 ### Admin Interface
-The admin uses TailwindCSS 4.0 with ERB templates and has two levels of access.
+The admin and the front site are built from one design system (`docs/design-system.md`): `Ui::` components in `app/components/ui/`, semantic colour tokens, and `Ui::FormBuilder` for forms. The admin has two levels of access.
 
 | Topic | Rule |
 |---|---|
-| Icons | Font Awesome 4.x `fa fa-*`, not `fas fa-*` ([icons](https://fontawesome.com/v4/icons/)) |
+| Markup | No palette colours or arbitrary values; Herb and RuboCop check it in `bin/ci` |
+| Icons | Font Awesome 4.x through `Ui::IconComponent` ([icons](https://fontawesome.com/v4/icons/)) |
 | Stimulus | Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/` |
 | Sidebar | `admin_sidebar_treeview` expands the menu of an active item |
 | Access | Only super admins reach administrators, sites and Flipper (`require_super_admin!`) |
@@ -129,7 +131,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 
 | Item | Where |
 |---|---|
-| Configuration | `app/assets/stylesheets/theme.css` (`@theme` directive) |
+| Configuration | `app/assets/stylesheets/theme.css` (colour tokens per `data-theme`) |
 | Build | `pnpm build:css`, or `pnpm build:css --watch` |
 
 ### Key Files
@@ -139,6 +141,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 - `app/controllers/concerns/tenant_site.rb` - Domain-to-tenant resolution
 - `docs/multi-tenancy.md` - How a request finds its site and what is scoped to it
 - `docs/rich-text.md` - Action Text storage behind Mobility
+- `docs/design-system.md` - Levels, tokens, themes and the checks every view follows
 - `docs/data-sharing.md` - Which per-site data should be shared across years
 
 ### Development Notes

@@ -1,0 +1,174 @@
+# Design System
+
+The front site and the admin share one design system: one set of rules and one token vocabulary. Each piece of UI has a level, and the level decides where it lives and what it may style.
+
+| Site part | Layouts | Theme |
+|---|---|---|
+| Front | `application`, `preview` | `front` |
+| Admin | `admin`, `admin_login` | `admin` |
+
+## Levels
+
+A page is built from the top down; each level uses only the level below it.
+
+```
+┌────────────┐  composes  ┌───────────┐  composes  ┌─────────┐  reads  ┌───────┐
+│ Layout (a) │───────────▶│ Component │───────────▶│ Element │────────▶│ Token │
+└────────────┘            └───────────┘            └─────────┘         └───────┘
+```
+
+- (a) An ERB layout or view.
+
+| Level | Built as | Holds |
+|---|---|---|
+| Token | `@theme` in `theme.css` | A named design value |
+| Element | ViewComponent without slots | One part with its states |
+| Component | ViewComponent with slots | Parts arranged into a unit |
+| Layout | ERB layout or view | Components arranged on a page |
+
+The levels follow [Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/) for visuals and [ui-sdk](https://ui-sdk.dev/docs/core) for how parts fit together.
+
+## Tokens
+
+A token names a design decision by its role, so a year's key visual changes values without touching markup.
+
+| Kind | Source | Example |
+|---|---|---|
+| Colour | Semantic token | `bg-primary`, `text-muted-foreground` |
+| Spacing, size | Tailwind scale | `p-4`, `w-64` |
+| Type | Tailwind scale | `text-sm`, `font-medium` |
+| Radius, shadow | Tailwind scale | `rounded-md`, `shadow-sm` |
+
+Colour names follow [shadcn/ui theming](https://ui.shadcn.com/docs/theming): a surface role and its `-foreground` pair, such as `primary` and `primary-foreground`. Markup never names a palette colour (`bg-blue-600`, `text-white`) or an arbitrary value (`w-[20px]`).
+
+### Colour Roles
+
+Each role below comes with the variants that exist in `theme.css`, such as `primary-hover` or `destructive-muted-foreground`.
+
+| Role | Use |
+|---|---|
+| `background`, `foreground`, `card`, `popover` | Page and surfaces |
+| `primary`, `secondary`, `accent`, `muted` | Emphasis, from strong to quiet |
+| `border`, `input`, `ring` | Edges and focus |
+| `destructive`, `success`, `warning`, `info` | Status |
+
+### Themes
+
+The front site and the admin each set their own value for every colour token.
+
+```css
+@theme inline {
+  --color-primary: var(--theme-primary);
+}
+
+[data-theme="front"] { --theme-primary: var(--color-red-500); }
+[data-theme="admin"] { --theme-primary: var(--color-blue-600); }
+```
+
+`@theme inline` resolves the variable where a utility is used, so one build serves both themes ([Tailwind colours](https://tailwindcss.com/docs/colors)). Each layout sets `data-theme` on `<body>`, which then takes the theme's `background` and `foreground`.
+
+A theme adds a token when one of its colours has no role yet. The other theme then sets the same token, so both themes always define the same names.
+
+## Elements
+
+An Element renders one part: a button, a badge, an input. It owns that part's look in every state.
+
+| Rule | Reason |
+|---|---|
+| Lives in `app/components/ui/`, named `Ui::<Name>Component` | One place to find every part |
+| Takes no slots; may render other Elements | Its parts are fixed, so callers cannot rearrange them |
+| Styles states from attributes: `aria-*`, `data-*`, `disabled` | State and look never disagree |
+| Names every control: visible label or `aria-label` | Assistive technology can announce it |
+
+States use Tailwind's attribute variants, such as `aria-selected:` and `data-open:`. A state Tailwind has no variant for gets a `@custom-variant` in `theme.css`. A `role` such as `menu`, `dialog` or `tablist` appears only inside an Element or Component that implements its keyboard pattern ([ui-sdk rules](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/SKILL.md)).
+
+## Components
+
+A Component arranges Elements and other Components through slots.
+
+```ruby
+class Ui::CardComponent < ViewComponent::Base
+  renders_one :header
+  renders_many :actions, Ui::ButtonComponent
+end
+```
+
+| Rule | Reason |
+|---|---|
+| Takes parts through slots, not HTML arguments | Rails escapes slot content ([ViewComponent](https://viewcomponent.org/best_practices.html)) |
+| Styles its own frame, never a slot's inside | The slot's Element owns that |
+| Variants come from uses that exist | A speculative variant is never used |
+
+General-purpose Components live in `app/components/ui/`. A Component that renders one domain record, such as `AgendaComponent`, lives in `app/components/` and follows the same rules.
+
+## Layouts
+
+A Layout places Components on a page and holds no design decisions of its own.
+
+| A Layout may | A Layout leaves to Components |
+|---|---|
+| Arrange: `flex`, `grid`, `gap-*` | Colour, border, radius, shadow |
+| Space: `p-*`, `m-*`, `w-*` | Type style |
+| Show one-off content | Markup repeated on two or more pages |
+
+Markup repeated on two or more pages becomes a Component.
+
+## Behaviour
+
+A Stimulus controller adds behaviour to one Element or Component. It attaches to that component's root and sets or removes state attributes, so styles follow the state.
+
+```erb
+<div data-controller="dropdown" data-open>
+```
+
+| Bundle | Controllers |
+|---|---|
+| `app/javascript/application.js` | `app/javascript/controllers/` |
+| `app/javascript/admin.js` | `app/assets/javascripts/controllers/` |
+
+## Forms
+
+`Ui::FormBuilder` styles every control and renders the parts around it, so a form holds no classes of its own.
+
+```erb
+<%= f.errors %>
+<%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>
+<%= f.actions do %>
+  <%= f.submit %>
+<% end %>
+```
+
+| Builder method | Renders |
+|---|---|
+| `field` | Label, control and hint in `Ui::FieldComponent` |
+| `check_box_field` | A checkbox before its label |
+| `image_field` | File input, attached image and remove checkbox |
+| `errors`, `actions` | `Ui::FormErrorsComponent`, `Ui::FormActionsComponent` |
+
+Admin controllers set it as the default builder. A form outside them passes `builder: Ui::FormBuilder` ([ViewComponent known issues](https://viewcomponent.org/known_issues.html)).
+
+## Previews
+
+Each Element and Component has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A preview shows every variant and state, and `@display theme` picks the front or admin theme.
+
+| Item | Location |
+|---|---|
+| Component | `app/components/ui/button_component.rb` |
+| Preview | `test/components/previews/ui/button_component_preview.rb` |
+| Test | `test/components/ui/button_component_test.rb` |
+
+Lookbook runs at `/lookbook` in development.
+
+## Checks
+
+`bin/ci` checks the rules that markup can break.
+
+| Rule | Check |
+|---|---|
+| Colour from semantic tokens | Herb rule `design-system-palette-color` |
+| No arbitrary values | Herb rule `design-system-arbitrary-value` |
+| Roles only inside their Element | Herb rule `design-system-hand-rolled-role` |
+| The same rules in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
+| Markup, ERB and accessibility | Herb's default rules |
+
+Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
