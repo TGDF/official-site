@@ -15,10 +15,10 @@ class SpeakerListItemComponentTest < ViewComponent::TestCase
     assert_selector "a > img"
   end
 
-  test "draws the avatar at its variant size" do
+  test "fills the card's width with the avatar" do
     render_speaker create_speaker("詹承翰")
 
-    assert_selector "img[width='270'][height='270']"
+    assert_selector "img.w-full[width='270'][height='270']"
   end
 
   test "keeps the avatar link out of the tab order, leaving one link per speaker" do

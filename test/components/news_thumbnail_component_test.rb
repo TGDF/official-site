@@ -15,16 +15,10 @@ class NewsThumbnailComponentTest < ViewComponent::TestCase
     assert_selector "img[width='770'][height='420']"
   end
 
-  test "fits the frame to the image so the date sits on its corner" do
+  test "fills the frame the caller sizes with the image" do
     render_thumbnail
 
-    assert_selector "div.w-fit > img"
-  end
-
-  test "keeps the image within its container" do
-    render_thumbnail
-
-    assert_selector "img.max-w-full"
+    assert_selector "div.relative > img.w-full"
   end
 
   test "shows the month" do

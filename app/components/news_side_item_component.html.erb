@@ -1,5 +1,5 @@
 <article class="flex gap-2">
-  <%= render NewsThumbnailComponent.new(news: @news, size: :small_square, class: "shrink-0") %>
+  <%= render NewsThumbnailComponent.new(news: @news, size: :small_square, class: "w-1/6") %>
   <div class="min-w-0 flex-1 break-words">
     <%= render(Ui::HeadingComponent.new(level: 3, size: "lg", tone: :primary, class: "mb-1")) do %>
       <%= render(Ui::LinkComponent.new(href: url_for(@news), variant: :emphasis)) { @news.title } %>

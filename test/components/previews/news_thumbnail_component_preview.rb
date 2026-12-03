@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # @display theme front
-# A news thumbnail drawn at its variant's size, with the publish date over it unless shown as a
+# @display max_width 770px
+# A news thumbnail filling the frame the caller sizes, with the publish date on its corner unless shown as a
 # small square.
 #
 # - Level: Element

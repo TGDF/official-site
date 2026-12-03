@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # @display theme front
-# A speaker card on the speakers page: the avatar at its variant size, then the name linking to
+# A speaker card on the speakers page: the avatar filling the card's width, then the name linking to
 # the speaker and the speaker's title. Shown in the page's grid, which sets each card's width:
 # one column below lg, five from lg.
 #

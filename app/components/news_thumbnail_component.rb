@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# A news thumbnail drawn at its variant's size, with the publish date over it unless shown as a
-# small square. The frame fits the image, so the date sits on the image's corner.
+# A news thumbnail filling the frame the caller sizes, with the publish date on its corner unless
+# shown as a small square.
 class NewsThumbnailComponent < ViewComponent::Base
   delegate_missing_to :@news
 
@@ -17,6 +17,6 @@ class NewsThumbnailComponent < ViewComponent::Base
   end
 
   def frame_attributes
-    @html.merge(class: class_names("relative w-fit max-w-full", @html[:class]))
+    @html.merge(class: class_names("relative", @html[:class]))
   end
 end

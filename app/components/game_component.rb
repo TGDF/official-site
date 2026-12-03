@@ -15,7 +15,7 @@ class GameComponent < ViewComponent::Base
   end
 
   def thumbnail_image
-    image = render(Ui::ImageComponent.new(record: @game, field: :thumbnail, variant: :thumb, align: :center,
+    image = render(Ui::ImageComponent.new(record: @game, field: :thumbnail, variant: :thumb, width: :full,
                                           alt: website.present? ? name : ""))
     return image if website.blank?
 

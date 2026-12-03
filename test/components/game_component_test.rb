@@ -15,10 +15,10 @@ class GameComponentTest < ViewComponent::TestCase
     assert_selector ".indie-game__description", text: "範例遊戲"
   end
 
-  test "draws the thumbnail at its variant size" do
+  test "fills the card's width with the thumbnail" do
     render_game
 
-    assert_selector "img[width='640'][height='360']"
+    assert_selector "img.w-full[width='640'][height='360']"
   end
 
   test "links the thumbnail, team and video when the game has them" do

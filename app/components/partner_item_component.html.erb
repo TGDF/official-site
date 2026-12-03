@@ -2,7 +2,7 @@
 <%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "flex flex-col gap-4 p-6 lg:flex-row") do %>
   <div class="lg:w-1/4">
     <%= link_to url, target: "_blank", class: "block #{Ui::States::FOCUS}" do %>
-      <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name, align: :center) %>
+      <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
     <% end %>
   </div>
   <div class="flex min-w-0 flex-1 flex-col gap-2 break-words">

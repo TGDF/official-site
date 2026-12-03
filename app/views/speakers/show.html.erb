@@ -5,7 +5,7 @@
 <section id="speaker" class="container px-4 mx-auto my-8">
   <div class="flex flex-col lg:flex-row lg:gap-8">
     <div class="lg:w-1/4">
-      <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1_large) %>
+      <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1_large, width: :full) %>
     </div>
     <div class="flex-1">
       <%= render(Ui::HeadingComponent.new(level: 1, size: "2xl", class: "my-2")) { @speaker.name } %>
