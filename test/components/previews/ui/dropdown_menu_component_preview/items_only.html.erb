@@ -1,0 +1,9 @@
+<%= tag.div(data: { open: open.presence }) do %>
+  <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+    <% menu.with_trigger do %>
+      <%= render(Ui::TextComponent.new(tone: :default, size: :sm)) { "TGDF 2026" } %>
+    <% end %>
+    <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+    <% menu.with_item(href: "#") { "TGDF 2025" } %>
+  <% end %>
+<% end %>

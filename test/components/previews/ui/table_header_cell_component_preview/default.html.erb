@@ -1,3 +1,8 @@
-<table><thead><tr>
-  <%= render(Ui::TableHeaderCellComponent.new) { "Name" } %>
-</tr></thead></table>
+<%= render Ui::TableComponent.new do |table| %>
+  <% table.with_column { "#" } %>
+  <% table.with_column { "Name" } %>
+  <%= render Ui::TableRowComponent.new do %>
+    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
+    <%= render(Ui::TableCellComponent.new) { "Main hall" } %>
+  <% end %>
+<% end %>

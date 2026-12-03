@@ -1,0 +1,3 @@
+<ul class="flex flex-col lg:flex-row">
+  <%= render Ui::NavItemComponent.new(name:, path: current ? request.path : "/speakers", button:) %>
+</ul>

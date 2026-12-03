@@ -1,11 +1,23 @@
 # frozen_string_literal: true
 
 module Ui
+  # A text-like control for one attribute of an admin form.
+  #
+  # - Level: Element
+  # - Kind: Form controls
+  # - Used in: app/form_builders/ui/form_builder.rb (`f.text_field` and the other input helpers), app/views/admin/rooms/_form.html.erb, app/views/admin/users/_form.html.erb, app/views/admin_users/sessions/new.html.erb and 17 more
   # @display theme admin
   class InputComponentPreview < ViewComponent::Preview
-    # @param as select { choices: [text_field, email_field, password_field, number_field, date_field, text_area] }
-    def default(as: :text_field)
-      render(Ui::InputComponent.new(object_name: :room, method: :name, as: as.to_sym, placeholder: "Room name"))
+    # An empty control of the chosen helper, showing its placeholder.
+    # @param as select {{ Ui::InputComponent::HELPERS }}
+    # @param placeholder text
+    def default(as: :text_field, placeholder: "Room name")
+      render(Ui::InputComponent.new(object_name: :room, method: :name, as: as.to_sym, placeholder:))
+    end
+
+    # A control holding the record's current value, as an edit form shows it.
+    def with_value
+      render(Ui::InputComponent.new(object_name: :room, method: :name, object: Room.new(name: "Main Hall")))
     end
   end
 end

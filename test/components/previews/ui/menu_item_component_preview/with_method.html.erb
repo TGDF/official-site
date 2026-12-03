@@ -1,0 +1,6 @@
+<div data-open>
+  <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+    <% menu.with_trigger { "Menu" } %>
+    <% menu.with_item(href: "#", method: :delete) { "Sign out" } %>
+  <% end %>
+</div>

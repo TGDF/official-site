@@ -1,9 +1,40 @@
-<nav class="w-64" aria-label="Sidebar">
-  <%= render Ui::SidebarItemComponent.new(href: "#", icon: "tachometer", current: true) do %>Dashboard<% end %>
-  <%= render Ui::SidebarSectionComponent.new(label: "General") do %>
-    <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o") do |group| %>
-      <% group.with_item(href: "#", icon: "list") { "List" } %>
-      <% group.with_item(href: "#", icon: "plus") { "New" } %>
+<%= render Ui::SidebarComponent.new do |sidebar| %>
+  <% sidebar.with_header do %>
+    <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+      <% menu.with_trigger do %>
+        <%= render Ui::BrandMarkComponent.new %>
+        <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "TGDF 2026" } %>
+        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
+      <% end %>
+      <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+      <% menu.with_item(href: "#") { "TGDF 2025" } %>
     <% end %>
   <% end %>
-</nav>
+  <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
+    <nav class="min-h-0 flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto px-3 pt-3" aria-label="Sidebar">
+      <div class="mb-3">
+        <%= render(Ui::SidebarItemComponent.new(href: "#", icon: "tachometer")) { "Dashboard" } %>
+      </div>
+      <%= render Ui::SidebarSectionComponent.new(label: "General") do %>
+        <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o") do |group| %>
+          <% group.with_item(href: request.path, icon: "list") { "List" } %>
+          <% group.with_item(href: "#", icon: "plus") { "New" } %>
+        <% end %>
+        <%= render Ui::SidebarGroupComponent.new(id: "slider-submenu", label: "Slider", icon: "picture-o") do |group| %>
+          <% group.with_item(href: "#", icon: "list") { "List" } %>
+          <% group.with_item(href: "#", icon: "plus") { "New" } %>
+        <% end %>
+      <% end %>
+      <%= render Ui::SidebarSectionComponent.new(label: "Site features") do %>
+        <%= render Ui::SidebarGroupComponent.new(id: "speaker-submenu", label: "Speakers", icon: "users") do |group| %>
+          <% group.with_item(href: "#", icon: "list") { "List" } %>
+          <% group.with_item(href: "#", icon: "plus") { "New" } %>
+        <% end %>
+        <%= render(Ui::SidebarItemComponent.new(href: "#", icon: "gear")) { "Options" } %>
+      <% end %>
+    </nav>
+  </div>
+  <% sidebar.with_footer do %>
+    <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } %>
+  <% end %>
+<% end %>

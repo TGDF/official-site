@@ -1,0 +1,11 @@
+<%= render Ui::ImageFieldComponent.new(url:) do |field| %>
+  <% if url %>
+    <% field.with_remove do %>
+      <%= render Ui::CheckFieldComponent.new do %>
+        <%= render Ui::CheckboxComponent.new(object_name: :slider, method: :remove_image) %>
+        <%= render Ui::LabelComponent.new(object_name: :slider, method: :remove_image, object: Slider.new, placement: :inline) %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render Ui::FileInputComponent.new(object_name: :slider, method: :image) %>
+<% end %>

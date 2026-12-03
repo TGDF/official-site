@@ -1,0 +1,14 @@
+<%= render Ui::TopbarComponent.new do %>
+  <div class="flex items-center gap-4"></div>
+  <%= render Ui::DropdownMenuComponent.new(label: "Account") do |menu| %>
+    <% menu.with_trigger do %>
+      <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 32)) %>
+      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
+    <% end %>
+    <% menu.with_header do %>
+      <%= render(Ui::MenuHeaderComponent.new) { "admin@example.com" } %>
+    <% end %>
+    <% menu.with_footer_item(href: "#") { "Profile" } %>
+    <% menu.with_footer_item(href: "#", method: :delete) { "Sign out" } %>
+  <% end %>
+<% end %>

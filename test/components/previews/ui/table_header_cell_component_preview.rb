@@ -2,7 +2,13 @@
 
 module Ui
   # @display theme admin
+  # A table header cell naming one column, given to the table through `with_column`.
+  #
+  # - Level: Part of Table
+  # - Kind: Tables
+  # - Used in: app/components/ui/table_component.rb
   class TableHeaderCellComponentPreview < ViewComponent::Preview
+    # The header cells above a record's row.
     def default
       render_with_template
     end

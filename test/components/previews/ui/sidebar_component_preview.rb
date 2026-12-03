@@ -1,19 +1,16 @@
 # frozen_string_literal: true
 
 module Ui
-  # Sections, groups and items of the admin sidebar.
   # @display theme admin
+  # The fixed admin sidebar: the site switcher on top, the navigation, and the running version below.
+  #
+  # - Level: Component
+  # - Kind: Navigation
+  # - Used in: app/views/admin/shared/_sidebar.html.erb
   class SidebarComponentPreview < ViewComponent::Preview
+    # The sidebar as the admin shows it, with the News group open on its current page.
     def default
       render_with_template
-    end
-
-    def frame
-      render(Ui::SidebarComponent.new) do |sidebar|
-        sidebar.with_header { render(Ui::BrandMarkComponent.new) }
-        sidebar.with_footer { render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } }
-        tag.nav("Navigation", class: "flex-1 px-3 pt-3")
-      end
     end
   end
 end

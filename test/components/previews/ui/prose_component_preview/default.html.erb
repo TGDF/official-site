@@ -1,0 +1,15 @@
+<% prose = capture do %>
+  <%= render Ui::ProseComponent.new(width:, tone:) do %>
+    <h2>Session</h2>
+    <p>Rich text from the editor, set with the typography plugin. A long paragraph shows where the reading width stops the line, so the measure stays comfortable on a wide screen while the full width runs to the edge of its column.</p>
+    <ul>
+      <li>Game design</li>
+      <li>Programming</li>
+    </ul>
+  <% end %>
+<% end %>
+<% if tone == :inverse %>
+  <%= render(Ui::BandComponent.new(class: "p-4")) { prose } %>
+<% else %>
+  <%= prose %>
+<% end %>

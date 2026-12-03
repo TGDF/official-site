@@ -1,5 +1,10 @@
-<table><tbody>
+<%= render Ui::TableComponent.new do |table| %>
+  <% table.with_column { "#" } %>
+  <% table.with_column { "Email" } %>
+  <% table.with_column { "Super admin" } %>
   <%= render Ui::TableRowComponent.new(disabled:) do %>
-    <%= render(Ui::TableCellComponent.new) { "admin@example.com" } %>
+    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
+    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "admin@example.com" } %>
+    <%= render(Ui::TableCellComponent.new) { "No" } %>
   <% end %>
-</tbody></table>
+<% end %>

@@ -1,11 +1,13 @@
-<%= form_with model: room, url: "#", builder: Ui::FormBuilder, html: { class: "space-y-6" } do |f| %>
+<%= form_with model: agenda_time, url: "#", builder: Ui::FormBuilder, html: { class: "space-y-6" } do |f| %>
   <%= f.errors %>
   <div class="space-y-4">
-    <%= f.field(:name, hint: "Shown on the agenda") { f.text_field :name } %>
-    <%= f.check_box_field :name %>
+    <%= f.field(:label) { f.text_field :label } %>
+    <%= f.field(:day_id, label: AgendaTime.human_attribute_name(:day)) { f.collection_select :day_id, days, :id, :name, { prompt: true } } %>
+    <%= f.field(:order, hint: t("admin.shared.order_help")) { f.number_field :order } %>
+    <%= f.check_box_field :single %>
   </div>
   <%= f.actions do %>
-    <%= f.submit "Save" %>
-    <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { "Cancel" } %>
+    <%= f.submit %>
+    <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { t("admin.shared.cancel") } %>
   <% end %>
 <% end %>

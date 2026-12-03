@@ -1,0 +1,12 @@
+<%= tag.div(data: { open: open.presence }) do %>
+  <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+    <% menu.with_trigger do %>
+      <%= render Ui::BrandMarkComponent.new %>
+      <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "TGDF 2026" } %>
+      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
+    <% end %>
+    <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+    <% menu.with_item(href: "#") { "TGDF 2025" } %>
+    <% menu.with_footer_item(href: "#", variant: :link) { "View all sites" } %>
+  <% end %>
+<% end %>
