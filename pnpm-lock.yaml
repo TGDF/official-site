@@ -26,9 +26,6 @@ importers:
       '@rails/ujs':
         specifier: ^7.1.600
         version: 7.1.600
-      '@stimulus-components/carousel':
-        specifier: ^6.0.0
-        version: 6.0.0(@hotwired/stimulus@3.2.2)
       '@tailwindcss/typography':
         specifier: ^0.5.20
         version: 0.5.20(tailwindcss@4.3.5)
@@ -38,6 +35,9 @@ importers:
       perfect-scrollbar:
         specifier: ^1.5.6
         version: 1.5.6
+      swiper:
+        specifier: ^14.5.0
+        version: 14.5.0
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.5
@@ -487,11 +487,6 @@ packages:
   '@rails/ujs@7.1.600':
     resolution: {integrity: sha512-ntMYJ8++n1zcIJ1g75or7Va9IU3ueCHgp9IJk7Ny7eFEbu0Kx40EHZ2FNhoxoUEjlF5NifCFCbvoK5rDK5HpIQ==}
 
-  '@stimulus-components/carousel@6.0.0':
-    resolution: {integrity: sha512-Jj7lwJI9B13+Wyt6Q27G5b45w5wyjVC79RB6eIuWt9ZYMRbjPWsV2kDofpiM1wUZi7h1+xk+vAZorPPnvGd4dA==}
-    peerDependencies:
-      '@hotwired/stimulus': ^3
-
   '@tailwindcss/cli@4.3.5':
     resolution: {integrity: sha512-+evrrLZEgNPDXgdIxD6Zfc23WhSYZQeGwniO5u9M4zC92kbEtIjKd8l2QWeO7du8kl4gF8z7YArnUGHG4y2Jzg==}
     hasBin: true
@@ -750,8 +745,8 @@ packages:
   spark-md5@3.0.2:
     resolution: {integrity: sha512-wcFzz9cDfbuqe0FZzfi2or1sgyIrsDwmPwfZC4hiNidPdPINjeUwNfv5kldczoEAcjl9Y1L3SM7Uz2PUEQzxQw==}
 
-  swiper@11.2.6:
-    resolution: {integrity: sha512-8aXpYKtjy3DjcbzZfz+/OX/GhcU5h+looA6PbAzHMZT6ESSycSp9nAjPCenczgJyslV+rUGse64LMGpWE3PX9Q==}
+  swiper@14.5.0:
+    resolution: {integrity: sha512-d4fR/Dj27KfLksSpz9/Ji2PdZJZZPTLBP83vZGHfJEDuWBt8EPXMpy9aM7KEEE+oSWR7T2i7lfrgJMdaox8WSg==}
     engines: {node: '>= 4.7.0'}
 
   tailwindcss@4.3.5:
@@ -1105,11 +1100,6 @@ snapshots:
 
   '@rails/ujs@7.1.600': {}
 
-  '@stimulus-components/carousel@6.0.0(@hotwired/stimulus@3.2.2)':
-    dependencies:
-      '@hotwired/stimulus': 3.2.2
-      swiper: 11.2.6
-
   '@tailwindcss/cli@4.3.5':
     dependencies:
       '@parcel/watcher': 2.6.0
@@ -1320,7 +1310,7 @@ snapshots:
 
   spark-md5@3.0.2: {}
 
-  swiper@11.2.6: {}
+  swiper@14.5.0: {}
 
   tailwindcss@4.3.5: {}
 

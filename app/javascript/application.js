@@ -1,14 +1,14 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import { Application } from "@hotwired/stimulus"
-import Carousel from '@stimulus-components/carousel'
-import 'swiper/css/bundle'
+import 'swiper/css'
 
+import CarouselController from "./controllers/carousel_controller"
 import NavbarController from "./controllers/navbar_controller"
 
 window.Stimulus = Application.start()
 
 Stimulus.register('navbar', NavbarController)
-Stimulus.register('carousel', Carousel)
+Stimulus.register('carousel', CarouselController)
 
 // JotForm
 window.handleIFrameMessage = function(e) {
