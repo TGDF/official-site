@@ -1,3 +1,4 @@
 admin:
   email: admin@example.com
   encrypted_password: <%= Devise::Encryptor.digest(AdminUser, "Passw0rd$") %>
+  super_admin: true

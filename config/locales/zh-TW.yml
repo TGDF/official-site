@@ -93,6 +93,9 @@ zh-TW:
       view_video: 觀看影片
   block_types:
     night_market: 遊戲夜市
+  devise:
+    failure:
+      deactivated: 此帳號已停用。
   admin_users:
     sessions:
       new:
@@ -208,6 +211,8 @@ zh-TW:
         current_password: 目前密碼
         password: 密碼
         password_confirmation: 確認密碼
+        super_admin: 超級管理員
+        deactivated_at: 停用時間
       agenda:
         subject: 主題
         description: 描述
@@ -345,6 +350,12 @@ zh-TW:
         draft: 草稿
         published: 已發布
         deleted: 已刪除
+    errors:
+      models:
+        admin_user:
+          attributes:
+            super_admin:
+              last_one_active: 至少需保留一位啟用中的帳號
   helpers:
     placeholder:
       agenda:
