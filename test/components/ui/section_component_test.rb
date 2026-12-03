@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Ui
+  class SectionComponentTest < ViewComponent::TestCase
+    test "puts a centred section heading above the content" do
+      render_inline(SectionComponent.new(title: "最新<span class=\"text-primary\">消息</span>", id: "news")) { "List" }
+
+      assert_selector "section#news div.text-center h1.text-4xl span.text-primary", text: "消息"
+      assert_text "List"
+    end
+
+    test "strips unsafe markup from the title" do
+      render_inline(SectionComponent.new(title: "<script>x</script>News"))
+
+      assert_no_selector "script"
+    end
+  end
+end

@@ -1,9 +1,8 @@
-<article class="flex flex-col p-8 border-2 border-primary-foreground">
-  <h1 class="mb-6 text-center text-3xl font-semibold"><%= name %></h1>
+<%= render Ui::OutlineCardComponent.new(title: name, centered: false) do |card| %>
   <div class="grow mb-6">
     <%= @plan.content %>
   </div>
-  <div class="text-center">
+  <% card.with_action do %>
     <%= render(Ui::ButtonComponent.new(variant: :pill, href: button_target, target: '_blank')) { button_label } %>
-  </div>
-</article>
+  <% end %>
+<% end %>

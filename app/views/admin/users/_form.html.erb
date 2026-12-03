@@ -7,7 +7,7 @@
     <%= f.field(:password) do %>
       <%= f.password_field :password, autocomplete: 'new-password' %>
       <% if user.persisted? %>
-        <p class="text-xs text-muted-foreground"><%= t('.password_hint') %></p>
+        <%= render(Ui::HintComponent.new(size: :xs)) { t('.password_hint') } %>
       <% end %>
     <% end %>
 

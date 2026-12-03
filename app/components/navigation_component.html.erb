@@ -1,34 +1,36 @@
-<nav id="main-menu" class="flex flex-wrap items-center justify-between px-4 py-2" data-controller="navbar">
-  <%= link_to root_path, class: 'inline-block mr-4' do %>
-    <%= image_tag current_site.logo_url, class: 'min-h-full' %>
-  <% end %>
-  <button class="px-3 py-1 border border-border rounded lg:hidden" type="button" data-action="navbar#toggle"><i class="fa fa-bars text-lg" aria-hidden="true"></i></button>
-  <div data-navbar-target="collapse" class="hidden grow basis-full lg:block lg:flex lg:basis-auto lg:items-center">
-    <ul class="flex flex-col lg:flex-row">
-      <% primary_items.each do |item| %>
-        <%= item %>
-      <% end %>
-    </ul>
-    <ul class="flex flex-col ml-auto lg:flex-row space-y-2 lg:space-y-0 lg:space-x-2">
-      <%= render LanguageSwitchButtonComponent.new(current_locale: current_locale) %>
-      <% secondary_items.each do |item| %>
-        <%= item %>
-      <% end %>
-      <% if current_site.streaming_enabled? %>
-        <% if current_site.streaming_track_1_url.present? %>
-          <%= render NavItemComponent.new(name: t('.watch_now'), path: current_site.streaming_track_1_url, target: '_blank', button: true) %>
+<header class="sticky top-0 z-50 bg-background">
+  <nav id="main-menu" class="flex flex-wrap items-center justify-between px-4 py-2" data-controller="navbar">
+    <%= link_to root_path, class: 'inline-block mr-4' do %>
+      <%= image_tag current_site.logo_url, class: 'min-h-full' %>
+    <% end %>
+    <button class="px-3 py-1 border border-border rounded lg:hidden" type="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none, class: "text-lg") %></button>
+    <div data-navbar-target="collapse" class="hidden grow basis-full lg:block lg:flex lg:basis-auto lg:items-center">
+      <ul class="flex flex-col lg:flex-row">
+        <% primary_items.each do |item| %>
+          <%= item %>
         <% end %>
-        <% if current_site.streaming_track_3_url.present? %>
-          <%= render NavItemComponent.new(name: t('.pre_register'), path: current_site.streaming_track_3_url, target: '_blank', button: true) %>
+      </ul>
+      <ul class="flex flex-col ml-auto lg:flex-row space-y-2 lg:space-y-0 lg:space-x-2">
+        <%= render LanguageSwitchButtonComponent.new(current_locale: current_locale) %>
+        <% secondary_items.each do |item| %>
+          <%= item %>
         <% end %>
-      <% else %>
-        <% if current_site.ticket_buy_link.present? %>
-          <%= render NavItemComponent.new(name: t('.buy_ticket'), path: current_site.ticket_buy_link, target: '_blank', button: true) %>
+        <% if current_site.streaming_enabled? %>
+          <% if current_site.streaming_track_1_url.present? %>
+            <%= render Ui::NavItemComponent.new(name: t('.watch_now'), path: current_site.streaming_track_1_url, target: '_blank', button: true) %>
+          <% end %>
+          <% if current_site.streaming_track_3_url.present? %>
+            <%= render Ui::NavItemComponent.new(name: t('.pre_register'), path: current_site.streaming_track_3_url, target: '_blank', button: true) %>
+          <% end %>
+        <% else %>
+          <% if current_site.ticket_buy_link.present? %>
+            <%= render Ui::NavItemComponent.new(name: t('.buy_ticket'), path: current_site.ticket_buy_link, target: '_blank', button: true) %>
+          <% end %>
         <% end %>
-      <% end %>
-      <% if current_site.survey_enabled_at.present? && current_site.survey_enabled_at <= Time.zone.now.beginning_of_day %>
-        <%= render NavItemComponent.new(name: t('.survey'), path: current_site.survey_url, target: '_blank', button: true) %>
-      <% end %>
-    </ul>
-  </div>
-</nav>
+        <% if current_site.survey_enabled_at.present? && current_site.survey_enabled_at <= Time.zone.now.beginning_of_day %>
+          <%= render Ui::NavItemComponent.new(name: t('.survey'), path: current_site.survey_url, target: '_blank', button: true) %>
+        <% end %>
+      </ul>
+    </div>
+  </nav>
+</header>

@@ -1,9 +1,9 @@
 <div class="mx-auto w-full max-w-md p-6">
-  <div class="rounded-md border border-border bg-card p-8 shadow-xs">
+  <%= render Ui::CardComponent.new(padding: :lg) do %>
     <%= form_with model: resource, scope: resource_name, url: session_path(resource_name), builder: Ui::FormBuilder, data: { turbo: false }, html: { class: 'space-y-6' } do |f| %>
       <div class="mb-6 text-center">
-        <h1 class="mb-2 text-2xl font-semibold text-foreground"><%= t('site_name') %></h1>
-        <p class="text-sm text-muted-foreground"><%= t('.hint') %></p>
+        <%= render(Ui::HeadingComponent.new(size: "2xl", class: "mb-2")) { t('site_name') } %>
+        <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t('.hint') } %>
       </div>
 
       <div class="space-y-4">
@@ -15,5 +15,5 @@
         <%= f.submit t('.login'), variant: :block %>
       </div>
     <% end %>
-  </div>
+  <% end %>
 </div>

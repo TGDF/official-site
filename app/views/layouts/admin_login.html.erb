@@ -10,7 +10,7 @@
     <%= stylesheet_link_tag 'theme', media: 'all', 'data-turbo-track': 'reload' %>
     <%= javascript_include_tag 'admin', 'data-turbo-track': 'reload', defer: true %>
   </head>
-  <body data-theme="admin" class="flex min-h-screen items-center justify-center font-sans antialiased">
+  <body data-theme="admin" class="flex min-h-screen items-center justify-center">
     <% flash.each do |type, message| %>
       <%= render Ui::AlertComponent.for_flash(type, message, floating: true) %>
     <% end %>

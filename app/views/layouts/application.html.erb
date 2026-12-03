@@ -13,17 +13,15 @@
     <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
   </head>
   <body data-theme="front">
-    <header class="sticky top-0 z-50 bg-background">
-      <%= render NavigationComponent.new(current_site: current_site, current_locale: current_locale) do |c| %>
-        <% c.with_primary_items(primary_menu_items) %>
-        <% c.with_secondary_items(secondary_menu_items) %>
-      <% end %>
-    </header>
+    <%= render NavigationComponent.new(current_site: current_site, current_locale: current_locale) do |c| %>
+      <% c.with_primary_items(primary_menu_items) %>
+      <% c.with_secondary_items(secondary_menu_items) %>
+    <% end %>
     <main>
-      <%= render BreadcrumbComponent.new(breadcrumbs: breadcrumbs) %>
+      <%= render Ui::BreadcrumbComponent.new(breadcrumbs: breadcrumbs) %>
       <%= yield %>
     </main>
-    <%= render 'shared/footer' %>
+    <%= render FooterComponent.new %>
     <%= render 'shared/google_analytics' if current_site.google_analytics_id.present? %>
   </body>
 </html>

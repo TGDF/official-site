@@ -1,9 +1,11 @@
-<article class="border border-border-subtle rounded">
+<%= render Ui::CardComponent.new(variant: :outline_subtle, tag: :article) do %>
   <%= link_to @speaker do %>
     <%= image_tag avatar_url(:v1), class: 'max-w-full min-w-full' %>
   <% end %>
   <div class="my-4 text-center">
-    <h1 class="my-1 font-semibold text-xl text-primary"><%= link_to @speaker.name, @speaker, class: 'hover:text-link-hover' %></h1>
-    <span class="text-muted-foreground"><%= @speaker.title %></span>
+    <%= render Ui::HeadingComponent.new(size: "xl", tone: :primary, class: "my-1") do %>
+      <%= link_to @speaker.name, @speaker, class: 'hover:text-link-hover' %>
+    <% end %>
+    <%= render(Ui::TextComponent.new) { @speaker.title } %>
   </div>
-</article>
+<% end %>

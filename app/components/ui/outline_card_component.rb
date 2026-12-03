@@ -1,0 +1,16 @@
+# frozen_string_literal: true
+
+module Ui
+  # A card outlined on the primary band: a title, its body, and an action at the foot.
+  # Centred cards centre everything; the others centre only the title and the action.
+  class OutlineCardComponent < ViewComponent::Base
+    renders_one :action
+
+    def initialize(title:, centered: true, **html)
+      super()
+      @title = title
+      @centered = centered
+      @html = html
+    end
+  end
+end

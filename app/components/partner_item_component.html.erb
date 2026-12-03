@@ -1,13 +1,13 @@
-<% cache [helpers.current_locale, @item] do %>
-<article class="flex flex-col lg:flex-row my-4 p-6 border border-border rounded">
+<% cache [I18n.locale, @item] do %>
+<%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "flex flex-col lg:flex-row my-4 p-6") do %>
   <div class="mb-4 lg:mb-0 lg:mr-4 lg:w-1/4 text-center">
     <%= link_to image_tag(logo_url(:v1)), url, target: '_blank', class: 'inline-block w-full' %>
   </div>
   <div class="flex-1 space-y-4">
     <%= render Ui::LinkComponent.new(href: url, variant: :emphasis, target: '_blank') do %>
-      <h1 class="font-semibold text-xl"><%= name %></h1>
+      <%= render(Ui::HeadingComponent.new(size: "xl")) { name } %>
     <% end %>
     <%= description %>
   </div>
-</article>
+<% end %>
 <% end %>

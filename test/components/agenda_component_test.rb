@@ -19,6 +19,12 @@ class AgendaComponentTest < ViewComponent::TestCase
     assert_text "Day 1"
   end
 
+  test "shows the day's date under its label" do
+    render_agenda
+
+    assert_selector "h2 span.text-muted-foreground", text: @day.date.to_s
+  end
+
   test "shows the time slot label" do
     render_agenda
 

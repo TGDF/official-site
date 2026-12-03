@@ -1,5 +1,4 @@
-<article class="flex flex-col mx-4 p-8 border-2 border-primary-foreground text-center">
-  <h1 class="mb-6 text-3xl font-semibold"><%= name %></h1>
+<%= render Ui::OutlineCardComponent.new(title: name, class: "mx-4") do |card| %>
   <div class="mb-6">
     <p class="font-semibold">NTD $<%= current_price %></p>
     <p><%= t("ticket.description.#{@plan}") %></p>
@@ -15,7 +14,7 @@
       <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
     </div>
   <% end %>
-  <div>
+  <% card.with_action do %>
     <%= render(Ui::ButtonComponent.new(variant: :pill, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
-  </div>
-</article>
+  <% end %>
+<% end %>

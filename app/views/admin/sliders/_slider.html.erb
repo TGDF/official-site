@@ -1,7 +1,7 @@
 <%= render Ui::TableRowComponent.new do %>
   <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { slider.id.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
-    <%= image_tag slider.image_url(:thumb), class: 'h-16 w-auto rounded-md' %>
+    <%= render Ui::ImagePreviewComponent.new(src: slider.image_url(:thumb)) %>
   <% end %>
   <%= render(Ui::TableCellComponent.new(variant: :muted)) { t("locale.name.#{slider.language}") } %>
   <%= render(Ui::TableCellComponent.new(variant: :muted)) { t("shared.nav.#{slider.page}") } %>

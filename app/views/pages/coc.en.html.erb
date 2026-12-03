@@ -1,15 +1,15 @@
 <section id="coc" class="container mx-auto my-8 px-4">
   <article>
     <header>
-      <h1 class="my-4 font-semibold text-3xl">Taipei Game Developers Forum <span class="text-primary">Code of Conduct</span></h1>
+      <%= render Ui::HeadingComponent.new(class: "my-4") do %>Taipei Game Developers Forum <%= render(Ui::TextComponent.new(tone: :primary)) { "Code of Conduct" } %><% end %>
     </header>
     <p class="my-4">
       All attendees, speakers, sponsors and volunteers at our conference are required to agree with the following code of conduct. Organizers will enforce this code throughout the event. We expect cooperation from all participants to help ensure a safe environment for everybody.
     </p>
-    <h2 class="my-4 font-semibold text-2xl">Need Help?</h2>
-    <p class="my-4">Please send an email to <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", variant: :emphasis, class: 'underline')) { "coc-help@tgdf.tw" } %> for reporting CoC violations, clarifications or suggestions.</p>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", class: "my-4")) { "Need Help?" } %>
+    <p class="my-4">Please send an email to <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", variant: :inline)) { "coc-help@tgdf.tw" } %> for reporting CoC violations, clarifications or suggestions.</p>
 
-    <h2 class="my-4 font-semibold text-2xl">Code of Conduct</h2>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", class: "my-4")) { "Code of Conduct" } %>
     <p class="my-4">Harassment includes offensive verbal comments related to gender, gender identity and expression, age, sexual orientation, disability, physical appearance, body size, race, ethnicity, religion (or lack thereof), political views, personal preferences or technology choices, excessive sexual images in public spaces, deliberate intimidation, stalking, harassing photography or recording, sustained disruption of talks or other events, inappropriate physical contact, and unwelcomed sexual attention.</p>
     <p class="my-4">Participants asked to stop any harassing behavior are expected to comply immediately.</p>
     <p class="my-4">Sponsors are also subject to the anti-harassment policy. In particular, sponsors should not use oversexualized images, activities, or similar material. Booth staff (including volunteers) should not use oversexualized clothing/uniforms/costumes, or otherwise create an uncomfortably sexualized environment.</p>
@@ -18,21 +18,21 @@
     <p class="my-4">Conference staff will be happy to help participants contact venue security or local law enforcement, provide escorts, or otherwise assist those experiencing harassment to feel safe for the duration of the conference. We value your attendance.</p>
     <p class="my-4">We expect participants to follow these rules at conference, conference-related social events, and also on social network platforms and online media. </p>
 
-  <h2 class="my-4 font-semibold text-2xl">Session Entry &amp; Exit Rules</h2>
+  <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", class: "my-4")) { "Session Entry & Exit Rules" } %>
   <p class="my-4"><b>Please exit promptly after each talk</b>: the room will be cleared for the next session; take all belongings with you.</p>
   <p class="my-4"><b>Queue guidance</b>: follow staff directions; no saving spots.</p>
   <p class="my-4"><b>Fill every seat</b>: leave no empty spots in a row.</p>
   <p class="my-4"><b>Capacity</b>: once a room is full, staff will stop entry—please attend another talk, or watch the realtime coverage from our overflow area.</p>
   <p class="my-4"><b>Re-entry</b>: need to step out mid-session? Pick up a re-entry card at the door to return to the same talk.</p>
 
-    <h2 class="my-4 font-semibold text-2xl">Photography and Recording Policy</h2>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", class: "my-4")) { "Photography and Recording Policy" } %>
   <p class="my-4">Video or audio recording by attendees is strictly prohibited while sessions are in progress. This restriction does not apply during breaks.</p>
   <p class="my-4">Photos are permitted. However. if a speaker or moderator explicitly requests otherwise, please follow the rule of those specific sessions.</p>
   <p class="my-4"><b>Staff will warn violators of this policy, and repeat offenders may be expelled without a refund.</b></p>
   <p class="my-4">Official photography and recording will take place. By attending, you understand that your image may be captured and published for promotional or reporting purposes.</p>
 
     <footer>
-      <p class="my-4">This CoC is adapted from <%= render(Ui::LinkComponent.new(href: "http://confcodeofconduct.com/", variant: :emphasis, target: "_blank", class: 'underline')) { "http://confcodeofconduct.com/" } %> under a Creative Commons Attribution 3.0 Unported License.</p>
+      <p class="my-4">This CoC is adapted from <%= render(Ui::LinkComponent.new(href: "http://confcodeofconduct.com/", variant: :inline, target: "_blank")) { "http://confcodeofconduct.com/" } %> under a Creative Commons Attribution 3.0 Unported License.</p>
     </footer>
   </article>
 </section>

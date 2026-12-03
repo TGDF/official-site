@@ -1,11 +1,8 @@
-<section id="about" class="my-16">
-  <div class="container mx-auto text-center">
-    <%= render HeadingComponent.new(text: t('.heading')) %>
-  </div>
+<%= render Ui::SectionComponent.new(title: t('.heading'), id: "about", class: "my-16") do %>
   <div>
     <%= image_tag current_site.figure_url, class: 'w-full' %>
-    <div class="container px-4 mx-auto my-8 prose max-w-none">
+    <%= render Ui::ProseComponent.new(class: "container px-4 mx-auto my-8") do %>
       <%= current_site.description || sanitize(t('site_introduce')) %>
-    </div>
+    <% end %>
   </div>
-</section>
+<% end %>

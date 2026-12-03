@@ -8,21 +8,21 @@
       <%= image_tag @speaker.avatar_url(:v1_large), class: 'min-w-full max-w-full' %>
     </div>
     <div class="flex-1">
-      <h1 class="my-2 font-semibold text-2xl"><%= @speaker.name %></h1>
-      <span class="text-primary"><%= @speaker.title %></span>
-      <div class="my-4 space-y-4 prose">
+      <%= render(Ui::HeadingComponent.new(size: "2xl", class: "my-2")) { @speaker.name } %>
+      <%= render(Ui::TextComponent.new(tone: :primary)) { @speaker.title } %>
+      <%= render Ui::ProseComponent.new(width: :readable, class: "my-4 space-y-4") do %>
         <%= @speaker.description %>
-      </div>
+      <% end %>
     </div>
   </div>
 </section>
-<section id="sessions" class="my-16 bg-primary py-4 text-primary-foreground">
+<%= render Ui::BandComponent.new(tag: :section, id: "sessions", class: "my-16 py-4") do %>
   <div class="container px-4 mx-auto">
-    <h1 class="my-4 font-semibold text-3xl"><%= t('.sessions_by', speaker: @speaker.name) %></h1>
-    <hr class="mb-6">
+    <%= render(Ui::HeadingComponent.new(class: "my-4")) { t('.sessions_by', speaker: @speaker.name) } %>
+    <%= render Ui::SeparatorComponent.new(class: "mb-6") %>
     <% @speaker.agendas.each do |agenda| %>
       <article>
-        <h1 class="my-2 font-semibold text-xl"><%= agenda.subject %></h1>
+        <%= render(Ui::HeadingComponent.new(size: "xl", class: "my-2")) { agenda.subject } %>
         <div>
           <%= render Ui::IconComponent.new(name: "clock-o", size: :none) %>
           <% if agenda.begin_at.present? && agenda.time.present? %>
@@ -41,10 +41,10 @@
             <span><%= agenda.translated_type.present? ? t(".#{agenda.translated_type}", to:) : "to #{to}" %></span>
           <% end %>
         </div>
-        <div class="my-4 space-y-4 prose prose-white">
+        <%= render Ui::ProseComponent.new(width: :readable, tone: :inverse, class: "my-4 space-y-4") do %>
           <%= agenda.description %>
-        </div>
+        <% end %>
       </article>
     <% end %>
   </div>
-</section>
+<% end %>

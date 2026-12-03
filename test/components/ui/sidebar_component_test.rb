@@ -31,5 +31,24 @@ module Ui
 
       assert_selector "div.uppercase", text: "General"
     end
+
+    test "frames the header, navigation and footer" do
+      render_inline(SidebarComponent.new) do |sidebar|
+        sidebar.with_header { "Site" }
+        sidebar.with_footer { "Version" }
+        "Nav"
+      end
+
+      assert_selector "aside.border-r > div.border-b", text: "Site"
+      assert_selector "aside > div.border-t", text: "Version"
+      assert_text "Nav"
+    end
+
+    test "shows an item without a link as information" do
+      render_inline(SidebarItemComponent.new(icon: "info-circle")) { "Version dev" }
+
+      assert_no_selector "a"
+      assert_selector "div.text-muted-foreground i.fa-info-circle[aria-hidden=true] + span", text: "Version dev"
+    end
   end
 end

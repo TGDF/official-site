@@ -128,6 +128,10 @@
   [data-theme] {
     @apply bg-background text-foreground;
   }
+
+  [data-theme="admin"] {
+    @apply font-sans antialiased;
+  }
 }
 
 /* aria-current is "page" on the current page and "true" on its section. */

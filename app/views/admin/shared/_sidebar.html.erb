@@ -1,12 +1,10 @@
-<!-- Sidebar Header -->
-<div class="flex h-16 items-center border-b border-border px-4 py-3">
+<%= render Ui::SidebarComponent.new do |sidebar| %>
+<% sidebar.with_header do %>
   <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
     <% menu.with_trigger do %>
-      <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary">
-        <div class="h-3.5 w-3.5 rounded-full bg-primary-foreground"></div>
-      </div>
-      <span class="truncate text-lg font-semibold text-foreground"><%= tenant_site? ? current_site.name : t('site_name') %></span>
-      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, class: "ml-auto shrink-0 text-subtle-foreground") %>
+      <%= render Ui::BrandMarkComponent.new %>
+      <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { tenant_site? ? current_site.name : t('site_name') } %>
+      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
     <% end %>
     <% navbar_sites.each do |site| %>
       <% menu.with_item(href: admin_root_url(host: site.domain), current: site == current_site) { site.name } %>
@@ -15,7 +13,7 @@
       <% menu.with_footer_item(href: admin_sites_url(host: Settings.site.default_domain), variant: :link) { t('admin.shared.sidebar.view_all_sites') } %>
     <% end %>
   <% end %>
-</div>
+<% end %>
 
 <!-- Sidebar Body -->
 <div class="flex-1 overflow-hidden flex flex-col min-h-0">
@@ -108,12 +106,9 @@
     <% end %>
     <% end %>
   </nav>
-
-  <!-- Sidebar Footer -->
-  <div class="shrink-0 space-y-0.5 border-t border-border px-3 py-3">
-    <div class="flex items-center gap-2.5 px-2.5 py-1.5 text-muted-foreground">
-      <%= render Ui::IconComponent.new(name: "info-circle") %>
-      <span class="text-sm">Version <%= ENV['REVISION'] || 'dev' %></span>
-    </div>
-  </div>
 </div>
+
+<% sidebar.with_footer do %>
+  <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version #{ENV['REVISION'] || 'dev'}" } %>
+<% end %>
+<% end %>

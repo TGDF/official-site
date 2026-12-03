@@ -1,13 +1,10 @@
 <% title t('.title') %>
 <% description t('.description') %>
 <% breadcrumb :speakers %>
-<section id="speakers">
-  <header class="text-center">
-    <%= render HeadingComponent.new(text: t('.speakers')) %>
-  </header>
+<%= render Ui::SectionComponent.new(title: t('.speakers'), id: "speakers") do %>
   <div class="container px-4 mx-auto">
     <div class="space-y-4 lg:space-y-0 lg:mx-0 lg:grid lg:gap-4 lg:grid-cols-5">
       <%= render SpeakerListItemComponent.with_collection(@speakers) %>
     </div>
   </div>
-</section>
+<% end %>

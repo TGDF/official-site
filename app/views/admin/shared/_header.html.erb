@@ -1,18 +1,14 @@
-<header class="flex h-16 items-center border-b border-border bg-card px-6">
-  <div class="flex w-full items-center justify-between">
+<%= render Ui::TopbarComponent.new do %>
     <div class="flex items-center gap-4">
       <!-- Left Side -->
     </div>
     <%= render Ui::DropdownMenuComponent.new(label: t('.account')) do |menu| %>
       <% menu.with_trigger do %>
-        <div class="h-8 w-8 overflow-hidden rounded-full">
-          <%= image_tag current_admin_user.avatar(size: 32), alt: "", class: "h-full w-full object-cover" %>
-        </div>
-        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, class: "text-subtle-foreground") %>
+        <%= render Ui::AvatarComponent.new(src: current_admin_user.avatar(size: 32)) %>
+        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
       <% end %>
       <% menu.with_header { render(Ui::MenuHeaderComponent.new) { current_admin_user.email } } %>
       <% menu.with_footer_item(href: edit_admin_profile_path) { t('.profile') } %>
       <% menu.with_footer_item(href: destroy_admin_user_session_path, method: :delete) { t('.sign_out') } %>
     <% end %>
-  </div>
-</header>
+<% end %>

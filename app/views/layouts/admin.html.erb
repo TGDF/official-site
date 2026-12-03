@@ -12,11 +12,8 @@
     <%= stylesheet_link_tag 'admin', media: 'all', 'data-turbo-track': 'reload' %>
     <%= javascript_include_tag 'admin', 'data-turbo-track': 'reload', defer: true %>
   </head>
-  <body data-theme="admin" class="min-h-screen font-sans antialiased">
-    <!-- Sidebar -->
-    <aside class="fixed top-0 left-0 z-10 flex h-screen w-64 min-w-64 shrink-0 flex-col border-r border-border bg-card">
-      <%= render 'admin/shared/sidebar' %>
-    </aside>
+  <body data-theme="admin" class="min-h-screen">
+    <%= render 'admin/shared/sidebar' %>
 
     <!-- Main content -->
     <div class="flex flex-col ml-64 h-screen">
