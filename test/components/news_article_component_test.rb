@@ -10,7 +10,7 @@ class NewsArticleComponentTest < ViewComponent::TestCase
     end
 
     assert_selector "article h1.text-primary", text: "報名開始"
-    assert_selector "aside h1", text: "最新消息"
+    assert_selector "aside h2", text: "最新消息"
     assert_selector "aside a", text: "報名開始"
   end
 end

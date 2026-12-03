@@ -7,7 +7,7 @@ class PlanComponentTest < ViewComponent::TestCase
     render_inline(PlanComponent.new(plan: Plan.new(name: "志工招募", content: "<p>Join us</p>", button_label: "報名",
                                                    button_target: "https://form.example")))
 
-    assert_selector "h1", text: "志工招募"
+    assert_selector "h3", text: "志工招募"
     assert_text "Join us"
     assert_link "報名", href: "https://form.example"
   end

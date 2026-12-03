@@ -3,7 +3,7 @@
 module Ui
   # A checkbox for one attribute.
   class CheckboxComponent < ViewComponent::Base
-    STYLE = "h-4 w-4 rounded border border-input text-primary focus:ring-2 focus:ring-ring"
+    STYLE = "h-4 w-4 rounded border border-input text-primary #{States::FOCUS} #{States::INVALID}"
 
     def initialize(object_name:, method:, checked_value: "1", unchecked_value: "0", **options)
       super()

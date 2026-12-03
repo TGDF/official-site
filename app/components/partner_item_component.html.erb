@@ -5,7 +5,7 @@
   </div>
   <div class="flex-1 space-y-4">
     <%= render Ui::LinkComponent.new(href: url, variant: :emphasis, target: '_blank') do %>
-      <%= render(Ui::HeadingComponent.new(size: "xl")) { name } %>
+      <%= render(Ui::HeadingComponent.new(level: 3, size: "xl")) { name } %>
     <% end %>
     <%= description %>
   </div>

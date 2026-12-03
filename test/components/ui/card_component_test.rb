@@ -7,7 +7,7 @@ module Ui
     test "shows its title and description above the content" do
       render_inline(CardComponent.new(title: "Rooms", description: "Manage every room")) { "Body" }
 
-      assert_selector "h3", text: "Rooms"
+      assert_selector "h2", text: "Rooms"
       assert_selector "p", text: "Manage every room"
       assert_text "Body"
     end
@@ -15,7 +15,7 @@ module Ui
     test "leaves out the header without a title" do
       render_inline(CardComponent.new) { "Body" }
 
-      assert_no_selector "h3"
+      assert_no_selector "h2"
     end
 
     test "outlines a front record without padding of its own" do

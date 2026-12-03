@@ -1,5 +1,6 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| slider.image_url(:large) } } %>
 <% content_for :disable_breadcrumb, true %>
+<%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { t('shared.nav.night_market') } %>
 <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
 <%= render BlockComponent.with_collection(@blocks) %>
 <section id="night-market">

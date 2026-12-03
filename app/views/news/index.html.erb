@@ -1,7 +1,7 @@
-<% title t('.title') %>
 <% breadcrumb :news_index %>
+<%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { title t('.title') } %>
 <section id="news" class="my-8 mx-4">
   <div class="container mx-auto space-y-16">
-    <%= render NewsListItemComponent.with_collection(@news) %>
+    <%= render NewsListItemComponent.with_collection(@news, heading_level: 2) %>
   </div>
 </section>

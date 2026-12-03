@@ -1,4 +1,4 @@
-<%= render Ui::OutlineCardComponent.new(title: t("streaming.track_#{@track}.title"), class: "mx-4") do |card| %>
+<%= render Ui::OutlineCardComponent.new(level: 3, title: t("streaming.track_#{@track}.title"), class: "mx-4") do |card| %>
   <ul class="grow mb-6">
     <li><%= t("streaming.track_#{@track}.description") %></li>
   </ul>

@@ -7,7 +7,7 @@ module Ui
     # @param tone select { choices: [default, primary] }
     # @param weight select { choices: [semibold, bold] }
     def default(size: "3xl", tone: :default, weight: :semibold)
-      render(Ui::HeadingComponent.new(size:, tone: tone.to_sym, weight: weight.to_sym)) { "Taipei Game Developers Forum" }
+      render(Ui::HeadingComponent.new(level: 1, size:, tone: tone.to_sym, weight: weight.to_sym)) { "Taipei Game Developers Forum" }
     end
   end
 end

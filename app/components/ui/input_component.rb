@@ -3,7 +3,7 @@
 module Ui
   # A text-like control for one attribute: text, email, password, number, date, text area…
   class InputComponent < ViewComponent::Base
-    STYLE = "w-full rounded-md border border-input px-3 py-2 text-sm focus:border-transparent focus:outline-none focus:ring-2 focus:ring-ring"
+    STYLE = "w-full rounded-md border border-input px-3 py-2 text-sm focus-visible:border-transparent #{States::FOCUS} #{States::INVALID}"
     HELPERS = %i[text_field email_field password_field date_field datetime_field datetime_local_field
                  time_field number_field url_field telephone_field text_area].freeze
 

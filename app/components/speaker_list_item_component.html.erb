@@ -3,7 +3,7 @@
     <%= image_tag avatar_url(:v1), class: 'max-w-full min-w-full' %>
   <% end %>
   <div class="my-4 text-center">
-    <%= render Ui::HeadingComponent.new(size: "xl", tone: :primary, class: "my-1") do %>
+    <%= render Ui::HeadingComponent.new(level: 2, size: "xl", tone: :primary, class: "my-1") do %>
       <%= link_to @speaker.name, @speaker, class: 'hover:text-link-hover' %>
     <% end %>
     <%= render(Ui::TextComponent.new) { @speaker.title } %>

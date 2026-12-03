@@ -17,6 +17,14 @@ module Ui
       assert_selector "textarea#room_name.border-input"
     end
 
+    test "marks the control of an invalid attribute without wrapping it" do
+      room = Room.new.tap(&:validate)
+      render_inline(InputComponent.new(object_name: :room, method: :name, object: room))
+
+      assert_selector "input#room_name[aria-invalid=true]"
+      assert_no_selector ".field_with_errors"
+    end
+
     test "refuses a helper that is not an input" do
       assert_raises(ArgumentError) { InputComponent.new(object_name: :room, method: :name, as: :fields_for) }
     end

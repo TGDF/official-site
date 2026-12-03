@@ -1,7 +1,7 @@
 <article class="flex my-2">
   <%= render NewsThumbnailComponent.new(news: @news, size: :small_square, classes: 'w-1/6 mr-2') %>
   <div class="flex-1">
-    <%= render(Ui::HeadingComponent.new(level: 2, size: "lg", tone: :primary, class: "mb-1 hover:text-link-hover")) { link_to @news.title, @news } %>
+    <%= render(Ui::HeadingComponent.new(level: 3, size: "lg", tone: :primary, class: "mb-1 hover:text-link-hover")) { link_to @news.title, @news } %>
     <span>
       <%= render Ui::IconComponent.new(name: "calendar", size: :none, class: "mr-2") %>
       <time datetime="<%= created_at.iso8601 %>"><%= l created_at, format: :short, class: 'datetime' %></time>

@@ -5,20 +5,20 @@ require "test_helper"
 module Ui
   class OutlineCardComponentTest < ViewComponent::TestCase
     test "centres the title, body and action" do
-      render_inline(OutlineCardComponent.new(title: "Pass", class: "mx-4")) do |card|
+      render_inline(OutlineCardComponent.new(title: "Pass", level: 3, class: "mx-4")) do |card|
         card.with_action { "Buy" }
         "Body"
       end
 
-      assert_selector "article.border-primary-foreground.text-center.mx-4 h1.text-3xl", text: "Pass"
+      assert_selector "article.border-primary-foreground.text-center.mx-4 h3.text-3xl", text: "Pass"
       assert_selector "article > div", text: "Buy"
     end
 
     test "centres only the title and action of a left-aligned card" do
-      render_inline(OutlineCardComponent.new(title: "Plan", centered: false)) { |card| card.with_action { "Go" } }
+      render_inline(OutlineCardComponent.new(title: "Plan", level: 3, centered: false)) { |card| card.with_action { "Go" } }
 
       assert_no_selector "article.text-center"
-      assert_selector "h1.text-center"
+      assert_selector "h3.text-center"
       assert_selector "div.text-center", text: "Go"
     end
   end

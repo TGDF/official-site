@@ -1,5 +1,6 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| slider.image_url(:large) } } %>
 <% content_for :disable_breadcrumb, true %>
+<%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { t('shared.nav.indie_spaces') } %>
 <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
 <% if current_site.indie_space_apply_mode? %>
   <div class="container px-4 mx-auto mt-5 mb-4">

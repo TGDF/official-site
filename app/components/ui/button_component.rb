@@ -3,7 +3,7 @@
 module Ui
   # A button or a link that looks like one. With `method:` it submits through `button_to`.
   class ButtonComponent < ViewComponent::Base
-    CONTROL = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+    CONTROL = "#{States::FOCUS} #{States::DISABLED}"
     VARIANTS = {
       primary: "flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm text-primary-foreground hover:bg-primary-hover #{CONTROL}",
       block: "h-10 w-full cursor-pointer rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover #{CONTROL}",

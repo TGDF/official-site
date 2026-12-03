@@ -1,7 +1,7 @@
-<% title t('.title') %>
 <% description t('.description') %>
 <% breadcrumb :agenda %>
 
+<%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { title t('.title') } %>
 <% if current_site.cfp_on_agenda_mode? %>
   <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
 <% else %>

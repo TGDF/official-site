@@ -7,7 +7,7 @@ class NewsListItemComponentTest < ViewComponent::TestCase
 
   setup do
     news = create_news(title: "報名即將開始", content: "<p>歡迎報名</p>")
-    with_request_url("/") { render_inline(NewsListItemComponent.new(news:)) }
+    with_request_url("/") { render_inline(NewsListItemComponent.new(news:, heading_level: 2)) }
   end
 
   test "links the news title" do

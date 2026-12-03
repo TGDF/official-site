@@ -2,7 +2,7 @@
   <%= render Ui::CardComponent.new(padding: :lg) do %>
     <%= form_with model: resource, scope: resource_name, url: session_path(resource_name), builder: Ui::FormBuilder, data: { turbo: false }, html: { class: 'space-y-6' } do |f| %>
       <div class="mb-6 text-center">
-        <%= render(Ui::HeadingComponent.new(size: "2xl", class: "mb-2")) { t('site_name') } %>
+        <%= render(Ui::HeadingComponent.new(level: 1, size: "2xl", class: "mb-2")) { t('site_name') } %>
         <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t('.hint') } %>
       </div>
 

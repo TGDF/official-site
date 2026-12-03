@@ -1,4 +1,4 @@
-<%= render Ui::OutlineCardComponent.new(title: name, class: "mx-4") do |card| %>
+<%= render Ui::OutlineCardComponent.new(level: 3, title: name, class: "mx-4") do |card| %>
   <div class="mb-6">
     <p class="font-semibold">NTD $<%= current_price %></p>
     <p><%= t("ticket.description.#{@plan}") %></p>

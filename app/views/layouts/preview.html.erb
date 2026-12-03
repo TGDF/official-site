@@ -1,7 +1,7 @@
 <% theme = params.dig(:lookbook, :display, :theme) || "front" %>
 <% bundle = theme == "admin" ? "admin" : "application" %>
 <!DOCTYPE html>
-<html style="background-color: <%= params.dig(:lookbook, :display, :bg_color) || "white" %>">
+<html>
 <head>
   <title>Component Preview</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -11,7 +11,7 @@
   <%= stylesheet_link_tag    bundle, media: 'all', 'data-turbo-track': 'reload' %>
   <%= javascript_include_tag bundle, 'data-turbo-track': 'reload', defer: true %>
 </head>
-<body data-theme="<%= theme %>" style="padding: 20px">
+<body data-theme="<%= theme %>" style="margin: 0; padding: 20px; min-height: 100vh; box-sizing: border-box">
   <div style="
     margin-left: auto;
     margin-right: auto;

@@ -1,5 +1,5 @@
-<%= render Ui::SectionComponent.new(title: t('.heading'), id: "news", class: "mx-4 my-16") do %>
+<%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "news", class: "mx-4 my-16") do %>
   <div class="container mx-auto space-y-16">
-    <%= render NewsListItemComponent.with_collection(news) %>
+    <%= render NewsListItemComponent.with_collection(news, heading_level: 3) %>
   </div>
 <% end %>

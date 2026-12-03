@@ -1,4 +1,4 @@
-<%= render Ui::SectionComponent.new(title: t('.heading'), id: "about", class: "my-16") do %>
+<%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "about", class: "my-16") do %>
   <div>
     <%= image_tag current_site.figure_url, class: 'w-full' %>
     <%= render Ui::ProseComponent.new(class: "container px-4 mx-auto my-8") do %>

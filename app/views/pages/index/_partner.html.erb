@@ -1,4 +1,4 @@
-<%= render Ui::SectionComponent.new(title: t('.heading'), id: "ticket", class: "my-16 mx-4") do %>
+<%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "ticket", class: "my-16 mx-4") do %>
   <div class="text-center grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6 container mx-auto place-items-center">
     <%= render PartnerLogoComponent.with_collection(sponsors) %>
   </div>

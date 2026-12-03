@@ -13,8 +13,8 @@ class NightMarketTest < ApplicationSystemTestCase
   test "lists the games" do
     visit_night_market
 
-    assert_xpath "//h3[contains(@class, 'indie-game__name') and contains(., '遠古神話')]"
-    assert_xpath "//h3[contains(@class, 'indie-game__name') and contains(., '九日')]"
+    assert_xpath "//h2[contains(@class, 'indie-game__name') and contains(., '遠古神話')]"
+    assert_xpath "//h2[contains(@class, 'indie-game__name') and contains(., '九日')]"
   end
 
   test "shows each team with a link to its website when it has one" do

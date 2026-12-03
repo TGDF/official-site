@@ -5,14 +5,14 @@ require "test_helper"
 module Ui
   class SectionComponentTest < ViewComponent::TestCase
     test "puts a centred section heading above the content" do
-      render_inline(SectionComponent.new(title: "最新<span class=\"text-primary\">消息</span>", id: "news")) { "List" }
+      render_inline(SectionComponent.new(title: "最新<span class=\"text-primary\">消息</span>", level: 2, id: "news")) { "List" }
 
-      assert_selector "section#news div.text-center h1.text-4xl span.text-primary", text: "消息"
+      assert_selector "section#news div.text-center h2.text-4xl span.text-primary", text: "消息"
       assert_text "List"
     end
 
     test "strips unsafe markup from the title" do
-      render_inline(SectionComponent.new(title: "<script>x</script>News"))
+      render_inline(SectionComponent.new(title: "<script>x</script>News", level: 2))
 
       assert_no_selector "script"
     end

@@ -1,5 +1,5 @@
 <%= tag.article(**@html, class: class_names("flex flex-col p-8 border-2 border-primary-foreground", { "text-center" => @centered }, @html[:class])) do %>
-  <%= render(Ui::HeadingComponent.new(size: "3xl", class: class_names("mb-6", { "text-center" => !@centered }))) { @title } %>
+  <%= render(Ui::HeadingComponent.new(level: @level, size: "3xl", class: class_names("mb-6", { "text-center" => !@centered }))) { @title } %>
   <%= content %>
   <%= tag.div(action, class: class_names({ "text-center" => !@centered }).presence) %>
 <% end %>

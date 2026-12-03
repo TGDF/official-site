@@ -6,9 +6,10 @@ module Ui
   class OutlineCardComponent < ViewComponent::Base
     renders_one :action
 
-    def initialize(title:, centered: true, **html)
+    def initialize(title:, level:, centered: true, **html)
       super()
       @title = title
+      @level = level
       @centered = centered
       @html = html
     end
