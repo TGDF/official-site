@@ -1,4 +1,4 @@
-<div class="relative<%= ' w-full' if @align == :start %>" data-controller="dropdown">
+<div class="<%= ROOTS.fetch(@align) %>" data-controller="dropdown">
   <button type="button" class="flex cursor-pointer items-center gap-2<%= ' w-full' if @align == :start %>" aria-expanded="false" aria-controls="<%= panel_id %>"
           <% if @label %>aria-label="<%= @label %>"<% end %> data-dropdown-target="button" data-action="click->dropdown#toggle">
     <%= trigger %>

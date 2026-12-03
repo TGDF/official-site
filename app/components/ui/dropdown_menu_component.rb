@@ -3,6 +3,12 @@
 module Ui
   # A button that opens a panel of links. The root carries data-open while the panel shows.
   class DropdownMenuComponent < ViewComponent::Base
+    # The root wraps the trigger so the panel opens under it wherever the menu is placed.
+    ROOTS = {
+      start: "relative w-full",
+      end: "relative inline-block"
+    }.freeze
+
     PANELS = {
       start: "left-0 mt-1 w-full",
       end: "right-0 mt-2 w-56"
