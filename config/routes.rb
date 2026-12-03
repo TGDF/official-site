@@ -77,6 +77,12 @@ Rails.application.routes.draw do
 
     constraints ->(req) { !site_host.call(req) } do
       resources :sites, except: :show
+      resources :users, except: %i[show destroy] do
+        member do
+          patch :deactivate
+          patch :reactivate
+        end
+      end
     end
   end
 end

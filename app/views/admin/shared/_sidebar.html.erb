@@ -36,6 +36,10 @@
           <%= admin_sidebar_item t('.list'), admin_sites_path, icon: 'list' %>
           <%= admin_sidebar_item t('.new'), new_admin_site_path, icon: 'plus' %>
         <% end %>
+        <%= admin_sidebar_treeview :users, icon: 'user' do %>
+          <%= admin_sidebar_item t('.list'), admin_users_path, icon: 'list' %>
+          <%= admin_sidebar_item t('.new'), new_admin_user_path, icon: 'plus' %>
+        <% end %>
       </div>
     <% end %>
 

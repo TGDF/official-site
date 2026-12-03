@@ -1,0 +1,25 @@
+<tr class="border-b border-gray-200 <%= 'text-gray-400' if user.deactivated? %>">
+  <td class="py-3 px-4 text-sm font-medium"><%= user.id %></td>
+  <td class="py-3 px-4 text-sm font-medium"><%= user.email %></td>
+  <td class="py-3 px-4 text-sm"><%= t(user.super_admin? ? 'admin.shared.yes' : 'admin.shared.no') %></td>
+  <td class="py-3 px-4 text-sm"><%= l(user.deactivated_at, format: :short) if user.deactivated? %></td>
+  <td class="py-3 px-4 text-sm">
+    <div class="flex items-center gap-2.5">
+      <%= link_to edit_admin_user_path(user), class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100' do %>
+        <i class="fa fa-edit w-4 h-4 mr-1"></i>
+        <span><%= t('admin.shared.edit') %></span>
+      <% end %>
+      <% if user.deactivated? %>
+        <%= button_to reactivate_admin_user_path(user), method: :patch, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100', form_class: 'inline-block' do %>
+          <i class="fa fa-undo w-4 h-4 mr-1"></i>
+          <span><%= t('.reactivate') %></span>
+        <% end %>
+      <% elsif user != current_admin_user %>
+        <%= button_to deactivate_admin_user_path(user), method: :patch, data: { turbo_confirm: t('.deactivate_confirm') }, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50', form_class: 'inline-block' do %>
+          <i class="fa fa-ban w-4 h-4 mr-1"></i>
+          <span><%= t('.deactivate') %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </td>
+</tr>

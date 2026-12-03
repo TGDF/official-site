@@ -21,6 +21,12 @@ module Admin
       @navbar_sites ||= Site.recent.limit(5)
     end
 
+    def require_super_admin!
+      return if current_admin_user.super_admin?
+
+      redirect_to admin_root_path, alert: t("admin.errors.super_admin_only")
+    end
+
     def require_tenant_site!
       return if tenant_site?
 

@@ -107,6 +107,7 @@ zh-TW:
         dashboard: 總覽
         system: 系統
         sites: 網站
+        users: 管理員
         general: 一般
         tenant_features: 年度功能
         list: 列表
@@ -150,6 +151,7 @@ zh-TW:
       "yes": 是
       "no": 否
     errors:
+      super_admin_only: 只有超級管理員可以操作
       tenant_only: 請先選擇年度網站再操作
     dashboard:
       index:
@@ -181,6 +183,15 @@ zh-TW:
         night_market_description: 設定遊戲夜市
         survey: 問卷
         survey_description: 設定問卷連結與開放時間
+    users:
+      deactivate:
+        self: 不能停用自己的帳號
+      form:
+        password_hint: 留空則不變更密碼
+      user:
+        deactivate: 停用
+        deactivate_confirm: 確定要停用這個管理員嗎？
+        reactivate: 恢復
     profiles:
       edit:
         title: 個人資料
