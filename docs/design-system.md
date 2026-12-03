@@ -91,11 +91,48 @@ The library covers each kind of part the two sites show.
 | Text | `Heading`, `Text`, `Prose`, `Link`, `Badge`, `Icon` |
 | Actions | `Button`, `NavItem`, `MenuItem`, `SidebarItem` |
 | Form controls | `Input`, `Select`, `Checkbox`, `FileInput`, `Label`, `Hint` |
-| Media | `Avatar`, `BrandMark`, `ImagePreview`, `Separator` |
+| Media | `Avatar`, `BrandMark`, `Image`, `ImagePreview`, `Separator` |
 | Status | `Alert`, `FormErrors` |
-| Frames | `Card`, `Band`, `Section`, `PageHeader`, `Topbar`, `Breadcrumb`, `Field`, `CheckField`, `FormActions`, `RowActions`, `SidebarSection` |
+| Frames | `Card`, `Band`, `Section`, `PageHeader`, `Topbar`, `Breadcrumb`, `Field`, `CheckField`, `FormBody`, `FormActions`, `RowActions`, `SidebarSection` |
 
 A frame wraps the content it is given and has no named parts. It is an Element, like the plain wrapper in [ui-sdk's custom parts](https://ui-sdk.dev/docs/react/custom-parts).
+
+### Variant Axes
+
+Each argument that picks a look is one axis, backed by a constant named after it. Classes every value shares sit in `BASE`.
+
+```ruby
+BASE = "items-center justify-center gap-1 #{States::FOCUS} #{States::DISABLED}"
+VARIANTS = { primary: "bg-primary text-primary-foreground", outline: "border border-input" }.freeze
+SIZES = { sm: "inline-flex h-8 px-3 text-sm", md: "inline-flex h-9 px-4 text-sm" }.freeze
+```
+
+An axis sets only its own properties, so switching one axis never moves another. A look one site needs is a value of an axis, never a copy of another value's classes.
+
+### Size and Spacing
+
+A part's box comes from its content or its arguments, so it looks the same in any container.
+
+| Part | Owns | Leaves to its parent |
+|---|---|---|
+| Element | Display, size, inner padding | Its outer margin |
+| Frame | Gap between children, its padding, overflow | Where it sits |
+| Image | Width and height of its variant | Scaling down in a narrow container |
+
+A frame spaces its children with `gap` and renders an optional part only when it is there. A caller places a component with a margin passed in `class:`.
+
+### States
+
+`Ui::States` holds the classes each state draws, so every control shows it the same way.
+
+| Constant | State | Set by |
+|---|---|---|
+| `FOCUS` | Keyboard focus | `:focus-visible` |
+| `DISABLED` | Unavailable | `disabled` |
+| `INVALID` | Failed validation | `aria-invalid`, from `field_error_proc` |
+| `CURRENT` | The current page or item | `aria-current` |
+
+A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ## Components
 
@@ -118,7 +155,8 @@ A Component has a root and named parts, as a ui-sdk component does ([parts and c
 | Kind | Components |
 |---|---|
 | Cards | `OutlineCard` (action) |
-| Navigation | `Sidebar` (header, footer, `SidebarGroup` with `SidebarItem`s), `DropdownMenu` (`MenuHeader`, `MenuItem`s), `SegmentedNav` (items) |
+| Navigation | `Sidebar` (header, footer, `SidebarGroup` with `SidebarItem`s), `SegmentedNav` (items) |
+| Menus | `DropdownMenu` (trigger, `MenuHeader`, `MenuItem`s, footer `MenuItem`s) |
 | Tables | `Table` (`TableHeaderCell` columns; rows of `TableRow` and `TableCell`) |
 | Forms | `ImageField` (remove) |
 
@@ -155,7 +193,9 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 
 ```erb
 <%= f.errors %>
-<%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>
+<%= f.body do %>
+  <%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>
+<% end %>
 <%= f.actions do %>
   <%= f.submit %>
 <% end %>
@@ -163,16 +203,28 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 
 | Builder method | Renders |
 |---|---|
+| `body` | Fields one rhythm apart in `Ui::FormBodyComponent`, in 1–3 columns |
 | `field` | Label, control and hint in `Ui::FieldComponent` |
 | `check_box_field` | A checkbox before its label |
-| `image_field` | File input, attached image and remove checkbox |
+| `image_field` | File input, the attached image at `variant:` and remove checkbox |
 | `errors`, `actions` | `Ui::FormErrorsComponent`, `Ui::FormActionsComponent` |
 
 Admin controllers set it as the default builder. A form outside them passes `builder: Ui::FormBuilder` ([ViewComponent known issues](https://viewcomponent.org/known_issues.html)).
 
 ## Previews
 
-Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A preview shows every variant and state, and `@display theme` picks the front or admin theme. Previews build unsaved records, so they show the same page in development and in tests, and `Ui::PreviewsTest` renders each one.
+Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. Previews build unsaved records, so they show the same page in development and in tests.
+
+| Part of a preview | Shows in Lookbook |
+|---|---|
+| Comment above the class and each scenario | Notes: what it is for and where it is used |
+| `@param` for each variant axis | Params that switch every value |
+| `@display theme`, `@display max_width` | The theme and the width of its real container |
+| Template with the parts inside their root | Slot content, which a preview's `render` drops |
+
+A scenario shows combinations the app uses, and opens a state through the component's own argument.
+
+### Files
 
 | Item | Location |
 |---|---|
@@ -188,6 +240,8 @@ Lookbook runs at `/lookbook` in development.
 
 | Rule | Check |
 |---|---|
+| Every preview renders, with Notes and Params | `Ui::PreviewsTest` |
+| One `h1` per page, no skipped level | `PageOutlineTest` |
 | Colour from semantic tokens | Herb rule `design-system-palette-color` |
 | No arbitrary values | Herb rule `design-system-arbitrary-value` |
 | Roles only inside their Element | Herb rule `design-system-hand-rolled-role` |
