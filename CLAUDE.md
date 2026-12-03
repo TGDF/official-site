@@ -37,7 +37,7 @@ Tests are Minitest under `test/`, Rails' default layout. Always run the suite af
 - `bundle exec i18n-tasks missing` - Translation keys the code uses but the locale files lack (config in `config/i18n-tasks.yml`); tests also raise on a missing translation
 - **Git hooks** (`.githooks/`): pre-commit runs `git diff --cached --check` and RuboCop on staged files, commit-msg keeps the subject one line without a trailing period, pre-push runs `bin/ci`
 - **Claude Code hooks**: `.claude/hooks/edit.sh` checks each edited file (RuboCop, its test); `.claude/hooks/stop.sh` runs `bin/ci` when the tree has changes
-- **Coverage floor**: under `CI` the suite must reach 85% line coverage (`test/test_helper.rb`); a failed browser test leaves its screenshot and console log in `tmp/screenshots`
+- **Coverage floors**: under `CI` the suite must reach 95% line and 85% branch coverage (`test/test_helper.rb`); a failed browser test leaves its screenshot and console log in `tmp/screenshots`
 
 ### Database
 - `bin/rails db:migrate` - Run migrations

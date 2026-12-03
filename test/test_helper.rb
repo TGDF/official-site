@@ -4,8 +4,9 @@ ENV["RAILS_ENV"] ||= "test"
 
 require "simplecov"
 
-# CI holds the suite to its coverage floor.
-SimpleCov.minimum_coverage 85 if ENV["CI"]
+SimpleCov.enable_coverage :branch
+# CI holds the suite to its coverage floors.
+SimpleCov.minimum_coverage line: 95, branch: 85 if ENV["CI"]
 SimpleCov.start("rails")
 
 require_relative "../config/environment"
