@@ -7,5 +7,13 @@ module Ui
     def default
       render_with_template
     end
+
+    def frame
+      render(Ui::SidebarComponent.new) do |sidebar|
+        sidebar.with_header { render(Ui::BrandMarkComponent.new) }
+        sidebar.with_footer { render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } }
+        tag.nav("Navigation", class: "flex-1 px-3 pt-3")
+      end
+    end
   end
 end

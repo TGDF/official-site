@@ -1,0 +1,4 @@
+<%= render Ui::RowActionsComponent.new do %>
+  <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "Edit" } %>
+  <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: "trash", href: "#")) { "Delete" } %>
+<% end %>

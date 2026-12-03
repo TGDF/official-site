@@ -1,0 +1,4 @@
+<%= render Ui::FormActionsComponent.new do %>
+  <%= render(Ui::ButtonComponent.new(type: "submit")) { "Save" } %>
+  <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { "Cancel" } %>
+<% end %>
