@@ -1,181 +1,108 @@
 <%= form_with model: current_site, url: admin_options_path, local: true, html: { class: 'space-y-6' } do |f| %>
-  <% if current_site.errors.any? %>
-    <div class="bg-red-50 border border-red-200 text-red-600 rounded-lg p-6">
-      <h2 class="font-semibold"><%= t('errors.template.header', count: current_site.errors.count, model: current_site.model_name.human) %></h2>
-      <ul class="mt-2 list-disc list-inside space-y-1">
-        <% current_site.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
+  <%= f.errors %>
+
+  <%# General Settings %>
+  <%= render Ui::CardComponent.new(title: t('.general'), description: t('.general_description')) do %>
+    <div class="space-y-6">
+      <div class="space-y-4">
+        <%= f.field(:google_analytics_id) { f.text_field :google_analytics_id } %>
+      </div>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
   <% end %>
 
-  <%# General Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.general') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.general_description') %></p>
-      </div>
-      <div class="space-y-4">
-        <div class="space-y-2">
-          <%= f.label :google_analytics_id, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.text_field :google_analytics_id, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
-      </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
-    </div>
-  </div>
-
   <%# Ticket Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.ticket') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.ticket_description') %></p>
-      </div>
+  <%= render Ui::CardComponent.new(title: t('.ticket'), description: t('.ticket_description')) do %>
+    <div class="space-y-6">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
-          <div class="space-y-2">
-            <%= f.label "ticket_#{field}", class: 'text-sm font-medium text-gray-900' %>
-            <%= f.number_field "ticket_#{field}", class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-          </div>
+          <%= f.field(:"ticket_#{field}") { f.number_field :"ticket_#{field}" } %>
         <% end %>
-        <div class="space-y-2">
-          <%= f.label :ticket_early_bird_due_to, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.date_field :ticket_early_bird_due_to, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
-        <div class="space-y-2">
-          <%= f.label :ticket_buy_link, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :ticket_buy_link, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
+        <%= f.field(:ticket_early_bird_due_to) { f.date_field :ticket_early_bird_due_to } %>
+        <%= f.field(:ticket_buy_link) { f.url_field :ticket_buy_link } %>
       </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 
   <%# Streaming Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.streaming') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.streaming_description') %></p>
-      </div>
+  <%= render Ui::CardComponent.new(title: t('.streaming'), description: t('.streaming_description')) do %>
+    <div class="space-y-6">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="space-y-2">
-          <%= f.label :streaming_enabled, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
+        <%= f.field(:streaming_enabled) { f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
         <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
-          <div class="space-y-2">
-            <%= f.label "streaming_#{track}", class: 'text-sm font-medium text-gray-900' %>
-            <%= f.url_field "streaming_#{track}", class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-          </div>
+          <%= f.field(:"streaming_#{track}") { f.url_field :"streaming_#{track}" } %>
         <% end %>
       </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 
   <%# Call for Paper Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.call_for_paper') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.cfp_description') %></p>
-      </div>
+  <%= render Ui::CardComponent.new(title: t('.call_for_paper'), description: t('.cfp_description')) do %>
+    <div class="space-y-6">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <% [:cfp_only_mode, :cfp_on_agenda_mode].each do |opt| %>
-          <div class="space-y-2">
-            <%= f.label opt, class: 'text-sm font-medium text-gray-900' %>
-            <%= f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-          </div>
+          <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
         <% end %>
-        <div class="space-y-2 md:col-span-2">
-          <%= f.label :cfp_form_url, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :cfp_form_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+        <div class="md:col-span-2">
+          <%= f.field(:cfp_form_url) { f.url_field :cfp_form_url } %>
         </div>
-        <div class="space-y-2 md:col-span-2">
-          <%= f.label :cfp_description, class: 'text-sm font-medium text-gray-900' %>
-          <%= rich_textarea_for(f, :cfp_description) %>
+        <div class="md:col-span-2">
+          <%= f.field(:cfp_description) { rich_textarea_for(f, :cfp_description) } %>
         </div>
       </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 
   <%# Indie Space Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.indie_space') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.indie_space_description') %></p>
-      </div>
+  <%= render Ui::CardComponent.new(title: t('.indie_space'), description: t('.indie_space_description')) do %>
+    <div class="space-y-6">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <% [:indie_space_disabled, :indie_space_apply_mode].each do |opt| %>
-          <div class="space-y-2">
-            <%= f.label opt, class: 'text-sm font-medium text-gray-900' %>
-            <%= f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-          </div>
+          <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
         <% end %>
-        <div class="space-y-2 md:col-span-2">
-          <%= f.label :indie_space_form_url, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :indie_space_form_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
+        <div class="md:col-span-2">
+          <%= f.field(:indie_space_form_url) { f.url_field :indie_space_form_url } %>
         </div>
       </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 
   <%# Night Market Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.night_market') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.night_market_description') %></p>
-      </div>
+  <%= render Ui::CardComponent.new(title: t('.night_market'), description: t('.night_market_description')) do %>
+    <div class="space-y-6">
       <div class="grid grid-cols-1 gap-6">
-        <div class="space-y-2">
-          <%= f.label :night_market_enabled, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]], {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
+        <%= f.field(:night_market_enabled) { f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
       </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 
   <%# Survey Settings %>
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('.survey') %></h3>
-        <p class="text-gray-600 text-sm"><%= t('.survey_description') %></p>
-      </div>
+  <%= render Ui::CardComponent.new(title: t('.survey'), description: t('.survey_description')) do %>
+    <div class="space-y-6">
       <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div class="space-y-2">
-          <%= f.label :survey_url, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.url_field :survey_url, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
-        <div class="space-y-2">
-          <%= f.label :survey_enabled_at, class: 'text-sm font-medium text-gray-900' %>
-          <%= f.date_field :survey_enabled_at, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
+        <%= f.field(:survey_url) { f.url_field :survey_url } %>
+        <%= f.field(:survey_enabled_at) { f.date_field :survey_enabled_at } %>
       </div>
-      <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3 mt-6">
-        <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      </footer>
+      <%= f.actions do %>
+        <%= f.submit %>
+      <% end %>
     </div>
-  </div>
+  <% end %>
 <% end %>

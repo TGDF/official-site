@@ -1,20 +1,14 @@
-<tr class="border-b border-gray-200">
-  <td class="py-3 px-4 text-sm font-medium"><%= slider.id %></td>
-  <td class="py-3 px-4 text-sm">
+<%= render Ui::TableRowComponent.new do %>
+  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { slider.id.to_s } %>
+  <%= render Ui::TableCellComponent.new do %>
     <%= image_tag slider.image_url(:thumb), class: 'h-16 w-auto rounded-md' %>
-  </td>
-  <td class="py-3 px-4 text-sm text-gray-600"><%= t("locale.name.#{slider.language}") %></td>
-  <td class="py-3 px-4 text-sm text-gray-600"><%= t("shared.nav.#{slider.page}") %></td>
-  <td class="py-3 px-4 text-sm">
-    <div class="flex items-center gap-2.5">
-      <%= link_to edit_admin_slider_path(slider), class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100' do %>
-        <i class="fa fa-edit w-4 h-4 mr-1"></i>
-        <span><%= t('admin.shared.edit') %></span>
-      <% end %>
-      <%= button_to admin_slider_path(slider), method: :delete, data: { turbo_confirm: t('admin.shared.destroy_confirm') }, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50', form_class: 'inline-block' do %>
-        <i class="fa fa-trash w-4 h-4 mr-1"></i>
-        <span><%= t('admin.shared.destroy') %></span>
-      <% end %>
-    </div>
-  </td>
-</tr>
+  <% end %>
+  <%= render(Ui::TableCellComponent.new(variant: :muted)) { t("locale.name.#{slider.language}") } %>
+  <%= render(Ui::TableCellComponent.new(variant: :muted)) { t("shared.nav.#{slider.page}") } %>
+  <%= render Ui::TableCellComponent.new do %>
+    <%= render Ui::RowActionsComponent.new do %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'edit', href: edit_admin_slider_path(slider))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: 'trash', href: admin_slider_path(slider), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+    <% end %>
+  <% end %>
+<% end %>

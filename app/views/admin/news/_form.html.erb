@@ -1,50 +1,16 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= form_with model: [:admin, @news], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
-    <% if @news.errors.any? %>
-      <div class="bg-red-50 border border-red-200 text-red-600 rounded-lg p-6">
-        <h2 class="font-semibold"><%= t('errors.template.header', count: @news.errors.count, model: @news.model_name.human) %></h2>
-        <ul class="mt-2 list-disc list-inside space-y-1">
-          <% @news.errors.full_messages.each do |msg| %>
-            <li><%= msg %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+  <%= form_with model: [:admin, news], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
+    <%= f.errors %>
     <div class="space-y-4">
-      <div class="space-y-2">
-        <%= f.label :title, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.text_field :title, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-      </div>
-      <div class="space-y-2">
-        <%= f.label :slug, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.text_field :slug, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-      </div>
-      <div class="space-y-2">
-        <%= f.label :status, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.select :status, %w[draft published].map { |status| [News.human_attribute_name("status.#{status}"), status] }, {}, class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-      </div>
-      <div class="space-y-2">
-        <%= f.label :content, class: 'text-sm font-medium text-gray-900' %>
-        <%= rich_textarea_for(f, :content) %>
-      </div>
-      <div class="space-y-2">
-        <%= f.label :thumbnail, class: 'text-sm font-medium text-gray-900' %>
-        <%= f.file_field :thumbnail, class: 'block w-full text-sm text-gray-900 mt-1' %>
-        <% if @news.thumbnail.attached? %>
-          <div class="mt-2">
-            <%= image_tag @news.thumbnail_url(:thumb), class: "h-20 w-auto object-cover rounded-md" %>
-            <div class="mt-1 flex items-center">
-              <%= f.check_box :remove_thumbnail, class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" %>
-              <%= f.label :remove_thumbnail, class: "ml-2 block text-sm text-gray-900" %>
-            </div>
-          </div>
-        <% end %>
-      </div>
+      <%= f.field(:title) { f.text_field :title } %>
+      <%= f.field(:slug) { f.text_field :slug } %>
+      <%= f.field(:status) { f.select :status, %w[draft published].map { |status| [News.human_attribute_name("status.#{status}"), status] } } %>
+      <%= f.field(:content) { rich_textarea_for(f, :content) } %>
+      <%= f.field(:thumbnail) { f.image_field :thumbnail, variant: :thumb } %>
     </div>
-
-    <footer class="pt-4 border-t border-gray-200 flex justify-end space-x-3">
-      <%= f.submit class: 'bg-blue-600 hover:bg-blue-700 text-white text-sm h-9 px-4 rounded-md flex items-center justify-center' %>
-      <%= link_to t('admin.shared.cancel'), admin_news_index_path, class: 'px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-600 hover:bg-gray-50' %>
-    </footer>
+    <%= f.actions do %>
+      <%= f.submit %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_news_index_path)) { t('admin.shared.cancel') } %>
+    <% end %>
   <% end %>
 <% end %>

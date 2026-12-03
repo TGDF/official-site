@@ -1,25 +1,12 @@
 <div class="space-y-6">
-
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= Block.model_name.human %></h3>
-        <p class="text-gray-600 text-sm"><%= t('admin.shared.index_description', model: Block.model_name.human) %></p>
-      </div>
-      <table class="w-full border-collapse">
-        <thead>
-          <tr class="border-b border-gray-200">
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">#</th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Block.human_attribute_name(:content) %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Block.human_attribute_name(:language) %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= Block.human_attribute_name(:page) %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('admin.shared.actions') %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <%= render @blocks %>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <%= render Ui::CardComponent.new(title: Block.model_name.human, description: t('admin.shared.index_description', model: Block.model_name.human)) do %>
+    <%= render Ui::TableComponent.new do |table| %>
+      <% table.with_column { '#' } %>
+      <% table.with_column { Block.human_attribute_name(:content) } %>
+      <% table.with_column { Block.human_attribute_name(:language) } %>
+      <% table.with_column { Block.human_attribute_name(:page) } %>
+      <% table.with_column { t('admin.shared.actions') } %>
+      <%= render @blocks %>
+    <% end %>
+  <% end %>
 </div>

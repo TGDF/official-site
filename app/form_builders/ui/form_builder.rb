@@ -45,9 +45,10 @@ module Ui
       @template.render(Ui::ButtonComponent.new(type: "submit", name: "commit", **options)) { value || submit_default_value }
     end
 
-    # A labelled control: `f.field(:title) { f.text_field :title }`.
-    def field(method, hint: nil, &)
-      @template.render(Ui::FieldComponent.new(label: label(method), hint:), &)
+    # A labelled control: `f.field(:title) { f.text_field :title }`. `label:` replaces the
+    # attribute's name, such as an association's name for its foreign key.
+    def field(method, label: nil, hint: nil, &)
+      @template.render(Ui::FieldComponent.new(label: self.label(method, label), hint:), &)
     end
 
     # A checkbox followed by its label.

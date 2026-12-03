@@ -1,24 +1,12 @@
 <div class="space-y-6">
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= NightMarket::Game.model_name.human %></h3>
-        <p class="text-gray-600 text-sm"><%= t('admin.shared.index_description', model: NightMarket::Game.model_name.human) %></p>
-      </div>
-      <table class="w-full border-collapse">
-        <thead>
-          <tr class="border-b border-gray-200">
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">#</th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= NightMarket::Game.human_attribute_name(:name) %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= NightMarket::Game.human_attribute_name(:team) %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= NightMarket::Game.human_attribute_name(:order) %></th>
-            <th class="text-left py-3 px-4 text-sm font-medium text-gray-500"><%= t('admin.shared.actions') %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <%= render partial: 'game', collection: @games, as: :game %>
-        </tbody>
-      </table>
-    </div>
-  </div>
+  <%= render Ui::CardComponent.new(title: NightMarket::Game.model_name.human, description: t('admin.shared.index_description', model: NightMarket::Game.model_name.human)) do %>
+    <%= render Ui::TableComponent.new do |table| %>
+      <% table.with_column { '#' } %>
+      <% table.with_column { NightMarket::Game.human_attribute_name(:name) } %>
+      <% table.with_column { NightMarket::Game.human_attribute_name(:team) } %>
+      <% table.with_column { NightMarket::Game.human_attribute_name(:order) } %>
+      <% table.with_column { t('admin.shared.actions') } %>
+      <%= render partial: 'game', collection: @games, as: :game %>
+    <% end %>
+  <% end %>
 </div>

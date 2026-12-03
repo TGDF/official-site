@@ -1,25 +1,16 @@
-<tr class="border-b border-gray-200 <%= 'text-gray-400' if user.deactivated? %>">
-  <td class="py-3 px-4 text-sm font-medium"><%= user.id %></td>
-  <td class="py-3 px-4 text-sm font-medium"><%= user.email %></td>
-  <td class="py-3 px-4 text-sm"><%= t(user.super_admin? ? 'admin.shared.yes' : 'admin.shared.no') %></td>
-  <td class="py-3 px-4 text-sm"><%= l(user.deactivated_at, format: :short) if user.deactivated? %></td>
-  <td class="py-3 px-4 text-sm">
-    <div class="flex items-center gap-2.5">
-      <%= link_to edit_admin_user_path(user), class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100' do %>
-        <i class="fa fa-edit w-4 h-4 mr-1"></i>
-        <span><%= t('admin.shared.edit') %></span>
-      <% end %>
+<%= render Ui::TableRowComponent.new(disabled: user.deactivated?) do %>
+  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { user.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { user.email } %>
+  <%= render(Ui::TableCellComponent.new) { t(user.super_admin? ? 'admin.shared.yes' : 'admin.shared.no') } %>
+  <%= render(Ui::TableCellComponent.new) { (l(user.deactivated_at, format: :short) if user.deactivated?).to_s } %>
+  <%= render Ui::TableCellComponent.new do %>
+    <%= render Ui::RowActionsComponent.new do %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'edit', href: edit_admin_user_path(user))) { t('admin.shared.edit') } %>
       <% if user.deactivated? %>
-        <%= button_to reactivate_admin_user_path(user), method: :patch, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100', form_class: 'inline-block' do %>
-          <i class="fa fa-undo w-4 h-4 mr-1"></i>
-          <span><%= t('.reactivate') %></span>
-        <% end %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'undo', href: reactivate_admin_user_path(user), method: :patch)) { t('.reactivate') } %>
       <% elsif user != current_admin_user %>
-        <%= button_to deactivate_admin_user_path(user), method: :patch, data: { turbo_confirm: t('.deactivate_confirm') }, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50', form_class: 'inline-block' do %>
-          <i class="fa fa-ban w-4 h-4 mr-1"></i>
-          <span><%= t('.deactivate') %></span>
-        <% end %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: 'ban', href: deactivate_admin_user_path(user), method: :patch, confirm: t('.deactivate_confirm'))) { t('.deactivate') } %>
       <% end %>
-    </div>
-  </td>
-</tr>
+    <% end %>
+  <% end %>
+<% end %>

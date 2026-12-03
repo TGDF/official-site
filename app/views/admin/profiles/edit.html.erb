@@ -1,14 +1,7 @@
 <div class="space-y-6">
-  <div class="mb-6">
-    <h1 class="text-xl font-semibold text-gray-900 mb-2"><%= t('.title') %></h1>
-    <p class="text-gray-600 text-sm">
-      <%= t('.description') %>
-    </p>
-  </div>
+  <%= render Ui::PageHeaderComponent.new(title: t('.title'), description: t('.description')) %>
 
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs">
-    <div class="p-6">
-      <%= render 'form' %>
-    </div>
-  </div>
+  <%= render Ui::CardComponent.new do %>
+    <%= render 'form' %>
+  <% end %>
 </div>

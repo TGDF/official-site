@@ -2,12 +2,7 @@
 
   <%= admin_locale_navtab %>
 
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <div class="mb-6">
-        <h3 class="text-base font-medium text-gray-900"><%= t('admin.shared.edit_title', model: News.model_name.human) %></h3>
-      </div>
-      <%= render 'form' %>
-    </div>
-  </div>
+  <%= render Ui::CardComponent.new(title: t('admin.shared.edit_title', model: News.model_name.human)) do %>
+    <%= render 'form', news: @news %>
+  <% end %>
 </div>

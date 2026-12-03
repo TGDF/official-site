@@ -1,11 +1,7 @@
 <div class="space-y-6">
-  <div class="mb-6">
-    <h1 class="text-xl font-semibold text-gray-900 mb-2"><%= t('admin.shared.edit_title', model: Room.model_name.human) %></h1>
-  </div>
+  <%= render Ui::PageHeaderComponent.new(title: t('admin.shared.edit_title', model: Room.model_name.human)) %>
 
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs overflow-hidden">
-    <div class="p-6">
-      <%= render 'form' %>
-    </div>
-  </div>
+  <%= render Ui::CardComponent.new do %>
+    <%= render 'form', room: @room %>
+  <% end %>
 </div>

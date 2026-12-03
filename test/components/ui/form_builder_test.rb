@@ -12,6 +12,12 @@ module Ui
       assert_selector "p", text: "Shown on the agenda"
     end
 
+    test "labels a field with the given text" do
+      render_form(Agenda.new) { |f| f.field(:room_id, label: "Room") { f.text_field :room_id } }
+
+      assert_selector "label[for=agenda_room_id]", text: "Room"
+    end
+
     test "submits through a button" do
       render_form(Room.new) { |f| f.submit "Save" }
 

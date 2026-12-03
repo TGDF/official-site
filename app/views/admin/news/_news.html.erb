@@ -1,20 +1,14 @@
-<tr class="border-b border-gray-200">
-  <td class="py-3 px-4 text-sm font-medium"><%= news.id %></td>
-  <td class="py-3 px-4 text-sm font-medium">
-    <%= link_to news.title, edit_admin_news_path(news), class: 'text-blue-600 hover:underline' %>
-  </td>
-  <td class="py-3 px-4 text-sm text-gray-600"><%= news.author.display_name %></td>
-  <td class="py-3 px-4 text-sm"><%= News.human_attribute_name("status.#{news.status}") %></td>
-  <td class="py-3 px-4 text-sm">
-    <div class="flex items-center gap-2.5">
-      <%= link_to preview_admin_news_path(news), target: '_blank', class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-gray-600 hover:bg-gray-100' do %>
-        <i class="fa fa-eye w-4 h-4 mr-1"></i>
-        <span><%= t('admin.shared.preview') %></span>
-      <% end %>
-      <%= button_to admin_news_path(news), method: :delete, data: { turbo_confirm: t('admin.shared.destroy_confirm') }, class: 'flex items-center text-sm px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50', form_class: 'inline-block' do %>
-        <i class="fa fa-trash w-4 h-4 mr-1"></i>
-        <span><%= t('admin.shared.destroy') %></span>
-      <% end %>
-    </div>
-  </td>
-</tr>
+<%= render Ui::TableRowComponent.new do %>
+  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { news.id.to_s } %>
+  <%= render Ui::TableCellComponent.new(variant: :emphasis) do %>
+    <%= render(Ui::LinkComponent.new(href: edit_admin_news_path(news))) { news.title } %>
+  <% end %>
+  <%= render(Ui::TableCellComponent.new(variant: :muted)) { news.author.display_name } %>
+  <%= render(Ui::TableCellComponent.new) { News.human_attribute_name("status.#{news.status}") } %>
+  <%= render Ui::TableCellComponent.new do %>
+    <%= render Ui::RowActionsComponent.new do %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'eye', href: preview_admin_news_path(news), target: '_blank')) { t('admin.shared.preview') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: 'trash', href: admin_news_path(news), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+    <% end %>
+  <% end %>
+<% end %>
