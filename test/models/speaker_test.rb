@@ -40,6 +40,14 @@ class SpeakerTest < ActiveSupport::TestCase
     assert_not build_speaker(slug: speakers(:speaker).slug).valid?
   end
 
+  test "lists speakers by their order, then by when they were added" do
+    later = build_speaker(slug: "later").tap { |s| s.update!(created_at: 1.day.from_now) }
+    earlier = build_speaker(slug: "earlier").tap { |s| s.update!(created_at: 1.day.ago) }
+    first = build_speaker(slug: "first").tap { |s| s.update!(order: -1) }
+
+    assert_equal [ first, earlier, later ], Speaker.where(id: [ later, earlier, first ]).to_a
+  end
+
   private
 
   def build_speaker(slug:)

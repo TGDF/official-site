@@ -14,7 +14,7 @@ class Speaker < ApplicationRecord
   has_many :agendas_speakers, dependent: :destroy
   has_many :agendas, through: :agendas_speakers
 
-  default_scope -> { order(order: :asc) }
+  default_scope -> { order(order: :asc, created_at: :asc) }
 
   validates :name, :slug, :description, presence: true
   validates_uniqueness_to_tenant :slug
