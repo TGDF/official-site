@@ -128,7 +128,7 @@ module Admin
 
     test "refuses to create a site without a name" do
       host! "admin.example.localhost"
-      post admin_sites_path, params: { site: { name: "", domain: "new.example.localhost", tenant_name: "new" } }
+      post admin_sites_path, params: { site: { name: "", domain: "new.example.localhost" } }
 
       assert_rejected Site, :name
     end

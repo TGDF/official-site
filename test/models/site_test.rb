@@ -19,29 +19,12 @@ class SiteTest < ActiveSupport::TestCase
     end
   end
 
-  test "requires a tenant name" do
-    [ "", nil ].each do |tenant_name|
-      site = Site.new(tenant_name:)
-
-      assert_not site.valid?
-      assert site.errors.added?(:tenant_name, :blank)
-    end
-  end
-
   test "allows a domain name as the domain" do
     assert_empty errors_for(domain: "tgdf.tw")
   end
 
   test "refuses a domain starting with a hyphen" do
     assert_not_empty errors_for(domain: "-other.tgdf.tw")
-  end
-
-  test "allows an underscored word as the tenant name" do
-    assert_empty errors_for(tenant_name: "tgdf_tw")
-  end
-
-  test "refuses a dotted tenant name" do
-    assert_not_empty errors_for(tenant_name: "tgdf.tw")
   end
 
   test "requires a unique domain" do
@@ -83,7 +66,7 @@ class SiteTest < ActiveSupport::TestCase
   # Gives the main site and another site the data of a year; returns the other site.
   def create_years
     year_data
-    Site.create!(name: "Next Year", domain: "next-year.example.localhost", tenant_name: "next_year")
+    Site.create!(name: "Next Year", domain: "next-year.example.localhost")
         .tap { |other| ActsAsTenant.with_tenant(other) { year_data } }
   end
 

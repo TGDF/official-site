@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_084453) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -231,10 +231,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_084453) do
     t.jsonb "name", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.string "tenant_name"
     t.jsonb "options"
     t.index ["domain"], name: "index_sites_on_domain", unique: true
-    t.index ["tenant_name"], name: "index_sites_on_tenant_name"
   end
 
   create_table "sliders", force: :cascade do |t|

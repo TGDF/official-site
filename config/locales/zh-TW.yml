@@ -287,7 +287,6 @@ zh-TW:
       site:
         name: 名稱
         domain: 網域
-        tenant_name: 網站代號
         description: 描述
         logo: Logo
         figure: 主視覺

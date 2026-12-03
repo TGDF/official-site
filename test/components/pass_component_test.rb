@@ -36,7 +36,7 @@ class PassComponentTest < ViewComponent::TestCase
   private
 
   def create_site(**prices)
-    Site.create!(name: "Pass Site", domain: "pass.example.localhost", tenant_name: "pass", **prices)
+    Site.create!(name: "Pass Site", domain: "pass.example.localhost", **prices)
   end
 
   def render_pass(site)

@@ -7,7 +7,6 @@ class ApplicationController < ActionController::Base
   include NavigationItem
 
   before_action :ensure_site_created!, unless: :devise_controller?
-  after_action :track_current_site
 
   protect_from_forgery
 
@@ -63,11 +62,5 @@ class ApplicationController < ActionController::Base
 
   def admin_portal?
     params[:controller].start_with?("admin/")
-  end
-
-  def track_current_site
-    logger.info(
-      "Multi Tenant Status, acts_as_tenant: #{ActsAsTenant.current_tenant&.tenant_name}",
-    )
   end
 end

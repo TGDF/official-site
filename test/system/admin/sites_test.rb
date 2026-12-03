@@ -28,7 +28,6 @@ module Admin
       visit new_admin_site_path
       fill_in "site_name", with: "Example"
       fill_in "site_domain", with: "example.com"
-      fill_in "site_tenant_name", with: "example"
       click_on "新增網站"
 
       assert_current_path admin_sites_path
@@ -45,7 +44,7 @@ module Admin
     end
 
     test "destroys a site" do
-      Site.create!(name: "Removed Site", domain: "removed.example.localhost", tenant_name: "removed")
+      Site.create!(name: "Removed Site", domain: "removed.example.localhost")
 
       visit admin_sites_path
       click_on_row "Removed Site", "刪除"
