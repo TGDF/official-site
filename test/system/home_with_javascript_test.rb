@@ -8,6 +8,7 @@ class HomeWithJavaScriptTest < JavaScriptSystemTestCase
 
     visit "/"
 
-    assert_css "#slider.swiper-initialized .swiper-slide", minimum: 2
+    # Swiper shows one slide at a time, so the others need not count as visible.
+    assert_css "#slider.swiper-initialized .swiper-slide", minimum: 2, visible: :all
   end
 end
