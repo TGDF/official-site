@@ -31,7 +31,7 @@ Rails.application.routes.draw do
   end
 
   namespace :admin do
-    authenticated :admin_user do
+    authenticated :admin_user, ->(admin) { admin.super_admin? } do
       mount Flipper::UI.app(Flipper) => "/flipper"
     end
 

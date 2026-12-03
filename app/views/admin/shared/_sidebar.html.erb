@@ -13,9 +13,11 @@
       <% navbar_sites.each do |site| %>
         <%= admin_navbar_site_item(site, current: site == current_site) %>
       <% end %>
-      <div class="border-t border-gray-200 mt-1 pt-1">
-        <%= admin_navbar_view_all_sites_link %>
-      </div>
+      <% if current_admin_user.super_admin? %>
+        <div class="border-t border-gray-200 mt-1 pt-1">
+          <%= admin_navbar_view_all_sites_link %>
+        </div>
+      <% end %>
     </div>
   </div>
 </div>
@@ -28,8 +30,8 @@
       <%= admin_sidebar_item t('.dashboard'), admin_root_path, icon: 'tachometer' %>
     </div>
 
-    <% unless tenant_site? %>
-      <!-- Sites Section -->
+    <% if !tenant_site? && current_admin_user.super_admin? %>
+      <!-- System Section -->
       <div class="space-y-0.5 mt-4">
         <%= admin_sidebar_section t('.system') %>
         <%= admin_sidebar_treeview :sites, icon: 'sitemap' do %>
