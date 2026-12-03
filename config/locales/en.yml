@@ -91,6 +91,7 @@ en:
   indie_spaces:
     index:
       view_video: "View trailer"
+      form_title: "Application form"
   block_types:
     night_market: "Nightmarket Festival"
   admin_users:

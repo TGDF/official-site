@@ -9,4 +9,8 @@ class BlockComponent < ViewComponent::Base
     super()
     @block = block
   end
+
+  def type_class
+    "#{component_type}-block"
+  end
 end

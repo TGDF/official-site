@@ -11,7 +11,7 @@
           <th class="border border-white font-medium py-2"><%= room.name %></th>
         <% end %>
       </tr>
-      <thead>
+    </thead>
       <tbody class="block lg:table-row-group">
         <%= render partial: 'agendas/time', collection: @day.times, locals: { rooms: @rooms } %>
       </tbody>

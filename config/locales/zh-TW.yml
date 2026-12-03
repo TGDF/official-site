@@ -91,6 +91,7 @@ zh-TW:
   indie_spaces:
     index:
       view_video: 觀看影片
+      form_title: 報名表單
   block_types:
     night_market: 遊戲夜市
   devise:
