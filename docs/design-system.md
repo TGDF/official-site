@@ -82,6 +82,18 @@ An Element renders one part: a button, a badge, an input. It owns that part's lo
 
 States use Tailwind's attribute variants, such as `aria-selected:` and `data-open:`. A state Tailwind has no variant for gets a `@custom-variant` in `theme.css`. A `role` such as `menu`, `dialog` or `tablist` appears only inside an Element or Component that implements its keyboard pattern ([ui-sdk rules](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/SKILL.md)).
 
+### Element Kinds
+
+The library covers each kind of part the two sites show.
+
+| Kind | Elements |
+|---|---|
+| Text | `Heading`, `Text`, `Prose`, `Link`, `Badge`, `Icon` |
+| Actions | `Button`, `NavItem`, `MenuItem`, `SidebarItem` |
+| Form controls | `Input`, `Select`, `Checkbox`, `FileInput`, `Label`, `Hint` |
+| Media | `Avatar`, `BrandMark`, `ImagePreview`, `Separator` |
+| Status | `Alert`, `FormErrors` |
+
 ## Components
 
 A Component arranges Elements and other Components through slots.
@@ -99,6 +111,15 @@ end
 | Styles its own frame, never a slot's inside | The slot's Element owns that |
 | Variants come from uses that exist | A speculative variant is never used |
 
+The general-purpose Components, with the smaller parts each one arranges:
+
+| Kind | Components |
+|---|---|
+| Frames | `Card`, `OutlineCard`, `Band`, `Section`, `PageHeader` |
+| Navigation | `Sidebar` (`SidebarGroup`, `SidebarSection`), `Topbar`, `DropdownMenu` (`MenuHeader`), `SegmentedNav`, `Breadcrumb` |
+| Tables | `Table` (`TableHeaderCell`, `TableRow`, `TableCell`), `RowActions` |
+| Forms | `Field`, `CheckField`, `ImageField`, `FormActions` |
+
 General-purpose Components live in `app/components/ui/`. A Component that renders one domain record, such as `AgendaComponent`, lives in `app/components/` and follows the same rules.
 
 ## Layouts
@@ -111,7 +132,7 @@ A Layout places Components on a page and holds no design decisions of its own.
 | Space: `p-*`, `m-*`, `w-*` | Type style |
 | Show one-off content | Markup repeated on two or more pages |
 
-Markup repeated on two or more pages becomes a Component.
+Markup repeated on two or more pages becomes a Component. The Herb rule `design-system-layout-style` keeps type, colour, border, radius, shadow and `prose` classes out of `app/views`.
 
 ## Behaviour
 
@@ -128,7 +149,7 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 
 ## Forms
 
-`Ui::FormBuilder` styles every control and renders the parts around it, so a form holds no classes of its own.
+`Ui::FormBuilder` renders every control through its Element, such as `Ui::InputComponent`, and the parts around it. A form holds no classes of its own.
 
 ```erb
 <%= f.errors %>
@@ -149,7 +170,7 @@ Admin controllers set it as the default builder. A form outside them passes `bui
 
 ## Previews
 
-Each Element and Component has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A preview shows every variant and state, and `@display theme` picks the front or admin theme.
+Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A preview shows every variant and state, and `@display theme` picks the front or admin theme. Previews build unsaved records, so they show the same page in development and in tests, and `Ui::PreviewsTest` renders each one.
 
 | Item | Location |
 |---|---|
@@ -168,6 +189,7 @@ Lookbook runs at `/lookbook` in development.
 | Colour from semantic tokens | Herb rule `design-system-palette-color` |
 | No arbitrary values | Herb rule `design-system-arbitrary-value` |
 | Roles only inside their Element | Herb rule `design-system-hand-rolled-role` |
+| Views leave styling to components | Herb rule `design-system-layout-style` |
 | The same rules in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
 | Markup, ERB and accessibility | Herb's default rules |
 
