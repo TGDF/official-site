@@ -1,7 +1,7 @@
 <nav class="bg-muted p-4">
   <ol class="flex flex-row text-muted-foreground">
     <% each do |link| %>
-      <li class="mr-2 after:inline-block after:ml-2 after:content-slash"><%= link_to_unless link.current?, link.text, link.url, class: 'text-primary hover:text-primary-hover' %></li>
+      <li class="mr-2 not-last:after:inline-block not-last:after:ml-2 not-last:after:content-slash"><%= link_to_unless link.current?, link.text, link.url, class: 'text-primary hover:text-primary-hover' %></li>
     <% end %>
   </ol>
 </nav>
