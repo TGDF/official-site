@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_084453) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -105,7 +105,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
 
   create_table "agendas", force: :cascade do |t|
     t.jsonb "subject", default: {}
-    t.jsonb "description", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.bigint "time_id"
@@ -143,7 +142,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
   end
 
   create_table "blocks", force: :cascade do |t|
-    t.text "content"
     t.string "language", default: "zh-TW", null: false
     t.string "page", null: false
     t.string "component_type", default: "text", null: false
@@ -172,7 +170,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
 
   create_table "games", force: :cascade do |t|
     t.jsonb "name", default: {}, null: false
-    t.jsonb "description", default: {}, null: false
     t.jsonb "team", default: {}, null: false
     t.string "video"
     t.datetime "created_at", precision: nil, null: false
@@ -198,7 +195,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
 
   create_table "news", force: :cascade do |t|
     t.jsonb "title", default: {}, null: false
-    t.jsonb "content", default: {}
     t.string "author_type"
     t.bigint "author_id"
     t.string "slug", null: false
@@ -213,7 +209,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
 
   create_table "plans", force: :cascade do |t|
     t.jsonb "name", default: {}
-    t.jsonb "content", default: {}
     t.jsonb "button_label", default: {}
     t.jsonb "button_target", default: {}
     t.datetime "created_at", null: false
@@ -237,9 +232,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.string "tenant_name"
-    t.jsonb "description", default: {}
     t.jsonb "options"
-    t.jsonb "indie_space_description", default: {}
     t.index ["domain"], name: "index_sites_on_domain", unique: true
     t.index ["tenant_name"], name: "index_sites_on_tenant_name"
   end
@@ -256,7 +249,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
 
   create_table "speakers", force: :cascade do |t|
     t.jsonb "name", default: {}
-    t.jsonb "description", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.jsonb "title", default: {}
@@ -281,7 +273,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_073648) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.integer "order", default: 0
-    t.jsonb "description", default: {}
     t.bigint "site_id", null: false
     t.index ["level_id"], name: "index_sponsors_on_level_id"
     t.index ["site_id", "level_id"], name: "index_sponsors_on_site_id_and_level_id"
