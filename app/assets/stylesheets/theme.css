@@ -171,6 +171,11 @@
   --tw-prose-td-borders: var(--theme-border);
 }
 
+/* A keyboard focus ring that shows on a primary-coloured surface. */
+@utility focus-inverse {
+  --theme-ring: var(--theme-primary-foreground);
+}
+
 @utility prose-inverse {
   --tw-prose-body: var(--theme-primary-foreground);
   --tw-prose-headings: var(--theme-primary-foreground);

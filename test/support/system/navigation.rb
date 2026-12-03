@@ -24,7 +24,7 @@ module System
     end
 
     def click_admin_sidebar(item, group:)
-      within 'nav[aria-label="Sidebar"]' do
+      within 'nav[aria-label="側邊選單"]' do
         group_button = find("button", text: group)
         expand_sidebar_group(group_button)
         # The submenu becomes visible once the group expands.

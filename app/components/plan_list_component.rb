@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 class PlanListComponent < ViewComponent::Base
-  def initialize(site:)
+  def initialize(site:, **html)
     super()
     @site = site
+    @html = html
   end
 
   def section_name

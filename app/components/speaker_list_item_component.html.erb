@@ -6,6 +6,8 @@
     <%= render Ui::HeadingComponent.new(level: 2, size: "xl", tone: :primary) do %>
       <%= render(Ui::LinkComponent.new(href: @speaker, variant: :emphasis)) { @speaker.name } %>
     <% end %>
-    <%= render(Ui::TextComponent.new) { @speaker.title } %>
+    <% if @speaker.title.present? %>
+      <%= render(Ui::TextComponent.new) { @speaker.title } %>
+    <% end %>
   </div>
 <% end %>

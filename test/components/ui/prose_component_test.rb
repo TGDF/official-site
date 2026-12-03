@@ -7,7 +7,7 @@ module Ui
     test "spans the full width by default" do
       render_inline(ProseComponent.new) { "<p>Hi</p>".html_safe }
 
-      assert_selector "div.prose.max-w-none p", text: "Hi"
+      assert_selector "div.prose.break-words.max-w-none p", text: "Hi"
     end
 
     test "keeps a readable width in the inverse tone" do

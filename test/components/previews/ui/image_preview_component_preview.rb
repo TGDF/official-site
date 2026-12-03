@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Element
   # - Kind: Media
-  # - Used in: `app/components/ui/image_field_component.html.erb`, `app/views/admin/sliders/_slider.html.erb`
+  # - Used in: `app/views/admin/sliders/_slider.html.erb`
   class ImagePreviewComponentPreview < ViewComponent::Preview
     include PreviewImages
 

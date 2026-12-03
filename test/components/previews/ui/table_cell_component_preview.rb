@@ -9,10 +9,12 @@ module Ui
   # - Kind: Tables
   # - Used in: app/views/admin/agenda_days/_agenda_day.html.erb, app/views/admin/agenda_tags/_agenda_tag.html.erb, app/views/admin/agenda_times/_agenda_time.html.erb, app/views/admin/agendas/_agenda.html.erb and 13 more
   class TableCellComponentPreview < ViewComponent::Preview
-    # A room's name in each variant.
+    # A room's name and a date in each variant; in a narrow table the date wraps unless wrap is none.
+    # @display max_width 360px
     # @param variant select {{ Ui::TableCellComponent::VARIANTS.keys }}
-    def default(variant: :default)
-      render_with_template(locals: { variant: variant.to_sym })
+    # @param wrap select {{ Ui::TableCellComponent::WRAPS.keys }}
+    def default(variant: :default, wrap: :normal)
+      render_with_template(locals: { variant: variant.to_sym, wrap: wrap.to_sym })
     end
   end
 end

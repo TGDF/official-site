@@ -5,10 +5,10 @@ module Ui
   # out by their own padding (px-3), so the first icon lines up with the column's header text; the
   # labels never wrap, and a narrow table scrolls instead.
   class RowActionsComponent < ViewComponent::Base
-    STYLE = "-mx-3 flex items-center gap-1 whitespace-nowrap"
+    BASE = "-mx-3 flex items-center gap-1 whitespace-nowrap"
 
     def call
-      tag.div(content, class: STYLE)
+      tag.div(content, class: BASE)
     end
   end
 end

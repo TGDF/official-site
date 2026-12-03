@@ -7,7 +7,7 @@ module Admin
     setup { sign_in_through_form }
 
     test "skips the items of a closed group when tabbing" do
-      find("nav[aria-label=Sidebar] a", text: "總覽").send_keys(:tab)
+      find("nav[aria-label='側邊選單'] a", text: "總覽").send_keys(:tab)
 
       assert_equal "news-submenu", evaluate_script("document.activeElement.getAttribute('aria-controls')")
       send_keys :tab
@@ -18,9 +18,9 @@ module Admin
       page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 390, height: 800, deviceScaleFactor: 1, mobile: false)
       visit admin_root_path
 
-      assert_no_selector "nav[aria-label=Sidebar]"
+      assert_no_selector "nav[aria-label='側邊選單']"
       find("button[aria-label='選單']").click
-      assert_selector "nav[aria-label=Sidebar] a", text: "總覽"
+      assert_selector "nav[aria-label='側邊選單'] a", text: "總覽"
     ensure
       page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
     end

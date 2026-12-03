@@ -29,14 +29,14 @@ module Ui
     end
 
     test "has a primary background when displayed as a button" do
-      render_nav_item(path: "/", button: true)
+      render_nav_item(path: "/", variant: :button)
 
       assert_selector "a.bg-primary.text-primary-foreground"
     end
 
     test "changes only its colour between a link and a button" do
-      link = link_classes(button: false)
-      button = link_classes(button: true)
+      link = link_classes(variant: :link)
+      button = link_classes(variant: :button)
 
       assert_equal link - NavItemComponent::VARIANTS[:link].split, button - NavItemComponent::VARIANTS[:button].split
     end

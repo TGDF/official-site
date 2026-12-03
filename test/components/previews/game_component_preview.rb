@@ -15,7 +15,8 @@ class GameComponentPreview < ViewComponent::Preview
     render_in_grid(game(website: "#", video: "#"))
   end
 
-  # A game with no website or video: the team is plain text and the video label is left out.
+  # A game with no website or video: the picture is not a link, and the team and video labels are
+  # plain text in the primary colour.
   def without_links
     render_in_grid(game)
   end

@@ -12,10 +12,12 @@ class NavigationComponentPreview < ViewComponent::Preview
   PRIMARY_ITEMS = { home: "/", news: "/news", speakers: "/speakers", agenda: "/agenda", sponsors: "/sponsors",
                     indie_spaces: "/indie_spaces", night_market: "/night_market", code_of_conduct: "/code_of_conduct" }.freeze
 
-  # A site selling tickets: every page link and a buy ticket button.
+  # A site selling tickets: every page link and a buy ticket button. Below xl the items collapse
+  # behind the toggle; open shows them as the toggle does.
   # @param locale select {{ %w[zh-TW en] }}
-  def default(locale: "zh-TW")
-    render_navigation(site, locale:)
+  # @param open toggle
+  def default(locale: "zh-TW", open: false)
+    render_navigation(site, locale:, open:)
   end
 
   # Secondary items from the site's menus, shown as buttons beside the language switch.
@@ -45,8 +47,8 @@ class NavigationComponentPreview < ViewComponent::Preview
     Site.new(name: "TGDF", domain: "preview.localhost", ticket_buy_link: "#", **options)
   end
 
-  def render_navigation(current_site, locale: "zh-TW", secondary_items: [])
+  def render_navigation(current_site, locale: "zh-TW", secondary_items: [], open: false)
     render_with_template(template: "navigation_component_preview/navigation",
-                         locals: { current_site:, locale: locale.to_sym, primary_items: PRIMARY_ITEMS, secondary_items: })
+                         locals: { current_site:, locale: locale.to_sym, primary_items: PRIMARY_ITEMS, secondary_items:, open: })
   end
 end

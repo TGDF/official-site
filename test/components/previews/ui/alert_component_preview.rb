@@ -14,12 +14,12 @@ module Ui
     # @param mode select {{ Ui::AlertComponent::MODES.keys }}
     # @param message text
     def default(variant: :info, mode: :inline, message: "儲存後內容會出現在網站上。")
-      render(Ui::AlertComponent.new(variant: variant.to_sym, message:, floating: mode.to_sym == :floating))
+      render(Ui::AlertComponent.new(variant: variant.to_sym, message:, mode: mode.to_sym))
     end
 
     # A floating alert over the page without a dismiss button, as on the sign-in page.
     def floating
-      render(Ui::AlertComponent.new(variant: :destructive, message: "Invalid Email or password.", floating: true))
+      render(Ui::AlertComponent.new(variant: :destructive, message: "Invalid Email or password.", mode: :floating))
     end
   end
 end

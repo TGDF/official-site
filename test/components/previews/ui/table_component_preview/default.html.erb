@@ -12,7 +12,7 @@
       <%= render(Ui::TableCellComponent.new) { "" } %>
       <%= render Ui::TableCellComponent.new do %>
         <%= render Ui::RowActionsComponent.new do %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "編輯" } %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>
         <% end %>
       <% end %>
     <% end %>
@@ -23,8 +23,8 @@
       <%= render(Ui::TableCellComponent.new) { "12月03日 16:04" } %>
       <%= render Ui::TableCellComponent.new do %>
         <%= render Ui::RowActionsComponent.new do %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "編輯" } %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "undo", href: "#", method: :patch)) { "恢復" } %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "undo", href: "#", method: :patch)) { "恢復" } %>
         <% end %>
       <% end %>
     <% end %>

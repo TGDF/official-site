@@ -14,8 +14,8 @@
       <%= render(Ui::TableCellComponent.new) { "已發布" } %>
       <%= render Ui::TableCellComponent.new do %>
         <%= render Ui::RowActionsComponent.new do %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "eye", href: "#")) { "預覽" } %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: "trash", href: "#", method: :delete)) { "刪除" } %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "eye", href: "#")) { "預覽" } %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: "trash", href: "#", method: :delete, confirm: "確定要刪除嗎？")) { "刪除" } %>
         <% end %>
       <% end %>
     <% end %>

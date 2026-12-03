@@ -24,7 +24,7 @@ module Ui
     end
 
     test "floats without a dismiss button" do
-      render_inline(AlertComponent.for_flash("notice", "Saved", floating: true))
+      render_inline(AlertComponent.for_flash("notice", "Saved", mode: :floating))
 
       assert_selector ".fixed.inset-x-4[role=alert]", text: "Saved"
       assert_no_selector "button"
@@ -32,11 +32,11 @@ module Ui
     end
 
     test "changes only the placement with the mode" do
-      inline = alert_classes(floating: false)
-      floating = alert_classes(floating: true)
+      inline = alert_classes(mode: :inline)
+      floating = alert_classes(mode: :floating)
 
       assert_equal inline, floating - AlertComponent::MODES[:floating].split
-      assert_equal alert_messages(floating: false), alert_messages(floating: true)
+      assert_equal alert_messages(mode: :inline), alert_messages(mode: :floating)
     end
 
     test "changes only the status colours with the variant" do

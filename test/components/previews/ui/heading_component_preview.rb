@@ -11,7 +11,7 @@ module Ui
   # - Used in: `app/components/agenda_component.html.erb`, `app/components/game_component.html.erb`, `app/components/news_article_component.html.erb`, `app/components/news_list_item_component.html.erb`, and 9 more
   class HeadingComponentPreview < ViewComponent::Preview
     # A heading at the default size, tone and weight.
-    # @param level select [1, 2, 3, 4]
+    # @param level select [1, 2, 3]
     # @param size select {{ Ui::HeadingComponent::SIZES.keys }}
     # @param tone select {{ Ui::HeadingComponent::TONES.keys }}
     # @param weight select {{ Ui::HeadingComponent::WEIGHTS.keys }}

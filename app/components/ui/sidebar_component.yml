@@ -1,4 +1,6 @@
 en:
+  nav: "Sidebar"
   toggle: "Menu"
 zh-TW:
+  nav: 側邊選單
   toggle: 選單

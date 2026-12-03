@@ -9,9 +9,9 @@ module Ui
   # - Kind: Media
   # - Used in: `app/components/news_list_item_component.html.erb`, `app/views/speakers/show.html.erb`
   class SeparatorComponentPreview < ViewComponent::Preview
-    # A rule with the margin a news item gives it.
+    # A rule between a news item's title and excerpt; the item's gap spaces it.
     def default
-      render(Ui::SeparatorComponent.new(class: "my-4"))
+      render(Ui::SeparatorComponent.new)
     end
 
     # A rule under the sessions heading on the primary band of a speaker's page.

@@ -25,7 +25,7 @@ class GameComponent < ViewComponent::Base
   def link_with_icon(link, label, icon_name)
     return render(Ui::TextComponent.new(tone: :primary, class: LABEL)) { label_with_icon(label, icon_name) } if link.blank?
 
-    render(Ui::LinkComponent.new(href: link, target: "_blank", rel: "noopener", class: "#{LABEL} #{Ui::States::FOCUS}")) do
+    render(Ui::LinkComponent.new(href: link, target: "_blank", rel: "noopener", class: LABEL)) do
       label_with_icon(label, icon_name)
     end
   end

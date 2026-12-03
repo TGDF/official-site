@@ -8,10 +8,12 @@ module Ui
   # - Used in: app/form_builders/ui/form_builder.rb (`f.file_field`, `f.image_field`), app/views/admin/sites/_form.html.erb, app/views/admin/speakers/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
   # @display theme admin
   class FileInputComponentPreview < ViewComponent::Preview
-    # A file input with no file chosen.
-    def default
-      render_with_template(template: "ui/form_component_preview/in_card",
-                           locals: { component: Ui::FileInputComponent.new(object_name: :speaker, method: :avatar) })
+    # A file input with no file chosen; an invalid one has a destructive button, as after a save
+    # that left a required image out.
+    # @param invalid toggle
+    def default(invalid: false)
+      component = Ui::FileInputComponent.new(object_name: :speaker, method: :avatar, aria: { invalid: invalid.presence })
+      render_with_template(template: "ui/form_component_preview/in_card", locals: { component: })
     end
   end
 end

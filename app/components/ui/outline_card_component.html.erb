@@ -1,7 +1,7 @@
-<%= tag.article(**@html, class: class_names("flex flex-col gap-6 p-8 border-2 border-primary-foreground break-words", { "text-center" => @centered }, @html[:class])) do %>
-  <%= render(Ui::HeadingComponent.new(level: @level, size: "3xl", class: class_names({ "text-center" => !@centered }))) { @title } %>
+<%= tag.article(**@html, class: root_class) do %>
+  <%= render(Ui::HeadingComponent.new(level: @level, size: "3xl", class: part_class)) { @title } %>
   <%= content %>
   <% if action? %>
-    <%= tag.div(action, class: class_names({ "text-center" => !@centered }).presence) %>
+    <%= tag.div(action, class: class_names("mt-auto", part_class)) %>
   <% end %>
 <% end %>

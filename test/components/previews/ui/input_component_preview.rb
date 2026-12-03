@@ -10,7 +10,7 @@ module Ui
   class InputComponentPreview < ViewComponent::Preview
     # An empty control of the chosen helper, showing its placeholder; an invalid one has a
     # destructive border, as after a rejected save.
-    # @param as select {{ Ui::InputComponent::HELPERS }}
+    # @param as select [text_field, email_field, password_field, number_field, url_field, date_field]
     # @param placeholder text
     # @param invalid toggle
     def default(as: :text_field, placeholder: "例如：第一會議室", invalid: false)

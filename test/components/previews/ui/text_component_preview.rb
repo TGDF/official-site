@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Element
   # - Kind: Text
-  # - Used in: `app/components/agenda_component.html.erb`, `app/components/agenda_session_component.html.erb`, `app/components/footer_component.rb`, `app/components/speaker_list_item_component.html.erb`, and 5 more
+  # - Used in: `app/components/agenda_component.html.erb`, `app/components/agenda_session_component.html.erb`, `app/components/footer_component.rb`, `app/components/speaker_list_item_component.html.erb`, and 7 more
   class TextComponentPreview < ViewComponent::Preview
     # A muted caption, the component's default.
     # @param tone select {{ Ui::TextComponent::TONES.keys }}
@@ -21,7 +21,7 @@ module Ui
     # The site name at the top of the admin sidebar, in the page's own tone.
     # @display theme admin
     def admin_site_name
-      render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "2026 台北遊戲開發者論壇" }
+      render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "block truncate")) { "2026 台北遊戲開發者論壇" }
     end
 
     # The hint under the admin sign-in title.

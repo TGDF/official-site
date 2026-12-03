@@ -3,8 +3,8 @@
     <%= link_to root_path, class: LOGO_LINK do %>
       <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
     <% end %>
-    <button class="<%= TOGGLE %>" type="button" aria-label="<%= t('.menu') %>" aria-expanded="false" aria-controls="main-menu-items" data-navbar-target="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none, class: "text-lg") %></button>
-    <div id="main-menu-items" data-navbar-target="collapse" class="hidden grow basis-full xl:flex xl:basis-auto xl:items-center">
+    <button class="<%= TOGGLE %>" type="button" aria-label="<%= t('.menu') %>" aria-expanded="<%= open? %>" aria-controls="main-menu-items" data-navbar-target="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none) %></button>
+    <div id="main-menu-items" data-navbar-target="collapse" class="<%= class_names({ "hidden" => !open? }, "grow basis-full xl:flex xl:basis-auto xl:items-center") %>">
       <ul class="flex flex-col xl:flex-row">
         <% primary_items.each do |item| %>
           <%= item %>
@@ -17,18 +17,18 @@
         <% end %>
         <% if current_site.streaming_enabled? %>
           <% if current_site.streaming_track_1_url.present? %>
-            <%= render Ui::NavItemComponent.new(name: t('.watch_now'), path: current_site.streaming_track_1_url, target: '_blank', button: true) %>
+            <%= render Ui::NavItemComponent.new(name: t('.watch_now'), path: current_site.streaming_track_1_url, target: '_blank', variant: :button) %>
           <% end %>
           <% if current_site.streaming_track_3_url.present? %>
-            <%= render Ui::NavItemComponent.new(name: t('.pre_register'), path: current_site.streaming_track_3_url, target: '_blank', button: true) %>
+            <%= render Ui::NavItemComponent.new(name: t('.pre_register'), path: current_site.streaming_track_3_url, target: '_blank', variant: :button) %>
           <% end %>
         <% else %>
           <% if current_site.ticket_buy_link.present? %>
-            <%= render Ui::NavItemComponent.new(name: t('.buy_ticket'), path: current_site.ticket_buy_link, target: '_blank', button: true) %>
+            <%= render Ui::NavItemComponent.new(name: t('.buy_ticket'), path: current_site.ticket_buy_link, target: '_blank', variant: :button) %>
           <% end %>
         <% end %>
         <% if current_site.survey_enabled_at.present? && current_site.survey_enabled_at <= Time.zone.now.beginning_of_day %>
-          <%= render Ui::NavItemComponent.new(name: t('.survey'), path: current_site.survey_url, target: '_blank', button: true) %>
+          <%= render Ui::NavItemComponent.new(name: t('.survey'), path: current_site.survey_url, target: '_blank', variant: :button) %>
         <% end %>
       </ul>
     </div>

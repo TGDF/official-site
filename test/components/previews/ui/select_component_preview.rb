@@ -17,15 +17,16 @@ module Ui
                                       choices: [ %w[中文 ZH], %w[英文 EN] ], options: { include_blank:, object: agenda }))
     end
 
-    # Choices from a collection of records, with the record's room chosen.
-    def collection
-      in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_id, collection: rooms,
-                                      options: { include_blank: true, object: Agenda.new(room_id: 2) }))
-    end
-
-    # A collection that takes several values, as an agenda picks its speakers.
-    def multiple
-      in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_ids, collection: rooms, multiple: true))
+    # Choices from a collection of records, with the record's room chosen; a multiple select takes
+    # several values, as an agenda picks its speakers, and needs no room for the chevron.
+    # @param multiple toggle
+    def collection(multiple: false)
+      if multiple
+        in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_ids, collection: rooms, multiple: true))
+      else
+        in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_id, collection: rooms,
+                                        options: { include_blank: true, object: Agenda.new(room_id: 2) }))
+      end
     end
 
     private

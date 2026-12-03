@@ -169,7 +169,7 @@ A Layout places Components on a page and holds no design decisions of its own.
 | A Layout may | A Layout leaves to Components |
 |---|---|
 | Arrange: `flex`, `grid`, `gap-*` | Colour, border, radius, shadow |
-| Space: `p-*`, `m-*`, `w-*` | Type style |
+| Space: `p-*`, `m-*`, `space-y-*`, `w-*` | Type style |
 | Show one-off content | Markup repeated on two or more pages |
 
 Markup repeated on two or more pages becomes a Component. The Herb rule `design-system-layout-style` keeps type, colour, border, radius, shadow and `prose` classes out of `app/views`.
@@ -189,7 +189,7 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 
 ## Forms
 
-`Ui::FormBuilder` renders every control through its Element, such as `Ui::InputComponent`, and the parts around it. A form holds no classes of its own.
+`Ui::FormBuilder` renders every control through its Element, such as `Ui::InputComponent`, and the parts around it. The form, as a Layout, only spaces its errors, body and actions with `space-y-6`.
 
 ```erb
 <%= f.errors %>

@@ -13,7 +13,14 @@ class NavigationComponentTest < ViewComponent::TestCase
     render_navigation
 
     assert_selector "button[aria-label='選單'][aria-expanded=false][aria-controls=main-menu-items]"
-    assert_selector "#main-menu-items"
+    assert_selector "#main-menu-items.hidden"
+  end
+
+  test "shows the menu expanded when open" do
+    render_navigation(open: true)
+
+    assert_selector "button[aria-expanded=true]"
+    assert_selector "#main-menu-items:not(.hidden)"
   end
 
   test "names the logo link after the site" do
@@ -31,10 +38,10 @@ class NavigationComponentTest < ViewComponent::TestCase
 
   private
 
-  def render_navigation(**options)
+  def render_navigation(open: false, **options)
     site = Site.new(name: "TGDF", domain: "nav.example.localhost", **options)
     with_request_url("/") do
-      render_inline(NavigationComponent.new(current_site: site, current_locale: nil)) do |navigation|
+      render_inline(NavigationComponent.new(current_site: site, current_locale: nil, open:)) do |navigation|
         navigation.with_primary_item(name: "講者", path: "/speakers")
       end
     end

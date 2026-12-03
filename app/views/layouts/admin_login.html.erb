@@ -12,7 +12,7 @@
   </head>
   <body data-theme="admin" class="flex min-h-screen items-center justify-center">
     <% flash.each do |type, message| %>
-      <%= render Ui::AlertComponent.for_flash(type, message, floating: true) %>
+      <%= render Ui::AlertComponent.for_flash(type, message, mode: :floating) %>
     <% end %>
 
     <%= yield %>

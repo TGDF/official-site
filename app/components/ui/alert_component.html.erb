@@ -1,10 +1,10 @@
 <%= tag.div(class: root_class, role: "alert", aria: { live: @style[:live] },
-            data: (@floating ? {} : { controller: "flash-message", auto_dismiss: @auto_dismiss })) do %>
+            data: (floating? ? {} : { controller: "flash-message", auto_dismiss: @auto_dismiss })) do %>
   <div class="flex min-w-0 items-center gap-3">
-    <%= render Ui::IconComponent.new(name: @style[:icon], size: :md, class: @style[:icon_color]) %>
+    <%= render Ui::IconComponent.new(name: @style[:icon], size: :md, tone: @variant) %>
     <span class="min-w-0 break-words text-sm font-medium <%= @style[:text] %>"><%= @message %></span>
   </div>
-  <% unless @floating %>
+  <% unless floating? %>
     <button type="button" class="<%= dismiss_class %>" aria-label="<%= t(".dismiss") %>" data-action="click->flash-message#dismiss">
       <%= render Ui::IconComponent.new(name: "times", size: :md) %>
     </button>

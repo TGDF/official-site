@@ -14,28 +14,24 @@ module Ui
       button: "bg-primary text-primary-foreground hover:bg-primary-hover"
     }.freeze
 
-    def initialize(name:, path:, target: nil, button: false, visible: true)
+    def initialize(name:, path:, target: nil, variant: :link, visible: true)
       super()
       @name = name
       @path = path
       @target = target
-      @button = button
+      @variant = variant
       @visible = visible
     end
 
     def call
       tag.li do
-        link_to @name, @path, class: class_names(BASE, VARIANTS.fetch(variant)), target: @target,
+        link_to @name, @path, class: class_names(BASE, VARIANTS.fetch(@variant)), target: @target,
                               aria: { current: current? ? "page" : nil }
       end
     end
 
     def render?
       valid? && visible?
-    end
-
-    def variant
-      @button == true ? :button : :link
     end
 
     def visible?

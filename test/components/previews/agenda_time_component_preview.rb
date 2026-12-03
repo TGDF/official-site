@@ -8,7 +8,7 @@
 # - Kind: Domain
 # - Used in: app/components/agenda_component.html.erb
 class AgendaTimeComponentPreview < ViewComponent::Preview
-  # A slot with a session in each room; the sessions line up with the slot label.
+  # A slot with a session in each room; each room's sessions start at the top of their own cell.
   def default
     time = AgendaTime.new(label: "16:30 - 17:30")
     time.agendas.build(subject: "八點檔 IP 的遊戲化路徑", room_id: 1, begin_at: "16:30", end_at: "17:00")

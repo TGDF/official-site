@@ -1,8 +1,12 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name, centered: false) do |card| %>
-  <div class="grow break-words">
-    <%= @plan.content %>
-  </div>
-  <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: button_target, target: '_blank')) { button_label } %>
+  <% if @plan.content.present? %>
+    <div class="grow">
+      <%= @plan.content %>
+    </div>
+  <% end %>
+  <% if button_label.present? %>
+    <% card.with_action do %>
+      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: button_target, target: '_blank')) { button_label } %>
+    <% end %>
   <% end %>
 <% end %>

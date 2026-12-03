@@ -6,11 +6,11 @@
   <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
   <%= render 'pages/index/about' %>
   <% if @plans.any? %>
-    <%= render PlanListComponent.new(site: current_site) do %>
+    <%= render PlanListComponent.new(site: current_site, class: "my-16") do %>
       <%= render PlanComponent.with_collection(@plans) %>
     <% end %>
   <% else %>
-    <%= render PlanListComponent.new(site: current_site) %>
+    <%= render PlanListComponent.new(site: current_site, class: "my-16") %>
   <% end %>
   <%= render 'pages/index/news', news: @news if @news.exists? %>
   <%= render 'pages/index/partner', sponsors: @sponsors if Sponsor.exists? %>

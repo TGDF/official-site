@@ -8,7 +8,7 @@
   </div>
 <% else %>
   <div class="container px-4 mx-auto mt-5 mb-4">
-    <%= render Ui::ProseComponent.new(tag: :article, class: "break-words") do %>
+    <%= render Ui::ProseComponent.new(tag: :article) do %>
       <%= current_site.indie_space_description %>
     <% end %>
   </div>

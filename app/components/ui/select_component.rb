@@ -4,7 +4,7 @@ module Ui
   # A select for one attribute, from choices or from a collection of records. It shares the
   # input's box; a single select keeps room on the right for the chevron @tailwindcss/forms draws.
   class SelectComponent < ViewComponent::Base
-    PADDINGS = { single: "pl-3 pr-10", multiple: "px-3" }.freeze
+    MULTIPLE = { false => "pl-3 pr-10", true => "px-3" }.freeze
 
     def initialize(object_name:, method:, choices: nil, collection: nil, value_method: :id, text_method: :name,
                    options: {}, **html)
@@ -16,7 +16,7 @@ module Ui
       @value_method = value_method
       @text_method = text_method
       @options = options
-      padding = PADDINGS.fetch(html[:multiple] ? :multiple : :single)
+      padding = MULTIPLE.fetch(html[:multiple] == true)
       @html = html.merge(class: class_names(InputComponent::BASE, padding, html[:class]))
     end
 

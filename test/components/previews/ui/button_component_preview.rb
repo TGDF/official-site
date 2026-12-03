@@ -13,6 +13,7 @@ module Ui
   #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
     # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm and primary at block.
+    # Inverse is drawn for the front's primary band; see the pill scenario.
     # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
     # @param size select {{ Ui::ButtonComponent::SIZES.keys }}
     # @param shape select {{ Ui::ButtonComponent::SHAPES.keys }}

@@ -5,6 +5,7 @@ module Ui
   # variant, so no container stretches it; a narrower container scales it down.
   # `width: :full` is for full-bleed images such as banners, which span their container.
   class ImageComponent < ViewComponent::Base
+    BASE = "block h-auto"
     WIDTHS = { variant: "max-w-full", full: "w-full" }.freeze
     ALIGNS = { start: nil, center: "mx-auto" }.freeze
 
@@ -21,7 +22,7 @@ module Ui
 
     def call
       image_tag(@record.public_send(:"#{@field}_url", @variant), alt: @alt, **dimensions, **@html,
-                                                                  class: class_names("block h-auto", WIDTHS.fetch(@width), ALIGNS.fetch(@align), @html[:class]))
+                                                                  class: class_names(BASE, WIDTHS.fetch(@width), ALIGNS.fetch(@align), @html[:class]))
     end
 
     private

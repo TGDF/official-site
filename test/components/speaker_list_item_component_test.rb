@@ -33,6 +33,12 @@ class SpeakerListItemComponentTest < ViewComponent::TestCase
     assert_text "唯晶科技 創辦人暨執行長"
   end
 
+  test "leaves out the title a speaker does not have" do
+    render_speaker create_speaker("詹承翰")
+
+    assert_no_selector "article span"
+  end
+
   private
 
   def create_speaker(name, title: nil)

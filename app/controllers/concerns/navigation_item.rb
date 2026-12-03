@@ -24,7 +24,7 @@ module NavigationItem
 
   def secondary_menu_items
     @secondary_menu_items ||= menu_query.execute(:secondary).map do |item|
-      { **item, button: true }
+      { **item, variant: :button }
     end
   end
 

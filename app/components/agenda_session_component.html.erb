@@ -3,11 +3,11 @@
   <% if period.present? %>
     <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { period } %>
   <% end %>
-  <%= render Ui::HeadingComponent.new(level: 3, size: "base") do %>
+  <%= render Ui::HeadingComponent.new(level: 3, size: "base", tone: @agenda.speakers.any? ? :default : :primary) do %>
     <% if @agenda.speakers.any? %>
-      <%= render(Ui::LinkComponent.new(href: @agenda.speakers.first, variant: :emphasis, class: "font-semibold")) { @agenda.subject } %>
+      <%= render(Ui::LinkComponent.new(href: @agenda.speakers.first, variant: :emphasis)) { @agenda.subject } %>
     <% else %>
-      <%= render(Ui::TextComponent.new(tone: :primary, weight: :semibold)) { @agenda.subject } %>
+      <%= @agenda.subject %>
     <% end %>
   <% end %>
   <p><%= agenda_speaker_links(@agenda.speakers) %></p>

@@ -1,7 +1,13 @@
-<%= render Ui::CardComponent.new(title: "議程廳", description: "管理所有議程廳") do %>
+<%= render Ui::CardComponent.new(title: "日期", description: "管理所有日期") do %>
   <%= render Ui::TableComponent.new do |table| %>
-    <% table.with_column { "名稱" } %>
+    <% table.with_column { "#" } %>
+    <% table.with_column { "顯示名稱" } %>
+    <% table.with_column { "日期" } %>
+    <% table.with_column { "地點" } %>
     <%= render Ui::TableRowComponent.new do %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "62695905" } %>
+      <%= render(Ui::TableCellComponent.new) { "Day 1" } %>
+      <%= render(Ui::TableCellComponent.new(variant: :muted, wrap:)) { "2026-07-16" } %>
       <%= render(Ui::TableCellComponent.new(variant:)) { "國際會議廳" } %>
     <% end %>
   <% end %>

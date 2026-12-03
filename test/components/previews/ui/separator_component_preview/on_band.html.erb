@@ -1,3 +1,4 @@
 <%= render Ui::BandComponent.new(class: "p-4") do %>
+  <%= render(Ui::HeadingComponent.new(level: 2, class: "my-4")) { "廖元瑜 的議程" } %>
   <%= render Ui::SeparatorComponent.new(class: "mb-6") %>
 <% end %>

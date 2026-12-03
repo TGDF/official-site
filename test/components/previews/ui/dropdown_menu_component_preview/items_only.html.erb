@@ -1,9 +1,9 @@
-<%= render Ui::SidebarComponent.new do |sidebar| %>
+<%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
   <% sidebar.with_header do %>
     <%= render Ui::DropdownMenuComponent.new(align: :start, width: :full, open:) do |menu| %>
       <% menu.with_trigger do %>
         <%= render Ui::BrandMarkComponent.new %>
-        <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "TGDF 2026" } %>
+        <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "block truncate")) { "TGDF 2026" } %>
         <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
       <% end %>
       <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>

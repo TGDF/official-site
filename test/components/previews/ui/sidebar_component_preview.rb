@@ -9,10 +9,11 @@ module Ui
   # - Kind: Navigation
   # - Used in: app/views/admin/shared/_sidebar.html.erb
   class SidebarComponentPreview < ViewComponent::Preview
-    # The sidebar as the admin shows it, with the News group open on its current page. Narrow the
-    # viewport below lg to see the toggle.
-    def default
-      render_with_template
+    # The sidebar as the admin shows it, with the News group open on its current page. Below lg it
+    # hides behind the toggle; open shows it as the toggle does.
+    # @param open toggle
+    def default(open: false)
+      render_with_template(locals: { open: })
     end
   end
 end

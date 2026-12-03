@@ -10,7 +10,7 @@
       allowfullscreen>
     </iframe>
   <% else %>
-    <%= render Ui::ProseComponent.new(class: "break-words") do %>
+    <%= render Ui::ProseComponent.new do %>
       <%= @block.content %>
     <% end %>
   <% end %>

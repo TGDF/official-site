@@ -6,8 +6,8 @@
     <% end %>
   </div>
   <div class="flex min-w-0 flex-1 flex-col break-words">
-    <%= render Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank", class: Ui::States::FOCUS) do %>
-      <%= render(Ui::HeadingComponent.new(level: 3, size: "xl")) { name } %>
+    <%= render Ui::HeadingComponent.new(level: 3, size: "xl") do %>
+      <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
     <% end %>
     <%= description %>
   </div>

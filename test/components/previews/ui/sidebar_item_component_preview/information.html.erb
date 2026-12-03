@@ -1,4 +1,4 @@
-<%= render Ui::SidebarComponent.new do |sidebar| %>
+<%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
   <% sidebar.with_header do %>
     <%= render Ui::BrandMarkComponent.new %>
   <% end %>

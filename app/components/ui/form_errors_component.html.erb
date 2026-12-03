@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-2 border-l-4 border-destructive bg-destructive-muted p-4 text-destructive-muted-foreground" role="alert">
   <%= render(Ui::HeadingComponent.new(level: 2, size: "base")) { t("errors.template.header", count: @record.errors.count, model: @record.model_name.human) } %>
-  <ul class="list-inside list-disc space-y-1">
+  <ul class="grid list-inside list-disc gap-1">
     <% @record.errors.full_messages.each do |message| %>
       <li><%= message %></li>
     <% end %>

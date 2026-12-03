@@ -9,7 +9,7 @@ module Ui
       subtle: "text-subtle-foreground",
       primary: "text-primary"
     }.freeze
-    SIZES = { base: nil, xs: "text-xs", sm: "text-sm", lg: "text-lg", xl: "text-xl" }.freeze
+    SIZES = { base: nil, sm: "text-sm", lg: "text-lg", xl: "text-xl" }.freeze
     WEIGHTS = { normal: nil, semibold: "font-semibold" }.freeze
 
     def initialize(tone: :muted, size: :base, weight: :normal, tag: :span, **html)

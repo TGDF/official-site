@@ -6,9 +6,9 @@ module Ui
   #
   # - Level: Element
   # - Kind: Text
-  # - Used in: admin sidebar items and groups (`sm`), button icons (`sm`), alerts (`md`), the admin
-  #   header and site switcher carets (`none`, `subtle`), and front game links, news dates, speaker
-  #   session times and the navigation toggle (`none`)
+  # - Used in: admin sidebar items and groups (`sm`), button icons (`sm`), alerts (`md`, status tones),
+  #   the admin sidebar toggle (`md`), the admin header and site switcher carets (`none`, `subtle`),
+  #   front game links, news dates and speaker session times (`none`), and the navigation toggle (`none`)
   class IconComponentPreview < ViewComponent::Preview
     # An admin icon beside a label, at each size and tone.
     # @display theme admin

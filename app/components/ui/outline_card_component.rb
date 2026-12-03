@@ -5,6 +5,13 @@ module Ui
   # The card spaces its title, each top-level block of its body, and the action with one gap.
   # Centred cards centre everything; the others centre only the title and the action.
   class OutlineCardComponent < ViewComponent::Base
+    BASE = "flex flex-col gap-6 p-8 border-2 border-primary-foreground break-words"
+    # What a centred card centres: the whole card, or only its title and action.
+    CENTERED = {
+      true => { root: "text-center", part: nil },
+      false => { root: nil, part: "text-center" }
+    }.freeze
+
     renders_one :action
 
     def initialize(title:, level:, centered: true, **html)
@@ -13,6 +20,16 @@ module Ui
       @level = level
       @centered = centered
       @html = html
+    end
+
+    private
+
+    def root_class
+      class_names(BASE, CENTERED.fetch(@centered)[:root], @html[:class])
+    end
+
+    def part_class
+      CENTERED.fetch(@centered)[:part]
     end
   end
 end

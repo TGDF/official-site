@@ -4,7 +4,7 @@ module Ui
   # The label of a form control. Its frame places it: above the control in a Field, after the
   # checkbox in a CheckField.
   class LabelComponent < ViewComponent::Base
-    STYLE = "text-sm font-medium text-foreground"
+    BASE = "text-sm font-medium text-foreground"
 
     def initialize(object_name:, method:, text: nil, **options)
       super()
@@ -15,7 +15,7 @@ module Ui
     end
 
     def call
-      label(@object_name, @method, @text, @options.merge(class: class_names(STYLE, @options[:class])))
+      label(@object_name, @method, @text, @options.merge(class: class_names(BASE, @options[:class])))
     end
   end
 end

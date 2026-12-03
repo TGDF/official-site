@@ -12,7 +12,7 @@ class PlanComponentPreview < ViewComponent::Preview
     render_in_plan_list(Plan.new(name: "參與方案", content: "<p>Join as a volunteer.</p>", button_label: "立即報名", button_target: "#"))
   end
 
-  # A plan whose description is formatted: a list and a link keep their rich text styles on the band.
+  # A plan whose description holds a list and a link, shown as the plan's rich text is set on the band.
   def formatted
     content = "<p>志工分為兩組：</p><ul><li>報到組</li><li>場務組</li></ul><p>詳見<a href='#'>志工說明</a>。</p>"
     render_in_plan_list(Plan.new(name: "志工", content:, button_label: "立即報名", button_target: "#"))

@@ -23,7 +23,7 @@ module Ui
       multiple = select_classes(multiple: true)
 
       assert_empty InputComponent::BASE.split - single
-      assert_equal single - SelectComponent::PADDINGS[:single].split, multiple - SelectComponent::PADDINGS[:multiple].split
+      assert_equal single - SelectComponent::MULTIPLE[false].split, multiple - SelectComponent::MULTIPLE[true].split
     end
 
     private

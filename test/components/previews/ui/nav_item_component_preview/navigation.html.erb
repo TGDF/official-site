@@ -1,8 +1,8 @@
-<%= render NavigationComponent.new(current_site: Site.new(name: "TGDF"), current_locale: :"zh-TW") do |navigation| %>
+<%= render NavigationComponent.new(current_site: Site.new(name: "TGDF"), current_locale: :"zh-TW", open: true) do |navigation| %>
   <% primary.each do |name, path| %>
     <% navigation.with_primary_item(name:, path: path == :current ? request.path : path) %>
   <% end %>
   <% secondary.each do |item| %>
-    <% navigation.with_secondary_item(**item, button: true) %>
+    <% navigation.with_secondary_item(**item, variant: :button) %>
   <% end %>
 <% end %>

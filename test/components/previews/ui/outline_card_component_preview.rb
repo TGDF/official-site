@@ -16,10 +16,5 @@ module Ui
     def default(title: "一般票", centered: true)
       render_with_template(locals: { title:, centered: })
     end
-
-    # A card without an action, so nothing follows the body.
-    def without_action
-      render_with_template
-    end
   end
 end

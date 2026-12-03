@@ -1,9 +1,9 @@
-<div class="container mx-auto mt-10 mb-8">
+<%= tag.div(**@html, class: class_names("container mx-auto flex flex-col gap-4", @html[:class])) do %>
   <%= render Ui::HeadingComponent.new(level: 2, size: "2xl", class: "text-center") do %>
     <%= @day.label %>
     <%= render(Ui::TextComponent.new(size: :xl, class: "block")) { @day.date.to_s } %>
   <% end %>
-  <table class="w-full mt-4 table-fixed wrap-break-word">
+  <table class="w-full table-fixed wrap-break-word">
     <thead class="hidden lg:table-header-group">
       <tr class="bg-secondary text-secondary-foreground">
         <th class="w-48 border border-background"></th>
@@ -16,4 +16,4 @@
       <%= render AgendaTimeComponent.with_collection(@day.times, rooms: @rooms) %>
     </tbody>
   </table>
-</div>
+<% end %>
