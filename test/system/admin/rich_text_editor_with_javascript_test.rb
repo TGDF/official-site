@@ -27,7 +27,8 @@ module Admin
 
       visit edit_admin_news_path(news)
       attach_file(file_fixture("TGDF.png")) { toolbar.find_button(name: "image").click }
-      find("lexxy-editor#news_content figure img") # the upload has finished
+      find("lexxy-editor#news_content figure img")
+      assert_no_selector "lexxy-editor#news_content figure progress" # the upload has finished
       save_news
 
       assert_equal [ "TGDF.png" ], news.reload.content.embeds.map { |embed| embed.blob.filename.to_s }
