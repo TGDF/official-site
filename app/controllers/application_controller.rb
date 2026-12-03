@@ -43,6 +43,11 @@ class ApplicationController < ActionController::Base
     stored_location_for(resource) || admin_root_path
   end
 
+  # Signing out leaves the admin; a host without a site has no front page to land on.
+  def after_sign_out_path_for(_scope)
+    new_admin_user_session_path
+  end
+
   private
 
   def layout_by_resource

@@ -130,6 +130,10 @@ zh-TW:
         night_market: 遊戲夜市
         options: 設定
         view_all_sites: 檢視全部網站
+      header:
+        account: 帳號
+        profile: 個人資料
+        sign_out: 登出
       actions: 操作
       edit: 編輯
       destroy: 刪除
