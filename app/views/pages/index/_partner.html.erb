@@ -3,6 +3,6 @@
     <%= render HeadingComponent.new(text: t('.heading')) %>
   </div>
   <div class="text-center grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6 container mx-auto place-items-center">
-    <%= render PartnerLogoComponent.with_collection(@sponsors) %>
+    <%= render PartnerLogoComponent.with_collection(sponsors) %>
   </div>
 </section>

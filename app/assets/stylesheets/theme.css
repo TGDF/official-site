@@ -157,3 +157,9 @@
   --tw-prose-th-borders: #374151;    /* gray-700 */
   --tw-prose-td-borders: #1f2937;    /* gray-800 */
 }
+
+/* Generated content, named so markup needs no arbitrary values. */
+@utility content-slash {
+  --tw-content: "/";
+  content: var(--tw-content);
+}

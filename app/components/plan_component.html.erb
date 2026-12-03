@@ -1,9 +1,9 @@
-<article class="flex flex-col p-8 border-2 border-white">
+<article class="flex flex-col p-8 border-2 border-primary-foreground">
   <h1 class="mb-6 text-center text-3xl font-semibold"><%= name %></h1>
   <div class="grow mb-6">
     <%= @plan.content %>
   </div>
   <div class="text-center">
-    <%= link_to button_label, button_target, class: 'inline-block px-8 py-3 rounded-full bg-white text-red-500', target: '_blank' %>
+    <%= render(Ui::ButtonComponent.new(variant: :pill, href: button_target, target: '_blank')) { button_label } %>
   </div>
 </article>

@@ -15,16 +15,16 @@ class NavItemComponentTest < ViewComponent::TestCase
     assert_text "Home"
   end
 
-  test "is gray when the path is not current" do
+  test "is muted when the path is not current" do
     render_nav_item
 
-    assert_selector ".text-gray-500"
+    assert_selector ".text-muted-foreground"
   end
 
-  test "is red when the path is current" do
+  test "is primary when the path is current" do
     render_nav_item(url: "/speakers")
 
-    assert_selector ".text-red-500"
+    assert_selector ".text-primary"
   end
 
   test "sets the configured target" do
@@ -33,16 +33,16 @@ class NavItemComponentTest < ViewComponent::TestCase
     assert_selector "[target=_blank]"
   end
 
-  test "has white text when displayed as a button" do
+  test "has primary foreground text when displayed as a button" do
     render_nav_item(path: "/", button: true)
 
-    assert_selector ".text-white"
+    assert_selector ".text-primary-foreground"
   end
 
-  test "has a red background when displayed as a button" do
+  test "has a primary background when displayed as a button" do
     render_nav_item(path: "/", button: true)
 
-    assert_selector ".bg-red-500"
+    assert_selector ".bg-primary"
   end
 
   test "is rounded when displayed as a button" do

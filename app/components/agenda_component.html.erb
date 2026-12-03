@@ -1,14 +1,14 @@
 <div class="container mx-auto mt-10 mb-8">
   <h2 class="font-semibold text-2xl text-center">
     <%= @day.label %>
-    <span class="block text-xl text-gray-500"><%= @day.date %></span>
+    <span class="block text-xl text-muted-foreground"><%= @day.date %></span>
   </h2>
   <table class="w-full mt-4 table-fixed">
     <thead class="hidden lg:table-header-group">
-      <tr class="text-white bg-gray-800">
+      <tr class="bg-secondary text-secondary-foreground">
         <th class="w-48"></th>
         <% @rooms.each do |room| %>
-          <th class="border border-white font-medium py-2"><%= room.name %></th>
+          <th class="border border-background font-medium py-2"><%= room.name %></th>
         <% end %>
       </tr>
     </thead>

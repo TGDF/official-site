@@ -11,6 +11,6 @@
   <% else %>
     <%= render PlanListComponent.new(site: current_site) %>
   <% end %>
-  <%= render 'pages/index/news' if @news.exists? %>
-  <%= render 'pages/index/partner' if Sponsor.exists? %>
+  <%= render 'pages/index/news', news: @news if @news.exists? %>
+  <%= render 'pages/index/partner', sponsors: @sponsors if Sponsor.exists? %>
 <% end %>

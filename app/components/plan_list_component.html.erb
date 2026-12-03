@@ -2,7 +2,7 @@
   <div class="container mx-auto text-center">
     <%= render HeadingComponent.new(text: t(".#{section_name}")) %>
   </div>
-  <div class="py-16 bg-red-500 text-white">
+  <div class="bg-primary py-16 text-primary-foreground">
     <div class="container mx-auto px-4 grid lg:grid-cols-3 gap-8 justify-items-stretch">
       <% if content? %>
         <%= content %>

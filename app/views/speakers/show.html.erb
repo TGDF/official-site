@@ -9,14 +9,14 @@
     </div>
     <div class="flex-1">
       <h1 class="my-2 font-semibold text-2xl"><%= @speaker.name %></h1>
-      <span class="text-red-500"><%= @speaker.title %></span>
+      <span class="text-primary"><%= @speaker.title %></span>
       <div class="my-4 space-y-4 prose">
         <%= @speaker.description %>
       </div>
     </div>
   </div>
 </section>
-<section id="sessions" class="my-16 py-4 bg-red-500 text-white">
+<section id="sessions" class="my-16 bg-primary py-4 text-primary-foreground">
   <div class="container px-4 mx-auto">
     <h1 class="my-4 font-semibold text-3xl"><%= t('.sessions_by', speaker: @speaker.name) %></h1>
     <hr class="mb-6">
@@ -24,7 +24,7 @@
       <article>
         <h1 class="my-2 font-semibold text-xl"><%= agenda.subject %></h1>
         <div>
-          <i class="fa fa-clock-o"></i>
+          <%= render Ui::IconComponent.new(name: "clock-o", size: :none) %>
           <% if agenda.begin_at.present? && agenda.time.present? %>
             <%= agenda.time.day.label %> - <%= agenda.begin_at %> - <%= agenda.end_at %>
           <% else %>
@@ -37,11 +37,8 @@
             <span><%= t(".lang.#{agenda.language.downcase}") %></span>
           <% end %>
           <% if agenda.translated? %>
-            <% if agenda.translated_type.present? %>
-              <span><%= t(".#{agenda.translated_type}", to: t(".lang.#{agenda.translated_language.downcase}")) %></span>
-            <% else %>
-              <span>to <%= t(".lang.#{agenda.translated_language.downcase}") %></span>
-            <% end %>
+            <% to = t(".lang.#{agenda.translated_language.downcase}") %>
+            <span><%= agenda.translated_type.present? ? t(".#{agenda.translated_type}", to:) : "to #{to}" %></span>
           <% end %>
         </div>
         <div class="my-4 space-y-4 prose prose-white">

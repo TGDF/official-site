@@ -3,7 +3,7 @@
 class NavItemComponent < ViewComponent::Base
   include NavbarHelper
 
-  BASE_STYLES = %w[hover:text-red-500].freeze
+  BASE_STYLES = %w[hover:text-primary].freeze
   BASE_LINK_STYLES = %w[inline-block px-4 py-2 lg:px-2].freeze
 
   def initialize(name:, path:, target: nil, button: false, visible: true)
@@ -33,15 +33,15 @@ class NavItemComponent < ViewComponent::Base
 
   def style
     if current_path_under?(@path)
-      [ "text-red-500" ]
+      [ "text-primary" ]
     else
-      [ "text-gray-500" ]
+      [ "text-muted-foreground" ]
     end.concat(BASE_STYLES).join(" ")
   end
 
   def link_style
     if button?
-      [ "rounded text-white bg-red-500 hover:bg-red-600" ]
+      [ "rounded bg-primary text-primary-foreground hover:bg-primary-hover" ]
     else
       []
     end.concat(BASE_LINK_STYLES).join(" ")

@@ -1,15 +1,15 @@
 <% cache [helpers.current_locale, @news] do %>
-<article class="flex flex-col lg:flex-row after:conent-['']">
+<article class="flex flex-col lg:flex-row">
   <%= render NewsThumbnailComponent.new(news: @news, classes: 'mb-4 lg:mb-0 lg:mr-6 lg:w-1/3') %>
   <div class="flex-1">
-    <h1 class="font-semibold text-3xl text-red-500"><%= link_to @news.title, @news %></h1>
+    <h1 class="font-semibold text-3xl text-primary"><%= link_to @news.title, @news %></h1>
     <hr class="my-4">
     <div class="space-y-4">
       <div class="prose max-w-none">
         <%= truncate(sanitize(@news.content&.body&.to_html), length: 150, escape: false) %>
       </div>
       <p class="pt-2">
-        <%= link_to t('.read_more'),@news, class: 'px-4 py-2 bg-red-500 text-white hover:bg-red-600' %>
+        <%= render(Ui::ButtonComponent.new(variant: :solid, href: url_for(@news))) { t('.read_more') } %>
       </p>
     </div>
   </div>
