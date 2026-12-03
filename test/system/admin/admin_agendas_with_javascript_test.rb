@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class AdminAgendasWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in create(:admin_user) }
+    setup { sign_in admin_users(:admin) }
 
     test "adds an agenda" do
       fill_new_agenda
@@ -17,35 +17,33 @@ module Admin
       fill_new_agenda
       create_agenda
 
-      assert_equal false, Agenda.last.translated?
+      assert_equal false, created_agenda.translated?
     end
 
     test "assigns the selected time on create" do
-      time = create(:agenda_time)
+      time = agenda_times(:opening)
 
       fill_new_agenda
       select time.label, from: "agenda[time_id]"
       create_agenda
 
-      assert_equal time, Agenda.last.time
+      assert_equal time, created_agenda.time
     end
 
     test "leaves the room unset when none is picked" do
-      create(:room)
-
+      # The main_hall room exists and stays unpicked.
       fill_new_agenda
       create_agenda
 
-      assert_nil Agenda.last.room
+      assert_nil created_agenda.room
     end
 
     test "leaves the time unset when none is picked" do
-      create(:agenda_time)
-
+      # The opening time exists and stays unpicked.
       fill_new_agenda
       create_agenda
 
-      assert_nil Agenda.last.time
+      assert_nil created_agenda.time
     end
 
     test "renders begin_at as a free-form text field" do
@@ -66,12 +64,16 @@ module Admin
       fill_in "agenda_end_at", with: "2026-07-16 17:00"
       create_agenda
 
-      agenda = Agenda.last
+      agenda = created_agenda
       assert_equal "16:30", agenda.begin_at
       assert_equal "17:00", agenda.end_at
     end
 
     private
+
+    def created_agenda
+      Agenda.i18n.find_by!(subject: "Example")
+    end
 
     def fill_new_agenda
       visit new_admin_agenda_path

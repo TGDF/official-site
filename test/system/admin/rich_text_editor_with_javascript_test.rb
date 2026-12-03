@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class RichTextEditorWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in create(:admin_user) }
+    setup { sign_in admin_users(:admin) }
 
     test "offers in the toolbar what the former editor offered" do
       visit new_admin_news_path
@@ -23,7 +23,7 @@ module Admin
     end
 
     test "stores an uploaded image as an attachment of the rich text" do
-      news = create(:news, content: "<p>內文</p>")
+      news = news(:published)
 
       visit edit_admin_news_path(news)
       attach_file(file_fixture("TGDF.png")) { toolbar.find_button(name: "image").click }
@@ -35,7 +35,8 @@ module Admin
 
     test "keeps displaying images CKEditor inserted after a save" do
       legacy_html = '<p>舊內容</p><figure class="image"><img src="/uploads/image/file/1/legacy.png"></figure>'
-      news = create(:news, content: legacy_html)
+      news = News.create!(title: "舊內容", slug: "legacy-content", content: legacy_html, status: "published",
+                          author: admin_users(:admin), thumbnail: fixture_file_upload("TGDF.png"))
 
       visit edit_admin_news_path(news)
       find("lexxy-editor#news_content img", visible: :all) # the editor has loaded the content

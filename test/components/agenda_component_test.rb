@@ -9,8 +9,8 @@ class AgendaComponentTest < ViewComponent::TestCase
   }.freeze
 
   setup do
-    @day = create(:agenda_day, label: "Day 1")
-    @room = create(:room, name: "R0")
+    @day = agenda_days(:day_one)
+    @room = Room.create!(name: "R0", order: 1)
   end
 
   test "shows the day label" do
@@ -102,13 +102,13 @@ class AgendaComponentTest < ViewComponent::TestCase
   end
 
   test "shows a room that has no agenda" do
-    render_agenda(rooms: [ @room, create(:room, name: "R1") ])
+    render_agenda(rooms: [ @room, Room.create!(name: "R1", order: 2) ])
 
     assert_text "R1"
   end
 
   test "links the subject in a single track time slot" do
-    render_agenda(time: create(:agenda_time, day: @day, label: "Day 1 - 09:15 - 09:30", single: true))
+    render_agenda(time: create_time("Day 1 - 09:15 - 09:30", single: true))
 
     assert_link "廟會、老街與點擊開發"
   end
@@ -116,18 +116,26 @@ class AgendaComponentTest < ViewComponent::TestCase
   private
 
   def render_agenda(sessions: [ SESSION ], rooms: [ @room ],
-                    time: create(:agenda_time, day: @day, label: "Day 1 - 16:30 - 17:30"))
+                    time: create_time("Day 1 - 16:30 - 17:30"))
     sessions.each_with_index { |attributes, order| create_session(attributes, order:, time:) }
 
     with_request_url("/agenda") { render_inline(AgendaComponent.new(day: @day, rooms:)) }
   end
 
   def create_session(attributes, order:, time:)
-    agenda = create(:agenda, subject: attributes[:subject], language: :ZH, order:,
-                             time:, room: @room, begin_at: attributes[:begin_at], end_at: attributes[:end_at])
-    if attributes[:speaker].present?
-      create(:agendas_speaker, agenda:, speaker: create(:speaker, name: attributes[:speaker]))
-    end
-    create(:agendas_tagging, agenda:, tag: create(:agenda_tag, name: "遊戲設計"))
+    agenda = Agenda.create!(subject: attributes[:subject], description: "<p>議程介紹</p>", language: :ZH, order:,
+                            time:, room: @room, begin_at: attributes[:begin_at], end_at: attributes[:end_at])
+    create_speaker(agenda, attributes[:speaker]) if attributes[:speaker].present?
+    AgendasTagging.create!(agenda:, tag: agenda_tags(:game_design))
+  end
+
+  def create_time(label, single: false)
+    AgendaTime.create!(day: @day, label:, order: 1, single:)
+  end
+
+  def create_speaker(agenda, name)
+    speaker = Speaker.create!(name:, slug: "speaker-#{agenda.order}", description: "<p>講者介紹</p>",
+                              avatar: fixture_file_upload("Aotoki.jpg"))
+    AgendasSpeaker.create!(agenda:, speaker:)
   end
 end

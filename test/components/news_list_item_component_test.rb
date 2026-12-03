@@ -3,8 +3,10 @@
 require "test_helper"
 
 class NewsListItemComponentTest < ViewComponent::TestCase
+  include Components::NewsData
+
   setup do
-    news = create(:news, title: "報名即將開始", content: "<p>歡迎報名</p>")
+    news = create_news(title: "報名即將開始", content: "<p>歡迎報名</p>")
     with_request_url("/") { render_inline(NewsListItemComponent.new(news:)) }
   end
 

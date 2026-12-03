@@ -4,7 +4,7 @@ require "test_helper"
 
 module Admin
   class SiteHostsTest < ActionDispatch::IntegrationTest
-    setup { sign_in create(:admin_user) }
+    setup { sign_in admin_users(:admin) }
 
     test "edits the site options when the host belongs to a site" do
       assert_equal 200, get(edit_admin_options_path)

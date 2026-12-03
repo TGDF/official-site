@@ -4,9 +4,9 @@ require "test_helper"
 
 class AgendaTagTest < ActiveSupport::TestCase
   setup do
-    @tag = create(:agenda_tag)
-    @other_tag = create(:agenda_tag)
-    @agenda = create(:agenda)
+    @tag = agenda_tags(:game_design)
+    @other_tag = AgendaTag.create!(name: "獨立遊戲")
+    @agenda = agendas(:keynote)
     @agenda.update!(tags: [ @tag, @other_tag ])
   end
 

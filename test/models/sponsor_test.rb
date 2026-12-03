@@ -4,7 +4,7 @@ require "test_helper"
 
 class SponsorTest < ActiveSupport::TestCase
   test "belongs to a level" do
-    level = create(:sponsor_level)
+    level = sponsor_levels(:platinum)
 
     assert_equal level, Sponsor.new(level:).level
 

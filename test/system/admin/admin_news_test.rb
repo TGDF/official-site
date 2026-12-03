@@ -4,18 +4,18 @@ require "application_system_test_case"
 
 module Admin
   class AdminNewsTest < ApplicationSystemTestCase
-    setup { sign_in create(:admin_user) }
+    setup { sign_in admin_users(:admin) }
 
     test "lists every news" do
-      news = create_list(:news, 5)
+      listed = [ news(:published), news(:draft) ]
 
       visit admin_news_index_path
 
-      news.each { |item| assert_text item.title }
+      listed.each { |item| assert_text item.title }
     end
 
     test "edits a news" do
-      news = create(:news)
+      news = news(:published)
 
       visit edit_admin_news_path(news)
       fill_in "news_title", with: "New News Name"
@@ -25,7 +25,7 @@ module Admin
     end
 
     test "deletes a news" do
-      news = create(:news)
+      news = news(:published)
 
       visit admin_news_index_path
       click_on_row news.title, "刪除"
@@ -34,7 +34,7 @@ module Admin
     end
 
     test "shows a news in preview mode" do
-      news = create(:news)
+      news = news(:published)
 
       visit preview_admin_news_path(news)
 

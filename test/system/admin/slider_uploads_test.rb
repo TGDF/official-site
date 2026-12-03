@@ -5,8 +5,8 @@ require "application_system_test_case"
 module Admin
   class SliderUploadsTest < ApplicationSystemTestCase
     setup do
-      sign_in create(:admin_user)
-      @slider = create(:slider)
+      sign_in admin_users(:admin)
+      @slider = Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "home")
     end
 
     test "keeps the image attached when removing a required image" do

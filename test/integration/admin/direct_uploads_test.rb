@@ -5,14 +5,14 @@ require "test_helper"
 module Admin
   class DirectUploadsTest < ActionDispatch::IntegrationTest
     test "answers an admin with a signed blob id" do
-      sign_in create(:admin_user)
+      sign_in admin_users(:admin)
       request_upload
 
       assert_equal "TGDF.png", ActiveStorage::Blob.find_signed(response.parsed_body["signed_id"]).filename.to_s
     end
 
     test "answers an admin with where to upload the file" do
-      sign_in create(:admin_user)
+      sign_in admin_users(:admin)
       request_upload
 
       assert_predicate response.parsed_body.dig("direct_upload", "url"), :present?

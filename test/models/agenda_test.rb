@@ -18,39 +18,39 @@ class AgendaTest < ActiveSupport::TestCase
   end
 
   test "is translated when the translated language differs from the original language" do
-    assert_equal true, build(:agenda, language: "ZH", translated_language: "EN").translated?
+    assert_equal true, Agenda.new(language: "ZH", translated_language: "EN").translated?
   end
 
   test "is not translated when the translated language matches the original language" do
-    assert_equal false, build(:agenda, language: "ZH", translated_language: "ZH").translated?
+    assert_equal false, Agenda.new(language: "ZH", translated_language: "ZH").translated?
   end
 
   test "is not translated when no translated language is set" do
-    assert_equal false, build(:agenda, language: "ZH", translated_language: nil).translated?
+    assert_equal false, Agenda.new(language: "ZH", translated_language: nil).translated?
   end
 
   test "keeps the clock time of a begin time with a date prefix" do
-    assert_equal "16:30", build(:agenda, begin_at: "2026-07-16 16:30").begin_at
+    assert_equal "16:30", Agenda.new(begin_at: "2026-07-16 16:30").begin_at
   end
 
   test "keeps the clock time of a begin time given as a full ISO datetime" do
-    assert_equal "16:30", build(:agenda, begin_at: "2026-07-16T16:30:00").begin_at
+    assert_equal "16:30", Agenda.new(begin_at: "2026-07-16T16:30:00").begin_at
   end
 
   test "keeps a begin time that is already a clock time" do
-    assert_equal "16:30", build(:agenda, begin_at: "16:30").begin_at
+    assert_equal "16:30", Agenda.new(begin_at: "16:30").begin_at
   end
 
   test "stores a blank begin time as nil" do
-    assert_nil build(:agenda, begin_at: "").begin_at
+    assert_nil Agenda.new(begin_at: "").begin_at
   end
 
   test "keeps a begin time holding no clock time untouched" do
-    assert_equal "下午三點半", build(:agenda, begin_at: "下午三點半").begin_at
+    assert_equal "下午三點半", Agenda.new(begin_at: "下午三點半").begin_at
   end
 
   test "keeps the clock time of an end time with a date prefix" do
-    assert_equal "17:00", build(:agenda, end_at: "2026-07-16 17:00").end_at
+    assert_equal "17:00", Agenda.new(end_at: "2026-07-16 17:00").end_at
   end
 
   test "destroys an agenda with tags" do
@@ -78,8 +78,8 @@ class AgendaTest < ActiveSupport::TestCase
   private
 
   def create_tagged_agenda
-    agenda = create(:agenda)
-    @tag = create(:agenda_tag)
+    agenda = agendas(:keynote)
+    @tag = agenda_tags(:game_design)
     agenda.update!(tags: [ @tag ])
     agenda
   end

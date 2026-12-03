@@ -4,7 +4,7 @@ require "application_system_test_case"
 
 module Admin
   class AdminOptionsTest < ApplicationSystemTestCase
-    setup { sign_in create(:admin_user) }
+    setup { sign_in admin_users(:admin) }
 
     test "edits the site options" do
       visit edit_admin_options_path

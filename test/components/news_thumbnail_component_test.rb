@@ -3,8 +3,10 @@
 require "test_helper"
 
 class NewsThumbnailComponentTest < ViewComponent::TestCase
+  include Components::NewsData
+
   setup do
-    @news = create(:news, title: "報名即將開始", created_at: Time.zone.parse("2022-08-31"))
+    @news = create_news(title: "報名即將開始", created_at: Time.zone.parse("2022-08-31"))
   end
 
   test "renders a full width image" do

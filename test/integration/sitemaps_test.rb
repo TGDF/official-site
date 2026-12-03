@@ -4,10 +4,10 @@ require "test_helper"
 
 class SitemapsTest < ActionDispatch::IntegrationTest
   setup do
-    @published = create(:news, status: :published)
-    @draft = create(:news, status: :draft)
-    @speaker = create(:speaker)
-    @other_news = ActsAsTenant.with_tenant(create(:site)) { create(:news, status: :published) }
+    @published = news(:published)
+    @draft = news(:draft)
+    @speaker = speakers(:speaker)
+    @other_news = create_other_site_news
   end
 
   test "lists the published news of this site" do
@@ -59,6 +59,13 @@ class SitemapsTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def create_other_site_news
+    ActsAsTenant.with_tenant(sites(:other)) do
+      News.create!(title: "其他站台消息", slug: "other-site-news", content: "<p>內容</p>", status: :published,
+                   author: admin_users(:admin), thumbnail: fixture_file_upload("TGDF.png"))
+    end
+  end
 
   def visit_sitemap(indie_space_disabled: false)
     ActsAsTenant.current_tenant.update!(indie_space_disabled:)

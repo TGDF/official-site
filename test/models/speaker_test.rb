@@ -28,17 +28,21 @@ class SpeakerTest < ActiveSupport::TestCase
   # URLs are told apart by domain. The row is written, not merely validated: only a
   # write meets the database index.
   test "lets two sites use the same slug" do
-    create(:speaker, slug: "shared-slug")
-    other = ActsAsTenant.with_tenant(create(:site)) { build(:speaker, slug: "shared-slug") }
+    other_site = sites(:other)
+    other = ActsAsTenant.with_tenant(other_site) { build_speaker(slug: speakers(:speaker).slug) }
 
-    ActsAsTenant.with_tenant(other.site) do
+    ActsAsTenant.with_tenant(other_site) do
       assert_nothing_raised { other.save! }
     end
   end
 
   test "refuses a duplicate slug within one site" do
-    create(:speaker, slug: "taken-slug")
+    assert_not build_speaker(slug: speakers(:speaker).slug).valid?
+  end
 
-    assert_not build(:speaker, slug: "taken-slug").valid?
+  private
+
+  def build_speaker(slug:)
+    Speaker.new(name: "另一位講者", slug:, description: "<p>簡介</p>", avatar: fixture_file_upload("Aotoki.jpg"))
   end
 end

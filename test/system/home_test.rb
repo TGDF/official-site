@@ -5,7 +5,7 @@ require "application_system_test_case"
 class HomeTest < ApplicationSystemTestCase
   # Uploads from test/fixtures/files, as the Cucumber steps did.
   test "displays the latest news" do
-    News.create!(title: "Demo", content: "A news", slug: "demo", status: "published", author: create(:admin_user), thumbnail: fixture_file_upload("TGDF.png"))
+    News.create!(title: "Demo", content: "A news", slug: "demo", status: "published", author: admin_users(:admin), thumbnail: fixture_file_upload("TGDF.png"))
 
     visit "/"
 

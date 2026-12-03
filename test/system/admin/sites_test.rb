@@ -7,13 +7,13 @@ module Admin
     # The site list is served only on a host no site owns.
     setup do
       Capybara.app_host = "http://admin.example.localhost"
-      sign_in create(:admin_user)
+      sign_in admin_users(:admin)
     end
 
     teardown { Capybara.app_host = "http://#{TEST_SITE_DOMAIN}" }
 
     test "lists every site" do
-      other = create(:site, name: "Another Year")
+      other = sites(:other)
 
       visit admin_sites_path
 
@@ -45,7 +45,7 @@ module Admin
     end
 
     test "destroys a site" do
-      create(:site, name: "Removed Site")
+      Site.create!(name: "Removed Site", domain: "removed.example.localhost", tenant_name: "removed")
 
       visit admin_sites_path
       click_on_row "Removed Site", "刪除"

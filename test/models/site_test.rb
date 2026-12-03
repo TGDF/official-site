@@ -45,7 +45,7 @@ class SiteTest < ActiveSupport::TestCase
   end
 
   test "requires a unique domain" do
-    existing = create(:site)
+    existing = sites(:other)
 
     duplicate = Site.new(domain: existing.domain)
     duplicate.validate
@@ -83,14 +83,21 @@ class SiteTest < ActiveSupport::TestCase
   # Gives the main site and another site the data of a year; returns the other site.
   def create_years
     year_data
-    create(:site).tap { |other| ActsAsTenant.with_tenant(other) { year_data } }
+    Site.create!(name: "Next Year", domain: "next-year.example.localhost", tenant_name: "next_year")
+        .tap { |other| ActsAsTenant.with_tenant(other) { year_data } }
   end
 
   def year_data
-    agenda = create(:agenda, time: create(:agenda_time))
-    create(:agendas_speaker, agenda:)
-    create(:sponsor)
-    create(:news)
+    day = AgendaDay.create!(label: "Day 1", date: Time.zone.now)
+    time = AgendaTime.create!(day:, label: "Day 1 - 10:00", order: 1)
+    agenda = Agenda.create!(subject: "年度議程", description: "<p>議程介紹</p>", time:)
+    speaker = Speaker.create!(name: "年度講者", slug: "year-speaker", description: "<p>簡介</p>",
+                              avatar: fixture_file_upload("Aotoki.jpg"))
+    AgendasSpeaker.create!(agenda:, speaker:)
+    Sponsor.create!(name: "年度夥伴", logo: fixture_file_upload("TGDF.png"),
+                    level: SponsorLevel.create!(name: "年度等級"))
+    News.create!(title: "年度消息", slug: "year-news", content: "<p>內容</p>", author: admin_users(:admin),
+                 thumbnail: fixture_file_upload("TGDF.png"))
   end
 
   def rows_of(site)

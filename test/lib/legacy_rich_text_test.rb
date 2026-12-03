@@ -4,10 +4,10 @@ require "test_helper"
 
 class LegacyRichTextTest < ActiveSupport::TestCase
   setup do
-    @news = create(:news)
-    @block = create(:block)
+    @news = news(:published)
+    @block = blocks(:night_market_text)
     @site = sites(:main)
-    @sponsor = create(:sponsor)
+    @sponsor = sponsors(:partner)
 
     News.where(id: @news.id).update_all(content: { "zh-TW" => "<p>中文</p>", "en" => "<p>English</p>" })
     Block.where(id: @block.id).update_all(content: "<p>區塊</p>")

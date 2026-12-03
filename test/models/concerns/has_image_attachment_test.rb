@@ -13,7 +13,7 @@ class HasImageAttachmentTest < ActiveSupport::TestCase
   end
 
   test "is nil without an image or a default" do
-    assert_nil build(:speaker, avatar: nil).avatar_url
+    assert_nil Speaker.new(avatar: nil).avatar_url
   end
 
   test "serves the original without a variant" do
@@ -77,6 +77,6 @@ class HasImageAttachmentTest < ActiveSupport::TestCase
   end
 
   def create_speaker_marked_for_avatar_removal
-    create(:speaker).tap { |speaker| speaker.remove_avatar = "1" }
+    speakers(:speaker).tap { |speaker| speaker.remove_avatar = "1" }
   end
 end

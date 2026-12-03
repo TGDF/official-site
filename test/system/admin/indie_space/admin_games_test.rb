@@ -5,18 +5,21 @@ require "application_system_test_case"
 module Admin
   module IndieSpace
     class AdminGamesTest < ApplicationSystemTestCase
-      setup { sign_in create(:admin_user) }
+      include System::Admin::GameData
+
+      setup { sign_in admin_users(:admin) }
 
       test "lists every game" do
-        games = create_list(:game, 5, type: "IndieSpace::Game")
+        create_two_games
+        listed = [ games(:indie_game).name, "遠古神話", "九日" ]
 
         visit admin_indie_space_games_path
 
-        games.each { |game| assert_text game.name }
+        listed.each { |name| assert_text name }
       end
 
       test "edits a game" do
-        game = create(:game, type: "IndieSpace::Game")
+        game = games(:indie_game)
 
         visit edit_admin_indie_space_game_path(game)
         fill_in "indie_space_game_name", with: "New Game Name"
@@ -27,13 +30,17 @@ module Admin
       end
 
       test "deletes a game" do
-        game = create(:game, type: "IndieSpace::Game")
+        game = create_game("遠古神話", team: "玄武工作室")
 
         visit admin_indie_space_games_path
         click_on_row game.name, "刪除"
 
         assert_no_text game.name
       end
+
+      private
+
+      def game_class = ::IndieSpace::Game
     end
   end
 end

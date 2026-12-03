@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class AdminNewsWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in create(:admin_user) }
+    setup { sign_in admin_users(:admin) }
 
     test "adds a news" do
       visit new_admin_news_path

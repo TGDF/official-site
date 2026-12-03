@@ -3,7 +3,7 @@
 module System
   # Signs in through the admin sign-in form, as an administrator does.
   module AdminSession
-    def sign_in_through_form(admin = create(:admin_user, password: "Passw0rd$"), password: "Passw0rd$")
+    def sign_in_through_form(admin = admin_users(:admin), password: "Passw0rd$")
       visit new_admin_user_session_path
       fill_in "admin_user_email", with: admin.email
       fill_in "admin_user_password", with: password

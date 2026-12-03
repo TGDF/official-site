@@ -4,7 +4,8 @@ require "test_helper"
 
 class PartnerLogoComponentTest < ViewComponent::TestCase
   setup do
-    partner = create(:sponsor, name: "唯晶科技", url: "https://www.winkingworks.com/zh-TW/")
+    partner = Sponsor.create!(name: "唯晶科技", url: "https://www.winkingworks.com/zh-TW/",
+                           level: sponsor_levels(:platinum), logo: fixture_file_upload("TGDF.png"))
     with_request_url("/") { render_inline(PartnerLogoComponent.new(partner:)) }
   end
 

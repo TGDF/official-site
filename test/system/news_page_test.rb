@@ -5,7 +5,7 @@ require "application_system_test_case"
 class NewsPageTest < ApplicationSystemTestCase
   # Uploads from test/fixtures/files, as the Cucumber steps did.
   setup do
-    author = create(:admin_user)
+    author = admin_users(:admin)
     News.create!(title: "Demo", content: "A news", slug: "demo", status: "published", author:, thumbnail: fixture_file_upload("TGDF.png"))
     News.create!(title: "Unpublished", content: "A news", slug: "unpublished", status: "draft", author:, thumbnail: fixture_file_upload("TGDF.png"))
   end
