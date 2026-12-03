@@ -4,7 +4,7 @@ class Site < ApplicationRecord
   include HasImageAttachment
 
   translates :name
-  translates :description, :indie_space_description, backend: Mobility::Backends::ActiveRecord::RichText
+  translates :description, :indie_space_description, backend: RichTextBackend
   has_rich_text :cfp_description
 
   has_one_image :logo, variants: ImageVariants::SITE_LOGO, default: "logo.png"

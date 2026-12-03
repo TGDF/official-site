@@ -36,7 +36,7 @@ Each row is a stock `ActionText::RichText`, so attachments, rendering, `touch` a
 
 ## Backend Overrides
 
-`Mobility::Backends::ActiveRecord::RichText` subclasses the key-value backend and overrides two extension points Mobility provides.
+`RichTextBackend` (`lib/rich_text_backend.rb`) subclasses Mobility's key-value backend and overrides two extension points Mobility provides.
 
 | Method | Override | Reason |
 |---|---|---|

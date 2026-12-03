@@ -6,7 +6,7 @@ class Speaker < ApplicationRecord
 
   acts_as_tenant :site
   translates :name, :title
-  translates :description, backend: Mobility::Backends::ActiveRecord::RichText
+  translates :description, backend: RichTextBackend
   friendly_id :name, use: :slugged
 
   has_one_image :avatar, variants: ImageVariants::AVATAR, validates_presence: true

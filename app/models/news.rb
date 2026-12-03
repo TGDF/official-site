@@ -8,7 +8,7 @@ class News < ApplicationRecord
   belongs_to :author, polymorphic: true
 
   translates :title
-  translates :content, backend: Mobility::Backends::ActiveRecord::RichText
+  translates :content, backend: RichTextBackend
   friendly_id :title, use: :slugged
 
   has_one_image :thumbnail, variants: ImageVariants::NEWS_THUMBNAIL, validates_presence: true

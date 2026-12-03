@@ -8,7 +8,7 @@ class Sponsor < ApplicationRecord
   belongs_to :level, class_name: "SponsorLevel", inverse_of: nil
 
   translates :name
-  translates :description, backend: Mobility::Backends::ActiveRecord::RichText
+  translates :description, backend: RichTextBackend
 
   has_one_image :logo, variants: ImageVariants::LOGO, validates_presence: true
 

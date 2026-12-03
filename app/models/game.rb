@@ -4,7 +4,7 @@ class Game < ApplicationRecord
   include HasImageAttachment
 
   translates :name
-  translates :description, backend: Mobility::Backends::ActiveRecord::RichText
+  translates :description, backend: RichTextBackend
   translates :team
 
   acts_as_tenant :site
