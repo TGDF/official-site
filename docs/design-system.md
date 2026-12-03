@@ -75,7 +75,7 @@ An Element renders one part: a button, a badge, an input. It owns that part's lo
 
 | Rule | Reason |
 |---|---|
-| Lives in `app/components/ui/`, named `Ui::<Name>Component` | One place to find every part |
+| General-purpose ones live in `app/components/ui/` as `Ui::<Name>Component` | One place to find every shared part |
 | Takes no slots; may render other Elements | Its parts are fixed, so callers cannot rearrange them |
 | Styles states from attributes: `aria-*`, `data-*`, `disabled` | State and look never disagree |
 | Names every control: visible label or `aria-label` | Assistive technology can announce it |
@@ -93,15 +93,17 @@ The library covers each kind of part the two sites show.
 | Form controls | `Input`, `Select`, `Checkbox`, `FileInput`, `Label`, `Hint` |
 | Media | `Avatar`, `BrandMark`, `ImagePreview`, `Separator` |
 | Status | `Alert`, `FormErrors` |
+| Frames | `Card`, `Band`, `Section`, `PageHeader`, `Topbar`, `Breadcrumb`, `Field`, `CheckField`, `FormActions`, `RowActions`, `SidebarSection` |
+
+A frame wraps the content it is given and has no named parts. It is an Element, like the plain wrapper in [ui-sdk's custom parts](https://ui-sdk.dev/docs/react/custom-parts).
 
 ## Components
 
 A Component arranges Elements and other Components through slots.
 
 ```ruby
-class Ui::CardComponent < ViewComponent::Base
-  renders_one :header
-  renders_many :actions, Ui::ButtonComponent
+class Ui::OutlineCardComponent < ViewComponent::Base
+  renders_one :action
 end
 ```
 
@@ -111,16 +113,16 @@ end
 | Styles its own frame, never a slot's inside | The slot's Element owns that |
 | Variants come from uses that exist | A speculative variant is never used |
 
-The general-purpose Components, with the smaller parts each one arranges:
+A Component has a root and named parts, as a ui-sdk component does ([parts and composition](https://ui-sdk.dev/docs/react/parts-and-composition)). The general-purpose Components, with the parts each one arranges:
 
 | Kind | Components |
 |---|---|
-| Frames | `Card`, `OutlineCard`, `Band`, `Section`, `PageHeader` |
-| Navigation | `Sidebar` (`SidebarGroup`, `SidebarSection`), `Topbar`, `DropdownMenu` (`MenuHeader`), `SegmentedNav`, `Breadcrumb` |
-| Tables | `Table` (`TableHeaderCell`, `TableRow`, `TableCell`), `RowActions` |
-| Forms | `Field`, `CheckField`, `ImageField`, `FormActions` |
+| Cards | `OutlineCard` (action) |
+| Navigation | `Sidebar` (header, footer, `SidebarGroup` with `SidebarItem`s), `DropdownMenu` (`MenuHeader`, `MenuItem`s), `SegmentedNav` (items) |
+| Tables | `Table` (`TableHeaderCell` columns; rows of `TableRow` and `TableCell`) |
+| Forms | `ImageField` (remove) |
 
-General-purpose Components live in `app/components/ui/`. A Component that renders one domain record, such as `AgendaComponent`, lives in `app/components/` and follows the same rules.
+General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `AgendaComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component.
 
 ## Layouts
 
