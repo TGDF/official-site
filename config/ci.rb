@@ -4,6 +4,7 @@ CI.run do
   step "Setup", "bin/setup --skip-server"
 
   step "Style: Ruby", "bin/rubocop"
+  step "Style: ERB design system", "pnpm exec herb-lint --no-github"
   step "Translations: missing keys", "bundle exec i18n-tasks missing"
 
   step "Security: Gem audit", "bin/bundler-audit"

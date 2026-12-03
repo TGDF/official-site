@@ -1,0 +1,448 @@
+# Herb lints ERB for the design system rules (docs/design-system.md); other built-in rules are off.
+version: 0.11.2
+linter:
+  enabled: true
+  include:
+    - "app/views/**/*.erb"
+    - "app/components/**/*.erb"
+  rules:
+    actionview-no-content-argument-with-block:
+      enabled: false
+    actionview-no-dynamic-partial-path:
+      enabled: false
+    actionview-no-helper-shadowing:
+      enabled: false
+    actionview-no-implicit-partial:
+      enabled: false
+    actionview-no-implicit-polymorphic-url:
+      enabled: false
+    actionview-no-local-assigns:
+      enabled: false
+    actionview-no-mistyped-locals:
+      enabled: false
+    actionview-no-redundant-local-assigns:
+      enabled: false
+    actionview-no-render-option-shadowing:
+      enabled: false
+    actionview-no-silent-helper:
+      enabled: false
+    actionview-no-silent-render:
+      enabled: false
+    actionview-no-strict-locals-error:
+      enabled: false
+    actionview-no-unnecessary-html-safe:
+      enabled: false
+    actionview-no-unnecessary-tag-attributes:
+      enabled: false
+    actionview-no-unused-strict-locals:
+      enabled: false
+    actionview-no-void-element-content:
+      enabled: false
+    actionview-prefer-collection-render:
+      enabled: false
+    actionview-prefer-form-with:
+      enabled: false
+    actionview-prefer-link-to-helper:
+      enabled: false
+    actionview-prefer-pluralize-helper:
+      enabled: false
+    actionview-prefer-qualified-partial-path:
+      enabled: false
+    actionview-strict-locals-first-line:
+      enabled: false
+    actionview-strict-locals-partial-only:
+      enabled: false
+    erb-closing-tag-indent:
+      enabled: false
+    erb-comment-syntax:
+      enabled: false
+    erb-no-byte-order-mark:
+      enabled: false
+    erb-no-case-node-children:
+      enabled: false
+    erb-no-class-definitions:
+      enabled: false
+    erb-no-commented-out-output-tags:
+      enabled: false
+    erb-no-conditional-html-element:
+      enabled: false
+    erb-no-conditional-open-tag:
+      enabled: false
+    erb-no-debug-output:
+      enabled: false
+    erb-no-duplicate-branch-elements:
+      enabled: false
+    erb-no-empty-control-flow:
+      enabled: false
+    erb-no-empty-tags:
+      enabled: false
+    erb-no-extra-newline:
+      enabled: false
+    erb-no-extra-whitespace-inside-tags:
+      enabled: false
+    erb-no-inline-case-conditions:
+      enabled: false
+    erb-no-instance-variables-in-partials:
+      enabled: false
+    erb-no-interpolated-class-names:
+      enabled: false
+    erb-no-javascript-tag-helper:
+      enabled: false
+    erb-no-method-definitions:
+      enabled: false
+    erb-no-module-definitions:
+      enabled: false
+    erb-no-multiple-statements:
+      enabled: false
+    erb-no-output-control-flow:
+      enabled: false
+    erb-no-output-in-attribute-name:
+      enabled: false
+    erb-no-output-in-attribute-position:
+      enabled: false
+    erb-no-raw-output-in-attribute-value:
+      enabled: false
+    erb-no-return:
+      enabled: false
+    erb-no-shadowed-block-argument:
+      enabled: false
+    erb-no-silent-statement:
+      enabled: false
+    erb-no-silent-tag-in-attribute-name:
+      enabled: false
+    erb-no-sleep:
+      enabled: false
+    erb-no-statement-in-script:
+      enabled: false
+    erb-no-then-in-control-flow:
+      enabled: false
+    erb-no-trailing-comment:
+      enabled: false
+    erb-no-trailing-whitespace:
+      enabled: false
+    erb-no-unsafe-js-attribute:
+      enabled: false
+    erb-no-unsafe-raw:
+      enabled: false
+    erb-no-unsafe-script-interpolation:
+      enabled: false
+    erb-no-unused-block-argument:
+      enabled: false
+    erb-no-unused-expressions:
+      enabled: false
+    erb-no-unused-literals:
+      enabled: false
+    erb-no-unused-local-variable:
+      enabled: false
+    erb-prefer-direct-output:
+      enabled: false
+    erb-prefer-do-end-blocks:
+      enabled: false
+    erb-prefer-each-over-map:
+      enabled: false
+    erb-prefer-explicit-conditionals:
+      enabled: false
+    erb-prefer-image-tag-helper:
+      enabled: false
+    erb-require-template-format:
+      enabled: false
+    erb-require-trailing-newline:
+      enabled: false
+    erb-require-whitespace-inside-tags:
+      enabled: false
+    erb-right-trim:
+      enabled: false
+    erb-strict-locals-comment-syntax:
+      enabled: false
+    erb-strict-locals-required:
+      enabled: false
+    herb-component-requires-slots:
+      enabled: false
+    herb-config-framework-option:
+      enabled: false
+    herb-disable-comment-malformed:
+      enabled: false
+    herb-disable-comment-missing-rules:
+      enabled: false
+    herb-disable-comment-no-duplicate-rules:
+      enabled: false
+    herb-disable-comment-no-redundant-all:
+      enabled: false
+    herb-disable-comment-out-of-date:
+      enabled: false
+    herb-disable-comment-unnecessary:
+      enabled: false
+    herb-disable-comment-valid-rule-name:
+      enabled: false
+    herb-into-requires-collection:
+      enabled: false
+    herb-scoped-style-no-unused-selector:
+      enabled: false
+    herb-scoped-style-require-top-level:
+      enabled: false
+    herb-scoped-style-single-declaration:
+      enabled: false
+    herb-slots-single-directive:
+      enabled: false
+    herb-slots-valid-components:
+      enabled: false
+    herb-slots-valid-mode:
+      enabled: false
+    herb-state-directive-syntax:
+      enabled: false
+    herb-state-no-server-writes:
+      enabled: false
+    herb-state-no-shadowed-states:
+      enabled: false
+    herb-state-no-silent-reads:
+      enabled: false
+    herb-state-no-unused-states:
+      enabled: false
+    herb-state-requires-slots:
+      enabled: false
+    herb-state-single-declaration:
+      enabled: false
+    herb-state-valid-actions:
+      enabled: false
+    herb-state-valid-bindings:
+      enabled: false
+    herb-state-valid-declaration:
+      enabled: false
+    herb-state-valid-reads:
+      enabled: false
+    herb-valid-slot-names:
+      enabled: false
+    html-allowed-script-type:
+      enabled: false
+    html-anchor-require-href:
+      enabled: false
+    html-attribute-double-quotes:
+      enabled: false
+    html-attribute-equals-spacing:
+      enabled: false
+    html-attribute-name-valid-characters:
+      enabled: false
+    html-attribute-values-require-quotes:
+      enabled: false
+    html-avoid-both-disabled-and-aria-disabled:
+      enabled: false
+    html-body-only-elements:
+      enabled: false
+    html-boolean-attributes-no-value:
+      enabled: false
+    html-details-has-summary:
+      enabled: false
+    html-head-only-elements:
+      enabled: false
+    html-iframe-has-title:
+      enabled: false
+    html-img-require-alt:
+      enabled: false
+    html-input-require-autocomplete:
+      enabled: false
+    html-navigation-has-label:
+      enabled: false
+    html-no-abstract-roles:
+      enabled: false
+    html-no-aria-hidden-on-body:
+      enabled: false
+    html-no-aria-hidden-on-focusable:
+      enabled: false
+    html-no-block-inside-inline:
+      enabled: false
+    html-no-duplicate-attributes:
+      enabled: false
+    html-no-duplicate-ids:
+      enabled: false
+    html-no-duplicate-meta-names:
+      enabled: false
+    html-no-empty-attributes:
+      enabled: false
+    html-no-empty-css-rule:
+      enabled: false
+    html-no-empty-headings:
+      enabled: false
+    html-no-event-handler-attributes:
+      enabled: false
+    html-no-inline-script-elements:
+      enabled: false
+    html-no-literal-nbsp:
+      enabled: false
+    html-no-nested-forms:
+      enabled: false
+    html-no-nested-links:
+      enabled: false
+    html-no-obsolete-tags:
+      enabled: false
+    html-no-positive-tab-index:
+      enabled: false
+    html-no-self-closing:
+      enabled: false
+    html-no-space-in-tag:
+      enabled: false
+    html-no-style-elements:
+      enabled: false
+    html-no-title-attribute:
+      enabled: false
+    html-no-underscores-in-attribute-names:
+      enabled: false
+    html-no-unescaped-entities:
+      enabled: false
+    html-no-unknown-tag:
+      enabled: false
+    html-require-closing-tags:
+      enabled: false
+    html-require-script-nonce:
+      enabled: false
+    html-tag-name-lowercase:
+      enabled: false
+    parser-no-errors:
+      enabled: false
+    source-indentation:
+      enabled: false
+    svg-no-deprecated-tags:
+      enabled: false
+    svg-tag-name-capitalization:
+      enabled: false
+    turbo-permanent-no-misleading-value:
+      enabled: false
+    turbo-permanent-require-id:
+      enabled: false
+    ujs-no-remote-attribute:
+      enabled: false
+    ujs-prefer-turbo-confirm:
+      enabled: false
+    ujs-prefer-turbo-method:
+      enabled: false
+    ujs-prefer-turbo-submits-with:
+      enabled: false
+    # Files not yet built from the design system; remove a file once it passes.
+    design-system-palette-color:
+      exclude:
+        - "app/components/breadcrumb_component.html.erb"
+        - "app/components/game_component.html.erb"
+        - "app/components/navigation_component.html.erb"
+        - "app/components/news_list_item_component.html.erb"
+        - "app/components/news_side_item_component.html.erb"
+        - "app/components/news_thumbnail_component.html.erb"
+        - "app/components/partner_group_component.html.erb"
+        - "app/components/partner_item_component.html.erb"
+        - "app/components/pass_component.html.erb"
+        - "app/components/plan_component.html.erb"
+        - "app/components/plan_list_component.html.erb"
+        - "app/components/speaker_list_item_component.html.erb"
+        - "app/components/streaming_track_component.html.erb"
+        - "app/views/admin/agenda_days/_agenda_day.html.erb"
+        - "app/views/admin/agenda_days/_form.html.erb"
+        - "app/views/admin/agenda_days/edit.html.erb"
+        - "app/views/admin/agenda_days/index.html.erb"
+        - "app/views/admin/agenda_days/new.html.erb"
+        - "app/views/admin/agenda_tags/_agenda_tag.html.erb"
+        - "app/views/admin/agenda_tags/_form.html.erb"
+        - "app/views/admin/agenda_tags/edit.html.erb"
+        - "app/views/admin/agenda_tags/index.html.erb"
+        - "app/views/admin/agenda_tags/new.html.erb"
+        - "app/views/admin/agenda_times/_agenda_time.html.erb"
+        - "app/views/admin/agenda_times/_form.html.erb"
+        - "app/views/admin/agenda_times/edit.html.erb"
+        - "app/views/admin/agenda_times/index.html.erb"
+        - "app/views/admin/agenda_times/new.html.erb"
+        - "app/views/admin/agendas/_agenda.html.erb"
+        - "app/views/admin/agendas/_form.html.erb"
+        - "app/views/admin/agendas/edit.html.erb"
+        - "app/views/admin/agendas/index.html.erb"
+        - "app/views/admin/agendas/new.html.erb"
+        - "app/views/admin/blocks/_block.html.erb"
+        - "app/views/admin/blocks/_form.html.erb"
+        - "app/views/admin/blocks/edit.html.erb"
+        - "app/views/admin/blocks/index.html.erb"
+        - "app/views/admin/blocks/new.html.erb"
+        - "app/views/admin/dashboard/index.html.erb"
+        - "app/views/admin/indie_space/games/_form.html.erb"
+        - "app/views/admin/indie_space/games/_game.html.erb"
+        - "app/views/admin/indie_space/games/edit.html.erb"
+        - "app/views/admin/indie_space/games/index.html.erb"
+        - "app/views/admin/indie_space/games/new.html.erb"
+        - "app/views/admin/indie_spaces/_form.html.erb"
+        - "app/views/admin/indie_spaces/edit.html.erb"
+        - "app/views/admin/menu_items/_form.html.erb"
+        - "app/views/admin/menu_items/_menu_item.html.erb"
+        - "app/views/admin/menu_items/edit.html.erb"
+        - "app/views/admin/menu_items/index.html.erb"
+        - "app/views/admin/menu_items/new.html.erb"
+        - "app/views/admin/news/_form.html.erb"
+        - "app/views/admin/news/_news.html.erb"
+        - "app/views/admin/news/edit.html.erb"
+        - "app/views/admin/news/index.html.erb"
+        - "app/views/admin/news/new.html.erb"
+        - "app/views/admin/news/preview.html.erb"
+        - "app/views/admin/night_market/games/_form.html.erb"
+        - "app/views/admin/night_market/games/_game.html.erb"
+        - "app/views/admin/night_market/games/edit.html.erb"
+        - "app/views/admin/night_market/games/index.html.erb"
+        - "app/views/admin/night_market/games/new.html.erb"
+        - "app/views/admin/options/_form.html.erb"
+        - "app/views/admin/options/edit.html.erb"
+        - "app/views/admin/plans/_form.html.erb"
+        - "app/views/admin/plans/_plan.html.erb"
+        - "app/views/admin/plans/edit.html.erb"
+        - "app/views/admin/plans/index.html.erb"
+        - "app/views/admin/plans/new.html.erb"
+        - "app/views/admin/profiles/_form.html.erb"
+        - "app/views/admin/profiles/edit.html.erb"
+        - "app/views/admin/rooms/_form.html.erb"
+        - "app/views/admin/rooms/_room.html.erb"
+        - "app/views/admin/rooms/edit.html.erb"
+        - "app/views/admin/rooms/index.html.erb"
+        - "app/views/admin/rooms/new.html.erb"
+        - "app/views/admin/shared/_flash_messages.html.erb"
+        - "app/views/admin/shared/_header.html.erb"
+        - "app/views/admin/shared/_sidebar.html.erb"
+        - "app/views/admin/sites/_form.html.erb"
+        - "app/views/admin/sites/_site.html.erb"
+        - "app/views/admin/sites/edit.html.erb"
+        - "app/views/admin/sites/index.html.erb"
+        - "app/views/admin/sites/new.html.erb"
+        - "app/views/admin/sliders/_form.html.erb"
+        - "app/views/admin/sliders/_slider.html.erb"
+        - "app/views/admin/sliders/edit.html.erb"
+        - "app/views/admin/sliders/index.html.erb"
+        - "app/views/admin/sliders/new.html.erb"
+        - "app/views/admin/speakers/_form.html.erb"
+        - "app/views/admin/speakers/_speaker.html.erb"
+        - "app/views/admin/speakers/edit.html.erb"
+        - "app/views/admin/speakers/index.html.erb"
+        - "app/views/admin/speakers/new.html.erb"
+        - "app/views/admin/sponsor_levels/_form.html.erb"
+        - "app/views/admin/sponsor_levels/_sponsor_level.html.erb"
+        - "app/views/admin/sponsor_levels/edit.html.erb"
+        - "app/views/admin/sponsor_levels/index.html.erb"
+        - "app/views/admin/sponsor_levels/new.html.erb"
+        - "app/views/admin/sponsors/_form.html.erb"
+        - "app/views/admin/sponsors/_sponsor.html.erb"
+        - "app/views/admin/sponsors/edit.html.erb"
+        - "app/views/admin/sponsors/index.html.erb"
+        - "app/views/admin/sponsors/new.html.erb"
+        - "app/views/admin/users/_form.html.erb"
+        - "app/views/admin/users/_user.html.erb"
+        - "app/views/admin/users/edit.html.erb"
+        - "app/views/admin/users/index.html.erb"
+        - "app/views/admin/users/new.html.erb"
+        - "app/views/admin_users/sessions/new.html.erb"
+        - "app/views/admin_users/shared/_links.html.erb"
+        - "app/views/agendas/_agenda.html.erb"
+        - "app/views/agendas/_time.html.erb"
+        - "app/views/layouts/admin.html.erb"
+        - "app/views/layouts/admin_login.html.erb"
+        - "app/views/layouts/application.html.erb"
+        - "app/views/news/show.html.erb"
+        - "app/views/pages/coc.en.html.erb"
+        - "app/views/pages/coc.zh-TW.html.erb"
+        - "app/views/shared/_footer.html.erb"
+    design-system-arbitrary-value:
+      exclude:
+        - "app/components/breadcrumb_component.html.erb"
+        - "app/components/news_list_item_component.html.erb"
+    design-system-hand-rolled-role:
+      exclude:
+        - "app/components/ui/**/*"

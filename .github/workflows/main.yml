@@ -85,6 +85,8 @@ jobs:
         node-version: '24'
         cache: 'pnpm'
     - run: pnpm install --frozen-lockfile
+    - name: Lint ERB against the design system
+      run: pnpm exec herb-lint
     - name: Prepare for Test
       run: |
         bundle exec rake assets:precompile

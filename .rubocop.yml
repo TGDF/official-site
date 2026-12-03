@@ -12,3 +12,22 @@ AllCops:
   NewCops: enable
   Exclude:
     - .licenses/**/*
+
+require:
+  - ./lib/rubocop/cop/design_system/utility_class
+
+DesignSystem/UtilityClass:
+  Enabled: true
+  Include:
+    - app/components/**/*.rb
+    - app/helpers/**/*.rb
+    - app/form_builders/**/*.rb
+  # Files not yet built from the design system; remove a file once it passes.
+  Exclude:
+    - app/components/game_component.rb
+    - app/components/nav_item_component.rb
+    - app/helpers/admin/flash_helper.rb
+    - app/helpers/admin/navbar_helper.rb
+    - app/helpers/admin/page_helper.rb
+    - app/helpers/admin/sidebar_helper.rb
+    - app/helpers/agenda_helper.rb
