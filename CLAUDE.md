@@ -114,14 +114,15 @@ end
 **STI Pattern**: Game models use Single Table Inheritance (`IndieSpace::Game`, `NightMarket::Game`)
 
 ### Admin Interface
+The admin uses TailwindCSS 4.0 with ERB templates and has two levels of access.
 
-Uses TailwindCSS 4.0 with ERB templates.
-
-**Font Awesome 4.x**: Use `fa fa-*` class format (not `fas fa-*`). Reference https://fontawesome.com/v4/icons/
-
-**Stimulus Controllers**: Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/`
-
-**Sidebar Active State**: `admin_sidebar_treeview` helper auto-expands parent menus when child items are active
+| Topic | Rule |
+|---|---|
+| Icons | Font Awesome 4.x `fa fa-*`, not `fas fa-*` ([icons](https://fontawesome.com/v4/icons/)) |
+| Stimulus | Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/` |
+| Sidebar | `admin_sidebar_treeview` expands the menu of an active item |
+| Access | Only super admins reach administrators, sites and Flipper (`require_super_admin!`) |
+| Accounts | Deactivated, never deleted; `rake 'admin:promote[EMAIL]'` makes a super admin |
 
 ### TailwindCSS 4.0
 TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
