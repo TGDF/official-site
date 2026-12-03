@@ -3,44 +3,56 @@
 module Ui
   # @display theme admin
   #
-  # A button, or a link that looks like one; with a method it submits a form.
+  # A button, or a link that looks like one; with a method it submits a form. Colour, size and
+  # shape are separate axes, so changing one leaves the others' classes alone.
   #
   # - Level: Element
   # - Kind: Actions
-  # - Used in: `app/components/news_list_item_component.html.erb`, `app/components/pass_component.html.erb`, `app/components/plan_component.html.erb`, `app/components/streaming_track_component.html.erb`, and 36 more
+  # - Used in: admin form actions (`f.submit` and each form's cancel), admin table row actions,
+  #   the admin sign-in button, `app/components/news_list_item_component.html.erb` (read more), and the
+  #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
-    # A `<button>` in the primary variant; the pill variant sits on the primary band.
+    # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm and primary at block.
     # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
+    # @param size select {{ Ui::ButtonComponent::SIZES.keys }}
+    # @param shape select {{ Ui::ButtonComponent::SHAPES.keys }}
     # @param text text
-    def default(variant: :primary, text: "Save")
-      render_with_template(locals: { variant: variant.to_sym, text: }, template: "ui/button_component_preview/button")
+    def default(variant: :primary, size: :md, shape: :rounded, text: "儲存")
+      render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { text }
     end
 
-    # A link styled as a button, such as a form's cancel.
-    def link
-      render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { "Cancel" }
+    # A form's submit and its cancel link side by side, the same height and weight.
+    def form_actions
+      render_with_template
     end
 
-    # A link with an icon before its label, as in a table row's actions.
-    # @param icon text
-    def with_icon(icon: "edit")
-      render(Ui::ButtonComponent.new(variant: :ghost, icon:, href: "#")) { "Edit" }
-    end
-
-    # A form that submits with a method after a confirmation, as a row's delete.
-    def with_method
-      render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: "trash", href: "#", method: :delete, confirm: "Are you sure?")) { "Delete" }
+    # A table row's actions: links with an icon before the label, and a delete that submits
+    # with a method after a confirmation.
+    def row_actions
+      render_with_template
     end
 
     # A button that cannot be pressed.
     def disabled
-      render(Ui::ButtonComponent.new(disabled: true)) { "Save" }
+      render(Ui::ButtonComponent.new(disabled: true)) { "儲存" }
     end
 
-    # A pill link on the primary band, as on a ticket plan.
+    # The admin sign-in button, as wide as its form (448px less its padding).
+    # @display max_width 400px
+    def block
+      render(Ui::ButtonComponent.new(type: "submit", size: :block)) { "登入" }
+    end
+
+    # The read more link under a news summary: square, in the text's own type.
+    # @display theme front
+    def read_more
+      render_with_template
+    end
+
+    # The inverse pill at the foot of a ticket, plan or streaming card on the primary band.
     # @display theme front
     def pill
-      render_with_template(locals: { variant: :pill, text: "Buy now" }, template: "ui/button_component_preview/button")
+      render_with_template
     end
   end
 end

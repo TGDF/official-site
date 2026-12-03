@@ -2,13 +2,15 @@
 
 module Ui
   # @display theme admin
-  # The fixed admin sidebar: the site switcher on top, the navigation, and the running version below.
+  # The admin sidebar: the site switcher on top, the navigation, and the running version below.
+  # From lg it stays beside the page; below lg only its menu toggle shows, and the toggle opens it.
   #
   # - Level: Component
   # - Kind: Navigation
   # - Used in: app/views/admin/shared/_sidebar.html.erb
   class SidebarComponentPreview < ViewComponent::Preview
-    # The sidebar as the admin shows it, with the News group open on its current page.
+    # The sidebar as the admin shows it, with the News group open on its current page. Narrow the
+    # viewport below lg to see the toggle.
     def default
       render_with_template
     end

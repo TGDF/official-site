@@ -1,9 +1,15 @@
-<aside class="fixed top-0 left-0 z-10 flex h-screen w-64 min-w-64 shrink-0 flex-col border-r border-border bg-card">
-  <div class="flex h-16 items-center border-b border-border px-4 py-3">
+<button type="button" class="<%= TOGGLE %>" aria-label="<%= t(".toggle") %>" aria-expanded="false" aria-controls="admin-sidebar"
+        data-controller="disclosure" data-disclosure-target="button" data-action="click->disclosure#toggle">
+  <%= render Ui::IconComponent.new(name: "bars", size: :md) %>
+</button>
+<aside id="admin-sidebar" class="fixed top-16 bottom-0 left-0 z-10 hidden w-64 flex-col border-r border-border bg-card peer-aria-expanded:flex lg:top-0 lg:flex">
+  <div class="flex h-16 shrink-0 items-center border-b border-border px-4 py-3">
     <%= header %>
   </div>
-  <%= content %>
-  <div class="shrink-0 space-y-0.5 border-t border-border px-3 py-3">
+  <nav class="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3" aria-label="Sidebar">
+    <%= content %>
+  </nav>
+  <div class="flex shrink-0 flex-col gap-0.5 border-t border-border px-3 py-3">
     <%= footer %>
   </div>
 </aside>

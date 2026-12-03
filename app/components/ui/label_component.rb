@@ -1,24 +1,21 @@
 # frozen_string_literal: true
 
 module Ui
-  # The label of a form control: above it, or inline after a checkbox.
+  # The label of a form control. Its frame places it: above the control in a Field, after the
+  # checkbox in a CheckField.
   class LabelComponent < ViewComponent::Base
-    STYLES = {
-      stacked: "text-sm font-medium text-foreground",
-      inline: "ml-2 block text-sm font-medium text-foreground"
-    }.freeze
+    STYLE = "text-sm font-medium text-foreground"
 
-    def initialize(object_name:, method:, text: nil, placement: :stacked, **options)
+    def initialize(object_name:, method:, text: nil, **options)
       super()
       @object_name = object_name
       @method = method
       @text = text
-      @placement = placement
       @options = options
     end
 
     def call
-      label(@object_name, @method, @text, @options.merge(class: class_names(STYLES.fetch(@placement), @options[:class])))
+      label(@object_name, @method, @text, @options.merge(class: class_names(STYLE, @options[:class])))
     end
   end
 end

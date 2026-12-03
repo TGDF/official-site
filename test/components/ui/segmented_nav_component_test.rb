@@ -10,8 +10,8 @@ module Ui
         nav.with_item(href: "?locale=en") { "EN" }
       end
 
-      assert_selector "nav[aria-label='Content locale'] a[aria-current=page]", text: "ZH-TW"
-      assert_selector "nav a:not([aria-current])", text: "EN"
+      assert_selector "nav[aria-label='Content locale'] a[aria-current=page].aria-current\\:bg-selected", text: "ZH-TW"
+      assert_selector "nav a:not([aria-current]).focus-visible\\:ring-2", text: "EN"
     end
   end
 end

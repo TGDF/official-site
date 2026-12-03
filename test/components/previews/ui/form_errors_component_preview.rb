@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Ui
-  # Lists a record's validation errors above its admin form; a valid record renders nothing.
+  # Lists a record's validation errors at the top of its admin form, in the destructive
+  # colours an alert uses; a valid record renders nothing.
   #
   # - Level: Element
   # - Kind: Status
@@ -12,7 +13,7 @@ module Ui
     def default
       room = Room.new
       room.errors.add(:name, :blank)
-      render(Ui::FormErrorsComponent.new(room))
+      in_card(room)
     end
 
     # A record with several errors, counted in the header.
@@ -20,7 +21,13 @@ module Ui
       room = Room.new
       room.errors.add(:name, :blank)
       room.errors.add(:order, :not_a_number)
-      render(Ui::FormErrorsComponent.new(room))
+      in_card(room)
+    end
+
+    private
+
+    def in_card(record)
+      render_with_template(template: "ui/form_component_preview/in_card", locals: { component: Ui::FormErrorsComponent.new(record) })
     end
   end
 end

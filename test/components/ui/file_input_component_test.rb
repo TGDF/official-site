@@ -4,10 +4,11 @@ require "test_helper"
 
 module Ui
   class FileInputComponentTest < ViewComponent::TestCase
-    test "renders the file input" do
+    test "renders the file input with a bordered button and no outer margin" do
       render_inline(FileInputComponent.new(object_name: :speaker, method: :avatar))
 
-      assert_selector "input[type=file]#speaker_avatar.text-sm"
+      assert_selector "input[type=file]#speaker_avatar.file\\:border.file\\:border-input"
+      assert_no_selector "input[class*='mt-']"
     end
   end
 end

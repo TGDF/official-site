@@ -5,25 +5,33 @@ require "test_helper"
 module Ui
   class SidebarComponentTest < ViewComponent::TestCase
     test "opens a group that holds the current page" do
-      with_request_url "/admin/news" do
-        render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o")) do |group|
-          group.with_item(href: "/admin/news", icon: "list") { "List" }
-        end
+      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o",
+                                              current_page: ->(path) { path == "/admin/news" })) do |group|
+        group.with_item(href: "/admin/news", icon: "list") { "List" }
+        group.with_item(href: "/admin/news/new", icon: "plus") { "New" }
       end
 
       assert_selector "div[data-open] button[aria-expanded=true][aria-controls=news-submenu]"
       assert_selector "#news-submenu a[aria-current=page]", text: "List"
+      assert_selector "#news-submenu a:not([aria-current])", text: "New"
     end
 
-    test "keeps a group closed elsewhere" do
-      with_request_url "/admin/rooms" do
-        render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o")) do |group|
-          group.with_item(href: "/admin/news", icon: "list") { "List" }
-        end
+    test "marks the item a caller names current" do
+      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o")) do |group|
+        group.with_item(href: "#", icon: "list", current: true) { "List" }
+      end
+
+      assert_selector "div[data-open] #news-submenu a[aria-current=page]", text: "List"
+    end
+
+    test "keeps a group closed when none of its items is current" do
+      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o")) do |group|
+        group.with_item(href: "/admin/news", icon: "list") { "List" }
       end
 
       assert_selector "button[aria-expanded=false]"
       assert_no_selector "[data-open]"
+      assert_no_selector "[aria-current]"
     end
 
     test "labels a section" do
@@ -32,16 +40,17 @@ module Ui
       assert_selector "div.uppercase", text: "General"
     end
 
-    test "frames the header, navigation and footer" do
+    test "frames the header, navigation and footer behind a toggle" do
       render_inline(SidebarComponent.new) do |sidebar|
         sidebar.with_header { "Site" }
         sidebar.with_footer { "Version" }
         "Nav"
       end
 
-      assert_selector "aside.border-r > div.border-b", text: "Site"
+      assert_selector "button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar] + aside#admin-sidebar"
+      assert_selector "aside > div.border-b", text: "Site"
+      assert_selector "aside > nav[aria-label=Sidebar]", text: "Nav"
       assert_selector "aside > div.border-t", text: "Version"
-      assert_text "Nav"
     end
 
     test "shows an item without a link as information" do

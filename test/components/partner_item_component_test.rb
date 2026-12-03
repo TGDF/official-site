@@ -3,22 +3,29 @@
 require "test_helper"
 
 class PartnerItemComponentTest < ViewComponent::TestCase
-  setup do
-    item = Sponsor.create!(name: "唯晶科技", url: "https://www.winkingworks.com/zh-TW/",
-                           description: "<p>贊助 <strong>說明</strong></p>",
-                           level: sponsor_levels(:platinum), logo: fixture_file_upload("TGDF.png"))
-    with_request_url("/") { render_inline(PartnerItemComponent.new(item:)) }
-  end
+  test "draws the partner logo at its variant size, centred in its column" do
+    render_item
 
-  test "shows the partner logo" do
-    assert_selector "img"
+    assert_selector "img.mx-auto[width='270'][height='120'][alt='唯晶科技']"
   end
 
   test "links the partner name" do
+    render_item
+
     assert_link "唯晶科技"
   end
 
   test "renders the description as rich text" do
+    render_item
+
     assert_selector ".trix-content strong", text: "說明"
+  end
+
+  private
+
+  def render_item(description: "<p>贊助 <strong>說明</strong></p>")
+    item = Sponsor.create!(name: "唯晶科技", url: "https://www.winkingworks.com/zh-TW/", description:,
+                           level: sponsor_levels(:platinum), logo: fixture_file_upload("TGDF.png"))
+    with_request_url("/") { render_inline(PartnerItemComponent.new(item:)) }
   end
 end

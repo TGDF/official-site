@@ -3,18 +3,18 @@
 module Ui
   # @display theme admin
   # A framed panel: the raised card holds an admin form or list, the outline cards frame a front-site record.
+  # The variant sets the edge and surface; each variant brings its own shape and padding.
   #
   # - Level: Element
   # - Kind: Frames
   # - Used in: app/components/game_component.html.erb, app/components/partner_item_component.html.erb,
   #   app/components/speaker_list_item_component.html.erb, app/views/admin/rooms/index.html.erb, and 54 more
   class CardComponentPreview < ViewComponent::Preview
-    # A raised card under a title and its description, as an admin index page shows it.
-    # @param variant select {{ Ui::CardComponent::FRAMES.keys }}
-    # @param padding select {{ Ui::CardComponent::PADDINGS.keys }}
-    def default(variant: :raised, padding: :md)
-      render(Ui::CardComponent.new(title: "Rooms", description: "Manage every room",
-                                   variant: variant.to_sym, padding: padding.to_sym)) { "Content" }
+    # A raised card under a title and its description, as an admin index page shows it. The sign-in
+    # page pads its card more widely.
+    # @param padding select {{ Ui::CardComponent::PADDINGS.keys - [:none] }}
+    def default(padding: :md)
+      render(Ui::CardComponent.new(title: "議程", description: "管理所有議程", padding: padding.to_sym)) { "Content" }
     end
 
     # A title without a description, as an edit form shows it.
@@ -27,10 +27,17 @@ module Ui
       render(Ui::CardComponent.new) { "Content" }
     end
 
-    # An outline frame without padding, as a front-site record card uses it.
+    # An outline frame without padding of its own, as a front-site record card uses it: a sponsor pads it,
+    # a speaker's card frames its avatar and name.
     # @display theme front
-    def outline
-      render(Ui::CardComponent.new(variant: :outline, tag: :article, class: "p-6")) { "Record content" }
+    # @param variant select {{ Ui::CardComponent::VARIANTS.keys - [:raised] }}
+    def outline(variant: :outline)
+      render(Ui::CardComponent.new(variant: variant.to_sym, tag: :article, class: "p-6")) { "Record content" }
+    end
+
+    # A word longer than the card breaks inside the frame instead of running past it.
+    def long_word
+      render(Ui::CardComponent.new(title: "Sponsor")) { "https://example.com/#{"a" * 160}" }
     end
   end
 end

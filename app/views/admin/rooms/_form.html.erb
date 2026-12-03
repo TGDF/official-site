@@ -1,9 +1,9 @@
 <%= form_with model: [:admin, room], local: true, html: { class: 'space-y-6' } do |f| %>
   <%= f.errors %>
-  <div class="space-y-4">
+  <%= f.body do %>
     <%= f.field(:name) { f.text_field :name } %>
     <%= f.field(:order) { f.number_field :order } %>
-  </div>
+  <% end %>
   <%= f.actions do %>
     <%= f.submit %>
     <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_rooms_path)) { t('admin.shared.cancel') } %>

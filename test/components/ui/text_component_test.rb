@@ -21,5 +21,21 @@ module Ui
 
       assert_selector "span.text-lg.font-semibold:not([class*=foreground])"
     end
+
+    test "changes only its own classes with each axis" do
+      { tone: TextComponent::TONES, size: TextComponent::SIZES, weight: TextComponent::WEIGHTS }.each do |axis, values|
+        values.keys.each_cons(2) do |first, second|
+          assert_equal text_classes(axis => first) - values[first].to_s.split,
+                       text_classes(axis => second) - values[second].to_s.split, "#{axis} changed another axis"
+        end
+      end
+    end
+
+    private
+
+    def text_classes(**axis)
+      text = TextComponent.new(**{ tone: :primary, size: :sm, weight: :semibold }.merge(axis))
+      render_inline(text) { "Text" }.at_css("span")[:class].to_s.split
+    end
   end
 end

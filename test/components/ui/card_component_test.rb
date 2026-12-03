@@ -18,6 +18,12 @@ module Ui
       assert_no_selector "h2"
     end
 
+    test "keeps its title without padding" do
+      render_inline(CardComponent.new(title: "Rooms", padding: :none)) { "Body" }
+
+      assert_selector "div > div.gap-6:not(.p-6) h2", text: "Rooms"
+    end
+
     test "outlines a front record without padding of its own" do
       render_inline(CardComponent.new(variant: :outline_subtle, tag: :article, class: "p-6")) { "Speaker" }
 
@@ -30,5 +36,33 @@ module Ui
 
       assert_selector "div.shadow-xs > div.p-8", text: "Sign in"
     end
+
+    test "never clips content wider than the card" do
+      render_inline(CardComponent.new) { "Body" }
+
+      assert_selector "div.break-words:not(.overflow-hidden)"
+    end
+
+    test "changes only the edge and surface with the variant" do
+      raised = frame_classes(variant: :raised, shape: :md, padding: :md)
+      outline = frame_classes(variant: :outline, shape: :md, padding: :md)
+
+      assert_equal raised - classes(CardComponent::VARIANTS[:raised]), outline - classes(CardComponent::VARIANTS[:outline])
+    end
+
+    test "changes only the radius with the shape" do
+      md = frame_classes(shape: :md)
+      sm = frame_classes(shape: :sm)
+
+      assert_equal md - classes(CardComponent::SHAPES[:md]), sm - classes(CardComponent::SHAPES[:sm])
+    end
+
+    private
+
+    def frame_classes(**)
+      classes(render_inline(CardComponent.new(**)) { "Body" }.at_css("*")[:class])
+    end
+
+    def classes(string) = string.to_s.split
   end
 end

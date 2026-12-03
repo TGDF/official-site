@@ -16,6 +16,13 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_selector "#main-menu-items"
   end
 
+  test "names the logo link after the site" do
+    render_navigation
+
+    assert_link href: "/", count: 1
+    assert_selector "a[href='/'] img[alt='TGDF']"
+  end
+
   test "offers the ticket link while streaming is off" do
     render_navigation(ticket_buy_link: "https://tickets.example")
 

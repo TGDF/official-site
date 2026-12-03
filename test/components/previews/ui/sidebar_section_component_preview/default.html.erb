@@ -2,21 +2,17 @@
   <% sidebar.with_header do %>
     <%= render Ui::BrandMarkComponent.new %>
   <% end %>
-  <div class="flex min-h-0 flex-1 flex-col overflow-hidden">
-    <nav class="min-h-0 flex-1 space-y-0.5 overflow-x-hidden overflow-y-auto px-3 pt-3" aria-label="Sidebar">
-      <%= render Ui::SidebarSectionComponent.new(label:) do %>
-        <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o") do |group| %>
-          <% group.with_item(href: "#", icon: "list") { "List" } %>
-          <% group.with_item(href: "#", icon: "plus") { "New" } %>
-        <% end %>
-        <%= render Ui::SidebarGroupComponent.new(id: "slider-submenu", label: "Slider", icon: "picture-o") do |group| %>
-          <% group.with_item(href: "#", icon: "list") { "List" } %>
-          <% group.with_item(href: "#", icon: "plus") { "New" } %>
-        <% end %>
-        <%= render(Ui::SidebarItemComponent.new(href: "#", icon: "gear")) { "Options" } %>
-      <% end %>
-    </nav>
-  </div>
+  <%= render Ui::SidebarSectionComponent.new(label:) do %>
+    <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>
+      <% group.with_item(href: "#", icon: "list") { "列表" } %>
+      <% group.with_item(href: "#", icon: "plus") { "新增" } %>
+    <% end %>
+    <%= render Ui::SidebarGroupComponent.new(id: "slider-submenu", label: "輪播", icon: "picture-o") do |group| %>
+      <% group.with_item(href: "#", icon: "list") { "列表" } %>
+      <% group.with_item(href: "#", icon: "plus") { "新增" } %>
+    <% end %>
+    <%= render(Ui::SidebarItemComponent.new(href: "#", icon: "gear")) { "設定" } %>
+  <% end %>
   <% sidebar.with_footer do %>
     <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } %>
   <% end %>

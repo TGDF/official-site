@@ -3,17 +3,17 @@
     <%= @day.label %>
     <%= render(Ui::TextComponent.new(size: :xl, class: "block")) { @day.date.to_s } %>
   <% end %>
-  <table class="w-full mt-4 table-fixed">
+  <table class="w-full mt-4 table-fixed wrap-break-word">
     <thead class="hidden lg:table-header-group">
       <tr class="bg-secondary text-secondary-foreground">
-        <th class="w-48"></th>
+        <th class="w-48 border border-background"></th>
         <% @rooms.each do |room| %>
           <th class="border border-background font-medium py-2"><%= room.name %></th>
         <% end %>
       </tr>
     </thead>
-      <tbody class="block lg:table-row-group">
-        <%= render AgendaTimeComponent.with_collection(@day.times, rooms: @rooms) %>
-      </tbody>
+    <tbody class="block lg:table-row-group">
+      <%= render AgendaTimeComponent.with_collection(@day.times, rooms: @rooms) %>
+    </tbody>
   </table>
 </div>

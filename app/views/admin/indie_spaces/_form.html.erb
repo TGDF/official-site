@@ -1,9 +1,9 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: current_site, url: admin_indie_space_path, local: true, html: { class: 'space-y-6' } do |f| %>
     <%= f.errors %>
-    <div class="space-y-4">
+    <%= f.body do %>
       <%= f.field(:indie_space_description) { rich_textarea_for(f, :indie_space_description) } %>
-    </div>
+    <% end %>
     <%= f.actions do %>
       <%= f.submit %>
     <% end %>

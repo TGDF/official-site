@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # A checkbox and its label on one line.
+  # A checkbox and its label on one line, one gap apart.
   #
   # - Level: Element
   # - Kind: Frames

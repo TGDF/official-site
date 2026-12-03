@@ -9,10 +9,16 @@ class NewsThumbnailComponentTest < ViewComponent::TestCase
     @news = create_news(title: "報名即將開始", created_at: Time.zone.parse("2022-08-31"))
   end
 
-  test "renders a full width image" do
+  test "draws the image at the medium variant's size" do
     render_thumbnail
 
-    assert_selector "img.w-full"
+    assert_selector "img[width='770'][height='420']"
+  end
+
+  test "fits the frame to the image so the date sits on its corner" do
+    render_thumbnail
+
+    assert_selector "div.w-fit > img"
   end
 
   test "keeps the image within its container" do
@@ -36,13 +42,13 @@ class NewsThumbnailComponentTest < ViewComponent::TestCase
   test "hides the month when the size is small square" do
     render_thumbnail(size: :small_square)
 
-    assert_no_selector ".datetime", text: "Aug"
+    assert_no_selector "time", text: "Aug"
   end
 
   test "hides the day when the size is small square" do
     render_thumbnail(size: :small_square)
 
-    assert_no_selector ".datetime", text: "31"
+    assert_no_selector "time", text: "31"
   end
 
   private

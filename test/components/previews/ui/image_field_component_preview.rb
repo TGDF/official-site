@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Ui
-  # An image upload: the file input, then the attached image above its remove control.
+  # An image upload: the file input, then the attached image at its variant's size above its
+  # remove control, one gap apart.
   #
   # - Level: Component
   # - Kind: Forms
@@ -10,14 +11,16 @@ module Ui
   class ImageFieldComponentPreview < ViewComponent::Preview
     include PreviewImages
 
-    # An attached image with its remove checkbox.
+    # An attached slide at its thumbnail size, with its remove checkbox.
     def default
-      render_with_template(locals: { url: with_image(Slider.new, :image).image_url(:thumb) })
+      slider = with_image(Slider.new, :image)
+      slider.build_image_attachment(blob: ActiveStorage::Blob.new(filename: "slide.jpg"))
+      render_with_template(locals: { slider: })
     end
 
     # No image attached yet: only the file input.
     def empty
-      render_with_template(template: "ui/image_field_component_preview/default", locals: { url: nil })
+      render_with_template(template: "ui/image_field_component_preview/default", locals: { slider: Slider.new })
     end
   end
 end

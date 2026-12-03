@@ -1,0 +1,4 @@
+<%= render Ui::RowActionsComponent.new do %>
+  <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>
+  <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: "trash", href: "#", method: :delete, confirm: "確定要刪除嗎？")) { "刪除" } %>
+<% end %>

@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
-  # A checkbox for one attribute.
+  # A checkbox for one attribute, drawn by @tailwindcss/forms in the primary colour. Only a
+  # keyboard focus shows the ring, as on every other control.
   class CheckboxComponent < ViewComponent::Base
-    STYLE = "h-4 w-4 rounded border border-input text-primary #{States::FOCUS} #{States::INVALID}"
+    STYLE = "h-4 w-4 rounded border-input text-primary focus:ring-0 focus:ring-offset-0 " \
+            "focus-visible:ring-offset-2 #{States::FOCUS} #{States::DISABLED} #{States::INVALID}".freeze
 
     def initialize(object_name:, method:, checked_value: "1", unchecked_value: "0", **options)
       super()

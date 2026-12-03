@@ -8,7 +8,7 @@ module Ui
   # - Kind: Frames
   # - Used in: app/views/admin/shared/_header.html.erb
   class TopbarComponentPreview < ViewComponent::Preview
-    # The bar with an empty start and the account menu at the end, as the admin header fills it.
+    # The bar with the account menu at its end, as the admin header fills it.
     def default
       render_with_template
     end

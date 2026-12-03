@@ -1,4 +1,4 @@
-<section class="my-8">
+<section class="flex flex-col gap-4">
   <%= render(Ui::BandComponent.new(tag: :h2, class: "px-4 py-2")) { name } %>
   <%= render PartnerItemComponent.with_collection(items) %>
 </section>

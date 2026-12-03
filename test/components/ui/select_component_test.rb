@@ -17,5 +17,20 @@ module Ui
       assert_selector "select#agenda_room_id option[value='7']", text: "R7"
       assert_selector "select#agenda_room_id option[value='']"
     end
+
+    test "shares the input's box and changes only its padding when it takes several values" do
+      single = select_classes
+      multiple = select_classes(multiple: true)
+
+      assert_empty InputComponent::BASE.split - single
+      assert_equal single - SelectComponent::PADDINGS[:single].split, multiple - SelectComponent::PADDINGS[:multiple].split
+    end
+
+    private
+
+    def select_classes(**html)
+      render_inline(SelectComponent.new(object_name: :agenda, method: :room_id, choices: %w[A B], **html))
+      page.find("select")[:class].split
+    end
   end
 end

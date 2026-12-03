@@ -1,9 +1,9 @@
-<div class="<%= ROOTS.fetch(@align) %>" data-controller="dropdown">
-  <button type="button" class="flex cursor-pointer items-center gap-2<%= ' w-full' if @align == :start %>" aria-expanded="false" aria-controls="<%= panel_id %>"
-          <% if @label %>aria-label="<%= @label %>"<% end %> data-dropdown-target="button" data-action="click->dropdown#toggle">
+<%= tag.div(class: root_class, data: { controller: "dropdown", open: (@open ? "" : nil) }) do %>
+  <%= tag.button(type: "button", class: TRIGGER, aria: { expanded: @open.to_s, controls: panel_id, label: @label },
+                 data: { dropdown_target: "button", action: "click->dropdown#toggle" }) do %>
     <%= trigger %>
-  </button>
-  <div id="<%= panel_id %>" class="absolute top-full z-50 hidden rounded-lg border border-border bg-popover py-1 shadow-lg in-data-open:block <%= PANELS.fetch(@align) %>">
+  <% end %>
+  <div id="<%= panel_id %>" class="<%= panel_class %>">
     <%= header %>
     <% items.each do |item| %>
       <%= item %>
@@ -16,4 +16,4 @@
       </div>
     <% end %>
   </div>
-</div>
+<% end %>

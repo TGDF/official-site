@@ -1,9 +1,9 @@
-<div class="<%= classes %>">
-  <%= image_tag thumbnail_url(@size), class: 'max-w-full w-full' %>
+<%= tag.div(**frame_attributes) do %>
+  <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: @size) %>
   <% if calendar_visible? %>
     <time datetime="<%= created_at.iso8601 %>" class="absolute top-4 right-4 p-4 bg-background text-center text-primary">
       <%= created_at.day %><br>
       <%= created_at.strftime('%b') %>
     </time>
   <% end %>
-</div>
+<% end %>

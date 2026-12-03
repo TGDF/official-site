@@ -1,6 +1,8 @@
-<%= render Ui::TableComponent.new do |table| %>
-  <% table.with_column { "Room" } %>
-  <%= render Ui::TableRowComponent.new do %>
-    <%= render(Ui::TableCellComponent.new(variant:)) { "Room A" } %>
+<%= render Ui::CardComponent.new(title: "議程廳", description: "管理所有議程廳") do %>
+  <%= render Ui::TableComponent.new do |table| %>
+    <% table.with_column { "名稱" } %>
+    <%= render Ui::TableRowComponent.new do %>
+      <%= render(Ui::TableCellComponent.new(variant:)) { "國際會議廳" } %>
+    <% end %>
   <% end %>
 <% end %>

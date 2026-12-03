@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # @display theme front
-# The carousel at the top of the home, indie space and night market pages.
+# The carousel at the top of the home, indie space and night market pages. A page without slides shows none.
 #
 # - Level: Element
 # - Kind: Domain
@@ -9,22 +9,19 @@
 class SliderComponentPreview < ViewComponent::Preview
   include PreviewImages
 
-  # A site with no slides, which shows the default slide.
+  # A site's own slides, played in a loop.
   def default
-    render(SliderComponent.new(id: "slider", sliders: Slider.none))
+    render(SliderComponent.new(id: "slider", sliders: slides(2)))
   end
 
-  # A site's own slides, played in a loop.
-  def with_slides
-    render(SliderComponent.new(id: "slider", sliders: slides(2)))
+  # A single slide, which stays still.
+  def single
+    render(SliderComponent.new(id: "slider", sliders: slides(1)))
   end
 
   private
 
-  # The component asks its slides whether any exist, which a list of unsaved records answers too.
   def slides(count)
-    Array.new(count) { with_image(Slider.new(interval: 5000), :image) }.tap do |list|
-      list.define_singleton_method(:exists?) { any? }
-    end
+    Array.new(count) { with_image(Slider.new(interval: 5000), :image) }
   end
 end

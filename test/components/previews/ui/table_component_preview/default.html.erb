@@ -1,20 +1,32 @@
-<%= render Ui::TableComponent.new do |table| %>
-  <% table.with_column { "#" } %>
-  <% table.with_column { "Name" } %>
-  <% table.with_column { "Actions" } %>
-  <%= render Ui::TableRowComponent.new do %>
-    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
-    <%= render(Ui::TableCellComponent.new(variant: :muted)) { "Main hall" } %>
-    <%= render Ui::TableCellComponent.new do %>
-      <%= render Ui::RowActionsComponent.new do %>
-        <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "Edit" } %>
-        <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: "trash", href: "#", method: :delete)) { "Delete" } %>
+<%= render Ui::CardComponent.new(title: "管理員", description: "管理所有管理員") do %>
+  <%= render Ui::TableComponent.new do |table| %>
+    <% table.with_column { "#" } %>
+    <% table.with_column { "電子信箱" } %>
+    <% table.with_column { "超級管理員" } %>
+    <% table.with_column { "停用時間" } %>
+    <% table.with_column { "操作" } %>
+    <%= render Ui::TableRowComponent.new do %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "admin@example.com" } %>
+      <%= render(Ui::TableCellComponent.new) { "是" } %>
+      <%= render(Ui::TableCellComponent.new) { "" } %>
+      <%= render Ui::TableCellComponent.new do %>
+        <%= render Ui::RowActionsComponent.new do %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "編輯" } %>
+        <% end %>
       <% end %>
     <% end %>
-  <% end %>
-  <%= render Ui::TableRowComponent.new(disabled: true) do %>
-    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "2" } %>
-    <%= render(Ui::TableCellComponent.new) { "Deactivated" } %>
-    <%= render(Ui::TableCellComponent.new) { "" } %>
+    <%= render Ui::TableRowComponent.new(disabled: true) do %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "2" } %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "a-very-long-administrator-address@tgdf-example.org" } %>
+      <%= render(Ui::TableCellComponent.new) { "否" } %>
+      <%= render(Ui::TableCellComponent.new) { "12月03日 16:04" } %>
+      <%= render Ui::TableCellComponent.new do %>
+        <%= render Ui::RowActionsComponent.new do %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "編輯" } %>
+          <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "undo", href: "#", method: :patch)) { "恢復" } %>
+        <% end %>
+      <% end %>
+    <% end %>
   <% end %>
 <% end %>

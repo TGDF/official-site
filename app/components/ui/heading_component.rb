@@ -5,11 +5,12 @@ module Ui
   # outline. A visually hidden heading gives a page with no visible title its place in the outline.
   class HeadingComponent < ViewComponent::Base
     SIZES = {
-      "4xl" => "text-4xl antialiased",
+      "4xl" => "text-4xl",
       "3xl" => "text-3xl",
       "2xl" => "text-2xl",
       "xl" => "text-xl",
-      "lg" => "text-lg"
+      "lg" => "text-lg",
+      "base" => "text-base"
     }.freeze
     TONES = { default: nil, primary: "text-primary" }.freeze
     WEIGHTS = { semibold: "font-semibold", bold: "font-bold" }.freeze

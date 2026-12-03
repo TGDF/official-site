@@ -11,7 +11,12 @@ module Ui
 
       assert_link "首頁", href: "/"
       assert_no_link "講者"
-      assert_selector "li", text: "講者"
+    end
+
+    test "marks the current page" do
+      render_trail("/speakers")
+
+      assert_selector "nav[aria-label='導覽路徑'] li [aria-current=page]", text: "講者"
     end
 
     test "stays hidden on the home page" do

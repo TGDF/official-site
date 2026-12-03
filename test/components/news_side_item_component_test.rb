@@ -14,6 +14,10 @@ class NewsSideItemComponentTest < ViewComponent::TestCase
     assert_link "報名即將開始"
   end
 
+  test "draws the thumbnail at the small square's size" do
+    assert_selector "img[width='80'][height='80']"
+  end
+
   test "shows the creation time" do
     assert_selector "time", text: "08月31日 00:00"
   end

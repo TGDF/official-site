@@ -21,5 +21,17 @@ module Ui
       assert_selector "h3.text-center"
       assert_selector "div.text-center", text: "Go"
     end
+
+    test "spaces its parts with the frame's gap" do
+      render_inline(OutlineCardComponent.new(title: "Pass", level: 3)) { "Body" }
+
+      assert_selector "article.flex-col.gap-6 > h3:not([class*=mb-])"
+    end
+
+    test "leaves out the action foot without an action" do
+      render_inline(OutlineCardComponent.new(title: "Streaming", level: 3)) { "Body" }
+
+      assert_no_selector "article > div"
+    end
   end
 end

@@ -3,15 +3,16 @@
 module Ui
   # @display theme admin
   #
-  # A round picture of a person, such as the signed-in administrator.
+  # A round 32px picture of a person. Given a callable source, it asks for its 1x and 2x pictures.
   #
   # - Level: Element
   # - Kind: Media
   # - Used in: `app/views/admin/shared/_header.html.erb`
   class AvatarComponentPreview < ViewComponent::Preview
-    # An administrator's Gravatar at the size the admin header asks for.
+    # An administrator's Gravatar, with a 2x source for sharp screens.
     def default
-      render(Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 32)))
+      user = AdminUser.new(email: "admin@example.com")
+      render(Ui::AvatarComponent.new(src: ->(size) { user.avatar(size:) }))
     end
   end
 end

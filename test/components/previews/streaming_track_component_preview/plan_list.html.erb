@@ -1,5 +1,5 @@
 <%= render Ui::BandComponent.new(class: "py-16") do %>
-  <div class="container mx-auto px-4 grid lg:grid-cols-3 gap-8 justify-items-stretch">
+  <div class="container mx-auto grid gap-8 px-4 lg:grid-cols-3">
     <%= render StreamingTrackComponent.new(track:, site:) %>
   </div>
 <% end %>

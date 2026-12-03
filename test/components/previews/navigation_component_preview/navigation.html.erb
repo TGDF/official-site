@@ -1,0 +1,10 @@
+<% I18n.with_locale(locale) do %>
+  <%= render NavigationComponent.new(current_site:, current_locale: locale) do |navigation| %>
+    <% primary_items.each do |key, path| %>
+      <% navigation.with_primary_item(name: t("shared.nav.#{key}"), path:) %>
+    <% end %>
+    <% secondary_items.each do |item| %>
+      <% navigation.with_secondary_item(**item, button: true) %>
+    <% end %>
+  <% end %>
+<% end %>

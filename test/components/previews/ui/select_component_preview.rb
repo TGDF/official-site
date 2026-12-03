@@ -1,35 +1,41 @@
 # frozen_string_literal: true
 
 module Ui
-  # A select for one attribute of an admin form, from choices or from records.
+  # A select for one attribute of an admin form, from choices or from records, in the admin
+  # form's card. It is as tall as an input.
   #
   # - Level: Element
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.select`, `f.collection_select`), app/views/admin/agendas/_form.html.erb, app/views/admin/agenda_times/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
   # @display theme admin
   class SelectComponentPreview < ViewComponent::Preview
-    # Choices from a list, with a blank first option.
+    # Choices from a list holding the record's value, or blank when it has none.
     # @param include_blank toggle
     def default(include_blank: true)
-      render(Ui::SelectComponent.new(object_name: :agenda, method: :language, choices: Agenda.languages.keys,
-                                     options: { include_blank: }))
+      agenda = Agenda.new(translated_language: include_blank ? nil : "EN")
+      in_card(Ui::SelectComponent.new(object_name: :agenda, method: :translated_language,
+                                      choices: [ %w[中文 ZH], %w[英文 EN] ], options: { include_blank:, object: agenda }))
     end
 
-    # Choices from a collection of records.
+    # Choices from a collection of records, with the record's room chosen.
     def collection
-      render(Ui::SelectComponent.new(object_name: :agenda, method: :room_id, collection: rooms,
-                                     options: { include_blank: true }))
+      in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_id, collection: rooms,
+                                      options: { include_blank: true, object: Agenda.new(room_id: 2) }))
     end
 
     # A collection that takes several values, as an agenda picks its speakers.
     def multiple
-      render(Ui::SelectComponent.new(object_name: :agenda, method: :room_ids, collection: rooms, multiple: true))
+      in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_ids, collection: rooms, multiple: true))
     end
 
     private
 
     def rooms
-      [ "Main Hall", "Room A", "Room B" ].each_with_index.map { |name, index| Room.new(id: index + 1, name:) }
+      %w[主舞台 第一會議室 第二會議室].each_with_index.map { |name, index| Room.new(id: index + 1, name:) }
+    end
+
+    def in_card(component)
+      render_with_template(template: "ui/form_component_preview/in_card", locals: { component: })
     end
   end
 end

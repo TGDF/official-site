@@ -1,14 +1,11 @@
 <%= render Ui::TopbarComponent.new do %>
-    <div class="flex items-center gap-4">
-      <!-- Left Side -->
-    </div>
-    <%= render Ui::DropdownMenuComponent.new(label: t('.account')) do |menu| %>
-      <% menu.with_trigger do %>
-        <%= render Ui::AvatarComponent.new(src: current_admin_user.avatar(size: 32)) %>
-        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
-      <% end %>
-      <% menu.with_header { render(Ui::MenuHeaderComponent.new) { current_admin_user.email } } %>
-      <% menu.with_footer_item(href: edit_admin_profile_path) { t('.profile') } %>
-      <% menu.with_footer_item(href: destroy_admin_user_session_path, method: :delete) { t('.sign_out') } %>
+  <%= render Ui::DropdownMenuComponent.new(label: t('.account'), width: :fit) do |menu| %>
+    <% menu.with_trigger do %>
+      <%= render Ui::AvatarComponent.new(src: ->(size) { current_admin_user.avatar(size:) }) %>
+      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
     <% end %>
+    <% menu.with_header { render(Ui::MenuHeaderComponent.new) { current_admin_user.email } } %>
+    <% menu.with_footer_item(href: edit_admin_profile_path) { t('.profile') } %>
+    <% menu.with_footer_item(href: destroy_admin_user_session_path, method: :delete) { t('.sign_out') } %>
+  <% end %>
 <% end %>

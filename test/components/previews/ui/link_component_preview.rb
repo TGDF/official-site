@@ -1,17 +1,25 @@
 # frozen_string_literal: true
 
 module Ui
-  # A text link in the primary colour.
+  # A text link in the primary colour; the variant says how it shows itself as a link.
   #
   # - Level: Element
   # - Kind: Text
-  # - Used in: `app/components/partner_item_component.html.erb`, `app/views/admin/agendas/_agenda.html.erb`, `app/views/admin/indie_space/games/_game.html.erb`, `app/views/admin/menu_items/_menu_item.html.erb`, and 5 more
+  # - Used in: admin table rows (`underline`: news, agendas, sites, menu items, indie space and
+  #   night market games), `app/components/partner_item_component.html.erb` (`emphasis`) and the code of
+  #   conduct pages (`inline`)
   class LinkComponentPreview < ViewComponent::Preview
-    # A link underlined on hover, the component's default.
-    # @param variant select {{ Ui::LinkComponent::VARIANTS.keys }}
-    # @param text text
-    def default(variant: :underline, text: "Read more")
-      render(Ui::LinkComponent.new(href: "#", variant: variant.to_sym)) { text }
+    # A record's name in an admin table row, underlined on hover.
+    # @display theme admin
+    def default
+      render(Ui::LinkComponent.new(href: "#")) { "2026 年度開發者大會" }
+    end
+
+    # The front's links: a partner's name that changes colour on hover, or a link inside a sentence.
+    # @display theme front
+    # @param variant select {{ Ui::LinkComponent::VARIANTS.keys - [:underline] }}
+    def front(variant: :inline)
+      render_with_template(locals: { variant: variant.to_sym })
     end
   end
 end

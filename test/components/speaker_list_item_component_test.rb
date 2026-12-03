@@ -15,6 +15,18 @@ class SpeakerListItemComponentTest < ViewComponent::TestCase
     assert_selector "a > img"
   end
 
+  test "draws the avatar at its variant size" do
+    render_speaker create_speaker("詹承翰")
+
+    assert_selector "img[width='270'][height='270']"
+  end
+
+  test "keeps the avatar link out of the tab order, leaving one link per speaker" do
+    render_speaker create_speaker("詹承翰")
+
+    assert_selector "a[tabindex='-1'][aria-hidden='true'] > img"
+  end
+
   test "shows the given speaker title" do
     render_speaker create_speaker("詹承翰", title: "唯晶科技 創辦人暨執行長")
 

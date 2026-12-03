@@ -1,8 +1,14 @@
-<%= render Ui::TableComponent.new do |table| %>
-  <% table.with_column { "#" } %>
-  <% table.with_column { "Name" } %>
-  <%= render Ui::TableRowComponent.new do %>
-    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
-    <%= render(Ui::TableCellComponent.new) { "Main hall" } %>
+<%= render Ui::CardComponent.new(title: "合作夥伴", description: "管理所有合作夥伴") do %>
+  <%= render Ui::TableComponent.new do |table| %>
+    <% table.with_column { "#" } %>
+    <% table.with_column { "名稱" } %>
+    <% table.with_column { "夥伴等級" } %>
+    <% table.with_column { "排序" } %>
+    <%= render Ui::TableRowComponent.new do %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
+      <%= render(Ui::TableCellComponent.new) { "範例夥伴" } %>
+      <%= render(Ui::TableCellComponent.new(variant: :muted)) { "鑽石級" } %>
+      <%= render(Ui::TableCellComponent.new) { "1" } %>
+    <% end %>
   <% end %>
 <% end %>

@@ -1,16 +1,16 @@
 <header class="sticky top-0 z-50 bg-background">
-  <nav id="main-menu" class="flex flex-wrap items-center justify-between px-4 py-2" data-controller="navbar">
-    <%= link_to root_path, class: 'inline-block mr-4' do %>
-      <%= image_tag current_site.logo_url, class: 'min-h-full' %>
+  <nav id="main-menu" class="flex flex-wrap items-center justify-between gap-x-4 px-4 py-2" data-controller="navbar">
+    <%= link_to root_path, class: LOGO_LINK do %>
+      <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
     <% end %>
-    <button class="px-3 py-1 border border-border rounded lg:hidden" type="button" aria-label="<%= t('.menu') %>" aria-expanded="false" aria-controls="main-menu-items" data-navbar-target="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none, class: "text-lg") %></button>
-    <div id="main-menu-items" data-navbar-target="collapse" class="hidden grow basis-full lg:block lg:flex lg:basis-auto lg:items-center">
-      <ul class="flex flex-col lg:flex-row">
+    <button class="<%= TOGGLE %>" type="button" aria-label="<%= t('.menu') %>" aria-expanded="false" aria-controls="main-menu-items" data-navbar-target="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none, class: "text-lg") %></button>
+    <div id="main-menu-items" data-navbar-target="collapse" class="hidden grow basis-full xl:flex xl:basis-auto xl:items-center">
+      <ul class="flex flex-col xl:flex-row">
         <% primary_items.each do |item| %>
           <%= item %>
         <% end %>
       </ul>
-      <ul class="flex flex-col ml-auto lg:flex-row space-y-2 lg:space-y-0 lg:space-x-2">
+      <ul class="flex flex-col gap-2 ml-auto xl:flex-row">
         <%= render LanguageSwitchButtonComponent.new(current_locale: current_locale) %>
         <% secondary_items.each do |item| %>
           <%= item %>

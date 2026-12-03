@@ -1,6 +1,4 @@
 <% description t('.description') %>
 <% breadcrumb :sponsors %>
 <%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { title t('.title') } %>
-<section id="sponsors" class="container px-4 mx-auto">
-  <%= render PartnerGroupComponent.with_collection(@sponsor_levels) %>
-</section>
+<section id="sponsors" class="container px-4 mx-auto my-8 flex flex-col gap-8 empty:hidden"><%= render PartnerGroupComponent.with_collection(@sponsor_levels) %></section>

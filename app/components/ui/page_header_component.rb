@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # The title of a page, with an optional description, above its content.
+  # The title of a page, with an optional description, above its content. The page spaces it from what follows.
   class PageHeaderComponent < ViewComponent::Base
     def initialize(title:, description: nil)
       super()
@@ -10,9 +10,9 @@ module Ui
     end
 
     def call
-      tag.div(class: "mb-6") do
-        safe_join([ tag.h1(@title, class: "mb-2 text-xl font-semibold text-foreground"),
-                    (tag.p(@description, class: "text-sm text-muted-foreground") if @description) ].compact)
+      tag.div(class: "flex flex-col gap-2 break-words") do
+        safe_join([ render(Ui::HeadingComponent.new(level: 1, size: "xl")) { @title },
+                    (render(Ui::TextComponent.new(size: :sm, tag: :p)) { @description } if @description) ].compact)
       end
     end
   end

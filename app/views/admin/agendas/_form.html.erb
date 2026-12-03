@@ -1,7 +1,7 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, agenda], local: true, html: { class: 'space-y-6' } do |f| %>
     <%= f.errors %>
-    <div class="space-y-4">
+    <%= f.body do %>
       <%= f.field(:subject) { f.text_field :subject } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>
       <%= f.field(:speakers) { f.collection_select :speaker_ids, Speaker.all, :id, :name, {}, multiple: true } %>
@@ -14,7 +14,7 @@
       <%= f.field(:end_at) { f.text_field :end_at, placeholder: true } %>
       <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
       <%= f.field(:tags) { f.collection_select :tag_ids, AgendaTag.all, :id, :name, {}, multiple: true } %>
-    </div>
+    <% end %>
     <%= f.actions do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_agendas_path)) { t('admin.shared.cancel') } %>

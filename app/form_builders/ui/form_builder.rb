@@ -12,9 +12,7 @@ module Ui
 
     def label(method, text = nil, options = {})
       text, options = nil, text if text.is_a?(Hash)
-      placement = options.delete(:inline) ? :inline : :stacked
-      @template.render(Ui::LabelComponent.new(object_name: @object_name, method:, text:, placement:,
-                                              **objectify_options(options)))
+      @template.render(Ui::LabelComponent.new(object_name: @object_name, method:, text:, **objectify_options(options)))
     end
 
     def select(method, choices = nil, options = {}, html_options = {})
@@ -52,16 +50,20 @@ module Ui
 
     # A checkbox followed by its label.
     def check_box_field(method, **options)
-      @template.render(Ui::CheckFieldComponent.new) { check_box(method, options) + label(method, inline: true) }
+      @template.render(Ui::CheckFieldComponent.new) { check_box(method, options) + label(method) }
     end
 
-    # A file input for an image, with the attached image and its remove checkbox.
-    def image_field(method, variant: nil)
-      url = attached_image_url(method, variant)
-      @template.render(Ui::ImageFieldComponent.new(url:)) do |field|
-        field.with_remove { check_box_field(:"remove_#{method}") } if url && object.respond_to?(:"remove_#{method}")
+    # A file input for an image, with the attached image at `variant` and its remove checkbox.
+    def image_field(method, variant:)
+      @template.render(Ui::ImageFieldComponent.new(record: object, field: method, variant:)) do |field|
+        field.with_remove { check_box_field(:"remove_#{method}") } if object.respond_to?(:"remove_#{method}")
         file_field(method)
       end
+    end
+
+    # The fields of the form, one rhythm apart: `f.body { f.field(:title) { … } }`.
+    def body(columns: 1, &)
+      @template.render(Ui::FormBodyComponent.new(columns:), &)
     end
 
     def errors
@@ -70,14 +72,6 @@ module Ui
 
     def actions(&)
       @template.render(Ui::FormActionsComponent.new, &)
-    end
-
-    private
-
-    def attached_image_url(method, variant)
-      return unless object.public_send(method).attached?
-
-      variant ? object.public_send(:"#{method}_url", variant) : object.public_send(:"#{method}_url")
     end
   end
 end

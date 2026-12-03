@@ -2,15 +2,15 @@
 
 module Ui
   # @display theme admin
-  # A labelled run of sidebar entries.
+  # A labelled run of sidebar entries, spaced from its siblings by the Sidebar's navigation.
   #
   # - Level: Part of Sidebar
   # - Kind: Frames
   # - Used in: app/views/admin/shared/_sidebar.html.erb
   class SidebarSectionComponentPreview < ViewComponent::Preview
-    # A section holding groups and a standalone item.
+    # A section first in the navigation, holding groups and a standalone item.
     # @param label text
-    def default(label: "General")
+    def default(label: "一般")
       render_with_template(locals: { label: })
     end
   end

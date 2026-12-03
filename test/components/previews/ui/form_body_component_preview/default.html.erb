@@ -1,0 +1,9 @@
+<%= render Ui::CardComponent.new do %>
+  <%= form_with model: Site.new, url: "#", builder: Ui::FormBuilder do |f| %>
+    <%= f.body(columns:) do %>
+      <% %i[early_personal_price personal_price early_group_price group_price early_student_price student_price].each do |price| %>
+        <%= f.field(:"ticket_#{price}") { f.number_field :"ticket_#{price}" } %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

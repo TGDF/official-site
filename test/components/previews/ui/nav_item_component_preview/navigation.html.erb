@@ -1,3 +1,8 @@
-<ul class="flex flex-col lg:flex-row">
-  <%= render Ui::NavItemComponent.new(name:, path: current ? request.path : "/speakers", button:) %>
-</ul>
+<%= render NavigationComponent.new(current_site: Site.new(name: "TGDF"), current_locale: :"zh-TW") do |navigation| %>
+  <% primary.each do |name, path| %>
+    <% navigation.with_primary_item(name:, path: path == :current ? request.path : path) %>
+  <% end %>
+  <% secondary.each do |item| %>
+    <% navigation.with_secondary_item(**item, button: true) %>
+  <% end %>
+<% end %>

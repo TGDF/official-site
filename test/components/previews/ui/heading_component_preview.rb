@@ -21,5 +21,11 @@ module Ui
       render(Ui::HeadingComponent.new(level: level.to_i, size:, tone: tone.to_sym, weight: weight.to_sym,
                                        visibility: visibility.to_sym)) { title }
     end
+
+    # The site name above the admin sign-in form.
+    # @display theme admin
+    def admin_sign_in
+      render(Ui::HeadingComponent.new(level: 1, size: "2xl")) { "台北遊戲開發者論壇" }
+    end
   end
 end

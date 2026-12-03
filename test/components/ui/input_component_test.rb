@@ -7,14 +7,18 @@ module Ui
     test "renders the attribute's control with the input look" do
       render_inline(InputComponent.new(object_name: :room, method: :name, object: Room.new(name: "R0")))
 
-      assert_selector "input#room_name[name='room[name]'][value=R0].border-input"
+      assert_selector "input#room_name[name='room[name]'][value=R0].border-input.px-3"
       assert_no_selector "[object]"
     end
 
-    test "renders a text area" do
-      render_inline(InputComponent.new(object_name: :room, method: :name, as: :text_area))
+    test "gives every helper the same box, the text area included" do
+      boxes = %i[text_field date_field text_area].map do |as|
+        render_inline(InputComponent.new(object_name: :room, method: :name, as:))
+        page.first("input, textarea")[:class].split
+      end
 
-      assert_selector "textarea#room_name.border-input"
+      assert_equal 1, boxes.uniq.size
+      assert_empty InputComponent::BASE.split - boxes.first
     end
 
     test "marks the control of an invalid attribute without wrapping it" do

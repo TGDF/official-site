@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # A checkbox for one boolean attribute of an admin form.
+  # A checkbox for one boolean attribute of an admin form, drawn in the primary colour.
   #
   # - Level: Element
   # - Kind: Form controls
@@ -11,7 +11,8 @@ module Ui
     # A checkbox, unchecked or checked.
     # @param checked toggle
     def default(checked: false)
-      render(Ui::CheckboxComponent.new(object_name: :agenda_time, method: :single, checked:))
+      render_with_template(template: "ui/form_component_preview/in_card",
+                           locals: { component: Ui::CheckboxComponent.new(object_name: :agenda_time, method: :single, checked:) })
     end
   end
 end

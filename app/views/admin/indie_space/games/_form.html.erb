@@ -2,7 +2,7 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, game], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
     <%= f.errors %>
-    <div class="space-y-4">
+    <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>
       <%= f.field(:team) { f.text_field :team } %>
@@ -10,7 +10,7 @@
       <%= f.field(:video) { f.url_field :video } %>
       <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
       <%= f.field(:thumbnail) { f.image_field :thumbnail, variant: :thumb } %>
-    </div>
+    <% end %>
     <%= f.actions do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_indie_space_games_path)) { t('admin.shared.cancel') } %>

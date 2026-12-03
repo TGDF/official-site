@@ -2,22 +2,26 @@
 
 # @display theme front
 # The sticky site header: the logo, the page links, the language switch and the calls to action.
+# Below xl the menus collapse behind the toggle.
 #
 # - Level: Component
 # - Kind: Domain
 # - Used in: app/views/layouts/application.html.erb
 class NavigationComponentPreview < ViewComponent::Preview
-  # A site selling tickets: the page links and a buy ticket button.
-  def default
-    render_navigation(site)
+  # The page links an opened site lists (NavigationItem#primary_menu_items).
+  PRIMARY_ITEMS = { home: "/", news: "/news", speakers: "/speakers", agenda: "/agenda", sponsors: "/sponsors",
+                    indie_spaces: "/indie_spaces", night_market: "/night_market", code_of_conduct: "/code_of_conduct" }.freeze
+
+  # A site selling tickets: every page link and a buy ticket button.
+  # @param locale select {{ %w[zh-TW en] }}
+  def default(locale: "zh-TW")
+    render_navigation(site, locale:)
   end
 
   # Secondary items from the site's menus, shown as buttons beside the language switch.
-  def with_secondary_items
-    render(NavigationComponent.new(current_site: site, current_locale: :"zh-TW")) do |navigation|
-      navigation.with_primary_items(primary_items)
-      navigation.with_secondary_item(name: "志工招募", path: "/volunteers", button: true)
-    end
+  # @param locale select {{ %w[zh-TW en] }}
+  def with_secondary_items(locale: "zh-TW")
+    render_navigation(site, locale:, secondary_items: [ { name: "志工招募", path: "/volunteers" } ])
   end
 
   # A site streaming the event: watch now and pre-register buttons replace the buy ticket button.
@@ -41,13 +45,8 @@ class NavigationComponentPreview < ViewComponent::Preview
     Site.new(name: "TGDF", domain: "preview.localhost", ticket_buy_link: "#", **options)
   end
 
-  def primary_items
-    [ { name: "首頁", path: "/" }, { name: "講者", path: "/speakers" }, { name: "議程表", path: "/agenda" } ]
-  end
-
-  def render_navigation(current_site)
-    render(NavigationComponent.new(current_site:, current_locale: :"zh-TW")) do |navigation|
-      navigation.with_primary_items(primary_items)
-    end
+  def render_navigation(current_site, locale: "zh-TW", secondary_items: [])
+    render_with_template(template: "navigation_component_preview/navigation",
+                         locals: { current_site:, locale: locale.to_sym, primary_items: PRIMARY_ITEMS, secondary_items: })
   end
 end

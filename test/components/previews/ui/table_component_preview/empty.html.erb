@@ -1,5 +1,7 @@
-<%= render Ui::TableComponent.new do |table| %>
-  <% table.with_column { "#" } %>
-  <% table.with_column { "Name" } %>
-  <% table.with_column { "Actions" } %>
+<%= render Ui::CardComponent.new(title: "議程", description: "管理所有議程") do %>
+  <%= render Ui::TableComponent.new do |table| %>
+    <% table.with_column { "#" } %>
+    <% table.with_column { "主題" } %>
+    <% table.with_column { "操作" } %>
+  <% end %>
 <% end %>

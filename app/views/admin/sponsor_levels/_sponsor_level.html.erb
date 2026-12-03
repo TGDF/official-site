@@ -4,8 +4,8 @@
   <%= render(Ui::TableCellComponent.new) { sponsor_level.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'edit', href: edit_admin_sponsor_level_path(sponsor_level))) { t('admin.shared.edit') } %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: 'trash', href: admin_sponsor_level_path(sponsor_level), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_sponsor_level_path(sponsor_level))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_sponsor_level_path(sponsor_level), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
     <% end %>
   <% end %>
 <% end %>

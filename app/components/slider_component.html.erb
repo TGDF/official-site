@@ -1,10 +1,5 @@
 <section id="<%= @id %>" class="swiper" data-controller="carousel" data-carousel-options-value="<%= options.to_json %>">
   <div class="swiper-wrapper">
-    <%- unless @sliders.exists? %>
-      <div class="swiper-slide">
-        <%= image_tag 'sliders/slide_1.jpg', class: 'w-full' %>
-      </div>
-    <% end %>
     <%= render SliderItemComponent.with_collection(@sliders) %>
   </div>
 </section>

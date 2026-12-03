@@ -1,12 +1,10 @@
 # frozen_string_literal: true
 
 module Ui
-  # The bar across the top of the admin content area.
+  # The bar across the top of the admin content area; its content lines up at the end.
   class TopbarComponent < ViewComponent::Base
     def call
-      tag.header(class: "flex h-16 items-center border-b border-border bg-card px-6") do
-        tag.div(content, class: "flex w-full items-center justify-between")
-      end
+      tag.header(content, class: "flex h-16 items-center justify-end gap-4 border-b border-border bg-card px-6")
     end
   end
 end

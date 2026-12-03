@@ -7,8 +7,8 @@
   <%= render(Ui::TableCellComponent.new) { game.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'edit', href: edit_admin_night_market_game_path(game))) { t('admin.shared.edit') } %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: 'trash', href: admin_night_market_game_path(game), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_night_market_game_path(game))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_night_market_game_path(game), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
     <% end %>
   <% end %>
 <% end %>

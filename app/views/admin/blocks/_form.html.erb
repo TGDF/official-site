@@ -1,12 +1,12 @@
 <%= form_with model: [:admin, block], local: true, html: { class: 'space-y-6' } do |f| %>
   <%= f.errors %>
-  <div class="grid grid-cols-1 gap-6">
+  <%= f.body do %>
     <%= f.field(:content) { rich_textarea_for(f, :content) } %>
     <%= f.field(:language) { f.select :language, Block.languages.map { |lang, _| [t("locale.name.#{lang}"), lang] } } %>
     <%= f.field(:page) { f.select :page, Block.pages.map { |page, _| [t("block_types.#{page}"), page] } } %>
     <%= f.field(:component_type) { f.select :component_type, Block.component_types.keys.map { |type| [Block.human_attribute_name("component_type.#{type}"), type] } } %>
     <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
-  </div>
+  <% end %>
   <%= f.actions do %>
     <%= f.submit %>
     <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_blocks_path)) { t('admin.shared.cancel') } %>

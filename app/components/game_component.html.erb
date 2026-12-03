@@ -1,19 +1,19 @@
 <%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "indie-game") do %>
-  <div class="indie-game__picture">
-    <%= thumbnail_image %>
-  </div>
-  <div class="p-4">
-    <header class="indie-game__header">
-      <div class="indie-game__metadata flex flex-row mb-4">
-        <div class="indie-game__team grow">
-          <%= link_with_icon(website, @game.team, 'users') %>
+  <%= thumbnail_image %>
+  <div class="flex flex-col gap-4 p-4">
+    <header class="flex flex-col gap-4">
+      <div class="flex flex-row gap-4">
+        <div class="indie-game__team min-w-0 grow break-words">
+          <%= link_with_icon(website, @game.team, "users") %>
         </div>
-        <div class="indie-game__video">
-          <%= link_with_icon(video, t('.view_video'), 'video-camera') %>
+        <div class="indie-game__video shrink-0">
+          <%= link_with_icon(video, t(".view_video"), "video-camera") %>
         </div>
       </div>
-      <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", tone: :primary, weight: :bold, class: "indie-game__name")) { name } %>
+      <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", tone: :primary, weight: :bold, class: "indie-game__name break-words")) { name } %>
     </header>
-    <div class="indie-game__description mt-4"><%= description %></div>
+    <% if description.present? %>
+      <div class="indie-game__description break-words"><%= description %></div>
+    <% end %>
   </div>
 <% end %>

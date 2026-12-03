@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # A file input for one attachment of an admin form.
+  # A file input for one attachment of an admin form; its button looks like an outline button.
   #
   # - Level: Element
   # - Kind: Form controls
@@ -10,7 +10,8 @@ module Ui
   class FileInputComponentPreview < ViewComponent::Preview
     # A file input with no file chosen.
     def default
-      render(Ui::FileInputComponent.new(object_name: :speaker, method: :avatar))
+      render_with_template(template: "ui/form_component_preview/in_card",
+                           locals: { component: Ui::FileInputComponent.new(object_name: :speaker, method: :avatar) })
     end
   end
 end

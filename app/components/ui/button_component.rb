@@ -2,21 +2,31 @@
 
 module Ui
   # A button or a link that looks like one. With `method:` it submits through `button_to`.
+  # Its look is three independent axes: colour (`variant:`), box and type (`size:`) and corners (`shape:`).
   class ButtonComponent < ViewComponent::Base
-    CONTROL = "#{States::FOCUS} #{States::DISABLED}"
+    BASE = "items-center justify-center gap-1 cursor-pointer #{States::FOCUS} #{States::DISABLED}".freeze
     VARIANTS = {
-      primary: "flex h-9 items-center justify-center rounded-md bg-primary px-4 text-sm text-primary-foreground hover:bg-primary-hover #{CONTROL}",
-      block: "h-10 w-full cursor-pointer rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary-hover #{CONTROL}",
-      outline: "rounded-md border border-input px-4 py-2 text-sm font-medium text-muted-foreground hover:bg-accent #{CONTROL}",
-      ghost: "flex items-center rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted #{CONTROL}",
-      ghost_destructive: "flex items-center rounded-md px-3 py-1.5 text-sm text-destructive hover:bg-destructive-muted #{CONTROL}",
-      solid: "bg-primary px-4 py-2 text-primary-foreground hover:bg-primary-hover",
-      pill: "inline-block rounded-full bg-primary-foreground px-8 py-3 text-primary"
+      primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+      outline: "border border-input text-muted-foreground hover:bg-accent",
+      ghost: "text-muted-foreground hover:bg-muted",
+      ghost_destructive: "text-destructive hover:bg-destructive-muted",
+      inverse: "bg-primary-foreground text-primary"
     }.freeze
+    # Fixed-height sizes keep their label on one line; `inline` and `lg` take the surrounding type.
+    SIZES = {
+      sm: "inline-flex h-8 whitespace-nowrap px-3 text-sm font-medium",
+      md: "inline-flex h-9 whitespace-nowrap px-4 text-sm font-medium",
+      block: "flex h-10 w-full whitespace-nowrap px-4 text-sm font-medium",
+      inline: "inline px-4 py-2",
+      lg: "inline-block px-8 py-3"
+    }.freeze
+    SHAPES = { rounded: "rounded-md", pill: "rounded-full", square: nil }.freeze
 
-    def initialize(variant: :primary, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
+    def initialize(variant: :primary, size: :md, shape: :rounded, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
       super()
       @variant = variant
+      @size = size
+      @shape = shape
       @href = href
       @method = method
       @confirm = confirm
@@ -40,11 +50,12 @@ module Ui
     def label
       return content unless @icon
 
-      safe_join([ tag.i(class: "fa fa-#{@icon} mr-1 h-4 w-4", aria: { hidden: true }), tag.span(content) ])
+      safe_join([ render(Ui::IconComponent.new(name: @icon)), tag.span(content) ])
     end
 
     def attributes(data: {})
-      @html.merge(class: class_names(VARIANTS.fetch(@variant), @html[:class]), data: data.merge(@html.fetch(:data, {})))
+      @html.merge(class: class_names(BASE, VARIANTS.fetch(@variant), SIZES.fetch(@size), SHAPES.fetch(@shape), @html[:class]),
+                  data: data.merge(@html.fetch(:data, {})))
     end
 
     def confirm_data

@@ -24,10 +24,13 @@ module Admin
       render(Ui::SidebarItemComponent.new(href: path, icon:, current: current_admin_path_under?(path))) { name }
     end
 
-    # A group of sidebar items under the label admin.shared.sidebar.<key>. The key, not the
-    # translated label, names the submenu so every group keeps a distinct id in any locale.
+    # A group of sidebar items under the label admin.shared.sidebar.<key>, marking the item on or
+    # above the request's path. The key, not the translated label, names the submenu so every
+    # group keeps a distinct id in any locale.
     def admin_sidebar_treeview(key, icon:, &)
-      render(Ui::SidebarGroupComponent.new(id: "#{key}-submenu", label: t("admin.shared.sidebar.#{key}"), icon:), &)
+      group = Ui::SidebarGroupComponent.new(id: "#{key}-submenu", label: t("admin.shared.sidebar.#{key}"), icon:,
+                                            current_page: method(:current_admin_path_under?))
+      render(group, &)
     end
   end
 end

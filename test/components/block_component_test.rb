@@ -18,7 +18,15 @@ class BlockComponentTest < ViewComponent::TestCase
   test "embeds twitch for a twitch live block" do
     render_block build_block("twitch_live", "tgdf_offical")
 
-    assert_selector "#twitch-embed"
+    assert_selector "iframe[title='Twitch tgdf_offical'][src*='channel=tgdf_offical']"
+  end
+
+  test "gives each twitch player its own id" do
+    blocks = [ build_block("twitch_live", "tgdf_offical"), build_block("twitch_live", "tgdf_tw") ]
+    blocks.each.with_index(1) { |block, id| block.id = id }
+    with_request_url("/") { render_inline(BlockComponent.with_collection(blocks)) }
+
+    assert_equal 2, page.all("iframe").map { |iframe| iframe[:id] }.uniq.size
   end
 
   private

@@ -1,10 +1,10 @@
-<section class="container my-5 px-4 mx-auto block <%= type_class %>">
+<section class="container mx-auto px-4 <%= type_class %>">
   <% if twitch_live? %>
     <iframe
-      id="twitch-embed"
-      title="Twitch <%= @block.content.to_plain_text %>"
+      id="<%= dom_id(@block, :twitch_embed) %>"
+      title="Twitch <%= channel %>"
       class="border-0"
-      src="https://player.twitch.tv/?channel=<%= @block.content.to_plain_text %>&parent=<%= request.host %>"
+      src="<%= player_url %>"
       height="480"
       width="100%"
       allowfullscreen>

@@ -3,13 +3,13 @@
   <% if period.present? %>
     <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { period } %>
   <% end %>
-  <h3>
+  <%= render Ui::HeadingComponent.new(level: 3, size: "base") do %>
     <% if @agenda.speakers.any? %>
-      <%= link_to @agenda.subject, @agenda.speakers.first, class: 'text-primary font-semibold' %>
+      <%= render(Ui::LinkComponent.new(href: @agenda.speakers.first, variant: :emphasis, class: "font-semibold")) { @agenda.subject } %>
     <% else %>
       <%= render(Ui::TextComponent.new(tone: :primary, weight: :semibold)) { @agenda.subject } %>
     <% end %>
-  </h3>
+  <% end %>
   <p><%= agenda_speaker_links(@agenda.speakers) %></p>
   <p>
     <% if @agenda.language.present? %>

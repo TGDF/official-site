@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # An admin form as Ui::FormBuilder lays it out: errors, fields and actions.
+  # An admin form as Ui::FormBuilder lays it out in its card: errors, the body of fields and the actions.
   #
   # - Level: none (Ui::FormBuilder composes the form Elements; there is no form component)
   # - Kind: Forms

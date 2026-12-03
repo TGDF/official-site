@@ -13,5 +13,10 @@ module Ui
     def default
       render(Ui::SeparatorComponent.new(class: "my-4"))
     end
+
+    # A rule under the sessions heading on the primary band of a speaker's page.
+    def on_band
+      render_with_template
+    end
   end
 end

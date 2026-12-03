@@ -1,11 +1,11 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, menu_item], local: true, html: { class: 'space-y-6' } do |f| %>
     <%= f.errors %>
-    <div class="grid grid-cols-1 gap-6">
+    <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>
       <%= f.field(:link) { f.text_field :link } %>
       <%= f.check_box_field :visible %>
-    </div>
+    <% end %>
     <%= f.hidden_field :menu_id, value: 'secondary' %>
     <%= f.actions do %>
       <%= f.submit %>

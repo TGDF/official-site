@@ -10,7 +10,7 @@ module Ui
     end
 
     def call
-      content_tag(@tag, content, **@html, class: class_names("bg-primary text-primary-foreground", @html[:class]))
+      content_tag(@tag, content, **@html, class: class_names("bg-primary text-primary-foreground break-words", @html[:class]))
     end
   end
 end

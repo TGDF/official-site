@@ -2,28 +2,23 @@
 
 module Ui
   # @display theme admin
-  # A button that opens a panel of links, such as the admin account menu or the site switcher.
+  # A button that opens a panel of links: the account menu at the end of the topbar, or the site switcher
+  # filling the sidebar header. Each scenario renders the menu inside the frame it is used in.
   #
   # - Level: Component
   # - Kind: Navigation
   # - Used in: app/views/admin/shared/_header.html.erb, app/views/admin/shared/_sidebar.html.erb
   class DropdownMenuComponentPreview < ViewComponent::Preview
-    # The account menu at the end of the topbar: a header, then footer items under a rule.
-    # @param align select {{ Ui::DropdownMenuComponent::PANELS.keys }}
+    # The menu in its real place for each alignment. `end` is the account menu in the topbar, as wide as its
+    # avatar, with a header and footer items. `start` is the site switcher filling the sidebar header, with the
+    # current site marked and a link footer.
+    # @param align select {{ Ui::DropdownMenuComponent::ALIGNS.keys }}
     # @param open toggle
     def default(align: :end, open: true)
       render_with_template(locals: { align: align.to_sym, open: })
     end
 
-    # The site switcher in the sidebar header: items with the current site marked, then a link footer.
-    # @display max_width 256px
-    # @param open toggle
-    def site_switcher(open: true)
-      render_with_template(locals: { open: })
-    end
-
-    # Items alone, without a header or footer.
-    # @display max_width 256px
+    # The site switcher for an editor who is not a super admin: items alone, without the footer.
     # @param open toggle
     def items_only(open: true)
       render_with_template(locals: { open: })

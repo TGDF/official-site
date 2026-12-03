@@ -1,24 +1,12 @@
-<% if @floating %>
-  <div class="fixed top-4 left-1/2 z-50 w-full max-w-md -translate-x-1/2 transform" role="alert" aria-live="<%= @style[:live] %>">
-    <div class="flex items-center justify-between rounded-r-md border-l-4 p-4 shadow-md <%= @style[:frame] %>">
-      <div class="flex items-center space-x-3">
-        <%= render Ui::IconComponent.new(name: @style[:icon], size: :md, class: @style[:icon_color]) %>
-        <span class="text-sm font-medium <%= @style[:text] %>"><%= @message %></span>
-      </div>
-    </div>
+<%= tag.div(class: root_class, role: "alert", aria: { live: @style[:live] },
+            data: (@floating ? {} : { controller: "flash-message", auto_dismiss: @auto_dismiss })) do %>
+  <div class="flex min-w-0 items-center gap-3">
+    <%= render Ui::IconComponent.new(name: @style[:icon], size: :md, class: @style[:icon_color]) %>
+    <span class="min-w-0 break-words text-sm font-medium <%= @style[:text] %>"><%= @message %></span>
   </div>
-<% else %>
-  <div class="translate-y-0 opacity-100 transition-all duration-300 ease-in-out" role="alert" aria-live="<%= @style[:live] %>"
-       data-controller="flash-message" data-auto-dismiss="<%= @auto_dismiss %>">
-    <div class="flex w-full items-center justify-between border-l-4 p-4 <%= @style[:frame] %>">
-      <div class="flex items-center space-x-3">
-        <%= render Ui::IconComponent.new(name: @style[:icon], size: :md, class: @style[:icon_color]) %>
-        <span class="font-medium <%= @style[:text] %>"><%= @message %></span>
-      </div>
-      <button type="button" class="rounded-md text-subtle-foreground hover:text-muted-foreground-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-muted-foreground focus-visible:ring-offset-2"
-              aria-label="<%= t(".dismiss") %>" data-action="click->flash-message#dismiss">
-        <%= render Ui::IconComponent.new(name: "times", size: :md) %>
-      </button>
-    </div>
-  </div>
+  <% unless @floating %>
+    <button type="button" class="<%= dismiss_class %>" aria-label="<%= t(".dismiss") %>" data-action="click->flash-message#dismiss">
+      <%= render Ui::IconComponent.new(name: "times", size: :md) %>
+    </button>
+  <% end %>
 <% end %>

@@ -119,6 +119,12 @@ class AgendaComponentTest < ViewComponent::TestCase
     assert_text "R1"
   end
 
+  test "shows TBA in a room that has no session yet" do
+    render_agenda(rooms: [ @room, Room.create!(name: "R1", order: 2) ])
+
+    assert_text "TBA"
+  end
+
   test "links the subject in a single track time slot" do
     render_agenda(time: create_time("Day 1 - 09:15 - 09:30", single: true))
 

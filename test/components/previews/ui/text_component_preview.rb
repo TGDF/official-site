@@ -17,5 +17,17 @@ module Ui
     def default(tone: :muted, size: :base, weight: :normal, text: "Sr. Game Engineer")
       render(Ui::TextComponent.new(tone: tone.to_sym, size: size.to_sym, weight: weight.to_sym)) { text }
     end
+
+    # The site name at the top of the admin sidebar, in the page's own tone.
+    # @display theme admin
+    def admin_site_name
+      render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "2026 台北遊戲開發者論壇" }
+    end
+
+    # The hint under the admin sign-in title.
+    # @display theme admin
+    def admin_hint
+      render(Ui::TextComponent.new(size: :sm, tag: :p)) { "輸入信箱及密碼進入管理後台" }
+    end
   end
 end

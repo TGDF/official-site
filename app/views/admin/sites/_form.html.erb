@@ -2,13 +2,13 @@
   <%= form_with model: [:admin, site], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
     <%= f.errors %>
 
-    <div class="space-y-4">
+    <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>
       <%= f.field(:domain) { f.text_field :domain, placeholder: "example.com" } %>
       <%= f.field(:logo) { f.file_field :logo } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>
       <%= f.field(:figure) { f.file_field :figure } %>
-    </div>
+    <% end %>
 
     <%= f.actions do %>
       <%= f.submit %>

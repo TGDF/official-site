@@ -3,7 +3,7 @@
 module Ui
   # @display theme admin
   #
-  # A small preview of an uploaded image.
+  # A small preview of an uploaded image, 64px high and as wide as its proportions make it.
   #
   # - Level: Element
   # - Kind: Media

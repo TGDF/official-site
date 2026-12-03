@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # @display theme front
-# The navigation link to the same page in the other language.
+# The navigation link to the same page in the other language, named in that language.
+# Shown in its real root, the navigation of a site with no page links or calls to action.
 #
 # - Level: Part of Navigation
 # - Kind: Domain
@@ -19,7 +20,8 @@ class LanguageSwitchButtonComponentPreview < ViewComponent::Preview
 
   private
 
-  def render_in_navigation(current_locale)
-    render_with_template(template: "language_switch_button_component_preview/navigation", locals: { current_locale: })
+  def render_in_navigation(locale)
+    render_with_template(template: "navigation_component_preview/navigation",
+                         locals: { current_site: Site.new(name: "TGDF"), locale:, primary_items: {}, secondary_items: [] })
   end
 end

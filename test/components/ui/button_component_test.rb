@@ -23,17 +23,47 @@ module Ui
       assert_selector "form button[data-turbo-confirm='Sure?']", text: "Delete"
     end
 
-    test "hides its icon from assistive technology" do
+    test "renders its icon through the icon element" do
       render_inline(ButtonComponent.new(icon: "edit", href: "/rooms/1/edit")) { "Edit" }
 
-      assert_selector "a i.fa-edit[aria-hidden=true]", visible: :all
+      assert_selector "a i.fa-edit.h-4.w-4[aria-hidden=true]", visible: :all
       assert_selector "a span", text: "Edit"
     end
 
-    test "styles each variant from semantic tokens" do
-      render_inline(ButtonComponent.new(variant: :ghost_destructive)) { "Delete" }
+    test "sizes itself instead of taking the width of its parent" do
+      ButtonComponent::SIZES.each_value { |size| assert_match(/\A(inline|inline-flex|inline-block|flex) /, size) }
+      render_inline(ButtonComponent.new(variant: :ghost, href: "/rooms/1/edit")) { "Edit" }
 
-      assert_selector "button.text-destructive.hover\\:bg-destructive-muted"
+      assert_selector "a.inline-flex"
+    end
+
+    test "every look takes keyboard focus" do
+      ButtonComponent::VARIANTS.each_key do |variant|
+        render_inline(ButtonComponent.new(variant:, href: "/")) { "Go" }
+
+        assert_selector "a.focus-visible\\:ring-2"
+      end
+    end
+
+    test "changing one axis leaves the other axes' classes alone" do
+      axes = { variant: ButtonComponent::VARIANTS, size: ButtonComponent::SIZES, shape: ButtonComponent::SHAPES }
+      axes.each do |axis, values|
+        one, other = values.keys.first(2)
+
+        assert_equal classes_for(axis => one) - classes_of(values[one]), classes_for(axis => other) - classes_of(values[other]),
+                     "#{axis} changed more than its own classes"
+      end
+    end
+
+    private
+
+    def classes_for(**axes)
+      render_inline(ButtonComponent.new(**axes)) { "Go" }
+      classes_of(page.find("button")[:class])
+    end
+
+    def classes_of(string)
+      string.to_s.split.sort
     end
   end
 end

@@ -1,11 +1,11 @@
 <%= form_with model: [:admin, slider], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
   <%= f.errors %>
-  <div class="grid grid-cols-1 gap-6">
+  <%= f.body do %>
     <%= f.field(:image) { f.image_field :image, variant: :thumb } %>
     <%= f.field(:language) { f.select :language, Slider.languages.map { |lang, _| [t("locale.name.#{lang}"), lang] } } %>
     <%= f.field(:page) { f.select :page, Slider.pages.map { |page, _| [t("shared.nav.#{page}"), page] } } %>
     <%= f.field(:interval) { f.number_field :interval } %>
-  </div>
+  <% end %>
   <%= f.actions do %>
     <%= f.submit %>
     <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_sliders_path)) { t('admin.shared.cancel') } %>

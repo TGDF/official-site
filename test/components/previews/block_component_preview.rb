@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # @display theme front
-# A content block on the night market page: rich text, or a Twitch live player.
+# A content block on the night market page, at the full width of the page container: rich
+# text, or a Twitch live player sized to 16:9.
 #
 # - Level: Element
 # - Kind: Domain

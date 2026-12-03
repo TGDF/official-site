@@ -7,7 +7,14 @@ module Ui
     test "rounds the picture" do
       render_inline(AvatarComponent.new(src: "/me.png"))
 
-      assert_selector "div.rounded-full img[src='/me.png'][alt='']"
+      assert_selector "span.rounded-full img[src='/me.png'][alt=''][width='32'][height='32']"
+      assert_no_selector "img[srcset]"
+    end
+
+    test "asks a callable source for its 1x and 2x pictures" do
+      render_inline(AvatarComponent.new(src: ->(size) { "/me.png?s=#{size}" }))
+
+      assert_selector "img[src='/me.png?s=32'][srcset='/me.png?s=64 2x']"
     end
   end
 end

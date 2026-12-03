@@ -2,10 +2,14 @@
 <% content_for :disable_breadcrumb, true %>
 <%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { t('shared.nav.night_market') } %>
 <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
-<%= render BlockComponent.with_collection(@blocks) %>
+<% if @blocks.any? %>
+  <div class="my-5 space-y-5">
+    <%= render BlockComponent.with_collection(@blocks) %>
+  </div>
+<% end %>
 <section id="night-market">
   <div class="container px-4 mx-auto mt-5 mb-4">
-    <div class="space-y-4 lg:space-y-0 lg:mx-auto lg:grid lg:gap-4 lg:grid-cols-3">
+    <div class="grid gap-4 lg:grid-cols-3">
       <%= render GameComponent.with_collection(@games) %>
     </div>
   </div>

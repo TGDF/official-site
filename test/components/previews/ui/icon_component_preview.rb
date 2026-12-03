@@ -1,18 +1,28 @@
 # frozen_string_literal: true
 
 module Ui
-  # A Font Awesome 4 icon, hidden from assistive technology; the text beside it names it.
+  # A Font Awesome 4 icon, hidden from assistive technology; the text beside it names it. A size
+  # draws the glyph at the height of its square box; `none` keeps the surrounding font size.
   #
   # - Level: Element
   # - Kind: Text
-  # - Used in: `app/components/game_component.rb`, `app/components/navigation_component.html.erb`, `app/components/news_side_item_component.html.erb`, `app/components/ui/alert_component.html.erb`, and 5 more
+  # - Used in: admin sidebar items and groups (`sm`), button icons (`sm`), alerts (`md`), the admin
+  #   header and site switcher carets (`none`, `subtle`), and front game links, news dates, speaker
+  #   session times and the navigation toggle (`none`)
   class IconComponentPreview < ViewComponent::Preview
-    # A small icon in the surrounding text colour, the component's default.
+    # An admin icon beside a label, at each size and tone.
+    # @display theme admin
     # @param name text
     # @param size select {{ Ui::IconComponent::SIZES.keys }}
     # @param tone select {{ Ui::IconComponent::TONES.keys }}
     def default(name: "edit", size: :sm, tone: :inherit)
-      render(Ui::IconComponent.new(name:, size: size.to_sym, tone: tone.to_sym))
+      render_with_template(locals: { name:, size: size.to_sym, tone: tone.to_sym })
+    end
+
+    # A front icon at the text's own size, as before a news date.
+    # @display theme front
+    def front
+      render_with_template
     end
   end
 end

@@ -3,4 +3,4 @@
 <% set_meta_tags og: { image: { _: @news.thumbnail_url(:medium), width: 770, height: 420 }, type: 'article' } %>
 <% banner @news.thumbnail_url(:large) %>
 <% breadcrumb :news, @news %>
-<%= render NewsArticleComponent.new(news: @news, latest: @latest, latest_title: t('.latest_news')) %>
+<%= render NewsArticleComponent.new(news: @news, latest: @latest, latest_title: t('.latest_news'), class: "my-8") %>

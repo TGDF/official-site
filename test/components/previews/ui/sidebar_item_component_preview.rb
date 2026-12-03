@@ -11,7 +11,7 @@ module Ui
     # A link in the navigation, optionally the current page.
     # @param current toggle
     # @param label text
-    def default(current: false, label: "Dashboard")
+    def default(current: false, label: "總覽")
       render_with_template(locals: { current:, label: })
     end
 

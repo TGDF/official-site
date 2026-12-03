@@ -1,13 +1,13 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, news], local: true, html: { multipart: true, class: 'space-y-6' } do |f| %>
     <%= f.errors %>
-    <div class="space-y-4">
+    <%= f.body do %>
       <%= f.field(:title) { f.text_field :title } %>
       <%= f.field(:slug) { f.text_field :slug } %>
       <%= f.field(:status) { f.select :status, %w[draft published].map { |status| [News.human_attribute_name("status.#{status}"), status] } } %>
       <%= f.field(:content) { rich_textarea_for(f, :content) } %>
       <%= f.field(:thumbnail) { f.image_field :thumbnail, variant: :thumb } %>
-    </div>
+    <% end %>
     <%= f.actions do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_news_index_path)) { t('admin.shared.cancel') } %>

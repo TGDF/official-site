@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
-  # A file input for one attribute.
+  # A file input for one attribute. Its button is drawn like an outline button.
   class FileInputComponent < ViewComponent::Base
-    STYLE = "mt-1 block w-full text-sm text-foreground"
+    STYLE = "block w-full rounded-md text-sm text-muted-foreground #{States::FOCUS} #{States::DISABLED} " \
+            "file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-input file:bg-card " \
+            "file:px-4 file:py-2 file:text-sm file:font-medium file:text-muted-foreground hover:file:bg-accent".freeze
 
     def initialize(object_name:, method:, **options)
       super()

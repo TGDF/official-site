@@ -1,13 +1,18 @@
 # frozen_string_literal: true
 
 module Ui
-    # A link in the site navigation, marked when its path holds the current page; a button
-    # item stands out as a call to action.
-    class NavItemComponent < ViewComponent::Base
+  # A link in the site navigation, marked aria-current when its path holds the current page;
+  # a button item stands out as a call to action.
+  class NavItemComponent < ViewComponent::Base
     include NavbarHelper
 
-    BASE_STYLES = %w[hover:text-primary].freeze
-    BASE_LINK_STYLES = %w[inline-block px-4 py-2 lg:px-2].freeze
+    # Side padding narrows where NavigationComponent lays the items out in a row.
+    BASE = "inline-block rounded px-4 py-2 xl:px-2 #{States::FOCUS}".freeze
+    # The front draws the current page in the primary colour, as it did before the design system.
+    VARIANTS = {
+      link: "text-muted-foreground hover:text-primary aria-current:text-primary",
+      button: "bg-primary text-primary-foreground hover:bg-primary-hover"
+    }.freeze
 
     def initialize(name:, path:, target: nil, button: false, visible: true)
       super()
@@ -18,12 +23,19 @@ module Ui
       @visible = visible
     end
 
+    def call
+      tag.li do
+        link_to @name, @path, class: class_names(BASE, VARIANTS.fetch(variant)), target: @target,
+                              aria: { current: current? ? "page" : nil }
+      end
+    end
+
     def render?
       valid? && visible?
     end
 
-    def button?
-      @button == true
+    def variant
+      @button == true ? :button : :link
     end
 
     def visible?
@@ -34,20 +46,8 @@ module Ui
       @name.present? && @path.present?
     end
 
-    def style
-      if current_path_under?(@path)
-        [ "text-primary" ]
-      else
-        [ "text-muted-foreground" ]
-      end.concat(BASE_STYLES).join(" ")
+    def current?
+      current_path_under?(@path)
     end
-
-    def link_style
-      if button?
-        [ "rounded bg-primary text-primary-foreground hover:bg-primary-hover" ]
-      else
-        []
-      end.concat(BASE_LINK_STYLES).join(" ")
-    end
-    end
+  end
 end

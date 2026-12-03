@@ -1,10 +1,12 @@
 <% cache [I18n.locale, @item] do %>
-<%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "flex flex-col lg:flex-row my-4 p-6") do %>
-  <div class="mb-4 lg:mb-0 lg:mr-4 lg:w-1/4 text-center">
-    <%= link_to image_tag(logo_url(:v1)), url, target: '_blank', class: 'inline-block w-full' %>
+<%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "flex flex-col gap-4 p-6 lg:flex-row") do %>
+  <div class="lg:w-1/4">
+    <%= link_to url, target: "_blank", class: "block #{Ui::States::FOCUS}" do %>
+      <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name, align: :center) %>
+    <% end %>
   </div>
-  <div class="flex-1 space-y-4">
-    <%= render Ui::LinkComponent.new(href: url, variant: :emphasis, target: '_blank') do %>
+  <div class="flex min-w-0 flex-1 flex-col break-words">
+    <%= render Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank", class: Ui::States::FOCUS) do %>
       <%= render(Ui::HeadingComponent.new(level: 3, size: "xl")) { name } %>
     <% end %>
     <%= description %>

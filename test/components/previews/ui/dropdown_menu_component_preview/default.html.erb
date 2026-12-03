@@ -1,15 +1,30 @@
-<div class="flex justify-end">
-  <%= tag.div(data: { open: open.presence }) do %>
-    <%= render Ui::DropdownMenuComponent.new(label: "Account", align:) do |menu| %>
+<% if align == :start %>
+  <%= render Ui::SidebarComponent.new do |sidebar| %>
+    <% sidebar.with_header do %>
+      <%= render Ui::DropdownMenuComponent.new(align:, width: :full, open:) do |menu| %>
+        <% menu.with_trigger do %>
+          <%= render Ui::BrandMarkComponent.new %>
+          <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "TGDF 2026" } %>
+          <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
+        <% end %>
+        <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+        <% menu.with_item(href: "#") { "TGDF 2025" } %>
+        <% menu.with_footer_item(href: "#", variant: :link) { "檢視全部網站" } %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= render Ui::TopbarComponent.new do %>
+    <%= render Ui::DropdownMenuComponent.new(label: "帳號", align:, width: :fit, open:) do |menu| %>
       <% menu.with_trigger do %>
-        <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 32)) %>
+        <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 64)) %>
         <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
       <% end %>
       <% menu.with_header do %>
         <%= render(Ui::MenuHeaderComponent.new) { "admin@example.com" } %>
       <% end %>
-      <% menu.with_footer_item(href: "#") { "Profile" } %>
-      <% menu.with_footer_item(href: "#", method: :delete) { "Sign out" } %>
+      <% menu.with_footer_item(href: "#") { "個人資料" } %>
+      <% menu.with_footer_item(href: "#", method: :delete) { "登出" } %>
     <% end %>
   <% end %>
-</div>
+<% end %>

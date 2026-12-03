@@ -1,7 +1,7 @@
 <%= form_with model: user, local: true, html: { class: 'space-y-6' } do |f| %>
   <%= f.errors %>
 
-  <div class="space-y-4">
+  <%= f.body do %>
     <%= f.field(:email) { f.email_field :email } %>
 
     <%= f.field(:password) do %>
@@ -14,7 +14,7 @@
     <%= f.field(:password_confirmation) { f.password_field :password_confirmation, autocomplete: 'new-password' } %>
 
     <%= f.check_box_field :super_admin %>
-  </div>
+  <% end %>
 
   <%= f.actions do %>
     <%= f.submit %>

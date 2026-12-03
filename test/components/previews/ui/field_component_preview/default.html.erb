@@ -1,3 +1,5 @@
-<%= form_with model: Room.new, url: "#", builder: Ui::FormBuilder do |f| %>
-  <%= f.field(:name, hint:) { f.text_field :name } %>
+<%= render Ui::CardComponent.new do %>
+  <%= form_with model: room, url: "#", builder: Ui::FormBuilder do |f| %>
+    <%= f.field(:name, hint:) { f.text_field :name } %>
+  <% end %>
 <% end %>

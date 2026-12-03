@@ -1,13 +1,13 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= form_with model: [:admin, plan], local: true, html: { class: 'space-y-6' } do |f| %>
     <%= f.errors %>
-    <div class="grid grid-cols-1 gap-6">
+    <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>
       <%= f.field(:content) { rich_textarea_for(f, :content) } %>
       <%= f.field(:button_label) { f.text_field :button_label } %>
       <%= f.field(:button_target) { f.text_field :button_target } %>
       <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
-    </div>
+    <% end %>
     <%= f.actions do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_plans_path)) { t('admin.shared.cancel') } %>

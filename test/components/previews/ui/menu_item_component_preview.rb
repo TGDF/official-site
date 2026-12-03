@@ -2,21 +2,25 @@
 
 module Ui
   # @display theme admin
-  # @display max_width 256px
-  # A link or button in a dropdown menu panel; the current entry is marked with aria-current.
+  # A link or button in a dropdown menu panel; the current entry is marked with aria-current and drawn as selected.
+  # Each scenario renders the item in an open site switcher, the sidebar header menu it is used in.
   #
   # - Level: Part of DropdownMenu
   # - Kind: Actions
   # - Used in: app/components/ui/dropdown_menu_component.rb
   class MenuItemComponentPreview < ViewComponent::Preview
-    # A link item inside an open menu panel.
+    # An item that is not the current page: a site (`default`), or the footer link to every site under a site (`link`).
     # @param variant select {{ Ui::MenuItemComponent::VARIANTS.keys }}
-    # @param current toggle
-    def default(variant: :default, current: false)
-      render_with_template(locals: { variant: variant.to_sym, current: })
+    def default(variant: :default)
+      render_with_template(locals: { variant: variant.to_sym })
     end
 
-    # An item that submits with a method, so it renders as a button in a form.
+    # The current site, above a site that is not current.
+    def current
+      render_with_template
+    end
+
+    # An item that submits with a method, so it renders as a button in a form, as sign out does in the account menu.
     def with_method
       render_with_template
     end

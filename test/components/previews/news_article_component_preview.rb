@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 # @display theme front
-# A news article beside the latest news, as readers and the admin preview see it.
+# A news article beside the latest news, as readers and the admin preview see it: side by side
+# on large screens, the latest news below the article on smaller ones.
 #
 # - Level: Element
 # - Kind: Domain

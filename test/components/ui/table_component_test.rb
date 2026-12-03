@@ -24,5 +24,16 @@ module Ui
 
       assert_selector "td.text-muted-foreground", text: "2026-07-16"
     end
+
+    test "changes only the value's prominence between cell variants" do
+      classes = TableCellComponent::VARIANTS.keys.to_h do |variant|
+        render_inline(TableCellComponent.new(variant:)) { "1" }
+        [ variant, page.find("td")[:class].split ]
+      end
+
+      classes.each_value { |list| assert_empty TableCellComponent::BASE.split - list }
+      assert_equal [ "font-medium" ], classes[:emphasis] - classes[:default]
+      assert_equal [ "text-muted-foreground" ], classes[:muted] - classes[:default]
+    end
   end
 end

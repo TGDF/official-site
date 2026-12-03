@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 # @display theme front
-# @display max_width 237px
-# A speaker card on the speakers page: the avatar and name linking to the speaker, then the speaker's title.
+# A speaker card on the speakers page: the avatar at its variant size, then the name linking to
+# the speaker and the speaker's title. Shown in the page's grid, which sets each card's width:
+# one column below lg, five from lg.
 #
 # - Level: Element
 # - Kind: Domain
@@ -10,8 +11,13 @@
 class SpeakerListItemComponentPreview < ViewComponent::Preview
   include PreviewImages
 
-  # A speaker with an avatar and a title.
+  # A row of speakers, with a long title that wraps and a name in two scripts.
   def default
-    render(SpeakerListItemComponent.new(speaker: with_image(Speaker.new(name: "John", title: "Sr. Game Engineer"), :avatar)))
+    speakers = [
+      [ "Aaron Yeh", "NVIDIA 亞太產品經理" ], [ "David Cordero Iglesias", "CD PROJEKT RED 首席電影動畫師" ],
+      [ "陳族維", "Freelance Concept Artist" ], [ "李季弦／器根G刃", "Riot games Art Direction Manager" ],
+      [ "Los-Muteki", "Los-muteki 像素美術實驗室 像素藝術創作者／自由接案者／YouTube 創作者" ]
+    ].map { |name, title| with_image(Speaker.new(name:, title:), :avatar) }
+    render_with_template(locals: { speakers: })
   end
 end

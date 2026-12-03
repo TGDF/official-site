@@ -3,7 +3,7 @@
 # @display theme front
 # A streaming track in the streaming section: its title, description and watch now button.
 #
-# - Level: Element
+# - Level: Part of PlanList
 # - Kind: Domain
 # - Used in: app/components/plan_list_component.rb
 class StreamingTrackComponentPreview < ViewComponent::Preview

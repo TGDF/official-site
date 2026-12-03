@@ -1,10 +1,14 @@
-<%= render Ui::TableComponent.new do |table| %>
-  <% table.with_column { "#" } %>
-  <% table.with_column { "Email" } %>
-  <% table.with_column { "Super admin" } %>
-  <%= render Ui::TableRowComponent.new(disabled:) do %>
-    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
-    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "admin@example.com" } %>
-    <%= render(Ui::TableCellComponent.new) { "No" } %>
+<%= render Ui::CardComponent.new(title: "管理員", description: "管理所有管理員") do %>
+  <%= render Ui::TableComponent.new do |table| %>
+    <% table.with_column { "#" } %>
+    <% table.with_column { "電子信箱" } %>
+    <% table.with_column { "超級管理員" } %>
+    <% table.with_column { "停用時間" } %>
+    <%= render Ui::TableRowComponent.new(disabled:) do %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "2" } %>
+      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "editor@example.com" } %>
+      <%= render(Ui::TableCellComponent.new) { "否" } %>
+      <%= render(Ui::TableCellComponent.new) { disabled ? "12月03日 16:04" : "" } %>
+    <% end %>
   <% end %>
 <% end %>

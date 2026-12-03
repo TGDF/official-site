@@ -2,7 +2,6 @@
   <% sidebar.with_header do %>
     <%= render Ui::BrandMarkComponent.new %>
   <% end %>
-  <div class="flex min-h-0 flex-1 flex-col overflow-hidden"></div>
   <% sidebar.with_footer do %>
     <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } %>
   <% end %>

@@ -1,0 +1,8 @@
+<%= render Ui::CardComponent.new do %>
+  <%= form_with model: AdminUser.new, url: "#", builder: Ui::FormBuilder do |f| %>
+    <%= f.field(:password) do %>
+      <%= f.password_field :password %>
+      <%= render(Ui::HintComponent.new(size:)) { text } %>
+    <% end %>
+  <% end %>
+<% end %>

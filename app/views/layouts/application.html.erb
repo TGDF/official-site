@@ -21,7 +21,7 @@
       <%= render Ui::BreadcrumbComponent.new(breadcrumbs: breadcrumbs) %>
       <%= yield %>
     </main>
-    <%= render FooterComponent.new %>
+    <%= render FooterComponent.new(class: "mt-12 mb-4") %>
     <%= render 'shared/google_analytics' if current_site.google_analytics_id.present? %>
   </body>
 </html>

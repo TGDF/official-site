@@ -24,6 +24,12 @@ class SpeakersTest < ApplicationSystemTestCase
     assert_text "Awesome Engineer"
   end
 
+  test "shows the speaker avatar at its large size" do
+    visit_john
+
+    assert_selector "#speaker img[width='370'][height='370']"
+  end
+
   test "hides the translation info of a talk that is not translated" do
     Agenda.create!(
       subject: "Solo Chinese Talk",

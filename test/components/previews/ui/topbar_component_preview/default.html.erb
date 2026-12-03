@@ -1,14 +1,13 @@
 <%= render Ui::TopbarComponent.new do %>
-  <div class="flex items-center gap-4"></div>
-  <%= render Ui::DropdownMenuComponent.new(label: "Account") do |menu| %>
+  <%= render Ui::DropdownMenuComponent.new(label: "帳號", width: :fit) do |menu| %>
     <% menu.with_trigger do %>
-      <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 32)) %>
+      <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 64)) %>
       <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
     <% end %>
     <% menu.with_header do %>
       <%= render(Ui::MenuHeaderComponent.new) { "admin@example.com" } %>
     <% end %>
-    <% menu.with_footer_item(href: "#") { "Profile" } %>
-    <% menu.with_footer_item(href: "#", method: :delete) { "Sign out" } %>
+    <% menu.with_footer_item(href: "#") { "個人資料" } %>
+    <% menu.with_footer_item(href: "#", method: :delete) { "登出" } %>
   <% end %>
 <% end %>

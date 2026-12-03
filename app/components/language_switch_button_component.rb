@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# The navigation link to the same page in the other language, named in that language.
+# NavigationComponent renders it at the head of its secondary menu.
 class LanguageSwitchButtonComponent < ViewComponent::Base
   def initialize(current_locale:)
     super()

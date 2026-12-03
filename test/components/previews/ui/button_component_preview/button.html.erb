@@ -1,6 +1,0 @@
-<% button = render(Ui::ButtonComponent.new(variant:, href: (variant == :pill ? "#" : nil))) { text } %>
-<% if variant == :pill %>
-  <%= render(Ui::BandComponent.new(class: "p-8")) { button } %>
-<% else %>
-  <%= button %>
-<% end %>

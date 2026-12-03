@@ -7,8 +7,8 @@
   <%= render(Ui::TableCellComponent.new) { News.human_attribute_name("status.#{news.status}") } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: 'eye', href: preview_admin_news_path(news), target: '_blank')) { t('admin.shared.preview') } %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: 'trash', href: admin_news_path(news), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'eye', href: preview_admin_news_path(news), target: '_blank')) { t('admin.shared.preview') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_news_path(news), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
     <% end %>
   <% end %>
 <% end %>

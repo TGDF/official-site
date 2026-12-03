@@ -51,7 +51,7 @@ class NightMarketTest < ApplicationSystemTestCase
 
     visit_night_market
 
-    assert_css "#twitch-embed"
+    assert_css "iframe[title='Twitch tgdf_official']"
   end
 
   test "translates the menu item to English" do
