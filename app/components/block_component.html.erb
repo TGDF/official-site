@@ -3,10 +3,8 @@
     <iframe
       id="<%= dom_id(@block, :twitch_embed) %>"
       title="Twitch <%= channel %>"
-      class="border-0"
+      class="aspect-video min-h-75 w-full border-0"
       src="<%= player_url %>"
-      height="480"
-      width="100%"
       allowfullscreen>
     </iframe>
   <% else %>

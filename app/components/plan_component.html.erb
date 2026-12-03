@@ -1,8 +1,8 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name, centered: false) do |card| %>
   <% if @plan.content.present? %>
-    <div class="grow">
+    <%= render Ui::ProseComponent.new(tone: :inverse, class: "grow") do %>
       <%= @plan.content %>
-    </div>
+    <% end %>
   <% end %>
   <% if button_label.present? %>
     <% card.with_action do %>

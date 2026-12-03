@@ -9,11 +9,11 @@
       <%= item %>
     <% end %>
     <% if footer_items? %>
-      <div class="mt-1 border-t border-border pt-1">
+      <%= tag.div(class: class_names("mt-1 border-t border-border pt-1" => header? || items?)) do %>
         <% footer_items.each do |item| %>
           <%= item %>
         <% end %>
-      </div>
+      <% end %>
     <% end %>
   </div>
 <% end %>

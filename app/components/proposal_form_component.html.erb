@@ -1,7 +1,9 @@
 <section id="proposal">
   <% if description? %>
-  <div class="container mx-auto py-8">
-    <%= @description %>
+  <div class="container mx-auto px-4 py-8">
+    <%= render Ui::ProseComponent.new do %>
+      <%= @description %>
+    <% end %>
   </div>
   <% end %>
   <div class="w-full">

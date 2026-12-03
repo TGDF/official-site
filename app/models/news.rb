@@ -23,6 +23,8 @@ class News < ApplicationRecord
   validates_uniqueness_to_tenant :slug
 
   scope :latest, -> { order(created_at: :desc) }
+  # The published news an article page lists beside itself.
+  scope :recent, -> { published.latest.with_attached_thumbnail.limit(Settings.news.latest.size) }
 
   default_scope -> { where.not(status: :deleted) }
 end

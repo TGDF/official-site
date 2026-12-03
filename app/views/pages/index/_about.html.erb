@@ -1,8 +1,10 @@
 <%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "about", class: "my-16") do %>
   <div>
     <%= render Ui::ImageComponent.new(record: current_site, field: :figure, variant: :default, width: :full) %>
-    <%= render Ui::ProseComponent.new(class: "container px-4 mx-auto my-8") do %>
-      <%= current_site.description || sanitize(t('site_introduce')) %>
-    <% end %>
+    <div class="container px-4 mx-auto my-8">
+      <%= render Ui::ProseComponent.new do %>
+        <%= current_site.description || sanitize(t('site_introduce')) %>
+      <% end %>
+    </div>
   </div>
 <% end %>

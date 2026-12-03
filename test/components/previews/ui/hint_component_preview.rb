@@ -8,12 +8,10 @@ module Ui
   # - Used in: app/components/ui/field_component.rb (`f.field(hint:)`), app/views/admin/users/_form.html.erb
   # @display theme admin
   class HintComponentPreview < ViewComponent::Preview
-    # A hint at the chosen size under its control: small in `f.field(hint:)`, extra small
-    # under the password of an existing user.
-    # @param size select {{ Ui::HintComponent::SIZES.keys }}
+    # A hint under its control, as under the password of an existing user.
     # @param text text
-    def default(size: :sm, text: "留空則不變更密碼")
-      render_with_template(locals: { size: size.to_sym, text: })
+    def default(text: "留空則不變更密碼")
+      render_with_template(locals: { text: })
     end
   end
 end

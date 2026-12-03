@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # A game card: its picture, team, video, name and description. The picture and team link to the game's
-# website and the video label to its video; a game without one shows the label in the link colour, unlinked.
+# website and the video label to its video; a game without one shows the label as muted text.
 class GameComponent < ViewComponent::Base
   include ViewComponent::Translatable
 
@@ -23,7 +23,7 @@ class GameComponent < ViewComponent::Base
   end
 
   def link_with_icon(link, label, icon_name)
-    return render(Ui::TextComponent.new(tone: :primary, class: LABEL)) { label_with_icon(label, icon_name) } if link.blank?
+    return render(Ui::TextComponent.new(class: LABEL)) { label_with_icon(label, icon_name) } if link.blank?
 
     render(Ui::LinkComponent.new(href: link, target: "_blank", rel: "noopener", class: LABEL)) do
       label_with_icon(label, icon_name)

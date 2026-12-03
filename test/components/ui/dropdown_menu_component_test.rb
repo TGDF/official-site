@@ -21,6 +21,24 @@ module Ui
       assert_selector "a[href='/profile']", text: "Profile"
     end
 
+    test "separates footer items only from the items above them" do
+      render_inline(DropdownMenuComponent.new(open: true)) do |menu|
+        menu.with_trigger { "Me" }
+        menu.with_footer_item(href: "/sign_out") { "Sign out" }
+      end
+
+      assert_link "Sign out"
+      assert_no_selector ".border-t"
+
+      render_inline(DropdownMenuComponent.new(open: true)) do |menu|
+        menu.with_trigger { "Me" }
+        menu.with_item(href: "/profile") { "Profile" }
+        menu.with_footer_item(href: "/sign_out") { "Sign out" }
+      end
+
+      assert_selector ".border-t a", text: "Sign out"
+    end
+
     test "changes only the panel's edge between alignments" do
       start, finish = %i[start end].map { |align| classes_of(align:) }
 

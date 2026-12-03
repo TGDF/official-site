@@ -2,7 +2,8 @@
 
 # @display theme front
 # A content block on the night market page, at the full width of the page container: rich
-# text, or a Twitch live player at the full width and a fixed height of 480px.
+# text, or a Twitch live player across the full width at 16:9, never under the 300px Twitch
+# needs to autoplay.
 #
 # - Level: Element
 # - Kind: Domain

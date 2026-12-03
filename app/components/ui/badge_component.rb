@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 module Ui
-  # A short label on a record, such as a session's language or tag. It flows in the text.
+  # A short label on a record, such as a session's language or tag. It flows in the text and
+  # never breaks inside itself.
   class BadgeComponent < ViewComponent::Base
-    BASE = "inline rounded px-1 text-sm"
+    BASE = "inline rounded px-1 text-sm whitespace-nowrap"
     VARIANTS = {
       primary: "bg-primary text-primary-foreground",
       info: "bg-info text-info-foreground"

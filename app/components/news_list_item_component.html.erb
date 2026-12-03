@@ -7,7 +7,7 @@
     <% end %>
     <%= render Ui::SeparatorComponent.new %>
     <%= render(Ui::ProseComponent.new) { truncate(sanitize(@news.content&.body&.to_html), length: 150, escape: false) } %>
-    <p class="pt-2">
+    <p>
       <%= render(Ui::ButtonComponent.new(size: :inline, shape: :square, href: url_for(@news))) { t('.read_more') } %>
     </p>
   </div>

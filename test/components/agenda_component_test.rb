@@ -103,6 +103,13 @@ class AgendaComponentTest < ViewComponent::TestCase
     assert_no_link "廟會、老街與點擊開發"
   end
 
+  test "leaves out the speaker line of a session with no speaker yet" do
+    render_agenda(sessions: [ SESSION.merge(speaker: nil) ])
+
+    assert_selector "article h3", text: "廟會、老街與點擊開發"
+    assert_no_selector "article p:empty"
+  end
+
   test "orders two sessions sharing a slot in the same room by time" do
     render_agenda(sessions: [
       SESSION,

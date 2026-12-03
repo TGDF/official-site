@@ -163,9 +163,6 @@ zh-TW:
       edit:
         title: 獨立遊戲空間
         description: 設定獨立遊戲空間的介紹
-    news:
-      preview:
-        latest_news: 最新新聞
     options:
       edit:
         title: 年度設定

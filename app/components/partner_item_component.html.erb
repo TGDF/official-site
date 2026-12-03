@@ -5,11 +5,15 @@
       <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name, align: :center) %>
     <% end %>
   </div>
-  <div class="flex min-w-0 flex-1 flex-col break-words">
+  <div class="flex min-w-0 flex-1 flex-col gap-2 break-words">
     <%= render Ui::HeadingComponent.new(level: 3, size: "xl") do %>
       <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
     <% end %>
-    <%= description %>
+    <% if description.present? %>
+      <%= render Ui::ProseComponent.new do %>
+        <%= description %>
+      <% end %>
+    <% end %>
   </div>
 <% end %>
 <% end %>

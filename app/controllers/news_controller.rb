@@ -6,9 +6,7 @@ class NewsController < ApplicationController
   end
 
   def show
-    @latest = News.published.latest
-                  .with_attached_thumbnail
-                  .limit(Settings.news.latest.size)
+    @latest = News.recent
     @news = News.friendly.find(params[:id])
   end
 end

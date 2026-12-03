@@ -10,15 +10,17 @@
       <%= @agenda.subject %>
     <% end %>
   <% end %>
-  <p><%= agenda_speaker_links(@agenda.speakers) %></p>
-  <p>
-    <% if @agenda.language.present? %>
-      <%= render(Ui::BadgeComponent.new(variant: :info)) { language } %>
-    <% end %>
-  </p>
-  <p>
-    <% @agenda.tags.each do |agenda_tag| %>
-      <%= render(Ui::BadgeComponent.new) { agenda_tag.name } %>
-    <% end %>
-  </p>
+  <% if @agenda.speakers.any? %>
+    <p><%= agenda_speaker_links(@agenda.speakers) %></p>
+  <% end %>
+  <% if @agenda.language.present? %>
+    <p><%= render(Ui::BadgeComponent.new(variant: :info)) { language } %></p>
+  <% end %>
+  <% if @agenda.tags.any? %>
+    <p>
+      <% @agenda.tags.each do |agenda_tag| %>
+        <%= render(Ui::BadgeComponent.new) { agenda_tag.name } %>
+      <% end %>
+    </p>
+  <% end %>
 </article>

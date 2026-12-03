@@ -5,7 +5,6 @@ module Ui
   # crumbs on a narrow screen, and a long crumb such as a news title breaks inside itself.
   class BreadcrumbComponent < ViewComponent::Base
     CRUMB = "min-w-0 break-words not-last:after:ml-2 not-last:after:inline-block not-last:after:content-slash"
-    LINK = "rounded text-primary hover:text-primary-hover #{States::FOCUS}".freeze
 
     delegate_missing_to :@breadcrumbs
 
@@ -24,7 +23,7 @@ module Ui
     def crumb(link)
       return tag.span(link.text, aria: { current: "page" }) if link.current?
 
-      link_to link.text, link.url, class: LINK
+      render(Ui::LinkComponent.new(href: link.url, variant: :emphasis)) { link.text }
     end
   end
 end

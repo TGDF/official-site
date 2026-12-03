@@ -41,7 +41,9 @@ module Admin
       redirect_to admin_news_index_path
     end
 
-    def preview; end
+    def preview
+      @latest = News.recent
+    end
 
     private
 

@@ -39,6 +39,7 @@ module Admin
       visit preview_admin_news_path(news)
 
       assert_text news.title
+      assert_selector "aside a", text: news.title
     end
   end
 end

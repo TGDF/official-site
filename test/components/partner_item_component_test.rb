@@ -15,6 +15,12 @@ class PartnerItemComponentTest < ViewComponent::TestCase
     assert_link "唯晶科技"
   end
 
+  test "leaves out the description a partner does not have" do
+    render_item(description: nil)
+
+    assert_no_selector ".prose"
+  end
+
   test "renders the description as rich text" do
     render_item
 

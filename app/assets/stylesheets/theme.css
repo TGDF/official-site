@@ -200,3 +200,13 @@
   --tw-content: "/";
   content: var(--tw-content);
 }
+
+/* Rich text arrives wrapped in .trix-content, so the typography plugin's first/last child
+   margin trim reaches its blocks only through that wrapper. */
+.prose > .trix-content > :first-child {
+  margin-top: 0;
+}
+
+.prose > .trix-content > :last-child {
+  margin-bottom: 0;
+}
