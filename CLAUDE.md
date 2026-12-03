@@ -26,7 +26,8 @@ Tests are Minitest under `test/`, Rails' default layout. Always run the suite af
 
 - `bin/rails test:all` - Run every test (`bin/rails test` skips system tests)
 - `bin/rails test test/x_test.rb:42` - Run one file, or the test at line 42
-- Shared steps live in `test/support/system/` (sign in, sidebar, table rows, forms); data comes from FactoryBot (`test/factories`) and the `sites(:main)` fixture
+- Shared steps live in `test/support/system/` (sign in, sidebar, table rows, forms)
+- Fixtures in `test/fixtures` hold one named record of each kind, loaded into every test; data a test asserts on is created in the test
 
 ### Code Quality
 - `bin/ci` - Full local CI (setup, RuboCop, i18n-tasks, bundler-audit, Brakeman, Minitest); steps live in `config/ci.rb`

@@ -92,8 +92,6 @@ group :development, :test do
 
   gem "dotenv-rails"
 
-  gem "factory_bot_rails", "~> 6.5.1"
-  gem "faker"
   gem "i18n-tasks", "~> 1.2", require: false
   gem "simplecov", require: false
 

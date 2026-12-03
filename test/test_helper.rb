@@ -22,8 +22,6 @@ module ActiveSupport
 
     include ActionDispatch::TestProcess::FixtureFile
 
-    include FactoryBot::Syntax::Methods
-
     # Every per-site record belongs to the site the request host names; tests run inside the main one.
     setup do
       ActsAsTenant.current_tenant = sites(:main)
