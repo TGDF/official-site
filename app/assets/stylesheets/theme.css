@@ -8,24 +8,123 @@
 @source "../app/helpers/**/*.rb";
 @source "../app/javascript/**/*.js";
 
-@theme {
-  /* Custom color palette matching current design system */
-  --color-primary: #4f46e5;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #4b5563;
-  --color-secondary-foreground: #ffffff;
-  --color-destructive: #dc2626;
-  --color-destructive-foreground: #ffffff;
-  --color-muted: #f3f4f6;
-  --color-muted-foreground: #4b5563;
-  --color-accent: #db2777;
-  --color-accent-foreground: #ffffff;
-  --color-background: #ffffff;
-  --color-foreground: #111827;
-  --color-border: #e5e7eb;
-  --color-input-background: #f9fafb;
+/*
+ * Semantic colour tokens (docs/design-system.md#tokens). Markup uses only these names;
+ * each theme sets their values, so `bg-primary` follows the theme of the page.
+ */
+@theme inline {
+  --color-background: var(--theme-background);
+  --color-foreground: var(--theme-foreground);
+  --color-card: var(--theme-card);
+  --color-popover: var(--theme-popover);
+  --color-primary: var(--theme-primary);
+  --color-primary-foreground: var(--theme-primary-foreground);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-link-hover: var(--theme-link-hover);
+  --color-secondary: var(--theme-secondary);
+  --color-secondary-foreground: var(--theme-secondary-foreground);
+  --color-muted: var(--theme-muted);
+  --color-muted-foreground: var(--theme-muted-foreground);
+  --color-muted-foreground-hover: var(--theme-muted-foreground-hover);
+  --color-subtle-foreground: var(--theme-subtle-foreground);
+  --color-accent: var(--theme-accent);
+  --color-accent-foreground: var(--theme-accent-foreground);
+  --color-border: var(--theme-border);
+  --color-border-subtle: var(--theme-border-subtle);
+  --color-input: var(--theme-input);
+  --color-ring: var(--theme-ring);
+  --color-destructive: var(--theme-destructive);
+  --color-destructive-muted: var(--theme-destructive-muted);
+  --color-destructive-muted-foreground: var(--theme-destructive-muted-foreground);
+  --color-destructive-border: var(--theme-destructive-border);
+  --color-success: var(--theme-success);
+  --color-success-muted: var(--theme-success-muted);
+  --color-success-muted-foreground: var(--theme-success-muted-foreground);
+  --color-warning: var(--theme-warning);
+  --color-warning-muted: var(--theme-warning-muted);
+  --color-warning-muted-foreground: var(--theme-warning-muted-foreground);
+  --color-info: var(--theme-info);
+  --color-info-foreground: var(--theme-info-foreground);
+  --color-info-muted: var(--theme-info-muted);
+  --color-info-muted-foreground: var(--theme-info-muted-foreground);
+}
 
-  /* Typography configuration */
+[data-theme="front"] {
+  --theme-background: var(--color-white);
+  --theme-foreground: var(--color-black);
+  --theme-card: var(--color-white);
+  --theme-popover: var(--color-white);
+  --theme-primary: var(--color-red-500);
+  --theme-primary-foreground: var(--color-white);
+  --theme-primary-hover: var(--color-red-600);
+  --theme-link-hover: var(--color-red-700);
+  --theme-secondary: var(--color-gray-800);
+  --theme-secondary-foreground: var(--color-white);
+  --theme-muted: var(--color-gray-50);
+  --theme-muted-foreground: var(--color-gray-500);
+  --theme-muted-foreground-hover: var(--color-gray-600);
+  --theme-subtle-foreground: var(--color-gray-400);
+  --theme-accent: var(--color-gray-50);
+  --theme-accent-foreground: var(--color-black);
+  --theme-border: var(--color-gray-300);
+  --theme-border-subtle: var(--color-gray-200);
+  --theme-input: var(--color-gray-300);
+  --theme-ring: var(--color-red-500);
+  --theme-destructive: var(--color-red-600);
+  --theme-destructive-muted: var(--color-red-50);
+  --theme-destructive-muted-foreground: var(--color-red-800);
+  --theme-destructive-border: var(--color-red-200);
+  --theme-success: var(--color-green-500);
+  --theme-success-muted: var(--color-green-50);
+  --theme-success-muted-foreground: var(--color-green-800);
+  --theme-warning: var(--color-yellow-500);
+  --theme-warning-muted: var(--color-yellow-50);
+  --theme-warning-muted-foreground: var(--color-yellow-800);
+  --theme-info: var(--color-blue-500);
+  --theme-info-foreground: var(--color-white);
+  --theme-info-muted: var(--color-blue-50);
+  --theme-info-muted-foreground: var(--color-blue-800);
+}
+
+[data-theme="admin"] {
+  --theme-background: var(--color-gray-50);
+  --theme-foreground: var(--color-gray-900);
+  --theme-card: var(--color-white);
+  --theme-popover: var(--color-white);
+  --theme-primary: var(--color-blue-600);
+  --theme-primary-foreground: var(--color-white);
+  --theme-primary-hover: var(--color-blue-700);
+  --theme-link-hover: var(--color-blue-800);
+  --theme-secondary: var(--color-gray-800);
+  --theme-secondary-foreground: var(--color-white);
+  --theme-muted: var(--color-gray-100);
+  --theme-muted-foreground: var(--color-gray-500);
+  --theme-muted-foreground-hover: var(--color-gray-600);
+  --theme-subtle-foreground: var(--color-gray-400);
+  --theme-accent: var(--color-gray-50);
+  --theme-accent-foreground: var(--color-gray-900);
+  --theme-border: var(--color-gray-200);
+  --theme-border-subtle: var(--color-gray-200);
+  --theme-input: var(--color-gray-300);
+  --theme-ring: var(--color-blue-500);
+  --theme-destructive: var(--color-red-600);
+  --theme-destructive-muted: var(--color-red-50);
+  --theme-destructive-muted-foreground: var(--color-red-800);
+  --theme-destructive-border: var(--color-red-200);
+  --theme-success: var(--color-green-500);
+  --theme-success-muted: var(--color-green-50);
+  --theme-success-muted-foreground: var(--color-green-800);
+  --theme-warning: var(--color-yellow-500);
+  --theme-warning-muted: var(--color-yellow-50);
+  --theme-warning-muted-foreground: var(--color-yellow-800);
+  --theme-info: var(--color-blue-500);
+  --theme-info-foreground: var(--color-white);
+  --theme-info-muted: var(--color-blue-50);
+  --theme-info-muted-foreground: var(--color-blue-800);
+}
+
+/* Typography configuration */
+@theme {
   --font-family-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
