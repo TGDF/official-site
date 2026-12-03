@@ -123,6 +123,16 @@
   --theme-info-muted-foreground: var(--color-blue-800);
 }
 
+/* Each theme paints the page it names; layouts set no colour of their own. */
+@layer base {
+  [data-theme] {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* aria-current is "page" on the current page and "true" on its section. */
+@custom-variant aria-current (&[aria-current]:not([aria-current="false"]));
+
 /* Typography configuration */
 @theme {
   --font-family-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';

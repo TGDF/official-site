@@ -1,0 +1,9 @@
+<nav class="w-64" aria-label="Sidebar">
+  <%= render Ui::SidebarItemComponent.new(href: "#", icon: "tachometer", current: true) do %>Dashboard<% end %>
+  <%= render Ui::SidebarSectionComponent.new(label: "General") do %>
+    <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o") do |group| %>
+      <% group.with_item(href: "#", icon: "list") { "List" } %>
+      <% group.with_item(href: "#", icon: "plus") { "New" } %>
+    <% end %>
+  <% end %>
+</nav>

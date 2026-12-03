@@ -1,0 +1,15 @@
+<%= tag.div data: { controller: "disclosure", open: open? || nil } do %>
+  <button type="button" class="flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-expanded="<%= open? %>" aria-controls="<%= @id %>" data-disclosure-target="button" data-action="click->disclosure#toggle">
+    <div class="flex items-center gap-2.5">
+      <%= render Ui::IconComponent.new(name: @icon) %>
+      <span class="text-sm"><%= @label %></span>
+    </div>
+    <%= render Ui::IconComponent.new(name: "caret-down", class: "transition-transform duration-200 in-data-open:rotate-180") %>
+  </button>
+  <div id="<%= @id %>" class="mt-1 ml-6 max-h-0 space-y-0.5 overflow-hidden opacity-0 transition-all duration-200 in-data-open:max-h-96 in-data-open:opacity-100">
+    <% items.each do |item| %>
+      <%= item %>
+    <% end %>
+  </div>
+<% end %>

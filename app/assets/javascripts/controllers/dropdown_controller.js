@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Connects to data-controller="dropdown"
+// A disclosure that also closes on a click outside it.
 export default class extends Controller {
-  static targets = ["menu"]
+  static targets = ["button"]
 
   connect() {
     this.closeOnOutsideClick = this.close.bind(this)
@@ -15,12 +15,15 @@ export default class extends Controller {
 
   toggle(event) {
     event.stopPropagation()
-    this.menuTarget.classList.toggle("hidden")
+    this.open = !this.element.hasAttribute("data-open")
   }
 
   close(event) {
-    if (!this.element.contains(event.target)) {
-      this.menuTarget.classList.add("hidden")
-    }
+    if (!this.element.contains(event.target)) this.open = false
+  }
+
+  set open(value) {
+    this.element.toggleAttribute("data-open", value)
+    this.buttonTarget.setAttribute("aria-expanded", value)
   }
 }

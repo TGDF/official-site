@@ -149,6 +149,7 @@ zh-TW:
       new_title: 新增%{model}
       edit_title: 編輯%{model}
       order_help: 數字越小越前面
+      resource_locale: 內容語言
       "yes": 是
       "no": 否
     errors:

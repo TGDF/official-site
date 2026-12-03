@@ -1,0 +1,11 @@
+<%= form_with model: room, url: "#", builder: Ui::FormBuilder, html: { class: "space-y-6" } do |f| %>
+  <%= f.errors %>
+  <div class="space-y-4">
+    <%= f.field(:name, hint: "Shown on the agenda") { f.text_field :name } %>
+    <%= f.check_box_field :name %>
+  </div>
+  <%= f.actions do %>
+    <%= f.submit "Save" %>
+    <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { "Cancel" } %>
+  <% end %>
+<% end %>

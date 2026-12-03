@@ -1,0 +1,19 @@
+<div class="relative<%= ' w-full' if @align == :start %>" data-controller="dropdown">
+  <button type="button" class="flex cursor-pointer items-center gap-2<%= ' w-full' if @align == :start %>" aria-expanded="false" aria-controls="<%= panel_id %>"
+          <% if @label %>aria-label="<%= @label %>"<% end %> data-dropdown-target="button" data-action="click->dropdown#toggle">
+    <%= trigger %>
+  </button>
+  <div id="<%= panel_id %>" class="absolute top-full z-50 hidden rounded-lg border border-border bg-popover py-1 shadow-lg in-data-open:block <%= PANELS.fetch(@align) %>">
+    <%= header %>
+    <% items.each do |item| %>
+      <%= item %>
+    <% end %>
+    <% if footer_items? %>
+      <div class="mt-1 border-t border-border pt-1">
+        <% footer_items.each do |item| %>
+          <%= item %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

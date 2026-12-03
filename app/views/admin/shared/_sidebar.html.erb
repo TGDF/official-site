@@ -1,129 +1,118 @@
 <!-- Sidebar Header -->
-<div class="px-4 py-3 border-b border-gray-200 h-16 flex items-center">
-  <div class="relative w-full" data-controller="dropdown">
-    <button type="button" class="flex items-center gap-2 w-full cursor-pointer" data-action="click->dropdown#toggle">
-      <div class="w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center shrink-0">
-        <div class="w-3.5 h-3.5 bg-white rounded-full"></div>
+<div class="flex h-16 items-center border-b border-border px-4 py-3">
+  <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+    <% menu.with_trigger do %>
+      <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary">
+        <div class="h-3.5 w-3.5 rounded-full bg-primary-foreground"></div>
       </div>
-      <span class="text-lg font-semibold text-gray-900 truncate"><%= tenant_site? ? current_site.name : t('site_name') %></span>
-      <i class="fa fa-caret-down text-gray-400 ml-auto shrink-0"></i>
-    </button>
-
-    <div class="hidden absolute left-0 top-full mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg z-50 py-1" data-dropdown-target="menu">
-      <% navbar_sites.each do |site| %>
-        <%= admin_navbar_site_item(site, current: site == current_site) %>
-      <% end %>
-      <% if current_admin_user.super_admin? %>
-        <div class="border-t border-gray-200 mt-1 pt-1">
-          <%= admin_navbar_view_all_sites_link %>
-        </div>
-      <% end %>
-    </div>
-  </div>
+      <span class="truncate text-lg font-semibold text-foreground"><%= tenant_site? ? current_site.name : t('site_name') %></span>
+      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, class: "ml-auto shrink-0 text-subtle-foreground") %>
+    <% end %>
+    <% navbar_sites.each do |site| %>
+      <% menu.with_item(href: admin_root_url(host: site.domain), current: site == current_site) { site.name } %>
+    <% end %>
+    <% if current_admin_user.super_admin? %>
+      <% menu.with_footer_item(href: admin_sites_url(host: Settings.site.default_domain), variant: :link) { t('admin.shared.sidebar.view_all_sites') } %>
+    <% end %>
+  <% end %>
 </div>
 
 <!-- Sidebar Body -->
 <div class="flex-1 overflow-hidden flex flex-col min-h-0">
-  <nav class="flex-1 px-3 pt-3 space-y-0.5 overflow-y-auto overflow-x-hidden min-h-0" aria-label="Sidebar" data-controller="sidebar">
+  <nav class="flex-1 px-3 pt-3 space-y-0.5 overflow-y-auto overflow-x-hidden min-h-0" aria-label="Sidebar">
     <!-- Dashboard Item -->
     <div class="mb-3">
       <%= admin_sidebar_item t('.dashboard'), admin_root_path, icon: 'tachometer' %>
     </div>
 
     <% if !tenant_site? && current_admin_user.super_admin? %>
-      <!-- System Section -->
-      <div class="space-y-0.5 mt-4">
-        <%= admin_sidebar_section t('.system') %>
-        <%= admin_sidebar_treeview :sites, icon: 'sitemap' do %>
-          <%= admin_sidebar_item t('.list'), admin_sites_path, icon: 'list' %>
-          <%= admin_sidebar_item t('.new'), new_admin_site_path, icon: 'plus' %>
+      <%= render Ui::SidebarSectionComponent.new(label: t('.system')) do %>
+        <%= admin_sidebar_treeview :sites, icon: 'sitemap' do |group| %>
+          <% group.with_item(href: admin_sites_path, icon: 'list') { t('.list') } %>
+          <% group.with_item(href: new_admin_site_path, icon: 'plus') { t('.new') } %>
         <% end %>
-        <%= admin_sidebar_treeview :users, icon: 'user' do %>
-          <%= admin_sidebar_item t('.list'), admin_users_path, icon: 'list' %>
-          <%= admin_sidebar_item t('.new'), new_admin_user_path, icon: 'plus' %>
+        <%= admin_sidebar_treeview :users, icon: 'user' do |group| %>
+          <% group.with_item(href: admin_users_path, icon: 'list') { t('.list') } %>
+          <% group.with_item(href: new_admin_user_path, icon: 'plus') { t('.new') } %>
         <% end %>
-      </div>
+      <% end %>
     <% end %>
 
     <% if tenant_site? %>
-    <!-- General Section -->
-    <div class="space-y-0.5 mt-4">
-      <%= admin_sidebar_section t('.general') %>
-      <%= admin_sidebar_treeview :news, icon: 'newspaper-o' do %>
-        <%= admin_sidebar_item t('.list'), admin_news_index_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_news_path, icon: 'plus' %>
+    <%= render Ui::SidebarSectionComponent.new(label: t('.general')) do %>
+      <%= admin_sidebar_treeview :news, icon: 'newspaper-o' do |group| %>
+        <% group.with_item(href: admin_news_index_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_news_path, icon: 'plus') { t('.new') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :slider, icon: 'picture-o' do %>
-        <%= admin_sidebar_item t('.list'), admin_sliders_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_slider_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :slider, icon: 'picture-o' do |group| %>
+        <% group.with_item(href: admin_sliders_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_slider_path, icon: 'plus') { t('.new') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :blocks, icon: 'cube' do %>
-        <%= admin_sidebar_item t('.list'), admin_blocks_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_block_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :blocks, icon: 'cube' do |group| %>
+        <% group.with_item(href: admin_blocks_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_block_path, icon: 'plus') { t('.new') } %>
       <% end %>
-    </div>
+    <% end %>
 
-    <!-- Tenant Features Section -->
-    <div class="space-y-0.5 mt-4">
-      <%= admin_sidebar_section t('.tenant_features') %>
-      <%= admin_sidebar_treeview :menus, icon: 'bars' do %>
-        <%= admin_sidebar_item t('.list'), admin_menu_items_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_menu_item_path, icon: 'plus' %>
+    <%= render Ui::SidebarSectionComponent.new(label: t('.tenant_features')) do %>
+      <%= admin_sidebar_treeview :menus, icon: 'bars' do |group| %>
+        <% group.with_item(href: admin_menu_items_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_menu_item_path, icon: 'plus') { t('.new') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :plans, icon: 'cube' do %>
-        <%= admin_sidebar_item t('.list'), admin_plans_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_plan_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :plans, icon: 'cube' do |group| %>
+        <% group.with_item(href: admin_plans_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_plan_path, icon: 'plus') { t('.new') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :sponsor, icon: 'money' do %>
-        <%= admin_sidebar_item t('.list'), admin_sponsors_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_sponsor_path, icon: 'plus' %>
-        <%= admin_sidebar_item t('.levels'), admin_sponsor_levels_path, icon: 'diamond' %>
-        <%= admin_sidebar_item t('.new_level'), new_admin_sponsor_level_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :sponsor, icon: 'money' do |group| %>
+        <% group.with_item(href: admin_sponsors_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_sponsor_path, icon: 'plus') { t('.new') } %>
+        <% group.with_item(href: admin_sponsor_levels_path, icon: 'diamond') { t('.levels') } %>
+        <% group.with_item(href: new_admin_sponsor_level_path, icon: 'plus') { t('.new_level') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :speaker, icon: 'users' do %>
-        <%= admin_sidebar_item t('.list'), admin_speakers_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_speaker_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :speaker, icon: 'users' do |group| %>
+        <% group.with_item(href: admin_speakers_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_speaker_path, icon: 'plus') { t('.new') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :agenda, icon: 'file-text' do %>
-        <%= admin_sidebar_item t('.list'), admin_agendas_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_agenda_path, icon: 'plus' %>
-        <%= admin_sidebar_item t('.rooms'), admin_rooms_path, icon: 'columns' %>
-        <%= admin_sidebar_item t('.new_room'), new_admin_room_path, icon: 'plus' %>
-        <%= admin_sidebar_item t('.days'), admin_agenda_days_path, icon: 'calendar' %>
-        <%= admin_sidebar_item t('.new_day'), new_admin_agenda_day_path, icon: 'plus' %>
-        <%= admin_sidebar_item t('.times'), admin_agenda_times_path, icon: 'clock-o' %>
-        <%= admin_sidebar_item t('.new_time'), new_admin_agenda_time_path, icon: 'plus' %>
-        <%= admin_sidebar_item t('.tags'), admin_agenda_tags_path, icon: 'tags' %>
-        <%= admin_sidebar_item t('.new_tag'), new_admin_agenda_tag_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :agenda, icon: 'file-text' do |group| %>
+        <% group.with_item(href: admin_agendas_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_agenda_path, icon: 'plus') { t('.new') } %>
+        <% group.with_item(href: admin_rooms_path, icon: 'columns') { t('.rooms') } %>
+        <% group.with_item(href: new_admin_room_path, icon: 'plus') { t('.new_room') } %>
+        <% group.with_item(href: admin_agenda_days_path, icon: 'calendar') { t('.days') } %>
+        <% group.with_item(href: new_admin_agenda_day_path, icon: 'plus') { t('.new_day') } %>
+        <% group.with_item(href: admin_agenda_times_path, icon: 'clock-o') { t('.times') } %>
+        <% group.with_item(href: new_admin_agenda_time_path, icon: 'plus') { t('.new_time') } %>
+        <% group.with_item(href: admin_agenda_tags_path, icon: 'tags') { t('.tags') } %>
+        <% group.with_item(href: new_admin_agenda_tag_path, icon: 'plus') { t('.new_tag') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :indie_space, icon: 'gamepad' do %>
-        <%= admin_sidebar_item t('.list'), admin_indie_space_games_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_indie_space_game_path, icon: 'plus' %>
-        <%= admin_sidebar_item t('.options'), edit_admin_indie_space_path, icon: 'gear' %>
+      <%= admin_sidebar_treeview :indie_space, icon: 'gamepad' do |group| %>
+        <% group.with_item(href: admin_indie_space_games_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_indie_space_game_path, icon: 'plus') { t('.new') } %>
+        <% group.with_item(href: edit_admin_indie_space_path, icon: 'gear') { t('.options') } %>
       <% end %>
 
-      <%= admin_sidebar_treeview :night_market, icon: 'moon-o' do %>
-        <%= admin_sidebar_item t('.list'), admin_night_market_games_path, icon: 'list' %>
-        <%= admin_sidebar_item t('.new'), new_admin_night_market_game_path, icon: 'plus' %>
+      <%= admin_sidebar_treeview :night_market, icon: 'moon-o' do |group| %>
+        <% group.with_item(href: admin_night_market_games_path, icon: 'list') { t('.list') } %>
+        <% group.with_item(href: new_admin_night_market_game_path, icon: 'plus') { t('.new') } %>
       <% end %>
 
       <!-- Options (Standalone Item) -->
       <%= admin_sidebar_item t('.options'), edit_admin_options_path, icon: 'gear' %>
-    </div>
+    <% end %>
     <% end %>
   </nav>
 
   <!-- Sidebar Footer -->
-  <div class="px-3 py-3 border-t border-gray-200 space-y-0.5 shrink-0">
-    <div class="flex items-center gap-2.5 px-2.5 py-1.5 text-gray-600">
-      <i class="fa fa-info-circle w-4 h-4"></i>
+  <div class="shrink-0 space-y-0.5 border-t border-border px-3 py-3">
+    <div class="flex items-center gap-2.5 px-2.5 py-1.5 text-muted-foreground">
+      <%= render Ui::IconComponent.new(name: "info-circle") %>
       <span class="text-sm">Version <%= ENV['REVISION'] || 'dev' %></span>
     </div>
   </div>

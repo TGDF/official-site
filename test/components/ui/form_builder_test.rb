@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Ui
+  class FormBuilderTest < ViewComponent::TestCase
+    test "labels a field and styles its control" do
+      render_form(Room.new) { |f| f.field(:name, hint: "Shown on the agenda") { f.text_field :name } }
+
+      assert_selector "div.space-y-2 label[for=room_name]"
+      assert_selector "input#room_name.border-input"
+      assert_selector "p", text: "Shown on the agenda"
+    end
+
+    test "submits through a button" do
+      render_form(Room.new) { |f| f.submit "Save" }
+
+      assert_selector "button[type=submit][name=commit]", text: "Save"
+    end
+
+    test "lists validation errors as an alert" do
+      room = Room.new
+      room.errors.add(:name, :blank)
+      render_form(room, &:errors)
+
+      assert_selector "[role=alert] li", count: 1
+    end
+
+    test "renders no errors for a valid record" do
+      render_form(Room.new, &:errors)
+
+      assert_no_selector "[role=alert]"
+    end
+
+    test "puts a checkbox before its inline label" do
+      render_form(Room.new) { |f| f.check_box_field :name }
+
+      assert_selector "div.flex input[type=checkbox] + label.ml-2"
+    end
+
+    test "shows an attached image above its remove checkbox" do
+      speaker = speakers(:speaker)
+      speaker.avatar.attach(io: file_fixture("Aotoki.jpg").open, filename: "Aotoki.jpg")
+      render_form(speaker) { |f| f.image_field :avatar }
+
+      assert_selector "input[type=file]#speaker_avatar"
+      assert_selector "img[alt=''] + div input[type=checkbox]#speaker_remove_avatar"
+    end
+
+    test "leaves out the preview without an attachment" do
+      render_form(Speaker.new) { |f| f.image_field :avatar }
+
+      assert_no_selector "img"
+    end
+
+    private
+
+    def render_form(record, &block)
+      render_in_view_context do
+        form_with(model: record, url: "/rooms", builder: Ui::FormBuilder) { |f| block.call(f) }
+      end
+    end
+  end
+end

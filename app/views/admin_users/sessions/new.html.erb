@@ -1,27 +1,18 @@
-<div class="w-full max-w-md mx-auto p-6">
-  <div class="bg-white border border-gray-200 rounded-md shadow-xs p-8">
-    <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: 'space-y-6', 'data-turbo': 'false' }) do |f| %>
-      <div class="text-center mb-6">
-        <h1 class="text-2xl font-semibold text-gray-900 mb-2"><%= t('site_name') %></h1>
-        <p class="text-gray-600 text-sm"><%= t('.hint') %></p>
+<div class="mx-auto w-full max-w-md p-6">
+  <div class="rounded-md border border-border bg-card p-8 shadow-xs">
+    <%= form_with model: resource, scope: resource_name, url: session_path(resource_name), builder: Ui::FormBuilder, data: { turbo: false }, html: { class: 'space-y-6' } do |f| %>
+      <div class="mb-6 text-center">
+        <h1 class="mb-2 text-2xl font-semibold text-foreground"><%= t('site_name') %></h1>
+        <p class="text-sm text-muted-foreground"><%= t('.hint') %></p>
       </div>
 
       <div class="space-y-4">
-        <div class="space-y-2">
-          <label for="admin_user_email" class="text-sm font-medium text-gray-900"><%= AdminUser.human_attribute_name(:email) %></label>
-          <%= f.input_field :email, autofocus: true, autocomplete: 'email', placeholder: 'admin@example.com',
-              class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
-
-        <div class="space-y-2">
-          <label for="admin_user_password" class="text-sm font-medium text-gray-900"><%= AdminUser.human_attribute_name(:password) %></label>
-          <%= f.input_field :password, autocomplete: 'current-password', placeholder: 'Password',
-              class: 'w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent' %>
-        </div>
+        <%= f.field(:email) { f.email_field :email, autofocus: true, autocomplete: 'email', placeholder: 'admin@example.com' } %>
+        <%= f.field(:password) { f.password_field :password, autocomplete: 'current-password', placeholder: 'Password' } %>
       </div>
 
       <div class="pt-2">
-        <%= f.submit t('.login'), class: 'w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium h-10 px-4 rounded-md cursor-pointer' %>
+        <%= f.submit t('.login'), variant: :block %>
       </div>
     <% end %>
   </div>

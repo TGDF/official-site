@@ -1,0 +1,20 @@
+<%= render Ui::TableComponent.new do |table| %>
+  <% table.with_column { "#" } %>
+  <% table.with_column { "Name" } %>
+  <% table.with_column { "Actions" } %>
+  <%= render Ui::TableRowComponent.new do %>
+    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
+    <%= render(Ui::TableCellComponent.new(variant: :muted)) { "Main hall" } %>
+    <%= render Ui::TableCellComponent.new do %>
+      <%= render Ui::RowActionsComponent.new do %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, icon: "edit", href: "#")) { "Edit" } %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, icon: "trash", href: "#", method: :delete)) { "Delete" } %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render Ui::TableRowComponent.new(disabled: true) do %>
+    <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "2" } %>
+    <%= render(Ui::TableCellComponent.new) { "Deactivated" } %>
+    <%= render(Ui::TableCellComponent.new) { "" } %>
+  <% end %>
+<% end %>

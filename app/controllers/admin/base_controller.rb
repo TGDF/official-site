@@ -2,6 +2,8 @@
 
 module Admin
   class BaseController < ::ApplicationController
+    default_form_builder Ui::FormBuilder
+
     before_action :authenticate_admin_user!
     before_action :require_tenant_site!
     helper_method :admin_current_resource_locale, :navbar_sites

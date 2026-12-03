@@ -1,0 +1,12 @@
+<table class="w-full border-collapse">
+  <thead>
+    <%= render Ui::TableRowComponent.new do %>
+      <% columns.each do |column| %>
+        <%= column %>
+      <% end %>
+    <% end %>
+  </thead>
+  <tbody>
+    <%= content %>
+  </tbody>
+</table>

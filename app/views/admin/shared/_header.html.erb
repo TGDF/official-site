@@ -1,24 +1,18 @@
-<header class="bg-white border-b border-gray-200 h-16 flex items-center px-6">
-  <div class="flex items-center justify-between w-full">
+<header class="flex h-16 items-center border-b border-border bg-card px-6">
+  <div class="flex w-full items-center justify-between">
     <div class="flex items-center gap-4">
       <!-- Left Side -->
     </div>
-    <!-- Account Menu -->
-    <div class="relative" data-controller="dropdown">
-      <button type="button" class="flex items-center gap-2 cursor-pointer" data-action="click->dropdown#toggle" aria-label="<%= t('.account') %>">
-        <div class="w-8 h-8 rounded-full overflow-hidden">
-          <%= image_tag current_admin_user.avatar(size: 32), alt: "", class: "w-full h-full object-cover" %>
+    <%= render Ui::DropdownMenuComponent.new(label: t('.account')) do |menu| %>
+      <% menu.with_trigger do %>
+        <div class="h-8 w-8 overflow-hidden rounded-full">
+          <%= image_tag current_admin_user.avatar(size: 32), alt: "", class: "h-full w-full object-cover" %>
         </div>
-        <i class="fa fa-caret-down text-gray-400"></i>
-      </button>
-
-      <div class="hidden absolute right-0 top-full mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg z-50 py-1" data-dropdown-target="menu">
-        <p class="px-3 py-2 text-sm text-gray-500 truncate"><%= current_admin_user.email %></p>
-        <div class="border-t border-gray-200 mt-1 pt-1">
-          <%= link_to t('.profile'), edit_admin_profile_path, class: 'block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md' %>
-          <%= button_to t('.sign_out'), destroy_admin_user_session_path, method: :delete, class: 'block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded-md cursor-pointer' %>
-        </div>
-      </div>
-    </div>
+        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, class: "text-subtle-foreground") %>
+      <% end %>
+      <% menu.with_header { render(Ui::MenuHeaderComponent.new) { current_admin_user.email } } %>
+      <% menu.with_footer_item(href: edit_admin_profile_path) { t('.profile') } %>
+      <% menu.with_footer_item(href: destroy_admin_user_session_path, method: :delete) { t('.sign_out') } %>
+    <% end %>
   </div>
 </header>

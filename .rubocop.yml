@@ -26,8 +26,4 @@ DesignSystem/UtilityClass:
   Exclude:
     - app/components/game_component.rb
     - app/components/nav_item_component.rb
-    - app/helpers/admin/flash_helper.rb
-    - app/helpers/admin/navbar_helper.rb
-    - app/helpers/admin/page_helper.rb
-    - app/helpers/admin/sidebar_helper.rb
     - app/helpers/agenda_helper.rb

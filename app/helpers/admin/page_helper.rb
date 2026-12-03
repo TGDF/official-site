@@ -2,14 +2,13 @@
 
 module Admin
   module PageHelper
+    # Switches the locale a translated record is edited in.
     def admin_locale_navtab
-      content_tag :div, class: "h-10 items-center justify-center rounded-md p-1 text-muted-foreground grid w-full auto-cols-fr grid-flow-col bg-gray-100 mb-6" do
+      render Ui::SegmentedNavComponent.new(label: t("admin.shared.resource_locale")) do |nav|
         I18n.available_locales.each do |locale|
-          is_active = locale.to_s == admin_current_resource_locale.to_s
-          classes = "inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-          classes += is_active ? " bg-white shadow-sm text-gray-900" : " text-gray-600 hover:text-gray-900 hover:bg-gray-50"
-
-          concat(link_to(locale.to_s.upcase, url_for(resource_locale: locale), class: classes))
+          nav.with_item(href: url_for(resource_locale: locale), current: locale.to_s == admin_current_resource_locale.to_s) do
+            locale.to_s.upcase
+          end
         end
       end
     end
