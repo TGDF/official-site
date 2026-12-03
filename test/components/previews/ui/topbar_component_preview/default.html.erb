@@ -1,7 +1,7 @@
 <%= render Ui::TopbarComponent.new do %>
   <%= render Ui::DropdownMenuComponent.new(label: "帳號", width: :fit) do |menu| %>
     <% menu.with_trigger do %>
-      <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 64)) %>
+      <%= render Ui::AvatarComponent.new(src: ->(size) { AdminUser.new(email: "admin@example.com").avatar(size:) }) %>
       <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
     <% end %>
     <% menu.with_header do %>

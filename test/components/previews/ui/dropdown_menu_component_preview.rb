@@ -12,10 +12,13 @@ module Ui
     # The menu in its real place for each alignment. `end` is the account menu in the topbar, as wide as its
     # avatar, with a header and footer items. `start` is the site switcher filling the sidebar header, with the
     # current site marked and a link footer.
+    # The trigger is as wide as its content in the topbar and fills the sidebar header.
     # @param align select {{ Ui::DropdownMenuComponent::ALIGNS.keys }}
+    # @param width select {{ Ui::DropdownMenuComponent::WIDTHS.keys }}
     # @param open toggle
-    def default(align: :end, open: true)
-      render_with_template(locals: { align: align.to_sym, open: })
+    def default(align: :end, width: nil, open: true)
+      align = align.to_sym
+      render_with_template(locals: { align:, width: (width || (align == :start ? :full : :fit)).to_sym, open: })
     end
 
     # The site switcher for an editor who is not a super admin: items alone, without the footer.

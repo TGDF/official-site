@@ -1,7 +1,7 @@
 <% if align == :start %>
   <%= render Ui::SidebarComponent.new do |sidebar| %>
     <% sidebar.with_header do %>
-      <%= render Ui::DropdownMenuComponent.new(align:, width: :full, open:) do |menu| %>
+      <%= render Ui::DropdownMenuComponent.new(align:, width:, open:) do |menu| %>
         <% menu.with_trigger do %>
           <%= render Ui::BrandMarkComponent.new %>
           <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "truncate")) { "TGDF 2026" } %>
@@ -15,9 +15,9 @@
   <% end %>
 <% else %>
   <%= render Ui::TopbarComponent.new do %>
-    <%= render Ui::DropdownMenuComponent.new(label: "帳號", align:, width: :fit, open:) do |menu| %>
+    <%= render Ui::DropdownMenuComponent.new(label: "帳號", align:, width:, open:) do |menu| %>
       <% menu.with_trigger do %>
-        <%= render Ui::AvatarComponent.new(src: AdminUser.new(email: "admin@example.com").avatar(size: 64)) %>
+        <%= render Ui::AvatarComponent.new(src: ->(size) { AdminUser.new(email: "admin@example.com").avatar(size:) }) %>
         <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
       <% end %>
       <% menu.with_header do %>

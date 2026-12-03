@@ -31,8 +31,9 @@ module Ui
     # a speaker's card frames its avatar and name.
     # @display theme front
     # @param variant select {{ Ui::CardComponent::VARIANTS.keys - [:raised] }}
-    def outline(variant: :outline)
-      render(Ui::CardComponent.new(variant: variant.to_sym, tag: :article, class: "p-6")) { "Record content" }
+    # @param shape select {{ Ui::CardComponent::SHAPES.keys }}
+    def outline(variant: :outline, shape: :sm)
+      render(Ui::CardComponent.new(variant: variant.to_sym, shape: shape.to_sym, tag: :article, class: "p-6")) { "Record content" }
     end
 
     # A word longer than the card breaks inside the frame instead of running past it.
