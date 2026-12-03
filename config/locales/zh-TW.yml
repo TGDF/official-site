@@ -52,12 +52,12 @@ zh-TW:
   pages:
     index:
       about:
-        heading: 了解<span class="text-red-500">台北遊戲開發者論壇</span>
+        heading: 了解<span class="text-primary">台北遊戲開發者論壇</span>
       news:
-        heading: 最新<span class="text-red-500">消息</span>
+        heading: 最新<span class="text-primary">消息</span>
         read_more: 了解更多
       partner:
-        heading: 合作<span class="text-red-500">夥伴</span>
+        heading: 合作<span class="text-primary">夥伴</span>
   news:
     index:
       title: 最新消息
@@ -69,7 +69,7 @@ zh-TW:
     index:
       title: 講者一覽
       description: 講師及對應議程之詳細介紹。
-      speakers: '<span class="text-red-500">講者</span>列表'
+      speakers: '<span class="text-primary">講者</span>列表'
     show:
       sessions_by: "%{speaker}的議程"
       synchronize: 同步翻譯為%{to}

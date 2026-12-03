@@ -52,9 +52,9 @@ en:
   pages:
     index:
       about:
-        heading: 'About <span class="text-red-500">Taipei Game Developers Forum</span>'
+        heading: 'About <span class="text-primary">Taipei Game Developers Forum</span>'
       news:
-        heading: "What's <span class=\"text-red-500\">New</span>"
+        heading: "What's <span class=\"text-primary\">New</span>"
         read_more: "Learn more"
       partner:
         heading: Partner
