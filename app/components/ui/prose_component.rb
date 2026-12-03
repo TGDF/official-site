@@ -4,7 +4,7 @@ module Ui
   # Rich text set with the typography plugin.
   class ProseComponent < ViewComponent::Base
     WIDTHS = { readable: nil, full: "max-w-none" }.freeze
-    TONES = { default: nil, inverse: "prose-white" }.freeze
+    TONES = { default: "prose-theme", inverse: "prose-inverse" }.freeze
 
     def initialize(width: :full, tone: :default, tag: :div, **html)
       super()

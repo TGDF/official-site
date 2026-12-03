@@ -13,7 +13,7 @@ module Ui
     test "keeps a readable width in the inverse tone" do
       render_inline(ProseComponent.new(width: :readable, tone: :inverse, tag: :article))
 
-      assert_selector "article.prose.prose-white:not(.max-w-none)"
+      assert_selector "article.prose.prose-inverse:not(.max-w-none)"
     end
   end
 end

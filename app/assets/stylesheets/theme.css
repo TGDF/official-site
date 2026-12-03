@@ -28,6 +28,9 @@
   --color-muted-foreground-hover: var(--theme-muted-foreground-hover);
   --color-subtle-foreground: var(--theme-subtle-foreground);
   --color-accent: var(--theme-accent);
+  --color-selected: var(--theme-selected);
+  --color-selected-foreground: var(--theme-selected-foreground);
+  --font-sans: var(--theme-font-sans);
   --color-accent-foreground: var(--theme-accent-foreground);
   --color-border: var(--theme-border);
   --color-border-subtle: var(--theme-border-subtle);
@@ -50,6 +53,7 @@
 }
 
 [data-theme="front"] {
+  --theme-font-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --theme-background: var(--color-white);
   --theme-foreground: var(--color-black);
   --theme-card: var(--color-white);
@@ -66,6 +70,8 @@
   --theme-subtle-foreground: var(--color-gray-400);
   --theme-accent: var(--color-gray-50);
   --theme-accent-foreground: var(--color-black);
+  --theme-selected: var(--color-red-50);
+  --theme-selected-foreground: var(--color-red-600);
   --theme-border: var(--color-gray-300);
   --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
@@ -87,6 +93,7 @@
 }
 
 [data-theme="admin"] {
+  --theme-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --theme-background: var(--color-gray-50);
   --theme-foreground: var(--color-gray-900);
   --theme-card: var(--color-white);
@@ -103,6 +110,8 @@
   --theme-subtle-foreground: var(--color-gray-400);
   --theme-accent: var(--color-gray-50);
   --theme-accent-foreground: var(--color-gray-900);
+  --theme-selected: var(--color-blue-50);
+  --theme-selected-foreground: var(--color-blue-700);
   --theme-border: var(--color-gray-200);
   --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
@@ -126,40 +135,58 @@
 /* Each theme paints the page it names; layouts set no colour of their own. */
 @layer base {
   [data-theme] {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground;
+  }
+
+  [data-theme] ::placeholder {
+    @apply text-subtle-foreground;
   }
 
   [data-theme="admin"] {
-    @apply font-sans antialiased;
+    @apply antialiased;
   }
 }
 
 /* aria-current is "page" on the current page and "true" on its section. */
 @custom-variant aria-current (&[aria-current]:not([aria-current="false"]));
 
-/* Typography configuration */
-@theme {
-  --font-family-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+/* Rich text colours follow the theme tokens: default on the page, inverse on a primary band. */
+@utility prose-theme {
+  --tw-prose-body: var(--theme-foreground);
+  --tw-prose-headings: var(--theme-foreground);
+  --tw-prose-lead: var(--theme-muted-foreground);
+  --tw-prose-links: var(--theme-primary);
+  --tw-prose-bold: var(--theme-foreground);
+  --tw-prose-counters: var(--theme-muted-foreground);
+  --tw-prose-bullets: var(--theme-muted-foreground);
+  --tw-prose-hr: var(--theme-border);
+  --tw-prose-quotes: var(--theme-foreground);
+  --tw-prose-quote-borders: var(--theme-border);
+  --tw-prose-captions: var(--theme-muted-foreground);
+  --tw-prose-code: var(--theme-foreground);
+  --tw-prose-pre-code: var(--theme-foreground);
+  --tw-prose-pre-bg: var(--theme-muted);
+  --tw-prose-th-borders: var(--theme-border);
+  --tw-prose-td-borders: var(--theme-border);
 }
 
-/* Light prose color theme for content over dark/colored backgrounds (e.g. speaker sessions) */
-@utility prose-white {
-  --tw-prose-body: #e5e7eb;          /* gray-200 */
-  --tw-prose-headings: #f3f4f6;      /* gray-100 */
-  --tw-prose-lead: #d1d5db;          /* gray-300 */
-  --tw-prose-links: #f3f4f6;         /* gray-100 */
-  --tw-prose-bold: #f3f4f6;          /* gray-100 */
-  --tw-prose-counters: #9ca3af;      /* gray-400 */
-  --tw-prose-bullets: #4b5563;       /* gray-600 */
-  --tw-prose-hr: #374151;            /* gray-700 */
-  --tw-prose-quotes: #f3f4f6;        /* gray-100 */
-  --tw-prose-quote-borders: #374151; /* gray-700 */
-  --tw-prose-captions: #d1d5db;      /* gray-300 */
-  --tw-prose-code: #f3f4f6;          /* gray-100 */
-  --tw-prose-pre-code: #111827;      /* gray-900 */
-  --tw-prose-pre-bg: #f3f4f6;        /* gray-100 */
-  --tw-prose-th-borders: #374151;    /* gray-700 */
-  --tw-prose-td-borders: #1f2937;    /* gray-800 */
+@utility prose-inverse {
+  --tw-prose-body: var(--theme-primary-foreground);
+  --tw-prose-headings: var(--theme-primary-foreground);
+  --tw-prose-lead: var(--theme-primary-foreground);
+  --tw-prose-links: var(--theme-primary-foreground);
+  --tw-prose-bold: var(--theme-primary-foreground);
+  --tw-prose-counters: var(--theme-primary-foreground);
+  --tw-prose-bullets: var(--theme-primary-foreground);
+  --tw-prose-hr: var(--theme-primary-foreground);
+  --tw-prose-quotes: var(--theme-primary-foreground);
+  --tw-prose-quote-borders: var(--theme-primary-foreground);
+  --tw-prose-captions: var(--theme-primary-foreground);
+  --tw-prose-code: var(--theme-primary-foreground);
+  --tw-prose-pre-code: var(--theme-primary-foreground);
+  --tw-prose-pre-bg: var(--theme-primary-hover);
+  --tw-prose-th-borders: var(--theme-primary-foreground);
+  --tw-prose-td-borders: var(--theme-primary-foreground);
 }
 
 /* Generated content, named so markup needs no arbitrary values. */
