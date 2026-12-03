@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # @display theme front
-# The carousel at the top of the home, indie space and night market pages. A page without slides shows none.
+# The carousel at the top of the home, indie space and night market pages. A page without slides shows the default slide.
 #
 # - Level: Element
 # - Kind: Domain
@@ -12,6 +12,11 @@ class SliderComponentPreview < ViewComponent::Preview
   # A site's own slides, played in a loop.
   def default
     render(SliderComponent.new(id: "slider", sliders: slides(2)))
+  end
+
+  # A page without slides of its own, which shows the default slide.
+  def without_slides
+    render(SliderComponent.new(id: "slider", sliders: []))
   end
 
   # A single slide, which stays still.

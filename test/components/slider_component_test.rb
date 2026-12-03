@@ -3,10 +3,10 @@
 require "test_helper"
 
 class SliderComponentTest < ViewComponent::TestCase
-  test "shows no carousel without slides" do
+  test "shows the default slide without slides of its own" do
     render_inline(SliderComponent.new(id: "slider", sliders: Slider.none))
 
-    assert_no_selector "section"
+    assert_selector "section#slider .swiper-slide img.w-full[src*='slide_1']", count: 1
   end
 
   test "loops through more than one slide, each at its own interval and drawn full width" do
