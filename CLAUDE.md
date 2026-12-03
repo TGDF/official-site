@@ -5,13 +5,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Development Commands
 
 ### Setup and Dependencies
-- `./bin/setup` - Complete setup script for development environment (also sets `core.hooksPath` to `.githooks`)
-- `yarn install` - Install JavaScript dependencies
-- **Requires**: libvips (ActiveStorage variants) for image processing
+Setup needs libvips, which Active Storage uses to build image variants.
+
+| Command | Does |
+|---|---|
+| `./bin/setup` | Installs gems and JavaScript packages, sets `core.hooksPath` to `.githooks` |
+| `pnpm install` | Installs JavaScript packages with the pnpm version `package.json` pins |
+
+`pnpm-workspace.yaml` keeps package install scripts off; esbuild and Tailwind ship their binaries as platform packages.
 
 ### Development Server
 - `./bin/dev` - Start all development processes (Rails server, CSS/JS builders)
-- Individual processes: `bin/rails server`, `yarn build:css --watch`, `yarn build --watch`
+- Individual processes: `bin/rails server`, `pnpm build:css --watch`, `pnpm build --watch`
 
 ### Testing
 Tests are Minitest under `test/`, Rails' default layout. Always run the suite after code changes.
@@ -30,14 +35,25 @@ Tests are Minitest under `test/`, Rails' default layout. Always run the suite af
 - Fixtures in `test/fixtures` hold one named record of each kind, loaded into every test; data a test asserts on is created in the test
 
 ### Code Quality
-- `bin/ci` - Full local CI (setup, RuboCop, i18n-tasks, bundler-audit, Brakeman, Minitest); steps live in `config/ci.rb`
-- `bundle exec rubocop -A` - Auto-fix Ruby style issues (run this first)
-- `bundle exec rubocop` - Check Ruby style without fixing
-- `bundle exec brakeman` - Security analysis
-- `bundle exec i18n-tasks missing` - Translation keys the code uses but the locale files lack (config in `config/i18n-tasks.yml`); tests also raise on a missing translation
-- **Git hooks** (`.githooks/`): pre-commit runs `git diff --cached --check` and RuboCop on staged files, commit-msg keeps the subject one line without a trailing period, pre-push runs `bin/ci`
-- **Claude Code hooks**: `.claude/hooks/edit.sh` checks each edited file (RuboCop, its test); `.claude/hooks/stop.sh` runs `bin/ci` when the tree has changes
-- **Coverage floors**: under `CI` the suite must reach 95% line and 85% branch coverage (`test/test_helper.rb`); a failed browser test leaves its screenshot and console log in `tmp/screenshots`
+`bin/ci` runs every check below plus the tests; its steps live in `config/ci.rb`.
+
+| Command | Checks |
+|---|---|
+| `bundle exec rubocop -A` | Fixes Ruby style; run it before fixing by hand |
+| `bundle exec brakeman` | Security analysis |
+| `bundle exec i18n-tasks missing` | Translation keys the locale files lack (`config/i18n-tasks.yml`) |
+
+Hooks run the same checks automatically.
+
+| Hook | Runs |
+|---|---|
+| `.githooks` pre-commit | `git diff --cached --check`, RuboCop on staged files |
+| `.githooks` commit-msg | One-line subject, no trailing period |
+| `.githooks` pre-push | `bin/ci` |
+| `.claude/hooks/edit.sh` | RuboCop and the edited file's test |
+| `.claude/hooks/stop.sh` | `bin/ci` when the tree has changes |
+
+Under `CI` the suite must reach 95% line and 85% branch coverage (`test/test_helper.rb`). A failed browser test leaves its screenshot and console log in `tmp/screenshots`, and a missing translation raises in tests.
 
 ### Database
 - `bin/rails db:migrate` - Run migrations
@@ -108,10 +124,12 @@ Uses TailwindCSS 4.0 with ERB templates.
 **Sidebar Active State**: `admin_sidebar_treeview` helper auto-expands parent menus when child items are active
 
 ### TailwindCSS 4.0
+TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 
-- **Configuration**: `app/assets/stylesheets/theme.css` (CSS-based with `@theme` directive)
-- **Build**: `yarn build:css` or watch with `yarn build:css --watch`
-- **No tailwind.config.js**: TailwindCSS 4.0 uses CSS-based configuration
+| Item | Where |
+|---|---|
+| Configuration | `app/assets/stylesheets/theme.css` (`@theme` directive) |
+| Build | `pnpm build:css`, or `pnpm build:css --watch` |
 
 ### Key Files
 

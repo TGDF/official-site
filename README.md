@@ -14,7 +14,8 @@ The versions below are the floors the code relies on.
 | Rails | ~> 8.1 |
 | PostgreSQL | 15+, for `NULLS NOT DISTINCT` indexes |
 | Node.js | latest LTS |
-  * Yarn (Latest version recommended)
+| pnpm | the version `package.json` pins |
+
 * `jsbundling-rails` (using `esbuild` for JavaScript bundling)
 * `cssbundling-rails` (using `tailwindcss` for CSS bundling)
 
@@ -30,7 +31,7 @@ $ ./bin/setup
 
 Also, install JavaScript dependencies:
 ```
-$ yarn install
+$ pnpm install
 ```
 
 Notice that this project processes images with Active Storage, make sure you have installed [libvips](https://www.libvips.org/install.html).
