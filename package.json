@@ -8,6 +8,7 @@
     "@popperjs/core": "^2.11.8",
     "@rails/activestorage": "^8.1.4",
     "@rails/ujs": "^7.1.600",
+    "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
     "esbuild": "^0.28.2",
     "perfect-scrollbar": "^1.5.6",
