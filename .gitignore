@@ -37,9 +37,6 @@
 
 # JavaScript dependencies and the esbuild / Tailwind builds.
 /node_modules
-yarn-debug.log*
-yarn-error.log
-.yarn-integrity
 /app/assets/builds/*
 !/app/assets/builds/.keep
 

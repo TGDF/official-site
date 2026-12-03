@@ -16,7 +16,7 @@ FileUtils.chdir APP_ROOT do
   system("bundle check") || system!("bundle install")
 
   # Install JavaScript dependencies
-  system("yarn install --check-files")
+  system("pnpm install --frozen-lockfile")
 
   # A checkout (not an image build) runs the versioned hooks in .githooks
   system!("git config core.hooksPath .githooks") if File.exist?(".git")
