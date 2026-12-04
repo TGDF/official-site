@@ -31,6 +31,8 @@ gem "puma", "~> 8.0"
 # gem 'bcrypt', '~> 3.1.7'
 
 # Config
+# Settings read .env, so dotenv loads it first.
+gem "dotenv-rails", groups: %i[development test]
 gem "config"
 gem "devise-i18n"
 gem "rails-i18n"
@@ -88,8 +90,6 @@ gem "bootsnap", require: false
 
 group :development, :test do
   gem "byebug", platforms: %i[mri mingw x64_mingw]
-
-  gem "dotenv-rails"
 
   gem "i18n-tasks", "~> 1.2", require: false
   gem "simplecov", require: false
