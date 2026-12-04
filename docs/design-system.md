@@ -159,6 +159,7 @@ A Component has a root and named parts, as a ui-sdk component does ([parts and c
 | Menus | `DropdownMenu` (trigger, `MenuHeader`, `MenuItem`s, footer `MenuItem`s) |
 | Tables | `Table` (`TableHeaderCell` columns; rows of `TableRow` and `TableCell`) |
 | Forms | `ImageField` (remove) |
+| Dialogs | `AlertDialog` (message, cancel, confirm) |
 
 General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `AgendaComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component.
 
@@ -186,6 +187,8 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 |---|---|
 | `app/javascript/application.js` | `app/javascript/controllers/` |
 | `app/javascript/admin.js` | `app/assets/javascripts/controllers/` |
+
+The admin layout holds one `AlertDialog`. Its `confirm-dialog` controller sets `Turbo.config.forms.confirm`, so every `confirm:` button asks through it instead of the browser's dialog. The confirm button takes the pressed button's label.
 
 ## Forms
 

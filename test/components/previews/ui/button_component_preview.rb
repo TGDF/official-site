@@ -9,10 +9,12 @@ module Ui
   # - Level: Element
   # - Kind: Actions
   # - Used in: admin form actions (`f.submit` and each form's cancel), admin table row actions,
+  #   the alert dialog's cancel and destructive confirm (`alert_dialog_component`),
   #   the admin sign-in button, `app/components/news_list_item_component.html.erb` (read more), and the
   #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
-    # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm and primary at block.
+    # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at block
+    # and destructive for the alert dialog's confirm.
     # Inverse is drawn for the front's primary band; see the pill scenario.
     # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
     # @param size select {{ Ui::ButtonComponent::SIZES.keys }}

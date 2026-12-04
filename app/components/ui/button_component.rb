@@ -9,6 +9,7 @@ module Ui
       primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
       outline: "border border-input text-muted-foreground hover:bg-accent",
       ghost: "text-muted-foreground hover:bg-muted",
+      destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
       ghost_destructive: "text-destructive hover:bg-destructive-muted",
       inverse: "bg-primary-foreground text-primary"
     }.freeze

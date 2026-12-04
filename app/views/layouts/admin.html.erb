@@ -28,5 +28,6 @@
         <%= yield %>
       </main>
     </div>
+    <%= render Ui::AlertDialogComponent.new(cancel: t('admin.shared.cancel'), confirm: t('admin.shared.confirm')) %>
   </body>
 </html>

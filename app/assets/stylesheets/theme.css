@@ -38,6 +38,8 @@
   --color-input: var(--theme-input);
   --color-ring: var(--theme-ring);
   --color-destructive: var(--theme-destructive);
+  --color-destructive-foreground: var(--theme-destructive-foreground);
+  --color-destructive-hover: var(--theme-destructive-hover);
   --color-destructive-muted: var(--theme-destructive-muted);
   --color-destructive-muted-foreground: var(--theme-destructive-muted-foreground);
   --color-destructive-border: var(--theme-destructive-border);
@@ -78,6 +80,8 @@
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-red-500);
   --theme-destructive: var(--color-red-600);
+  --theme-destructive-foreground: var(--color-white);
+  --theme-destructive-hover: var(--color-red-700);
   --theme-destructive-muted: var(--color-red-50);
   --theme-destructive-muted-foreground: var(--color-red-800);
   --theme-destructive-border: var(--color-red-200);
@@ -118,6 +122,8 @@
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-blue-500);
   --theme-destructive: var(--color-red-600);
+  --theme-destructive-foreground: var(--color-white);
+  --theme-destructive-hover: var(--color-red-700);
   --theme-destructive-muted: var(--color-red-50);
   --theme-destructive-muted-foreground: var(--color-red-800);
   --theme-destructive-border: var(--color-red-200);

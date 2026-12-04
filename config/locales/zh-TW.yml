@@ -145,6 +145,7 @@ zh-TW:
       destroy: 刪除
       preview: 預覽
       cancel: 取消
+      confirm: 確定
       destroy_confirm: 確定要刪除嗎？
       index_description: 管理所有%{model}
       new_title: 新增%{model}
