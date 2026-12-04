@@ -6,24 +6,13 @@ module Admin
   class AdminSlotsTest < ApplicationSystemTestCase
     setup do
       sign_in admin_users(:admin)
-      Flipper.enable(SlotSchedule::FLAG)
       @first, @second, @third = [ 1, 2, 3 ].map { |order| Room.create!(name: "R#{order}", order:) }
     end
 
-    test "opens the agenda from the sidebar once the flag is on" do
+    test "opens the agenda from the sidebar" do
       visit_admin "議程表", group: "議程"
 
       assert_current_path admin_slots_path
-    end
-
-    test "keeps the time rows in the sidebar while the flag is off" do
-      Flipper.disable(SlotSchedule::FLAG)
-      visit admin_root_path
-
-      within('nav[aria-label="側邊選單"]') do
-        assert_link "時段", href: admin_agenda_times_path, visible: :all
-        assert_no_link "議程表", visible: :all
-      end
     end
 
     test "shows the agenda with each slot linked to its form" do

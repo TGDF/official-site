@@ -46,22 +46,22 @@ class SpeakersTest < ApplicationSystemTestCase
     assert_no_text "逐句翻譯為中文"
   end
 
-  test "shows the session time of a talk" do
-    day = Day.create!(label: "Day1", date: "2024-07-10")
-    time = AgendaTime.create!(label: "08:00-09:00", day:, order: 1)
-    Session.create!(
-      subject: "Timed Talk",
-      description: "Talk description",
-      language: "ZH",
-      time:,
-      begin_at: "10:00",
-      end_at: "10:30",
-      speakers: [ @john ]
-    )
+  test "times a talk by its slot" do
+    talk = Session.create!(subject: "Timed Talk", description: "Talk description", language: "ZH", speakers: [ @john ])
+    Slot.create!(day: Day.create!(label: "Day1", date: "2024-07-10"), starts_at: "10:00", ends_at: "10:30",
+                 room_ids: [ Room.create!(name: "R0", order: 1).id ], session_id: talk.id)
 
     visit_john
 
     assert_text "Day1 - 10:00 - 10:30"
+  end
+
+  test "shows TBA for a talk without a slot" do
+    Session.create!(subject: "Unscheduled Talk", description: "Talk description", language: "ZH", speakers: [ @john ])
+
+    visit_john
+
+    assert_text "TBA"
   end
 
   private

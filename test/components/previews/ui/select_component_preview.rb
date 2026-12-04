@@ -6,7 +6,7 @@ module Ui
   #
   # - Level: Element
   # - Kind: Form controls
-  # - Used in: app/form_builders/ui/form_builder.rb (`f.select`, `f.collection_select`), app/views/admin/sessions/_form.html.erb, app/views/admin/agenda_times/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
+  # - Used in: app/form_builders/ui/form_builder.rb (`f.select`, `f.collection_select`), app/views/admin/sessions/_form.html.erb, app/views/admin/slots/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
   # @display theme admin
   class SelectComponentPreview < ViewComponent::Preview
     # Choices from a list holding the record's value, or blank when it has none.

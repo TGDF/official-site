@@ -20,16 +20,16 @@ The diagram shows how each table reaches its year.
                                └──┬───┘
    ┌───────────┬──────────┬───────┴──┬──────────────┬──────────────────────┐
    ▼           ▼          ▼          ▼              ▼                      ▼
-┌─────────┐ ┌──────┐ ┌─────────┐ ┌──────────────┐ ┌──────────────────────────┐
-│   Day   │ │ Room │ │ Speaker │ │ SponsorLevel │ │ News Block Slider        │
-└────┬────┘ └──┬───┘ └────┬────┘ └──────┬───────┘ │ MenuItem Plan Game       │
-     ▼         │          │             ▼         └──────────────────────────┘
-┌──────────┐   │          │        ┌─────────┐
-│AgendaTime│   │          │        │ Sponsor │
-└────┬─────┘   │          │        └─────────┘
-     ▼         │          │
-┌─────────┐◀───┘ (a)      │
-│ Session │◀──────────────┘ (b)
+┌──────┐    ┌──────┐ ┌─────────┐ ┌──────────────┐ ┌──────────────────────────┐
+│ Day  │    │ Room │ │ Speaker │ │ SponsorLevel │ │ News Block Slider        │
+└──┬───┘    └──┬───┘ └────┬────┘ └──────┬───────┘ │ MenuItem Plan Game       │
+   ▼           ▼          │             ▼         └──────────────────────────┘
+┌──────┐    ┌──────────┐  │        ┌─────────┐
+│ Slot │───▶│ SlotRoom │  │        │ Sponsor │
+└──┬───┘(a) └──────────┘  │        └─────────┘
+   ▼                      │
+┌─────────┐◀──────────────┘ (b)
+│ Session │
 └───┬─────┘
     ▼
 ┌────────────────┐    ┌─────┐
@@ -37,8 +37,8 @@ The diagram shows how each table reaches its year.
 └────────────────┘    └─────┘
 ```
 
-- (a) A room is the year's venue, so it differs every year.
-- (b) Speakers join sessions through `SessionSpeaker`.
+- (a) A slot occupies rooms of the year's venue, so its rooms differ every year.
+- (b) Speakers join sessions through `SessionSpeaker`; a session sits in at most one slot.
 - (c) `Tag` has no `site_id`; one vocabulary serves every year.
 
 ## Classification

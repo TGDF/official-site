@@ -3,7 +3,6 @@
 class Room < ApplicationRecord
   acts_as_tenant :site
 
-  has_many :sessions, dependent: :nullify
   has_many :slot_rooms
   has_many :slots, through: :slot_rooms
 

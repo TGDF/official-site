@@ -1,5 +1,5 @@
 <%= render Ui::CardComponent.new do %>
-  <%= form_with model: agenda_time, url: "#", builder: Ui::FormBuilder do |f| %>
-    <%= f.check_box_field :single %>
+  <%= form_with model: menu_item, url: "#", builder: Ui::FormBuilder do |f| %>
+    <%= f.check_box_field :visible %>
   <% end %>
 <% end %>

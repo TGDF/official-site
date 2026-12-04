@@ -18,18 +18,6 @@ module Admin
       assert_rejected Day, :label
     end
 
-    test "refuses to create a time without a label" do
-      post admin_agenda_times_path, params: { agenda_time: { label: "", day_id: days(:day_one).id } }
-
-      assert_rejected AgendaTime, :label
-    end
-
-    test "refuses to blank the label of a time" do
-      patch admin_agenda_time_path(agenda_times(:opening)), params: { agenda_time: { label: "" } }
-
-      assert_rejected AgendaTime, :label
-    end
-
     test "refuses to create a session without a subject" do
       post admin_sessions_path, params: { session: { subject: "", description: "<p>介紹</p>" } }
 

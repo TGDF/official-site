@@ -6,7 +6,7 @@ module Ui
   #
   # - Level: Part of Table
   # - Kind: Tables
-  # - Used in: app/components/ui/table_component.html.erb, app/views/admin/days/_day.html.erb, app/views/admin/tags/_tag.html.erb, app/views/admin/agenda_times/_agenda_time.html.erb and 14 more
+  # - Used in: app/components/ui/table_component.html.erb, app/views/admin/days/_day.html.erb, app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 13 more
   class TableRowComponentPreview < ViewComponent::Preview
     # An administrator's row, dimmed once the account is deactivated.
     # @param disabled toggle

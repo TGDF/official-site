@@ -5,7 +5,9 @@ require "test_helper"
 # Every front page opens its outline with one h1 and goes down one level at a time.
 class PageOutlineTest < ActionDispatch::IntegrationTest
   setup do
-    sessions(:keynote).update!(speakers: [ speakers(:speaker) ], room: rooms(:main_hall))
+    sessions(:keynote).update!(speakers: [ speakers(:speaker) ])
+    Slot.create!(day: days(:day_one), starts_at: "10:00", ends_at: "11:00", room_ids: [ rooms(:main_hall).id ],
+                 session_id: sessions(:keynote).id)
   end
 
   {

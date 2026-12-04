@@ -59,7 +59,6 @@ Rails.application.routes.draw do
     resources :sessions, except: :show
     resources :slots, except: :show
     resources :rooms, except: :show
-    resources :agenda_times, except: :show
     resources :days, except: :show
     resources :tags, except: :show
 

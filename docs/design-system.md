@@ -161,7 +161,7 @@ A Component has a root and named parts, as a ui-sdk component does ([parts and c
 | Forms | `ImageField` (remove) |
 | Dialogs | `AlertDialog` (message, cancel, confirm) |
 
-General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `AgendaComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it.
+General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `Agenda::SlotComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it.
 
 ## Layouts
 

@@ -9,11 +9,6 @@ zh-TW:
         password: 密碼
         password_confirmation: 確認密碼
         super_admin: 超級管理員
-      agenda_time:
-        day: 日期
-        label: 顯示名稱
-        order: 排序
-        single: 單一議程
       block:
         component_type: 區塊類型
         content: 內容
@@ -39,6 +34,7 @@ zh-TW:
         link: 連結
         menu: 選單
         name: 名稱
+        position: 排序
         visible: 顯示
       news:
         author: 作者
@@ -63,16 +59,11 @@ zh-TW:
         order: 排序
         slots: 時段
       session:
-        begin_at: 開始時間
         description: 描述
-        end_at: 結束時間
         language: 語言
-        order: 排序
-        room: 場地
         speakers: 講者
         subject: 主題
         tags: 標籤
-        time: 時段
         translated_language: 翻譯語言
         translated_type: 翻譯方式
       session/language:
@@ -178,7 +169,6 @@ zh-TW:
               taken: 已經排入其他時段
     models:
       admin_user: 管理員
-      agenda_time: 時段
       block: 區塊
       day: 日期
       game: 遊戲
@@ -270,7 +260,6 @@ zh-TW:
         new_room: 新增場地
         new_slot: 新增時段
         new_tag: 新增標籤
-        new_time: 新增時段
         news: 新聞
         night_market: 遊戲夜市
         options: 設定
@@ -284,7 +273,6 @@ zh-TW:
         system: 系統
         tags: 標籤
         tenant_features: 年度功能
-        times: 時段
         users: 管理員
         view_all_sites: 檢視全部網站
       source_site: 來源年份
@@ -320,11 +308,6 @@ zh-TW:
   devise:
     failure:
       deactivated: 此帳號已停用。
-  helpers:
-    placeholder:
-      session:
-        begin_at: 例如：10:00
-        end_at: 例如：11:00
   indie_spaces:
     index:
       form_title: 報名表單

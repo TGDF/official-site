@@ -5,11 +5,6 @@ require "javascript_system_test_case"
 # The slot agenda lays out by CSS Grid, so only a browser shows the boxes it draws.
 class AgendaGridWithJavaScriptTest < JavaScriptSystemTestCase
   setup do
-    # The app server runs in another thread, which reads flags from the database rather than this
-    # thread's memory adapter; the test's transaction keeps the flag from outliving it.
-    Flipper.instance = Flipper.configuration.default
-    Flipper.enable(SlotSchedule::FLAG)
-    sessions(:keynote).update_columns(time_id: nil)
     day = days(:day_one)
     first, second = [ 1, 2 ].map { |order| Room.create!(name: "R#{order}", order:) }
     Slot.create!(day:, starts_at: "09:00", ends_at: "10:00", room_ids: [ first.id, second.id ], title: "Keynote")

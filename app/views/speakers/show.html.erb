@@ -20,31 +20,25 @@
   <div class="container px-4 mx-auto">
     <%= render(Ui::HeadingComponent.new(level: 2, class: "my-4")) { t('.sessions_by', speaker: @speaker.name) } %>
     <%= render Ui::SeparatorComponent.new(class: "mb-6") %>
-    <% @speaker.sessions.each do |agenda| %>
+    <% @speaker.sessions.each do |speaker_session| %>
       <article>
-        <%= render(Ui::HeadingComponent.new(level: 3, size: "xl", class: "my-2")) { agenda.subject } %>
+        <%= render(Ui::HeadingComponent.new(level: 3, size: "xl", class: "my-2")) { speaker_session.subject } %>
         <div>
           <%= render Ui::IconComponent.new(name: "clock-o", size: :none) %>
-          <% if slot_schedule? %>
-            <%= agenda.slot ? "#{agenda.slot.day.label} - #{agenda.slot.period}" : 'TBA' %>
-          <% elsif agenda.begin_at.present? && agenda.time.present? %>
-            <%= agenda.time.day.label %> - <%= agenda.begin_at %> - <%= agenda.end_at %>
-          <% else %>
-            <%= agenda.time&.name || 'TBA' %>
-          <% end %>
+          <%= speaker_session.slot ? "#{speaker_session.slot.day.label} - #{speaker_session.slot.period}" : 'TBA' %>
         </div>
         <div>
-          <% if agenda.language.present? %>
+          <% if speaker_session.language.present? %>
             <span><%= t('.language') %></span>
-            <span><%= t(".lang.#{agenda.language.downcase}") %></span>
+            <span><%= t(".lang.#{speaker_session.language.downcase}") %></span>
           <% end %>
-          <% if agenda.translated? %>
-            <% to = t(".lang.#{agenda.translated_language.downcase}") %>
-            <span><%= agenda.translated_type.present? ? t(".#{agenda.translated_type}", to:) : "to #{to}" %></span>
+          <% if speaker_session.translated? %>
+            <% to = t(".lang.#{speaker_session.translated_language.downcase}") %>
+            <span><%= speaker_session.translated_type.present? ? t(".#{speaker_session.translated_type}", to:) : "to #{to}" %></span>
           <% end %>
         </div>
         <%= render Ui::ProseComponent.new(width: :readable, tone: :inverse, class: "my-4 space-y-4") do %>
-          <%= agenda.description %>
+          <%= speaker_session.description %>
         <% end %>
       </article>
     <% end %>

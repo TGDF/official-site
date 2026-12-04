@@ -72,8 +72,9 @@ class SiteTest < ActiveSupport::TestCase
 
   def year_data
     day = Day.create!(label: "Day 1", date: Time.zone.now)
-    time = AgendaTime.create!(day:, label: "Day 1 - 10:00", order: 1)
-    session = Session.create!(subject: "年度議程", description: "<p>議程介紹</p>", time:)
+    session = Session.create!(subject: "年度議程", description: "<p>議程介紹</p>")
+    Slot.create!(day:, starts_at: "10:00", ends_at: "11:00", room_ids: [ Room.create!(name: "年度場地", order: 1).id ],
+                 session_id: session.id)
     speaker = Speaker.create!(name: "年度講者", slug: "year-speaker", description: "<p>簡介</p>",
                               avatar: fixture_file_upload("Aotoki.jpg"))
     SessionSpeaker.create!(session: session, speaker:)
@@ -84,7 +85,7 @@ class SiteTest < ActiveSupport::TestCase
   end
 
   def rows_of(site)
-    [ Session, AgendaTime, Day, SessionSpeaker, Speaker, Sponsor, SponsorLevel, News ]
+    [ Session, Slot, SlotRoom, Room, Day, SessionSpeaker, Speaker, Sponsor, SponsorLevel, News ]
       .sum { |model| ActsAsTenant.without_tenant { model.where(site:).count } }
   end
 end

@@ -18,7 +18,6 @@ en:
         new_level: New Level
         new_room: New Room
         new_tag: New Tag
-        new_time: New Time Slot
         news: News
         night_market: Night Market
         options: Options
@@ -31,7 +30,6 @@ en:
         system: System
         tags: Tags
         tenant_features: Event Features
-        times: Time Slots
         view_all_sites: View all sites
   admin_users:
     sessions:

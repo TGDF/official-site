@@ -117,50 +117,6 @@ module Admin
       assert_no_css "tr td", text: "2024-07-10"
     end
 
-    test "lists the agenda times" do
-      create_times
-
-      visit_admin "時段", group: "議程"
-
-      assert_css "tr td", text: "08:00-09:00"
-      assert_css "tr td", text: "09:00-10:00"
-      assert_css "tr td", text: "Day1"
-    end
-
-    test "creates an agenda time" do
-      create_day1
-
-      visit_admin "新增時段", group: "議程"
-      fill_in_form :agenda_time, label: "08:00-09:00"
-      select_in_form :agenda_time, day_id: "Day1 (2024-07-10)"
-      submit_with "新增時段"
-
-      assert_css "tr td", text: "08:00-09:00"
-      assert_css "tr td", text: "Day1"
-    end
-
-    test "edits an agenda time" do
-      create_times
-
-      visit_admin "時段", group: "議程"
-      click_on_row "08:00-09:00", "編輯"
-      fill_in_form :agenda_time, label: "10:00-11:00"
-      select_in_form :agenda_time, day_id: "Day1 (2024-07-10)"
-      submit_with "更新時段"
-
-      assert_css "tr td", text: "10:00-11:00"
-      assert_css "tr td", text: "Day1"
-    end
-
-    test "deletes an agenda time" do
-      create_times
-
-      visit_admin "時段", group: "議程"
-      click_on_row "08:00-09:00", "刪除"
-
-      assert_no_css "tr td", text: "08:00-09:00"
-    end
-
     test "lists the agenda items" do
       create_agenda
 
@@ -192,12 +148,6 @@ module Admin
     def create_days
       create_day1
       Day.create!(label: "Day2", date: "2024-07-11")
-    end
-
-    def create_times
-      day = create_day1
-      AgendaTime.create!(label: "08:00-09:00", day:, order: 1)
-      AgendaTime.create!(label: "09:00-10:00", day:, order: 2)
     end
 
     def create_agenda

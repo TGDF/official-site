@@ -7,35 +7,33 @@ class AgendaPageTest < ApplicationSystemTestCase
   setup do
     Speaker.create!(name: "John", slug: "john", title: "Sr. Game Engineer", order: 1, description: "Awesome Engineer", avatar: fixture_file_upload("TGDF.png"))
     Speaker.create!(name: "Jane", slug: "jane", title: "Sr. Game Designer", order: 2, description: "Awesome Designer", avatar: fixture_file_upload("TGDF.png"))
-    Room.create!(name: "R0", order: 1)
-    day = Day.create!(label: "Day1", date: "2026-07-15")
-    AgendaTime.create!(label: "Day1 - 15:00-16:00", day:, order: 1, single: true)
+    @room = Room.create!(name: "R0", order: 1)
+    @day = Day.create!(label: "Day1", date: "2026-07-15")
   end
 
-  test "tells two half-hour sessions apart within one slot" do
-    create_talk "John", "Early Talk", time: "Day1 - 15:00-16:00", begin_at: "2026-07-15 15:00", end_at: "15:30"
-    create_talk "Jane", "Later Talk", time: "Day1 - 15:00-16:00", begin_at: "2026-07-15 15:30", end_at: "16:00"
+  test "tells two half-hour sessions apart by their slots" do
+    place_talk "John", "Early Talk", "15:00", "15:30"
+    place_talk "Jane", "Later Talk", "15:30", "16:00"
 
     visit "/agenda"
 
-    assert_text "Day1 - 15:00-16:00"
-    assert_text "Early Talk"
-    assert_text "15:00 - 15:30"
-    assert_text "Later Talk"
-    assert_text "15:30 - 16:00"
+    assert_selector "article", text: /15:00 - 15:30.*Early Talk.*John/m
+    assert_selector "article", text: /15:30 - 16:00.*Later Talk.*Jane/m
+  end
+
+  test "links a session to its first speaker" do
+    place_talk "John", "Early Talk", "15:00", "15:30"
+
+    visit "/agenda"
+    click_on "Early Talk"
+
+    assert_current_path "/speakers/john"
   end
 
   private
 
-  def create_talk(speaker_name, subject, time:, begin_at:, end_at:)
-    Session.create!(
-      subject:,
-      description: "Talk description",
-      language: "ZH",
-      time: AgendaTime.find_by!(label: time),
-      begin_at:,
-      end_at:,
-      speakers: [ Speaker.i18n.find_by!(name: speaker_name) ]
-    )
+  def place_talk(speaker_name, subject, starts_at, ends_at)
+    talk = Session.create!(subject:, description: "Talk description", language: "ZH", speakers: [ Speaker.i18n.find_by!(name: speaker_name) ])
+    Slot.create!(day: @day, starts_at:, ends_at:, room_ids: [ @room.id ], session_id: talk.id)
   end
 end

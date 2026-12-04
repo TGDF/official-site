@@ -3,10 +3,6 @@
 class AgendasController < ApplicationController
   def show
     @rooms = Room.all
-    @days = if slot_schedule?
-              Day.includes(slots: [ :rooms, { session: %i[speakers tags] } ])
-    else
-              Day.includes(times: { sessions: %i[room speakers tags] })
-    end
+    @days = Day.includes(slots: [ :rooms, { session: %i[speakers tags] } ])
   end
 end

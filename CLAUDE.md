@@ -76,7 +76,7 @@ Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game D
 - `<field>_url(variant)` serves the image or its default asset; `remove_<field>` purges it after commit
 
 **Core Domain Models**:
-- **Event Management**: `Day` → `Slot` → `Room`s, holding a `Session` with `Speaker`s; the `:slots` Flipper flag switches the schedule from the older `AgendaTime` rows
+- **Event Management**: `Day` → `Slot` → `Room`s, holding a `Session` with `Speaker`s
 - **Gaming Content**: `Game` with STI variants (`IndieSpace::Game`, `NightMarket::Game`)
 - **Partnerships**: `Sponsor`/`SponsorLevel` hierarchy
 - **CMS**: `News`, `Block`, `Slider`, `Plan` for dynamic content
