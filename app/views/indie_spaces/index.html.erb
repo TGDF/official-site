@@ -1,4 +1,4 @@
-<% set_meta_tags og: { image: @sliders.map { |slider| slider.image_url(:large) } } %>
+<% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(:large)) } } %>
 <% content_for :disable_breadcrumb, true %>
 <%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { t('shared.nav.indie_spaces') } %>
 <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>

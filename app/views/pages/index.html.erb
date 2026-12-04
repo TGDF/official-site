@@ -1,4 +1,4 @@
-<% set_meta_tags og: { image: @sliders.map { |slider| slider.image_url(:large) } } %>
+<% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(:large)) } } %>
 <%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { current_site.name } %>
 <% if cfp_only? %>
   <%= render ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description) %>
