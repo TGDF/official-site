@@ -134,18 +134,18 @@ module Admin
       assert_rejected Site, :name
     end
 
-    test "refuses a password that its confirmation does not match" do
-      patch admin_profile_path, params: { admin_user: { current_password: "Passw0rd$", password: "Passw0rd$1", password_confirmation: "Passw0rd$2" } }
+    test "refuses an administrator whose email is not an address" do
+      host! "admin.example.localhost"
+      post admin_users_path, params: { admin_user: { email: "editor" } }
 
-      assert_rejected AdminUser, :password_confirmation, :confirmation,
-                      attribute: AdminUser.human_attribute_name(:password)
+      assert_rejected AdminUser, :email, :invalid
     end
 
-    test "refuses a new password without the current one" do
-      patch admin_profile_path, params: { admin_user: { current_password: "wrong", password: "Passw0rd$1", password_confirmation: "Passw0rd$1" } }
+    test "refuses a second administrator with the same email in other letter case" do
+      host! "admin.example.localhost"
+      post admin_users_path, params: { admin_user: { email: "ADMIN@example.com" } }
 
-      assert_rejected AdminUser, :current_password, :invalid
-      assert admin_users(:admin).reload.valid_password?("Passw0rd$")
+      assert_rejected AdminUser, :email, :taken
     end
 
     private

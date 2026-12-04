@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class ConfirmDialogWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     teardown { Capybara.app_host = "http://#{TEST_SITE_DOMAIN}" }
 
@@ -70,7 +70,7 @@ module Admin
 
     # Administrators are managed on a host no site owns.
     test "confirms a deactivation with its own label" do
-      AdminUser.create!(email: "editor@example.com", password: "Passw0rd$")
+      create_administrator
       Capybara.app_host = "http://admin.example.localhost"
       sign_in admin_users(:admin)
       visit admin_users_path

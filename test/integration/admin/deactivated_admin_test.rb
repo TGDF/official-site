@@ -5,12 +5,13 @@ require "test_helper"
 module Admin
   class DeactivatedAdminTest < ActionDispatch::IntegrationTest
     setup do
-      @editor = AdminUser.create!(email: "editor@example.com", password: "Passw0rd$")
+      @editor = create_administrator
     end
 
-    test "refuses to sign in a deactivated administrator" do
+    test "refuses an enrollment link to a deactivated administrator" do
       @editor.deactivate
-      post admin_user_session_path, params: { admin_user: { email: @editor.email, password: "Passw0rd$" } }
+      host! Settings.site.default_domain
+      patch admin_user_enrollment_path(@editor.generate_token_for(:enrollment))
       follow_redirect!
 
       assert_equal new_admin_user_session_path, path

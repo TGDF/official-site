@@ -5,7 +5,7 @@ require "javascript_system_test_case"
 module Admin
   module IndieSpace
     class GamesWithJavaScriptTest < JavaScriptSystemTestCase
-      setup { sign_in_through_form }
+      setup { sign_in_as_admin }
 
       test "adds a game" do
         visit_admin "新增", group: "獨立遊戲空間"

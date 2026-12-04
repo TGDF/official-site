@@ -88,7 +88,7 @@ Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game D
 - **Frontend**: Turbo + Stimulus + TailwindCSS 4.0 + esbuild
 - **File Uploads**: ActiveStorage
 - **Internationalization**: Mobility gem with zh-TW (default)/en locales, fallbacks enabled
-- **Authentication**: Devise for admin users
+- **Authentication**: Devise with devise-webauthn passkeys for admin users
 - **View Layer**: ERB templates + ViewComponent
 - **Functional patterns**: dry-monads, dry-rails for business logic
 - **Feature Flags**: Flipper for feature toggles
@@ -125,6 +125,7 @@ The admin and the front site are built from one design system (`docs/design-syst
 | Sidebar | `admin_sidebar_treeview` expands the menu of an active item |
 | Access | Only super admins reach administrators, sites and Flipper (`require_super_admin!`) |
 | Accounts | Deactivated, never deleted; `rake 'admin:promote[EMAIL]'` makes a super admin |
+| Sign-in | Passkeys only, on the default domain; `rake 'admin:create[EMAIL]'` / `'admin:enroll[EMAIL]'` print an enrollment link (`docs/admin-sign-in.md`) |
 
 ### TailwindCSS 4.0
 TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
@@ -143,6 +144,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 - `docs/rich-text.md` - Action Text storage behind Mobility
 - `docs/design-system.md` - Levels, tokens, themes and the checks every view follows
 - `docs/data-sharing.md` - Which per-site data should be shared across years
+- `docs/admin-sign-in.md` - Passkey sign-in, enrollment links and the passkey check
 
 ### Development Notes
 

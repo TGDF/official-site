@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class BlocksWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "adds a text block" do
       fill_in_new_block "Hello World"

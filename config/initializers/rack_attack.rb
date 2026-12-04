@@ -1,7 +1,11 @@
 # frozen_string_literal: true
 
+# Each entry that turns a credential into a session: passkey sign-in, an enrollment link and
+# the passkey check before a sensitive change.
+sign_in_paths = %r{\A/admin/(sign_in|enrollments/[^/]+|verification)\z}
+
 Rack::Attack.throttle("admin/sign_in", limit: 20, period: 1.hour) do |req|
-  req.ip if req.path == "/admin/sign_in" && req.post?
+  req.ip if sign_in_paths.match?(req.path) && !req.get?
 end
 
 ActiveSupport::Notifications.subscribe("rack.attack") do |_name, _start, _finish, _request_id, payload|

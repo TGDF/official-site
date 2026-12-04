@@ -4,7 +4,7 @@ require "application_system_test_case"
 
 module Admin
   class MenuItemsTest < ApplicationSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "lists the menu items" do
       create_secondary_menu_item "立即購票", visible: true

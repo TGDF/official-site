@@ -1,0 +1,11 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: t('.title'), description: t('.description', email: @user.email)) do %>
+    <%= render(Ui::FieldComponent.new(label: render(Ui::LabelComponent.new(object_name: :enrollment, method: :url, text: t('.title'))))) do %>
+      <%= render Ui::InputComponent.new(object_name: :enrollment, method: :url, value: @link, readonly: true) %>
+    <% end %>
+  <% end %>
+
+  <div>
+    <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_users_path)) { t('.done') } %>
+  </div>
+</div>

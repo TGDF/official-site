@@ -54,9 +54,50 @@ class AdminUserTest < ActiveSupport::TestCase
     assert_not admin_users(:admin).deactivate
   end
 
+  test "ties sessions to a token, so a reset signs the administrator out everywhere" do
+    admin = create_administrator
+    salt = admin.authenticatable_salt
+
+    admin.reset_sign_in!
+
+    assert_not_equal salt, admin.reload.authenticatable_salt
+    assert_empty admin.passkeys
+  end
+
+  test "keeps the passkey user handle through a reset, so a device's passkey is replaced, not duplicated" do
+    admin = create_administrator
+    handle = admin.ensure_webauthn_id!
+
+    admin.reset_sign_in!
+
+    assert_equal handle, admin.reload.webauthn_id
+  end
+
+  test "finds an administrator by an enrollment link until it is used" do
+    admin = create_admin
+    token = admin.generate_token_for(:enrollment)
+    assert_equal admin, AdminUser.find_by_token_for(:enrollment, token)
+
+    admin.increment!(:sign_in_count)
+
+    assert_nil AdminUser.find_by_token_for(:enrollment, token)
+  end
+
+  test "ends an enrollment link after a reset or a day" do
+    admin = create_admin
+    reset = admin.generate_token_for(:enrollment)
+    admin.reset_sign_in!
+    assert_nil AdminUser.find_by_token_for(:enrollment, reset)
+
+    expired = admin.generate_token_for(:enrollment)
+    travel 25.hours do
+      assert_nil AdminUser.find_by_token_for(:enrollment, expired)
+    end
+  end
+
   private
 
   def create_admin(**attributes)
-    AdminUser.create!(email: "editor@example.com", password: "Passw0rd$", **attributes)
+    AdminUser.create!(email: "editor@example.com", **attributes)
   end
 end

@@ -4,13 +4,14 @@ require "javascript_system_test_case"
 
 module Admin
   class AccountMenuWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
-    test "opens the profile from the account menu" do
+    test "opens the passkeys from the account menu" do
       open_account_menu
-      click_on "個人資料"
+      click_on "通行金鑰"
 
-      assert_current_path edit_admin_profile_path
+      assert_current_path admin_passkeys_path
+      assert_text "MacBook"
     end
 
     test "signs out from the account menu" do

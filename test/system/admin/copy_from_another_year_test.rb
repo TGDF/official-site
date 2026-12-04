@@ -7,7 +7,7 @@ module Admin
     include System::Admin::SponsorData
 
     setup do
-      sign_in_through_form
+      sign_in_as_admin
       @source_site = sites(:other)
     end
 

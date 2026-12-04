@@ -1,0 +1,3 @@
+# The site list host is the parent of the test site, as tgdf.tw is of each year.
+site:
+  default_domain: example.localhost

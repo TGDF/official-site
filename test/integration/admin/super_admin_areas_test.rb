@@ -7,7 +7,7 @@ module Admin
   class SuperAdminAreasTest < ActionDispatch::IntegrationTest
     setup do
       host! "admin.example.localhost"
-      @editor = AdminUser.create!(email: "editor@example.com", password: "Passw0rd$")
+      @editor = create_administrator
     end
 
     test "turns away an administrator from the site list" do

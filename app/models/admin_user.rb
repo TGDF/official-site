@@ -1,10 +1,19 @@
 # frozen_string_literal: true
 
 class AdminUser < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable and :omniauthable
-  devise :database_authenticatable,
-         :rememberable, :trackable, :validatable
+  # Administrators sign in with passkeys only, so no password can be guessed or reused.
+  devise :passkey_authenticatable, :trackable
+
+  # Devise ties each session to this salt; a new token signs the administrator out everywhere.
+  has_secure_token :session_token
+
+  # An enrollment link signs in once: signing in raises sign_in_count, and a reset
+  # replaces session_token.
+  generates_token_for :enrollment, expires_in: 24.hours do
+    [ session_token, sign_in_count ]
+  end
+
+  validates :email, presence: true, uniqueness: { case_sensitive: false }, format: { with: Devise.email_regexp }
 
   # Administrators are deactivated, never deleted, so every news keeps its author.
   has_many :news, as: :author, dependent: :restrict_with_error, inverse_of: :author
@@ -22,6 +31,16 @@ class AdminUser < ApplicationRecord
   def avatar(size: 100)
     hash = Digest::MD5.hexdigest(email)
     "https://www.gravatar.com/avatar/#{hash}?s=#{size}"
+  end
+
+  def authenticatable_salt = session_token
+
+  # Ends every session and enrollment link, so a lost device or a leaked link is cut off.
+  def reset_sign_in!
+    transaction do
+      webauthn_credentials.destroy_all
+      regenerate_session_token
+    end
   end
 
   def deactivated?

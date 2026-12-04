@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class ManageSpeakersWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "creates a speaker" do
       visit_admin "新增", group: "講者"

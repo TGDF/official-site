@@ -22,6 +22,7 @@ module ActiveSupport
     fixtures :all
 
     include ActionDispatch::TestProcess::FixtureFile
+    include Administrators
 
     # Every per-site record belongs to the site the request host names; tests run inside the main one.
     setup do

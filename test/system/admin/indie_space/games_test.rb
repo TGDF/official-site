@@ -7,7 +7,7 @@ module Admin
     class GamesTest < ApplicationSystemTestCase
       include System::Admin::GameData
 
-      setup { sign_in_through_form }
+      setup { sign_in_as_admin }
 
       test "lists the games" do
         create_two_games

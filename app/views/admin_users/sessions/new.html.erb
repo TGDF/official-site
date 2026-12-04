@@ -1,19 +1,18 @@
 <div class="mx-auto w-full max-w-md p-6">
   <%= render Ui::CardComponent.new(padding: :lg) do %>
-    <%= form_with model: resource, scope: resource_name, url: session_path(resource_name), builder: Ui::FormBuilder, data: { turbo: false }, html: { class: 'space-y-6' } do |f| %>
-      <div class="text-center">
-        <%= render(Ui::HeadingComponent.new(level: 1, size: "2xl", class: "mb-2")) { t('site_name') } %>
-        <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t('.hint') } %>
-      </div>
+    <%# devise-webauthn's login_with_passkey_form_for needs the session_path helper that only password sign-in defines. %>
+    <%= form_with scope: resource_name, url: admin_user_session_path, builder: Ui::FormBuilder, data: { turbo: false }, html: { class: 'space-y-6' } do |f| %>
+      <%= tag.webauthn_get(data: { options_url: admin_user_passkey_authentication_options_path }) do %>
+        <%= hidden_field_tag :public_key_credential, nil, data: { webauthn_target: 'response' } %>
+        <div class="text-center">
+          <%= render(Ui::HeadingComponent.new(level: 1, size: "2xl", class: "mb-2")) { t('site_name') } %>
+          <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t('.hint') } %>
+        </div>
 
-      <%= f.body do %>
-        <%= f.field(:email) { f.email_field :email, autofocus: true, autocomplete: 'email', placeholder: 'admin@example.com' } %>
-        <%= f.field(:password) { f.password_field :password, autocomplete: 'current-password', placeholder: 'Password' } %>
+        <div class="pt-2">
+          <%= f.submit t('.login'), size: :block %>
+        </div>
       <% end %>
-
-      <div class="pt-2">
-        <%= f.submit t('.login'), size: :block %>
-      </div>
     <% end %>
   <% end %>
 </div>

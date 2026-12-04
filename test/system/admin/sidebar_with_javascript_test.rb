@@ -4,7 +4,7 @@ require "javascript_system_test_case"
 
 module Admin
   class SidebarWithJavaScriptTest < JavaScriptSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "skips the items of a closed group when tabbing" do
       find("nav[aria-label='側邊選單'] a", text: "總覽").send_keys(:tab)

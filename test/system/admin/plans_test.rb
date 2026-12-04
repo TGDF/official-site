@@ -4,7 +4,7 @@ require "application_system_test_case"
 
 module Admin
   class PlansTest < ApplicationSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "lists the plans" do
       create_plan "自訂票", order: "1"

@@ -7,7 +7,7 @@ module Admin
   class UsersIntegrationTest < ActionDispatch::IntegrationTest
     setup do
       host! "admin.example.localhost"
-      @editor = AdminUser.create!(email: "editor@example.com", password: "Passw0rd$")
+      @editor = create_administrator
     end
 
     test "turns away an administrator who is not a super admin" do
@@ -18,13 +18,12 @@ module Admin
       assert_equal I18n.t("admin.errors.super_admin_only"), flash[:alert]
     end
 
-    test "keeps the password when the edit leaves it blank" do
+    test "changes an administrator's email" do
       sign_in admin_users(:admin)
-      patch admin_user_path(@editor), params: { admin_user: { email: "writer@example.com", password: "", password_confirmation: "" } }
+      patch admin_user_path(@editor), params: { admin_user: { email: "writer@example.com" } }
 
       assert_redirected_to admin_users_path
-      assert @editor.reload.valid_password?("Passw0rd$")
-      assert_equal "writer@example.com", @editor.email
+      assert_equal "writer@example.com", @editor.reload.email
     end
 
     test "refuses to deactivate the signed-in super admin" do

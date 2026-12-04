@@ -6,7 +6,7 @@ module Admin
   class SponsorsTest < ApplicationSystemTestCase
     include System::Admin::SponsorData
 
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "lists the sponsors" do
       create_sponsor "Sponsor 1", level: "白金級"

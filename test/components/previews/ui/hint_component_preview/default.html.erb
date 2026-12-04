@@ -1,7 +1,7 @@
 <%= render Ui::CardComponent.new do %>
-  <%= form_with model: AdminUser.new, url: "#", builder: Ui::FormBuilder do |f| %>
-    <%= f.field(:password) do %>
-      <%= f.password_field :password %>
+  <%= form_with model: Slot.new, url: "#", builder: Ui::FormBuilder do |f| %>
+    <%= f.field(:title) do %>
+      <%= f.text_field :title %>
       <%= render(Ui::HintComponent.new) { text } %>
     <% end %>
   <% end %>

@@ -3,11 +3,8 @@ zh-TW:
   activerecord:
     attributes:
       admin_user:
-        current_password: 目前密碼
         deactivated_at: 停用時間
         email: 電子信箱
-        password: 密碼
-        password_confirmation: 確認密碼
         super_admin: 超級管理員
       block:
         component_type: 區塊類型
@@ -146,6 +143,10 @@ zh-TW:
         order: 排序
       tag:
         name: 名稱
+      webauthn_credential:
+        created_at: 建立時間
+        name: 名稱
+        updated_at: 最後使用
     errors:
       models:
         admin_user:
@@ -186,6 +187,7 @@ zh-TW:
       sponsor: 合作夥伴
       sponsor_level: 夥伴等級
       tag: 標籤
+      webauthn_credential: 通行金鑰
   admin:
     dashboard:
       index:
@@ -217,10 +219,10 @@ zh-TW:
         survey_description: 設定問卷連結與開放時間
         ticket: 票券
         ticket_description: 設定票價與購票連結
-    profiles:
-      edit:
-        description: 編輯個人資料與帳號設定
-        title: 個人資料
+    passkeys:
+      index:
+        description: 用來登入後台的通行金鑰，每台裝置一把；最後一把無法刪除
+        destroy_confirm: 確定要刪除這把通行金鑰嗎？刪除後那台裝置就無法登入。
     shared:
       actions: 操作
       cancel: 取消
@@ -234,7 +236,6 @@ zh-TW:
       edit_title: 編輯%{model}
       header:
         account: 帳號
-        profile: 個人資料
         sign_out: 登出
       index_description: 管理所有%{model}
       list_source_rows: 列出資料
@@ -288,17 +289,40 @@ zh-TW:
     users:
       deactivate:
         self: 不能停用自己的帳號
-      form:
-        password_hint: 留空則不變更密碼
+      enrollment:
+        description: 請透過可信任的管道把連結交給 %{email}。連結 24 小時內有效、只能使用一次，離開此頁後不會再顯示。
+        done: 完成
+        title: 設定連結
+      reset_sign_in:
+        self: 請到通行金鑰頁管理自己的通行金鑰
       user:
         deactivate: 停用
         deactivate_confirm: 確定要停用這個管理員嗎？
         reactivate: 恢復
+        reset_sign_in: 重設登入方式
+        reset_sign_in_confirm: 確定要重設嗎？這會刪除他所有的通行金鑰並登出所有裝置，再產生新的設定連結。
   admin_users:
+    enrollments:
+      expired: 設定連結已失效，請向超級管理員索取新的連結
+      show:
+        hint: 這是 %{email} 的設定連結。按下開始後，會在這台裝置建立登入用的通行金鑰。
+        submit: 開始設定
+        title: 設定通行金鑰
+    passkeys:
+      last: 這是最後一把通行金鑰，請先新增另一把再刪除
+      new:
+        hint: 為這台裝置的通行金鑰取個名稱，之後才分得出來
+        submit: 建立通行金鑰
+        title: 新增通行金鑰
     sessions:
       new:
-        hint: 輸入信箱及密碼進入管理後台
-        login: 登入
+        hint: 使用通行金鑰進入管理後台
+        login: 使用通行金鑰登入
+    verifications:
+      new:
+        hint: 這項變更會影響誰能登入，請先用你的通行金鑰再驗證一次
+        submit: 使用通行金鑰驗證
+        title: 確認身分
   agendas:
     show:
       description: 論壇議程分軌時間總表。
@@ -308,6 +332,12 @@ zh-TW:
   devise:
     failure:
       deactivated: 此帳號已停用。
+      passkey_deletion_failed: 無法刪除通行金鑰。
+      passkey_not_found: 找不到這把通行金鑰，可能已被移除。
+      passkey_verification_failed: 通行金鑰驗證失敗。
+    passkeys:
+      passkey_created: 已新增通行金鑰。
+      passkey_deleted: 已刪除通行金鑰。
   indie_spaces:
     index:
       form_title: 報名表單

@@ -9,6 +9,7 @@
       <% if user.deactivated? %>
         <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'undo', href: reactivate_admin_user_path(user), method: :patch)) { t('.reactivate') } %>
       <% elsif user != current_admin_user %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'key', href: reset_sign_in_admin_user_path(user), method: :patch, confirm: t('.reset_sign_in_confirm'))) { t('.reset_sign_in') } %>
         <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'ban', href: deactivate_admin_user_path(user), method: :patch, confirm: t('.deactivate_confirm'))) { t('.deactivate') } %>
       <% end %>
     <% end %>

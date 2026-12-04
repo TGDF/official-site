@@ -4,15 +4,6 @@
   <%= f.body do %>
     <%= f.field(:email) { f.email_field :email } %>
 
-    <%= f.field(:password) do %>
-      <%= f.password_field :password, autocomplete: 'new-password' %>
-      <% if user.persisted? %>
-        <%= render(Ui::HintComponent.new) { t('.password_hint') } %>
-      <% end %>
-    <% end %>
-
-    <%= f.field(:password_confirmation) { f.password_field :password_confirmation, autocomplete: 'new-password' } %>
-
     <%= f.check_box_field :super_admin %>
   <% end %>
 

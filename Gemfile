@@ -124,3 +124,5 @@ end
 gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
 
 gem "lexxy", "~> 1.0"
+
+gem "devise-webauthn", "~> 0.6.0"

@@ -6,7 +6,7 @@ module Admin
   class NewsWithJavaScriptTest < JavaScriptSystemTestCase
     include System::Admin::NewsData
 
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "creates a news" do
       visit_admin "新增", group: "新聞"

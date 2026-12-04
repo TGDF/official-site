@@ -31,11 +31,6 @@ en:
         tags: Tags
         tenant_features: Event Features
         view_all_sites: View all sites
-  admin_users:
-    sessions:
-      new:
-        hint: Sign in to start your session
-        login: Sign in
   agendas:
     show:
       description: Multi-track session timetables.

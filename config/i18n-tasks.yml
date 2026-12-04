@@ -10,6 +10,7 @@ data:
   external:
     - "<%= %x[bundle info rails-i18n --path].chomp %>/rails/locale/%{locale}.yml"
     - "<%= %x[bundle info devise-i18n --path].chomp %>/rails/locales/%{locale}.yml"
+    - "<%= %x[bundle info devise-webauthn --path].chomp %>/config/locales/%{locale}.yml"
 
 search:
   paths:
@@ -27,5 +28,6 @@ ignore_missing:
   # The admin is served in zh-TW only.
   en:
     - "admin.*"
+    - "admin_users.*"
     - "activerecord.*"
     - "helpers.placeholder.*"

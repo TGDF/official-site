@@ -5,12 +5,12 @@ module Ui
   #
   # - Level: Element
   # - Kind: Form controls
-  # - Used in: app/components/ui/field_component.rb (`f.field(hint:)`), app/views/admin/users/_form.html.erb
+  # - Used in: app/components/ui/field_component.rb (`f.field(hint:)`)
   # @display theme admin
   class HintComponentPreview < ViewComponent::Preview
-    # A hint under its control, as under the password of an existing user.
+    # A hint under its control, as under a slot's title.
     # @param text text
-    def default(text: "留空則不變更密碼")
+    def default(text: "沒有議程時顯示，例如「午休」")
       render_with_template(locals: { text: })
     end
   end

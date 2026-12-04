@@ -1,27 +1,37 @@
 # frozen_string_literal: true
 
 namespace :admin do
-  desc "Create a new admin user"
-  task create: :environment do
-    print "Email: "
-    email = $stdin.gets.chomp
-    print "Password: "
-    password = $stdin.getpass
-    print "Super admin? (y/N): "
-    super_admin = $stdin.gets.to_s.strip.casecmp?("y")
+  # Administrators sign in with passkeys, so a link to register the first one is how anyone
+  # gets in: a new administrator, one who lost every device, and a deployment's first super admin.
+  enrollment_url = lambda do |admin|
+    domain = Settings.site.default_domain
+    Rails.application.routes.url_helpers.admin_user_enrollment_url(
+      admin.generate_token_for(:enrollment),
+      host: domain, protocol: Rails.env.local? ? "http" : "https", port: (ENV.fetch("PORT", 3000) if Rails.env.local?)
+    )
+  end
 
-    begin
-      AdminUser.create!(email:, password:, super_admin:)
-      puts "Create #{email} success!"
-    rescue ActiveRecord::RecordInvalid => e
-      puts ""
-      puts "Create admin failed!"
-      puts "Reasons:"
-      e.record.errors.messages.each do |field, messages|
-        puts "\t#{field.to_s.capitalize}"
-        messages.each { |message| puts "\t\t* #{message}" }
-      end
-    end
+  desc "Create an admin user and print their enrollment link, e.g. rake 'admin:create[admin@example.com]'"
+  task :create, [ :email ] => :environment do |_task, args|
+    abort "Usage: rake 'admin:create[EMAIL]'" if args[:email].blank?
+
+    admin = AdminUser.new(email: args[:email])
+    abort "Create admin failed: #{admin.errors.full_messages.to_sentence}" unless admin.save
+
+    puts "Created #{admin.email}; the link works once within 24 hours:"
+    puts enrollment_url.call(admin)
+  end
+
+  desc "End an admin user's passkeys and sessions and print a new enrollment link, e.g. rake 'admin:enroll[admin@example.com]'"
+  task :enroll, [ :email ] => :environment do |_task, args|
+    abort "Usage: rake 'admin:enroll[EMAIL]'" if args[:email].blank?
+
+    admin = AdminUser.find_by(email: args[:email])
+    abort "No admin user has the email #{args[:email]}" if admin.nil?
+
+    admin.reset_sign_in!
+    puts "Reset #{admin.email}; the link works once within 24 hours:"
+    puts enrollment_url.call(admin)
   end
 
   # Super admins manage administrators, sites and feature flags; a deployment starts with none,

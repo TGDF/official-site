@@ -1,0 +1,51 @@
+# Admin Sign-In
+
+Administrators sign in with passkeys only. A passkey asks for the device's fingerprint, face or PIN, so one passkey is both factors, and no password exists to guess or reuse.
+
+```
+enrollment link ──▶ register passkey ──▶ sign in with passkey ──▶ admin
+```
+
+## Default Domain
+
+Passkeys belong to `Settings.site.default_domain`, which is the WebAuthn relying party ID. Every passkey page lives there, and the session cookie covers its subdomains, so one sign-in opens every year's admin.
+
+| Page | Host |
+|---|---|
+| Sign-in, enrollment link, passkey check, passkey registration | Default domain; a GET elsewhere redirects there |
+| Admin content | Any host; after sign-in the administrator returns to it |
+
+Turbo cannot follow a redirect to another host, so a Turbo visit gets a page asking for a full reload instead. A change submitted as a form redirects to a page on its own host, which then moves to the default domain.
+
+## Passkeys
+
+An administrator may hold several passkeys, one per device, and lists them under 通行金鑰 in the account menu. The admin opens only to an administrator holding at least one; anyone else reaches only registration and sign-out.
+
+| Rule | Reason |
+|---|---|
+| The last passkey cannot be deleted | The administrator would lock themselves out |
+| `webauthn_id` never changes | A device registering again replaces its passkey instead of adding one |
+| `session_token` is the session salt | Replacing it signs the administrator out everywhere |
+
+## Enrollment Links
+
+An enrollment link signs an administrator in once, to register a passkey. It expires after 24 hours, after its first use, or when the administrator is reset.
+
+| Source | When |
+|---|---|
+| Super admin creates an administrator | Shown once after saving |
+| Super admin resets sign-in | Deletes their passkeys, ends their sessions, shows a new link |
+| `rake 'admin:create[EMAIL]'` | Creates an administrator and prints a link |
+| `rake 'admin:enroll[EMAIL]'` | Resets an administrator and prints a link |
+
+Opening a link only shows a button, so a chat app's link preview does not use it up. The link is passed on by hand through a trusted channel.
+
+## Passkey Check
+
+A change to who can sign in asks for a passkey used within the last 5 minutes. A stolen session alone therefore cannot add a passkey, delete one, or reset another administrator.
+
+1. Send the administrator to the passkey check on the default domain.
+2. Verify one of their own passkeys there.
+3. Return them to the page they came from, where they repeat the change.
+
+Rack::Attack throttles sign-in, enrollment links and passkey checks to 20 attempts per IP per hour.

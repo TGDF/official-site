@@ -8,8 +8,20 @@ Rails.application.routes.draw do
   # this one shadows it.
   match "#{ActiveStorage.routes_prefix}/direct_uploads", to: ->(_env) { [ 404, {}, [] ] }, via: :all
 
-  # Devise
-  devise_for :admin_users, path: :admin
+  # Devise draws session routes only for password sign-in, so passkey sign-in draws its own.
+  devise_for :admin_users, path: :admin, controllers: { sessions: "admin_users/sessions", passkeys: "admin_users/passkeys" }
+  devise_scope :admin_user do
+    get "admin/sign_in", to: "admin_users/sessions#new", as: :new_admin_user_session
+    post "admin/sign_in", to: "admin_users/sessions#create", as: :admin_user_session
+    delete "admin/sign_out", to: "admin_users/sessions#destroy", as: :destroy_admin_user_session
+  end
+  scope "admin", module: :admin_users, as: :admin_user do
+    # Opening a link only shows it; using it (update) signs in.
+    resources :enrollments, only: %i[show update], param: :token
+    resource :verification, only: %i[new create] do
+      post :options
+    end
+  end
 
   # Health Check
   mount Liveness::Status => "/status"
@@ -43,7 +55,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resource :profile, only: %i[edit update]
+    resources :passkeys, only: :index
 
     resources :menu_items, except: :show
     resources :sliders, except: :show
@@ -83,6 +95,8 @@ Rails.application.routes.draw do
         member do
           patch :deactivate
           patch :reactivate
+          patch :reset_sign_in
+          get :enrollment
         end
       end
     end

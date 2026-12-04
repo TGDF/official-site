@@ -7,7 +7,7 @@ module Ui
   # - Level: Element
   # - Kind: Frames
   # - Used in: app/views/admin/dashboard/index.html.erb, app/views/admin/indie_spaces/edit.html.erb,
-  #   app/views/admin/options/edit.html.erb, app/views/admin/profiles/edit.html.erb, and 3 more
+  #   app/views/admin/options/edit.html.erb, app/views/admin/rooms/edit.html.erb, and 2 more
   class PageHeaderComponentPreview < ViewComponent::Preview
     # A title with its description.
     # @param title text

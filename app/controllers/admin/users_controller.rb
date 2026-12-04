@@ -2,9 +2,12 @@
 
 module Admin
   class UsersController < Admin::BaseController
+    include PasskeyVerification
+
     skip_before_action :require_tenant_site!
     before_action :require_super_admin!
     before_action :find_user, except: %i[index new create]
+    before_action -> { require_recent_passkey_verification(return_to: admin_users_url) }, only: :reset_sign_in
 
     def index
       @users = AdminUser.order(:id)
@@ -18,7 +21,7 @@ module Admin
 
     def create
       @user = AdminUser.new(user_params)
-      return redirect_to(admin_users_path) if @user.save
+      return show_enrollment_link if @user.save
 
       render :new, status: :unprocessable_content
     end
@@ -42,18 +45,35 @@ module Admin
       redirect_to admin_users_path
     end
 
+    # A lost device or a leaked link: the administrator starts again from a new link. Your own
+    # passkeys are managed on your passkey page instead.
+    def reset_sign_in
+      return redirect_to(admin_users_path, alert: t(".self")) if @user == current_admin_user
+
+      @user.reset_sign_in!
+      show_enrollment_link
+    end
+
+    # The link is shown once: reading it removes it from the session.
+    def enrollment
+      @link = session.delete(:enrollment_link)
+      redirect_to admin_users_path if @link.nil?
+    end
+
     private
 
     def find_user
       @user = AdminUser.find(params[:id])
     end
 
-    # A blank password on edit keeps the current one.
-    def user_params
-      permitted = params.require(:admin_user).permit(:email, :password, :password_confirmation, :super_admin)
-      return permitted if @user.nil? || permitted[:password].present?
+    # Forms must answer with a redirect, so the new link waits in the session for the page that shows it.
+    def show_enrollment_link
+      session[:enrollment_link] = admin_user_enrollment_url(@user.generate_token_for(:enrollment), host: default_domain, port: request.port)
+      redirect_to enrollment_admin_user_path(@user)
+    end
 
-      permitted.except(:password, :password_confirmation)
+    def user_params
+      params.require(:admin_user).permit(:email, :super_admin)
     end
   end
 end

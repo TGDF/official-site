@@ -6,7 +6,7 @@ module Admin
   class NewsTest < ApplicationSystemTestCase
     include System::Admin::NewsData
 
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "lists the news" do
       create_two_news

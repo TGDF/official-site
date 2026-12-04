@@ -9,7 +9,7 @@ module Admin
     setup do
       Capybara.app_host = "http://admin.example.localhost"
       sign_in admin_users(:admin)
-      AdminUser.create!(email: "a-very-long-administrator-address@tgdf-example.org", password: "Passw0rd$", deactivated_at: Time.current)
+      AdminUser.create!(email: "a-very-long-administrator-address@tgdf-example.org", deactivated_at: Time.current)
     end
 
     teardown do

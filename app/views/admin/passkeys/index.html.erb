@@ -1,0 +1,28 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: WebauthnCredential.model_name.human, description: t('.description')) do %>
+    <%= render Ui::TableComponent.new do |table| %>
+      <% table.with_column { WebauthnCredential.human_attribute_name(:name) } %>
+      <% table.with_column { WebauthnCredential.human_attribute_name(:created_at) } %>
+      <% table.with_column { WebauthnCredential.human_attribute_name(:updated_at) } %>
+      <% table.with_column { t('admin.shared.actions') } %>
+      <% @passkeys.each do |passkey| %>
+        <%= render Ui::TableRowComponent.new do %>
+          <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { passkey.name } %>
+          <%= render(Ui::TableCellComponent.new) { l(passkey.created_at, format: :short) } %>
+          <%= render(Ui::TableCellComponent.new) { l(passkey.updated_at, format: :short) } %>
+          <%= render Ui::TableCellComponent.new do %>
+            <% unless @passkeys.one? %>
+              <%= render Ui::RowActionsComponent.new do %>
+                <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_user_passkey_path(passkey), method: :delete, confirm: t('.destroy_confirm'))) { t('admin.shared.destroy') } %>
+              <% end %>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <div>
+    <%= render(Ui::ButtonComponent.new(icon: 'plus', href: new_admin_user_passkey_path)) { t('admin.shared.new_title', model: WebauthnCredential.model_name.human) } %>
+  </div>
+</div>

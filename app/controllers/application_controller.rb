@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include Localizable
   include Previewable
   include NavigationItem
+  include DefaultDomain
 
   before_action :ensure_site_created!, unless: :devise_controller?
 
@@ -38,7 +39,11 @@ class ApplicationController < ActionController::Base
 
   protected
 
+  # A sign-in on the default domain returns to the year's host the administrator came from.
   def after_sign_in_path_for(resource)
+    return_url = session.delete(:admin_return_url)
+    return return_url if admin_host_url?(return_url)
+
     stored_location_for(resource) || admin_root_path
   end
 

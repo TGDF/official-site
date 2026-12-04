@@ -4,7 +4,9 @@ module Admin
   class BaseController < ::ApplicationController
     default_form_builder Ui::FormBuilder
 
+    prepend_before_action :remember_return_url, unless: :admin_user_signed_in?
     before_action :authenticate_admin_user!
+    before_action :require_passkey!
     before_action :require_tenant_site!
     helper_method :admin_current_resource_locale, :navbar_sites
 
@@ -21,6 +23,19 @@ module Admin
 
     def navbar_sites
       @navbar_sites ||= Site.recent.limit(5)
+    end
+
+    # Sign-in happens on the default domain, which returns here afterwards.
+    def remember_return_url
+      session[:admin_return_url] = request.url if request.get? || request.head?
+    end
+
+    # An administrator signed in through an enrollment link has no passkey yet and must
+    # register one before anything else; registration moves to the default domain on its own.
+    def require_passkey!
+      return if current_admin_user.passkeys.exists?
+
+      redirect_to new_admin_user_passkey_path
     end
 
     def require_super_admin!

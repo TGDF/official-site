@@ -15,15 +15,18 @@ module Admin
     test "adds an administrator" do
       visit new_admin_user_path
       fill_in "admin_user_email", with: "editor@example.com"
-      fill_in "admin_user_password", with: "Passw0rd$"
-      fill_in "admin_user_password_confirmation", with: "Passw0rd$"
       click_on "新增管理員"
 
-      within("table") { assert_text "editor@example.com" }
+      editor = AdminUser.find_by!(email: "editor@example.com")
+      link = find_field("設定連結").value
+      assert_equal editor, AdminUser.find_by_token_for(:enrollment, link.split("/").last)
+      assert link.start_with?("http://#{Settings.site.default_domain}")
+      visit current_path
+      assert_current_path admin_users_path
     end
 
     test "makes an administrator a super admin" do
-      AdminUser.create!(email: "editor@example.com", password: "Passw0rd$")
+      create_administrator
 
       visit admin_users_path
       click_on_row "editor@example.com", "編輯"
@@ -34,7 +37,7 @@ module Admin
     end
 
     test "deactivates and reactivates an administrator" do
-      AdminUser.create!(email: "editor@example.com", password: "Passw0rd$")
+      create_administrator
 
       visit admin_users_path
       click_on_row "editor@example.com", "停用"

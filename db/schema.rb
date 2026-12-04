@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_100003) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -72,9 +72,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100000) do
     t.datetime "updated_at", precision: nil, null: false
     t.boolean "super_admin", default: false, null: false
     t.datetime "deactivated_at"
+    t.string "webauthn_id"
+    t.string "session_token"
     t.index ["email"], name: "index_admin_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_admin_users_on_unlock_token", unique: true
+    t.index ["webauthn_id"], name: "index_admin_users_on_webauthn_id", unique: true
   end
 
   create_table "blocks", force: :cascade do |t|
@@ -290,6 +293,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100000) do
     t.datetime "updated_at", precision: nil, null: false
   end
 
+  create_table "webauthn_credentials", force: :cascade do |t|
+    t.string "external_id", null: false
+    t.string "name", null: false
+    t.text "public_key", null: false
+    t.bigint "sign_count", null: false
+    t.bigint "admin_user_id", null: false
+    t.integer "authentication_factor", limit: 2, null: false
+    t.boolean "discoverable", default: false, null: false
+    t.boolean "uv_initialized", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_user_id"], name: "index_webauthn_credentials_on_admin_user_id"
+    t.index ["external_id"], name: "index_webauthn_credentials_on_external_id", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "blocks", "sites", on_delete: :cascade
@@ -315,4 +333,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100000) do
   add_foreign_key "sponsor_levels", "sites", on_delete: :cascade
   add_foreign_key "sponsors", "sites", on_delete: :cascade
   add_foreign_key "sponsors", "sponsor_levels", column: "level_id"
+  add_foreign_key "webauthn_credentials", "admin_users"
 end

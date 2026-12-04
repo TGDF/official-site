@@ -4,7 +4,7 @@ require "application_system_test_case"
 
 module Admin
   class BlocksTest < ApplicationSystemTestCase
-    setup { sign_in_through_form }
+    setup { sign_in_as_admin }
 
     test "lists the blocks" do
       create_text_block "Section 1"

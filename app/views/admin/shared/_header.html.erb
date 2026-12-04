@@ -5,7 +5,7 @@
       <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
     <% end %>
     <% menu.with_header { render(Ui::MenuHeaderComponent.new) { current_admin_user.email } } %>
-    <% menu.with_footer_item(href: edit_admin_profile_path) { t('.profile') } %>
+    <% menu.with_footer_item(href: admin_passkeys_path) { WebauthnCredential.model_name.human } %>
     <% menu.with_footer_item(href: destroy_admin_user_session_path, method: :delete) { t('.sign_out') } %>
   <% end %>
 <% end %>
