@@ -17,7 +17,7 @@
   },
   "scripts": {
     "build:css": "tailwindcss -i ./app/assets/stylesheets/theme.css -o ./app/assets/builds/theme.css --minify",
-    "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds --public-path=assets "
+    "build": "node esbuild.config.mjs"
   },
   "devDependencies": {
     "@herb-tools/linter": "^0.11.2",
