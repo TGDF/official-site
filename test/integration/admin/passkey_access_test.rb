@@ -64,6 +64,27 @@ module Admin
       assert editor.passkeys.exists?
     end
 
+    test "renames one of the administrator's own passkeys without a passkey check" do
+      host! Settings.site.default_domain
+      sign_in admin_users(:admin)
+
+      patch admin_passkey_path(webauthn_credentials(:admin_passkey)), params: { webauthn_credential: { name: "1Password" } }
+
+      assert_redirected_to admin_passkeys_path
+      assert_equal "1Password", webauthn_credentials(:admin_passkey).reload.name
+    end
+
+    test "never finds another administrator's passkey to rename" do
+      editor_passkey = create_administrator.passkeys.first
+      host! Settings.site.default_domain
+      sign_in admin_users(:admin)
+
+      patch admin_passkey_path(editor_passkey), params: { webauthn_credential: { name: "Mine now" } }
+
+      assert_response :not_found
+      assert_equal "iPhone", editor_passkey.reload.name
+    end
+
     test "turns away a passkey check that carries no passkey" do
       host! Settings.site.default_domain
       sign_in admin_users(:admin)

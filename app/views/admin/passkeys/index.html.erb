@@ -3,16 +3,21 @@
     <%= render Ui::TableComponent.new do |table| %>
       <% table.with_column { WebauthnCredential.human_attribute_name(:name) } %>
       <% table.with_column { WebauthnCredential.human_attribute_name(:created_at) } %>
-      <% table.with_column { WebauthnCredential.human_attribute_name(:updated_at) } %>
+      <% table.with_column { WebauthnCredential.human_attribute_name(:last_used_at) } %>
       <% table.with_column { t('admin.shared.actions') } %>
       <% @passkeys.each do |passkey| %>
         <%= render Ui::TableRowComponent.new do %>
           <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { passkey.name } %>
           <%= render(Ui::TableCellComponent.new) { l(passkey.created_at, format: :short) } %>
-          <%= render(Ui::TableCellComponent.new) { l(passkey.updated_at, format: :short) } %>
+          <% if passkey.last_used_at %>
+            <%= render(Ui::TableCellComponent.new) { l(passkey.last_used_at, format: :short) } %>
+          <% else %>
+            <%= render(Ui::TableCellComponent.new(variant: :muted)) { '—' } %>
+          <% end %>
           <%= render Ui::TableCellComponent.new do %>
-            <% unless @passkeys.one? %>
-              <%= render Ui::RowActionsComponent.new do %>
+            <%= render Ui::RowActionsComponent.new do %>
+              <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_passkey_path(passkey))) { t('admin.shared.edit') } %>
+              <% unless @passkeys.one? %>
                 <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_user_passkey_path(passkey), method: :delete, confirm: t('.destroy_confirm'))) { t('admin.shared.destroy') } %>
               <% end %>
             <% end %>

@@ -65,6 +65,8 @@ module Admin
 
       delete_on_row "MacBook"
       click_on "使用通行金鑰驗證"
+      assert_current_path admin_passkeys_path
+      assert admin_users(:admin).passkeys.find_by!(name: "iPad").last_used_at
       delete_on_row "MacBook"
 
       assert_text "已刪除通行金鑰。"

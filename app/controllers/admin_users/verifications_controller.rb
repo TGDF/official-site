@@ -5,6 +5,7 @@ module AdminUsers
   # sign in, then returns to that change.
   class VerificationsController < ApplicationController
     include PasskeyVerification
+    include Devise::Webauthn::PublicKeyCredentialParam
 
     layout "admin_login"
 
@@ -38,14 +39,13 @@ module AdminUsers
     private
 
     def verify_passkey
-      param = Devise::Webauthn::PublicKeyCredentialParam.parse(params[:public_key_credential])
-      raise WebAuthn::Error if param.nil?
+      raise WebAuthn::Error if public_key_credential_param.nil?
 
-      credential = WebAuthn::Credential.from_get(param)
+      credential = WebAuthn::Credential.from_get(public_key_credential_param)
       passkey = current_admin_user.passkeys.find_by!(external_id: credential.id)
       credential.verify(session.delete(:passkey_verification_challenge), public_key: passkey.public_key,
                                                                          sign_count: passkey.sign_count, user_verification: true)
-      passkey.update!(sign_count: credential.sign_count)
+      passkey.update!(sign_count: credential.sign_count, last_used_at: Time.current)
     end
 
     def verified_return_url

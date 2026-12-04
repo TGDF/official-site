@@ -19,13 +19,14 @@ Turbo cannot follow a redirect to another host, so a Turbo visit gets a page ask
 
 ## Passkeys
 
-An administrator may hold several passkeys, one per device, and lists them under 通行金鑰 in the account menu. The admin opens only to an administrator holding at least one; anyone else reaches only registration and sign-out.
+An administrator may hold several passkeys, one per device or password manager, and lists them under 通行金鑰 in the account menu. Each can be renamed, and shows when it last signed in or passed a passkey check. The admin opens only to an administrator holding at least one; anyone else reaches only registration and sign-out.
 
 | Rule | Reason |
 |---|---|
 | The last passkey cannot be deleted | The administrator would lock themselves out |
 | `webauthn_id` never changes | A device registering again replaces its passkey instead of adding one |
 | `session_token` is the session salt | Replacing it signs the administrator out everywhere |
+| `last_used_at` records each use | A synced passkey's signature counter stays at zero |
 
 ## Enrollment Links
 

@@ -55,7 +55,7 @@ Rails.application.routes.draw do
       end
     end
 
-    resources :passkeys, only: :index
+    resources :passkeys, only: %i[index edit update]
 
     resources :menu_items, except: :show
     resources :sliders, except: :show

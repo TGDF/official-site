@@ -1,0 +1,14 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: t('admin.shared.edit_title', model: WebauthnCredential.model_name.human)) do %>
+    <%= form_with model: @passkey, url: admin_passkey_path(@passkey), local: true, html: { class: 'space-y-6' } do |f| %>
+      <%= f.errors %>
+      <%= f.body do %>
+        <%= f.field(:name) { f.text_field :name } %>
+      <% end %>
+      <%= f.actions do %>
+        <%= f.submit %>
+        <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_passkeys_path)) { t('admin.shared.cancel') } %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

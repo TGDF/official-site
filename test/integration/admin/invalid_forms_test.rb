@@ -134,6 +134,13 @@ module Admin
       assert_rejected Site, :name
     end
 
+    test "refuses a passkey without a name" do
+      host! Settings.site.default_domain
+      patch admin_passkey_path(webauthn_credentials(:admin_passkey)), params: { webauthn_credential: { name: "" } }
+
+      assert_rejected WebauthnCredential, :name
+    end
+
     test "refuses an administrator whose email is not an address" do
       host! "admin.example.localhost"
       post admin_users_path, params: { admin_user: { email: "editor" } }

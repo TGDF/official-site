@@ -145,8 +145,8 @@ zh-TW:
         name: 名稱
       webauthn_credential:
         created_at: 建立時間
+        last_used_at: 最後使用
         name: 名稱
-        updated_at: 最後使用
     errors:
       models:
         admin_user:
