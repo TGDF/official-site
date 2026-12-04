@@ -130,6 +130,8 @@ zh-TW:
         new_day: 新增日期
         times: 時段
         new_time: 新增時段
+        slots: 議程表
+        new_slot: 新增時段
         tags: 標籤
         new_tag: 新增標籤
         indie_space: 獨立遊戲空間
@@ -189,6 +191,14 @@ zh-TW:
         night_market_description: 設定遊戲夜市
         survey: 問卷
         survey_description: 設定問卷連結與開放時間
+    slots:
+      index:
+        description: 每一格是一個時段，點選後編輯它的時間、場地和內容
+      form:
+        all_rooms: 全部場地
+        rooms_hint: 勾選頭尾兩間會自動補滿中間的場地，時段只能佔用相鄰的場地
+        session_hint: 只列出還沒排入的議程
+        title_hint: 沒有議程時顯示，例如「午休」；兩者都空白時前台不顯示
     users:
       deactivate:
         self: 不能停用自己的帳號
@@ -216,6 +226,7 @@ zh-TW:
       plan: 方案
       room: 場地
       session: 議程
+      slot: 時段
       site: 網站
       slider: 輪播
       speaker: 講者
@@ -274,6 +285,7 @@ zh-TW:
         order: 排序
       room:
         name: 名稱
+        slots: 時段
         order: 排序
       session:
         subject: 主題
@@ -324,6 +336,15 @@ zh-TW:
         image: 圖片
         remove_image: 移除圖片
         interval: 輪播間隔（毫秒）
+      slot:
+        day: 日期
+        ends_at: 結束時間
+        room_ids: 場地
+        rooms: 場地
+        session: 議程
+        session_id: 議程
+        starts_at: 開始時間
+        title: 標題
       speaker:
         name: 名稱
         slug: 網址代稱
@@ -372,6 +393,21 @@ zh-TW:
           attributes:
             super_admin:
               last_one_active: 至少需保留一位啟用中的帳號
+        room:
+          attributes:
+            slots:
+              occupied: 仍佔用這個場地：%{slots}，請先移開
+        slot:
+          attributes:
+            ends_at:
+              after_start: 必須晚於開始時間
+            room_ids:
+              invalid: 包含其他年度的場地
+              not_side_by_side: 必須是相鄰的場地
+              taken: 衝突：%{room} 在 %{date} %{period} 已經安排了「%{name}」
+              taken_meanwhile: 剛被其他時段佔用，請重新整理後再試一次
+            session_id:
+              taken: 已經排入其他時段
   helpers:
     placeholder:
       session:

@@ -1,0 +1,22 @@
+<% Mobility.with_locale(admin_current_resource_locale) do %>
+  <%= form_with model: [:admin, slot], local: true, html: { class: 'space-y-6' } do |f| %>
+    <%= f.errors %>
+    <%= f.body do %>
+      <%= f.field(:day_id, label: Slot.human_attribute_name(:day)) { f.collection_select :day_id, Day.all, :id, :name } %>
+      <%= f.field(:starts_at) { f.time_field :starts_at } %>
+      <%= f.field(:ends_at) { f.time_field :ends_at } %>
+      <%= f.field(:room_ids, hint: t('.rooms_hint')) do %>
+        <div data-controller="room-range" data-action="change->room-range#fill">
+          <%= render(Ui::ButtonComponent.new(type: 'button', variant: :outline, size: :sm, data: { action: 'room-range#all' })) { t('.all_rooms') } %>
+          <%= f.collection_check_boxes :room_ids, Room.all, :id, :name, checked: slot.room_ids %>
+        </div>
+      <% end %>
+      <%= f.field(:session_id, hint: t('.session_hint')) { f.collection_select :session_id, Session.where(slot_id: [ nil, slot.id ].uniq), :id, :subject, { include_blank: true, selected: slot.session_id } } %>
+      <%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>
+    <% end %>
+    <%= f.actions do %>
+      <%= f.submit %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_slots_path)) { t('admin.shared.cancel') } %>
+    <% end %>
+  <% end %>
+<% end %>

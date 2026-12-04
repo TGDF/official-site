@@ -164,6 +164,15 @@ class SlotBackfillTest < ActiveSupport::TestCase
     assert_raises(SlotBackfill::Unplaceable) { SlotBackfill.plan }
   end
 
+  test "refuses to rebuild once the schedule reads slots" do
+    talk = schedule("Talk", room: @first)
+    SlotBackfill.run!
+    Flipper.enable(SlotSchedule::FLAG)
+
+    assert_raises(SlotBackfill::SlotsLive) { SlotBackfill.run! }
+    assert_equal [ "09:00", "09:30", [ @first.id ] ], placed(talk)
+  end
+
   test "refuses a session with only one end of its own time" do
     schedule("Talk", room: @first, begin_at: "09:10")
 

@@ -1,0 +1,6 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: Slot.model_name.human, description: t('.description')) do %>
+    <%= render(Ui::ButtonComponent.new(href: new_admin_slot_path, icon: 'plus')) { t('admin.shared.sidebar.new_slot') } %>
+    <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, editable: true, class: "mt-6") %>
+  <% end %>
+</div>

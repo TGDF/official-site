@@ -6,6 +6,6 @@ class SpeakersController < ApplicationController
   end
 
   def show
-    @speaker = Speaker.includes(sessions: { time: :day }).friendly.find(params[:id])
+    @speaker = Speaker.includes(sessions: slot_schedule? ? { slot: :day } : { time: :day }).friendly.find(params[:id])
   end
 end

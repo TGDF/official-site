@@ -15,7 +15,7 @@ namespace :slots do
              format("%02d:%02d-%02d:%02d", *placement.starts_at.divmod(60), *placement.ends_at.divmod(60)),
              placement.subject.values.first.to_s[0, 30] ].join("\t")
     end
-  rescue SlotBackfill::Unplaceable => e
+  rescue SlotBackfill::Unplaceable, SlotBackfill::SlotsLive => e
     abort "Nothing written: #{e.message}"
   end
 end

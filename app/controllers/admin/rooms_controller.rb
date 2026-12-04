@@ -29,7 +29,7 @@ module Admin
 
     def destroy
       @room.destroy
-      redirect_to admin_rooms_path
+      redirect_to admin_rooms_path, alert: @room.errors.full_messages.to_sentence.presence
     end
 
     private

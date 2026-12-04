@@ -57,6 +57,7 @@ Rails.application.routes.draw do
     resources :speakers, except: :show
     resource :speaker_copy, only: %i[new create]
     resources :sessions, except: :show
+    resources :slots, except: :show
     resources :rooms, except: :show
     resources :agenda_times, except: :show
     resources :days, except: :show

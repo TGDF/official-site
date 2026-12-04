@@ -1,0 +1,17 @@
+<%= tag.div(**@html, class: class_names("container mx-auto flex flex-col gap-4", @html[:class])) do %>
+  <%= render Ui::HeadingComponent.new(level: 2, size: "2xl", class: "text-center") do %>
+    <%= @day.label %>
+    <%= render(Ui::TextComponent.new(size: :xl, class: "block")) { @day.date.to_s } %>
+  <% end %>
+  <%= tag.div(class: "flex flex-col gap-2 lg:grid lg:gap-1", style: grid_style) do %>
+    <% @rooms.each.with_index(2) do |room, column| %>
+      <%= tag.div(room.name, class: "hidden lg:block bg-secondary text-secondary-foreground font-medium py-2 text-center", style: "grid-row: 1; grid-column: #{column}") %>
+    <% end %>
+    <% boundaries.each_cons(2) do |from, _to| %>
+      <%= tag.div(clock(from), class: "hidden lg:block py-4 pr-4 text-sm text-muted-foreground", style: "grid-row: #{row(from)}; grid-column: 1") %>
+    <% end %>
+    <% slots.each do |slot| %>
+      <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), editable: @editable, style: placement(slot)) %>
+    <% end %>
+  <% end %>
+<% end %>

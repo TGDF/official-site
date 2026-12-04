@@ -8,10 +8,13 @@
       <%= f.field(:language) { f.select :language, Session.languages.keys.map { |l| [Session.human_attribute_name("language.#{l}"), l] } } %>
       <%= f.field(:translated_language) { f.select :translated_language, Session.translated_languages.keys.map { |l| [Session.human_attribute_name("translated_language.#{l}"), l] }, { include_blank: true } } %>
       <%= f.field(:translated_type) { f.select :translated_type, Session.translated_types.keys.map { |type| [Session.human_attribute_name("translated_type.#{type}"), type] }, { include_blank: true } } %>
-      <%= f.field(:room_id, label: Session.human_attribute_name(:room)) { f.collection_select :room_id, Room.all, :id, :name, { include_blank: true } } %>
-      <%= f.field(:time_id, label: Session.human_attribute_name(:time)) { f.collection_select :time_id, AgendaTime.all, :id, :label, { include_blank: true } } %>
-      <%= f.field(:begin_at) { f.text_field :begin_at, placeholder: true } %>
-      <%= f.field(:end_at) { f.text_field :end_at, placeholder: true } %>
+      <%# With slots, a session's time and rooms belong to its slot, set from the agenda. %>
+      <% unless slot_schedule? %>
+        <%= f.field(:room_id, label: Session.human_attribute_name(:room)) { f.collection_select :room_id, Room.all, :id, :name, { include_blank: true } } %>
+        <%= f.field(:time_id, label: Session.human_attribute_name(:time)) { f.collection_select :time_id, AgendaTime.all, :id, :label, { include_blank: true } } %>
+        <%= f.field(:begin_at) { f.text_field :begin_at, placeholder: true } %>
+        <%= f.field(:end_at) { f.text_field :end_at, placeholder: true } %>
+      <% end %>
       <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
       <%= f.field(:tags) { f.collection_select :tag_ids, Tag.all, :id, :name, {}, multiple: true } %>
     <% end %>

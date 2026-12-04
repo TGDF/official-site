@@ -6,6 +6,10 @@
   <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
 <% else %>
   <section id="agenda">
-    <%= render AgendaComponent.with_collection(@days, rooms: @rooms, class: "mt-10 mb-8") %>
+    <% if slot_schedule? %>
+      <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, class: "mt-10 mb-8") %>
+    <% else %>
+      <%= render AgendaComponent.with_collection(@days, rooms: @rooms, class: "mt-10 mb-8") %>
+    <% end %>
   </section>
 <% end %>

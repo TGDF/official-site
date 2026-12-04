@@ -15,6 +15,7 @@ class Session < ApplicationRecord
   belongs_to :time, class_name: "AgendaTime",
                     inverse_of: :sessions, optional: true
   belongs_to :room, optional: true
+  belongs_to :slot, optional: true, inverse_of: :session
 
   default_scope -> { order(order: :asc, id: :asc) }
 

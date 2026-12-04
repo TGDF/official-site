@@ -10,6 +10,9 @@
 module SlotBackfill
   class Unplaceable < StandardError; end
 
+  # Once the schedule reads slots, admin edits them; rebuilding would discard those edits.
+  class SlotsLive < StandardError; end
+
   # One scheduled session with the range and rooms it occupies, and the rule that
   # decided them.
   Placement = Data.define(:session_id, :site_id, :day_id, :time_id, :subject, :order, :starts_at, :ends_at, :rooms, :break, :rule) do
@@ -47,6 +50,8 @@ module SlotBackfill
     # Replaces every slot with the planned ones; deleting a slot removes its rooms
     # and unschedules its session through the foreign keys.
     def run!
+      raise SlotsLive, "the schedule reads slots (#{SlotSchedule::FLAG} is on); turn it off before rebuilding" if Flipper.enabled?(SlotSchedule::FLAG)
+
       result = plan
       ActiveRecord::Base.transaction do
         SlotRow.delete_all

@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
   include TenantSite
   include Localizable
   include Previewable
+  include SlotSchedule
   include NavigationItem
 
   before_action :ensure_site_created!, unless: :devise_controller?

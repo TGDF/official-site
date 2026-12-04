@@ -1,0 +1,92 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Agenda
+  class DayComponentTest < ViewComponent::TestCase
+    setup do
+      @day = days(:day_one)
+      @rooms = [ 1, 2, 3 ].map { |order| Room.create!(name: "R#{order}", order:) }
+    end
+
+    test "shows every room as a column, even one without slots" do
+      place("10:00", "11:00", @rooms[0], title: "午休")
+
+      render_day
+
+      assert_equal %w[R1 R2 R3], page.all("div[style^='grid-row: 1;']", visible: :all).map { _1.text(:all).strip }
+    end
+
+    test "places a slot across its time rows and its rooms" do
+      place("09:00", "10:00", @rooms[0], title: "報到")
+      place("10:00", "12:00", @rooms[1], @rooms[2], title: "Keynote")
+      place("10:00", "11:00", @rooms[0], title: "短講")
+
+      render_day
+
+      assert_selector "article[style='grid-row: 3 / 5; grid-column: 3 / 5']", text: "Keynote"
+      assert_selector "article[style='grid-row: 3 / 4; grid-column: 2 / 3']", text: "短講"
+    end
+
+    test "labels each row with the time it starts" do
+      place("09:00", "10:00", @rooms[0], title: "報到")
+      place("10:00", "11:30", @rooms[0], title: "Keynote")
+
+      render_day
+
+      assert_equal %w[09:00 10:00], page.all("div[style$='grid-column: 1']", visible: :all).map { _1.text(:all).strip }
+    end
+
+    test "lists slots by start time, naming their rooms below lg" do
+      place("10:00", "11:00", @rooms[1], title: "後")
+      place("09:00", "10:00", @rooms[0], @rooms[1], title: "先")
+
+      render_day
+
+      assert_equal %w[先 後], page.all("article h3").map { _1.text.strip }
+      assert_selector "article p.lg\\:hidden", text: "R1, R2"
+    end
+
+    test "hides a slot holding neither a session nor a title from visitors" do
+      place("10:00", "11:00", @rooms[0])
+
+      render_day
+
+      assert_no_selector "article"
+    end
+
+    test "shows every slot as a link to its form when editable" do
+      slot = place("10:00", "11:00", @rooms[0])
+
+      render_day(editable: true)
+
+      assert_link "Day 1 - 10:00 ~ 11:00", href: "/admin/slots/#{slot.id}/edit"
+    end
+
+    test "links a session to its first speaker, with its speakers, language and tags" do
+      talk = sessions(:keynote)
+      talk.update!(language: "ZH", translated_language: "EN")
+      SessionSpeaker.create!(session: talk, speaker: speakers(:speaker))
+      talk.tags << tags(:game_design)
+      place("10:00", "11:00", @rooms[0], session_id: talk.id)
+
+      render_day
+
+      assert_link "開幕演講", href: "/speakers/sample-speaker"
+      assert_link speakers(:speaker).name
+      assert_text "ZH → EN"
+      assert_text "遊戲設計"
+    end
+
+    private
+
+    def place(starts_at, ends_at, *rooms, **attributes)
+      Slot.create!(day: @day, starts_at:, ends_at:, room_ids: rooms.map(&:id), **attributes)
+    end
+
+    def render_day(**)
+      day = Day.includes(slots: [ :rooms, { session: %i[speakers tags] } ]).find(@day.id)
+      render_inline(DayComponent.new(day:, rooms: @rooms, **))
+    end
+  end
+end

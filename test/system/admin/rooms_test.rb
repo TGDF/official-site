@@ -45,6 +45,17 @@ module Admin
       assert_css "tr td", text: "R102"
     end
 
+    test "keeps a room a slot occupies, naming the slot" do
+      room = Room.create!(name: "R101", order: 1)
+      Slot.create!(day: days(:day_one), starts_at: "12:00", ends_at: "13:00", room_ids: [ room.id ], title: "午休")
+
+      visit admin_rooms_path
+      click_on_row "R101", "刪除"
+
+      assert_text "時段仍佔用這個場地：午休，請先移開"
+      assert_css "tr td", text: "R101"
+    end
+
     private
 
     def create_rooms

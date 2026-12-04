@@ -1,0 +1,28 @@
+<%= tag.article(**@html, class: class_names("bg-muted px-4 py-4 space-y-1 text-center", @html[:class])) do %>
+  <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { @slot.period } %>
+  <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: "lg:hidden")) { @rooms } %>
+  <%= render Ui::HeadingComponent.new(level: 3, size: "base", tone: @session&.speakers&.any? ? :default : :primary) do %>
+    <% if href %>
+      <%= render(Ui::LinkComponent.new(href:, variant: :emphasis)) { @slot.name } %>
+    <% else %>
+      <%= @slot.name %>
+    <% end %>
+  <% end %>
+  <% if @session&.speakers&.any? %>
+    <p>
+      <% @session.speakers.each_with_index do |speaker, index| %>
+        <%= render(Ui::LinkComponent.new(href: speaker, variant: :emphasis)) { speaker.name } %><%= ", " if index < @session.speakers.size - 1 %>
+      <% end %>
+    </p>
+  <% end %>
+  <% if @session&.language.present? %>
+    <p><%= render(Ui::BadgeComponent.new(variant: :info)) { language } %></p>
+  <% end %>
+  <% if @session&.tags&.any? %>
+    <p>
+      <% @session.tags.each do |session_tag| %>
+        <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
+      <% end %>
+    </p>
+  <% end %>
+<% end %>

@@ -35,6 +35,17 @@ module Admin
       assert_equal time, session.reload.time
     end
 
+    test "leaves time and room to the agenda once the flag is on" do
+      Flipper.enable(SlotSchedule::FLAG)
+
+      visit edit_admin_session_path(sessions(:keynote))
+
+      assert_field "session_subject"
+      assert_no_field "session[time_id]"
+      assert_no_field "session[room_id]"
+      assert_no_field "session_begin_at"
+    end
+
     test "deletes a session" do
       session = sessions(:keynote)
 

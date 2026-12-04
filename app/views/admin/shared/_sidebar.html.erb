@@ -80,8 +80,13 @@
       <% group.with_item(href: new_admin_room_path, icon: 'plus') { t('.new_room') } %>
       <% group.with_item(href: admin_days_path, icon: 'calendar') { t('.days') } %>
       <% group.with_item(href: new_admin_day_path, icon: 'plus') { t('.new_day') } %>
-      <% group.with_item(href: admin_agenda_times_path, icon: 'clock-o') { t('.times') } %>
-      <% group.with_item(href: new_admin_agenda_time_path, icon: 'plus') { t('.new_time') } %>
+      <% if slot_schedule? %>
+        <% group.with_item(href: admin_slots_path, icon: 'th') { t('.slots') } %>
+        <% group.with_item(href: new_admin_slot_path, icon: 'plus') { t('.new_slot') } %>
+      <% else %>
+        <% group.with_item(href: admin_agenda_times_path, icon: 'clock-o') { t('.times') } %>
+        <% group.with_item(href: new_admin_agenda_time_path, icon: 'plus') { t('.new_time') } %>
+      <% end %>
       <% group.with_item(href: admin_tags_path, icon: 'tags') { t('.tags') } %>
       <% group.with_item(href: new_admin_tag_path, icon: 'plus') { t('.new_tag') } %>
     <% end %>
