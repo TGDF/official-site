@@ -3,7 +3,7 @@
 require "application_system_test_case"
 
 module Admin
-  class AdminAgendasTest < ApplicationSystemTestCase
+  class AdminSessionsTest < ApplicationSystemTestCase
     setup { sign_in admin_users(:admin) }
 
     test "lists every session" do

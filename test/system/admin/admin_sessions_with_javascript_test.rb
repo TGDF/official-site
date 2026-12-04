@@ -3,7 +3,7 @@
 require "javascript_system_test_case"
 
 module Admin
-  class AdminAgendasWithJavaScriptTest < JavaScriptSystemTestCase
+  class AdminSessionsWithJavaScriptTest < JavaScriptSystemTestCase
     setup { sign_in admin_users(:admin) }
 
     test "adds a session" do

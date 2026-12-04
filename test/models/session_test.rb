@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-class AgendaTest < ActiveSupport::TestCase
+class SessionTest < ActiveSupport::TestCase
   test "requires a subject" do
     session = Session.new(subject: nil)
 
