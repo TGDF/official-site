@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -75,18 +75,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_110000) do
     t.index ["email"], name: "index_admin_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_admin_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_admin_users_on_unlock_token", unique: true
-  end
-
-  create_table "agenda_times", force: :cascade do |t|
-    t.string "label"
-    t.integer "order", default: 0, null: false
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.bigint "day_id"
-    t.boolean "single"
-    t.bigint "site_id", null: false
-    t.index ["day_id"], name: "index_agenda_times_on_day_id"
-    t.index ["site_id"], name: "index_agenda_times_on_site_id"
   end
 
   create_table "blocks", force: :cascade do |t|
@@ -208,20 +196,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_110000) do
     t.jsonb "subject", default: {}
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
-    t.bigint "time_id"
-    t.bigint "room_id"
-    t.integer "order", default: 0, null: false
     t.integer "language"
     t.integer "translated_language"
     t.integer "translated_type"
-    t.string "begin_at"
-    t.string "end_at"
     t.bigint "site_id", null: false
     t.bigint "slot_id"
-    t.index ["room_id"], name: "index_sessions_on_room_id"
     t.index ["site_id"], name: "index_sessions_on_site_id"
     t.index ["slot_id"], name: "index_sessions_on_slot_id", unique: true
-    t.index ["time_id"], name: "index_sessions_on_time_id"
   end
 
   create_table "sites", force: :cascade do |t|
@@ -311,8 +292,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_110000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "agenda_times", "days"
-  add_foreign_key "agenda_times", "sites", on_delete: :cascade
   add_foreign_key "blocks", "sites", on_delete: :cascade
   add_foreign_key "days", "sites", on_delete: :cascade
   add_foreign_key "games", "sites", on_delete: :cascade
@@ -324,8 +303,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_110000) do
   add_foreign_key "session_speakers", "sites", on_delete: :cascade
   add_foreign_key "session_speakers", "speakers"
   add_foreign_key "session_taggings", "sites", on_delete: :cascade
-  add_foreign_key "sessions", "agenda_times", column: "time_id"
-  add_foreign_key "sessions", "rooms"
   add_foreign_key "sessions", "sites", on_delete: :cascade
   add_foreign_key "sessions", "slots", on_delete: :nullify
   add_foreign_key "sliders", "sites", on_delete: :cascade

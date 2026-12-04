@@ -46,7 +46,7 @@ The diagram shows how each table reaches its year.
 | Class | Tables | Year comes from |
 |---|---|---|
 | Year root | `days`, `rooms`, `speakers`, `sponsor_levels`, `news`, `blocks`, `sliders`, `menu_items`, `plans`, `games` | its own `site_id` |
-| Derivable | `agenda_times`, `slots`, `slot_rooms`, `sessions`, `session_speakers`, `session_taggings`, `sponsors` | its parent row |
+| Derivable | `slots`, `slot_rooms`, `sessions`, `session_speakers`, `session_taggings`, `sponsors` | its parent row |
 | Shared | `tags` | none |
 
 Speakers and sponsors stay per year even when the same person or organisation returns. Titles, backgrounds, logos and links change between years, so each year keeps what it published.

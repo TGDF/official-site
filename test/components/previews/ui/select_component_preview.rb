@@ -17,19 +17,23 @@ module Ui
                                       choices: [ %w[中文 ZH], %w[英文 EN] ], options: { include_blank:, object: agenda }))
     end
 
-    # Choices from a collection of records, with the record's room chosen; a multiple select takes
-    # several values, as an agenda picks its speakers, and needs no room for the chevron.
+    # Choices from a collection of records, with the record's day chosen; a multiple select takes
+    # several values, as a session picks its speakers, and needs no room for the chevron.
     # @param multiple toggle
     def collection(multiple: false)
       if multiple
         in_card(Ui::SelectComponent.new(object_name: :session, method: :room_ids, collection: rooms, multiple: true))
       else
-        in_card(Ui::SelectComponent.new(object_name: :session, method: :room_id, collection: rooms,
-                                        options: { include_blank: true, object: Session.new(room_id: 2) }))
+        in_card(Ui::SelectComponent.new(object_name: :slot, method: :day_id, collection: days,
+                                        options: { include_blank: true, object: Slot.new(day_id: 2) }))
       end
     end
 
     private
+
+    def days
+      [ Date.new(2026, 7, 15), Date.new(2026, 7, 16) ].each_with_index.map { |date, index| Day.new(id: index + 1, label: "Day #{index + 1}", date:) }
+    end
 
     def rooms
       %w[主舞台 第一會議室 第二會議室].each_with_index.map { |name, index| Room.new(id: index + 1, name:) }
