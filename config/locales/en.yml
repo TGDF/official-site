@@ -1,134 +1,137 @@
 ---
 en:
-  site_name: "Taipei Game Developers Forum"
-  site_introduce: "<p>The official website for Taipei Game Developers Forum.</p>\n"
-  shared:
-    nav:
-      home: Home
-      news: News
-      speakers: Speakers
-      agenda: Agenda
-      cfp: CFP
-      sponsors: Partners
-      indie_spaces: "Indie Space"
-      night_market: "Nightmarket Festival"
-      code_of_conduct: CoC
-  ticket:
-    type:
-      student: "Student Pass"
-      group: "Group Pass"
-      personal: "Individual Pass"
-    description:
-      student: "Relevant student ID checking on-site required."
-      group: "Any group with at least 2 people is eligible."
-      personal: "Access to all sessions for one person."
-    early_bird: "Early Bird"
-    buy_now: Register
-    info:
-      student:
-        origin_price: "Full price NTD $%{price}"
-        early_bird_price: "Early Bird period ends on %{date}"
-      group:
-        origin_price: "Full price NTD $%{price}"
-        early_bird_price: "Early Bird period ends on %{date}"
-      personal:
-        origin_price: "Full price NTD $%{price}"
-        early_bird_price: "Early Bird period ends on %{date}"
-  streaming:
-    track_1:
-      title: Track 1
-      description: This will direct you to TGDF_Official Twitch channel for Track 1 sessions.
-    track_2:
-      title: Track 2
-      description: This will direct you to TGDF_Official2 Twitch channel for Track 2 sessions.
-    track_3:
-      title: Pre-Register
-      description: Pre-register now and answer the post-event survey to join our raffle for prizes!
-    watch_now: Go Now
-  locale:
-    name:
-      zh-TW: 繁體中文
-      en: English
-  pages:
-    index:
-      about:
-        heading: 'About <span class="text-primary">Taipei Game Developers Forum</span>'
-      news:
-        heading: "What's <span class=\"text-primary\">New</span>"
-        read_more: "Learn more"
-      partner:
-        heading: Partner
-  news:
-    index:
-      title: News
-    show:
-      latest_news: Latest News
-    news:
-      read_more: "Learn more"
-  speakers:
-    index:
-      title: Speakers
-      description: Speakers line-up and detailed sessions info.
-      speakers: Speakers
-    show:
-      sessions_by: "Sessions by %{speaker}"
-      synchronize: " (simultaneously interpreted into %{to})"
-      sentence: " (consecutively interpreted into %{to})"
-      subtitle: " (accompanied with %{to} subtitles.)"
-      language: "Language: "
-      lang:
-        zh: Mandarin/Chinese
-        en: English
-        jp: Japanese
-  agendas:
-    show:
-      title: Agenda
-      description: Multi-track session timetables.
-  sponsors:
-    index:
-      title: Partners
-      description: Introduction to our partners and sponsors.
-  indie_spaces:
-    index:
-      view_video: "View trailer"
-      form_title: "Application form"
-  block_types:
-    night_market: "Nightmarket Festival"
-  admin_users:
-    sessions:
-      new:
-        hint: "Sign in to start your session"
-        login: Sign in
   admin:
     shared:
       sidebar:
-        dashboard: Dashboard
-        system: System
-        sites: Sites
-        general: General
-        tenant_features: Event Features
-        list: List
-        new: New
-        copy: Copy from Another Year
-        news: News
-        slider: Sliders
-        blocks: Blocks
-        menus: Menus
-        plans: Plans
-        sponsor: Sponsors
-        levels: Levels
-        new_level: New Level
-        speaker: Speakers
         agenda: Agenda
-        rooms: Rooms
-        new_room: New Room
+        blocks: Blocks
+        copy: Copy from Another Year
+        dashboard: Dashboard
         days: Days
-        new_day: New Day
-        times: Time Slots
-        new_time: New Time Slot
-        tags: Tags
-        new_tag: New Tag
+        general: General
         indie_space: Indie Space
+        levels: Levels
+        list: List
+        menus: Menus
+        new: New
+        new_day: New Day
+        new_level: New Level
+        new_room: New Room
+        new_tag: New Tag
+        new_time: New Time Slot
+        news: News
         night_market: Night Market
         options: Options
+        plans: Plans
+        rooms: Rooms
+        sites: Sites
+        slider: Sliders
+        speaker: Speakers
+        sponsor: Sponsors
+        system: System
+        tags: Tags
+        tenant_features: Event Features
+        times: Time Slots
         view_all_sites: View all sites
+  admin_users:
+    sessions:
+      new:
+        hint: Sign in to start your session
+        login: Sign in
+  agendas:
+    show:
+      description: Multi-track session timetables.
+      title: Agenda
+  block_types:
+    night_market: Nightmarket Festival
+  indie_spaces:
+    index:
+      form_title: Application form
+      view_video: View trailer
+  locale:
+    name:
+      en: English
+      zh-TW: 繁體中文
+  news:
+    index:
+      title: News
+    news:
+      read_more: Learn more
+    show:
+      latest_news: Latest News
+  pages:
+    index:
+      about:
+        heading: About <span class="text-primary">Taipei Game Developers Forum</span>
+      news:
+        heading: What's <span class="text-primary">New</span>
+        read_more: Learn more
+      partner:
+        heading: Partner
+  shared:
+    nav:
+      agenda: Agenda
+      cfp: CFP
+      code_of_conduct: CoC
+      home: Home
+      indie_spaces: Indie Space
+      news: News
+      night_market: Nightmarket Festival
+      speakers: Speakers
+      sponsors: Partners
+  site_introduce: "<p>The official website for Taipei Game Developers Forum.</p>\n"
+  site_name: Taipei Game Developers Forum
+  speakers:
+    index:
+      description: Speakers line-up and detailed sessions info.
+      speakers: Speakers
+      title: Speakers
+    show:
+      lang:
+        en: English
+        jp: Japanese
+        zh: Mandarin/Chinese
+      language: 'Language: '
+      sentence: " (consecutively interpreted into %{to})"
+      sessions_by: Sessions by %{speaker}
+      subtitle: " (accompanied with %{to} subtitles.)"
+      synchronize: " (simultaneously interpreted into %{to})"
+  sponsors:
+    index:
+      description: Introduction to our partners and sponsors.
+      title: Partners
+  streaming:
+    track_1:
+      description: This will direct you to TGDF_Official Twitch channel for Track
+        1 sessions.
+      title: Track 1
+    track_2:
+      description: This will direct you to TGDF_Official2 Twitch channel for Track
+        2 sessions.
+      title: Track 2
+    track_3:
+      description: Pre-register now and answer the post-event survey to join our raffle
+        for prizes!
+      title: Pre-Register
+    watch_now: Go Now
+  ticket:
+    buy_now: Register
+    description:
+      group: Any group with at least 2 people is eligible.
+      personal: Access to all sessions for one person.
+      student: Relevant student ID checking on-site required.
+    early_bird: Early Bird
+    info:
+      group:
+        early_bird_price: Early Bird period ends on %{date}
+        origin_price: Full price NTD $%{price}
+      personal:
+        early_bird_price: Early Bird period ends on %{date}
+        origin_price: Full price NTD $%{price}
+      student:
+        early_bird_price: Early Bird period ends on %{date}
+        origin_price: Full price NTD $%{price}
+    type:
+      group: Group Pass
+      personal: Individual Pass
+      student: Student Pass
