@@ -3,9 +3,9 @@
 class AgendaTime < ApplicationRecord
   acts_as_tenant :site
 
-  has_many :agendas, foreign_key: :time_id, dependent: :nullify,
-                     inverse_of: :time
-  belongs_to :day, class_name: "AgendaDay", inverse_of: :times
+  has_many :sessions, foreign_key: :time_id, dependent: :nullify,
+                      inverse_of: :time
+  belongs_to :day, inverse_of: :times
 
   validates :label, presence: true
 

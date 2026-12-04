@@ -56,11 +56,11 @@ Rails.application.routes.draw do
 
     resources :speakers, except: :show
     resource :speaker_copy, only: %i[new create]
-    resources :agendas, except: :show
+    resources :sessions, except: :show
     resources :rooms, except: :show
     resources :agenda_times, except: :show
-    resources :agenda_days, except: :show
-    resources :agenda_tags, except: :show
+    resources :days, except: :show
+    resources :tags, except: :show
 
     resource :indie_space, only: %i[edit update]
     namespace :indie_space do

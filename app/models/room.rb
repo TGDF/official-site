@@ -3,7 +3,7 @@
 class Room < ApplicationRecord
   acts_as_tenant :site
 
-  has_many :agendas, dependent: :nullify
+  has_many :sessions, dependent: :nullify
 
   validates :name, presence: true
 

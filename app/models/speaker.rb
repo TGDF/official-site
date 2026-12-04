@@ -12,8 +12,8 @@ class Speaker < ApplicationRecord
 
   has_one_image :avatar, variants: ImageVariants::AVATAR, validates_presence: true
 
-  has_many :agendas_speakers, dependent: :destroy
-  has_many :agendas, through: :agendas_speakers
+  has_many :session_speakers, dependent: :destroy
+  has_many :sessions, through: :session_speakers
 
   default_scope -> { order(order: :asc, created_at: :asc) }
 

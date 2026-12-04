@@ -7,7 +7,7 @@ module ActionText
   # made in the editor become attachments of their record.
   class RichTextOwnersTest < ActiveSupport::TestCase
     [
-      [ News, :content ], [ Speaker, :description ], [ Agenda, :description ], [ Plan, :content ],
+      [ News, :content ], [ Speaker, :description ], [ Session, :description ], [ Plan, :content ],
       [ Sponsor, :description ], [ Game, :description ], [ Site, :description ], [ Site, :indie_space_description ]
     ].each do |model, attribute|
       test "backs #{model}##{attribute} once per locale" do

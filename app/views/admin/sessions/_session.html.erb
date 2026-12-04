@@ -1,0 +1,12 @@
+<%= render Ui::TableRowComponent.new do %>
+  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { session.id.to_s } %>
+  <%= render Ui::TableCellComponent.new(variant: :emphasis) do %>
+    <%= render(Ui::LinkComponent.new(href: edit_admin_session_path(session))) { session.subject } %>
+  <% end %>
+  <%= render Ui::TableCellComponent.new do %>
+    <%= render Ui::RowActionsComponent.new do %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_session_path(session))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_session_path(session), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+    <% end %>
+  <% end %>
+<% end %>

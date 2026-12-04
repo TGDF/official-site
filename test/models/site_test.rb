@@ -71,12 +71,12 @@ class SiteTest < ActiveSupport::TestCase
   end
 
   def year_data
-    day = AgendaDay.create!(label: "Day 1", date: Time.zone.now)
+    day = Day.create!(label: "Day 1", date: Time.zone.now)
     time = AgendaTime.create!(day:, label: "Day 1 - 10:00", order: 1)
-    agenda = Agenda.create!(subject: "年度議程", description: "<p>議程介紹</p>", time:)
+    session = Session.create!(subject: "年度議程", description: "<p>議程介紹</p>", time:)
     speaker = Speaker.create!(name: "年度講者", slug: "year-speaker", description: "<p>簡介</p>",
                               avatar: fixture_file_upload("Aotoki.jpg"))
-    AgendasSpeaker.create!(agenda:, speaker:)
+    SessionSpeaker.create!(session: session, speaker:)
     Sponsor.create!(name: "年度夥伴", logo: fixture_file_upload("TGDF.png"),
                     level: SponsorLevel.create!(name: "年度等級"))
     News.create!(title: "年度消息", slug: "year-news", content: "<p>內容</p>", author: admin_users(:admin),
@@ -84,7 +84,7 @@ class SiteTest < ActiveSupport::TestCase
   end
 
   def rows_of(site)
-    [ Agenda, AgendaTime, AgendaDay, AgendasSpeaker, Speaker, Sponsor, SponsorLevel, News ]
+    [ Session, AgendaTime, Day, SessionSpeaker, Speaker, Sponsor, SponsorLevel, News ]
       .sum { |model| ActsAsTenant.without_tenant { model.where(site:).count } }
   end
 end

@@ -1,12 +1,12 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= form_with model: [:admin, agenda_tag], local: true, html: { class: 'space-y-6' } do |f| %>
+  <%= form_with model: [:admin, tag], local: true, html: { class: 'space-y-6' } do |f| %>
     <%= f.errors %>
     <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>
     <% end %>
     <%= f.actions do %>
       <%= f.submit %>
-      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_agenda_tags_path)) { t('admin.shared.cancel') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_tags_path)) { t('admin.shared.cancel') } %>
     <% end %>
   <% end %>
 <% end %>

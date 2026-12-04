@@ -69,14 +69,14 @@ Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game D
 - **acts_as_tenant gem**: Column-based isolation by `site_id`
 - Each `Site` model represents a tenant with isolated data
 - `TenantSite` sets the tenant from the `Site` whose `domain` matches `request.host`; a host without a site serves the site list in admin
-- Per-site models use `acts_as_tenant :site`, which requires a site; shared models (`AgendaTag`) have none. See `docs/multi-tenancy.md`
+- Per-site models use `acts_as_tenant :site`, which requires a site; shared models (`Tag`) have none. See `docs/multi-tenancy.md`
 
 **File Uploads**:
 - **ActiveStorage** only; `HasImageAttachment#has_one_image` declares each image with named variants from `ImageVariants`
 - `<field>_url(variant)` serves the image or its default asset; `remove_<field>` purges it after commit
 
 **Core Domain Models**:
-- **Event Management**: `Agenda` → `Speaker` → `Room`/`AgendaTime` with multi-language support
+- **Event Management**: `Session` → `Speaker` → `Room`/`AgendaTime`/`Day` with multi-language support
 - **Gaming Content**: `Game` with STI variants (`IndieSpace::Game`, `NightMarket::Game`)
 - **Partnerships**: `Sponsor`/`SponsorLevel` hierarchy
 - **CMS**: `News`, `Block`, `Slider`, `Plan` for dynamic content

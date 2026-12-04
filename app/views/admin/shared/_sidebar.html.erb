@@ -74,16 +74,16 @@
     <% end %>
 
     <%= admin_sidebar_treeview :agenda, icon: 'file-text' do |group| %>
-      <% group.with_item(href: admin_agendas_path, icon: 'list') { t('.list') } %>
-      <% group.with_item(href: new_admin_agenda_path, icon: 'plus') { t('.new') } %>
+      <% group.with_item(href: admin_sessions_path, icon: 'list') { t('.list') } %>
+      <% group.with_item(href: new_admin_session_path, icon: 'plus') { t('.new') } %>
       <% group.with_item(href: admin_rooms_path, icon: 'columns') { t('.rooms') } %>
       <% group.with_item(href: new_admin_room_path, icon: 'plus') { t('.new_room') } %>
-      <% group.with_item(href: admin_agenda_days_path, icon: 'calendar') { t('.days') } %>
-      <% group.with_item(href: new_admin_agenda_day_path, icon: 'plus') { t('.new_day') } %>
+      <% group.with_item(href: admin_days_path, icon: 'calendar') { t('.days') } %>
+      <% group.with_item(href: new_admin_day_path, icon: 'plus') { t('.new_day') } %>
       <% group.with_item(href: admin_agenda_times_path, icon: 'clock-o') { t('.times') } %>
       <% group.with_item(href: new_admin_agenda_time_path, icon: 'plus') { t('.new_time') } %>
-      <% group.with_item(href: admin_agenda_tags_path, icon: 'tags') { t('.tags') } %>
-      <% group.with_item(href: new_admin_agenda_tag_path, icon: 'plus') { t('.new_tag') } %>
+      <% group.with_item(href: admin_tags_path, icon: 'tags') { t('.tags') } %>
+      <% group.with_item(href: new_admin_tag_path, icon: 'plus') { t('.new_tag') } %>
     <% end %>
 
     <%= admin_sidebar_treeview :indie_space, icon: 'gamepad' do |group| %>

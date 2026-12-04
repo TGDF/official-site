@@ -17,7 +17,7 @@ speaker_description:
   body: <p>講者介紹</p>
 
 keynote_description:
-  record: keynote (Agenda)
+  record: keynote (Session)
   name: description
   locale: zh-TW
   body: <p>議程介紹</p>

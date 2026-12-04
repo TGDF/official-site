@@ -23,10 +23,10 @@ Models that belong to one year declare `acts_as_tenant :site`, so their queries 
 
 | Kind | Models |
 |---|---|
-| Per site | Agenda, AgendaDay, AgendaTime, AgendasSpeaker, AgendasTagging, Block, Game, MenuItem, News, Plan, Room, Slider, Speaker, Sponsor, SponsorLevel |
-| Shared | AgendaTag, AdminUser, Site |
+| Per site | AgendaTime, Block, Day, Game, MenuItem, News, Plan, Room, Session, SessionSpeaker, SessionTagging, Slider, Speaker, Sponsor, SponsorLevel |
+| Shared | AdminUser, Site, Tag |
 
-`AgendaTag` is one vocabulary for every year, so no tenant scope may hide it. Which other models should be shared is analysed in [data-sharing.md](data-sharing.md).
+`Tag` is one vocabulary for every year, so no tenant scope may hide it. Which other models should be shared is analysed in [data-sharing.md](data-sharing.md).
 
 ## Uniqueness Rules
 
@@ -45,6 +45,6 @@ Every per-site table requires `site_id` and references `sites` with a cascading 
 |---|---|
 | Per-site rows | deleted by the cascade |
 | Their images and rich texts | kept; the cascade runs no Rails callbacks |
-| Shared rows (`agenda_tags`) | untouched |
+| Shared rows (`tags`) | untouched |
 
 Sites are rarely deleted, so their leftover files are cleaned up separately when needed.

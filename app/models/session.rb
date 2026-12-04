@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
-class Agenda < ApplicationRecord
+class Session < ApplicationRecord
   acts_as_tenant :site
 
   translates :subject
   translates :description, backend: RichTextBackend
 
-  has_many :agendas_speakers, dependent: :destroy
-  has_many :speakers, through: :agendas_speakers
+  has_many :session_speakers, dependent: :destroy
+  has_many :speakers, through: :session_speakers
 
-  has_many :taggings, class_name: "AgendasTagging", dependent: :delete_all
+  has_many :taggings, class_name: "SessionTagging", dependent: :delete_all
   has_many :tags, through: :taggings
 
   belongs_to :time, class_name: "AgendaTime",
-                    inverse_of: :agendas, optional: true
+                    inverse_of: :sessions, optional: true
   belongs_to :room, optional: true
 
   default_scope -> { order(order: :asc, id: :asc) }

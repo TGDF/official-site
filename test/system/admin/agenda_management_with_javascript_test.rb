@@ -8,17 +8,17 @@ module Admin
 
     test "creates an agenda item" do
       visit_admin "新增", group: "議程"
-      fill_in_form :agenda, subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024"
+      fill_in_form :session, subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024"
       submit_with "新增議程"
 
       assert_css "tr td", text: "The Game and AI in 2024"
     end
 
     test "edits an agenda item" do
-      Agenda.create!(subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024")
+      Session.create!(subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024")
 
       visit_admin "列表", group: "議程"
-      edit_row "The Game and AI in 2024", :agenda, subject: "The Game and AI in 2025", description: "Discuss the game and AI in 2025", submit: "更新議程"
+      edit_row "The Game and AI in 2024", :session, subject: "The Game and AI in 2025", description: "Discuss the game and AI in 2025", submit: "更新議程"
 
       assert_css "tr td", text: "The Game and AI in 2025"
     end

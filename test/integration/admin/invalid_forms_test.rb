@@ -7,19 +7,19 @@ module Admin
     setup { sign_in admin_users(:admin) }
 
     test "refuses to create a day without a label" do
-      post admin_agenda_days_path, params: { agenda_day: { label: "" } }
+      post admin_days_path, params: { day: { label: "" } }
 
-      assert_rejected AgendaDay, :label
+      assert_rejected Day, :label
     end
 
     test "refuses to blank the label of a day" do
-      patch admin_agenda_day_path(agenda_days(:day_one)), params: { agenda_day: { label: "" } }
+      patch admin_day_path(days(:day_one)), params: { day: { label: "" } }
 
-      assert_rejected AgendaDay, :label
+      assert_rejected Day, :label
     end
 
     test "refuses to create a time without a label" do
-      post admin_agenda_times_path, params: { agenda_time: { label: "", day_id: agenda_days(:day_one).id } }
+      post admin_agenda_times_path, params: { agenda_time: { label: "", day_id: days(:day_one).id } }
 
       assert_rejected AgendaTime, :label
     end
@@ -31,15 +31,15 @@ module Admin
     end
 
     test "refuses to create an agenda without a subject" do
-      post admin_agendas_path, params: { agenda: { subject: "", description: "<p>介紹</p>" } }
+      post admin_sessions_path, params: { session: { subject: "", description: "<p>介紹</p>" } }
 
-      assert_rejected Agenda, :subject
+      assert_rejected Session, :subject
     end
 
     test "refuses to blank the subject of an agenda" do
-      patch admin_agenda_path(agendas(:keynote)), params: { agenda: { subject: "" } }
+      patch admin_session_path(sessions(:keynote)), params: { session: { subject: "" } }
 
-      assert_rejected Agenda, :subject
+      assert_rejected Session, :subject
     end
 
     test "refuses to create a game without a name" do

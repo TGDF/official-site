@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Component
   # - Kind: Tables
-  # - Used in: app/views/admin/agenda_days/index.html.erb, app/views/admin/agenda_tags/index.html.erb, app/views/admin/agenda_times/index.html.erb, app/views/admin/agendas/index.html.erb and 13 more
+  # - Used in: app/views/admin/days/index.html.erb, app/views/admin/tags/index.html.erb, app/views/admin/agenda_times/index.html.erb, app/views/admin/sessions/index.html.erb and 13 more
   class TableComponentPreview < ViewComponent::Preview
     # The administrators: a long email and a deactivated, dimmed record.
     def default

@@ -3,6 +3,6 @@
 class AgendasController < ApplicationController
   def show
     @rooms = Room.all
-    @days = AgendaDay.includes(times: { agendas: %i[room speakers tags] })
+    @days = Day.includes(times: { sessions: %i[room speakers tags] })
   end
 end

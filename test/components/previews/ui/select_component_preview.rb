@@ -6,14 +6,14 @@ module Ui
   #
   # - Level: Element
   # - Kind: Form controls
-  # - Used in: app/form_builders/ui/form_builder.rb (`f.select`, `f.collection_select`), app/views/admin/agendas/_form.html.erb, app/views/admin/agenda_times/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
+  # - Used in: app/form_builders/ui/form_builder.rb (`f.select`, `f.collection_select`), app/views/admin/sessions/_form.html.erb, app/views/admin/agenda_times/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
   # @display theme admin
   class SelectComponentPreview < ViewComponent::Preview
     # Choices from a list holding the record's value, or blank when it has none.
     # @param include_blank toggle
     def default(include_blank: true)
-      agenda = Agenda.new(translated_language: include_blank ? nil : "EN")
-      in_card(Ui::SelectComponent.new(object_name: :agenda, method: :translated_language,
+      agenda = Session.new(translated_language: include_blank ? nil : "EN")
+      in_card(Ui::SelectComponent.new(object_name: :session, method: :translated_language,
                                       choices: [ %w[中文 ZH], %w[英文 EN] ], options: { include_blank:, object: agenda }))
     end
 
@@ -22,10 +22,10 @@ module Ui
     # @param multiple toggle
     def collection(multiple: false)
       if multiple
-        in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_ids, collection: rooms, multiple: true))
+        in_card(Ui::SelectComponent.new(object_name: :session, method: :room_ids, collection: rooms, multiple: true))
       else
-        in_card(Ui::SelectComponent.new(object_name: :agenda, method: :room_id, collection: rooms,
-                                        options: { include_blank: true, object: Agenda.new(room_id: 2) }))
+        in_card(Ui::SelectComponent.new(object_name: :session, method: :room_id, collection: rooms,
+                                        options: { include_blank: true, object: Session.new(room_id: 2) }))
       end
     end
 

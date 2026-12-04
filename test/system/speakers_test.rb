@@ -31,7 +31,7 @@ class SpeakersTest < ApplicationSystemTestCase
   end
 
   test "hides the translation info of a talk that is not translated" do
-    Agenda.create!(
+    Session.create!(
       subject: "Solo Chinese Talk",
       description: "Talk description",
       language: "ZH",
@@ -47,9 +47,9 @@ class SpeakersTest < ApplicationSystemTestCase
   end
 
   test "shows the session time of a talk" do
-    day = AgendaDay.create!(label: "Day1", date: "2024-07-10")
+    day = Day.create!(label: "Day1", date: "2024-07-10")
     time = AgendaTime.create!(label: "08:00-09:00", day:, order: 1)
-    Agenda.create!(
+    Session.create!(
       subject: "Timed Talk",
       description: "Talk description",
       language: "ZH",

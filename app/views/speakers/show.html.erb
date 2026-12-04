@@ -20,7 +20,7 @@
   <div class="container px-4 mx-auto">
     <%= render(Ui::HeadingComponent.new(level: 2, class: "my-4")) { t('.sessions_by', speaker: @speaker.name) } %>
     <%= render Ui::SeparatorComponent.new(class: "mb-6") %>
-    <% @speaker.agendas.each do |agenda| %>
+    <% @speaker.sessions.each do |agenda| %>
       <article>
         <%= render(Ui::HeadingComponent.new(level: 3, size: "xl", class: "my-2")) { agenda.subject } %>
         <div>

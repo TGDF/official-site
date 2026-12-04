@@ -1,0 +1,11 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: Day.model_name.human, description: t('admin.shared.index_description', model: Day.model_name.human)) do %>
+    <%= render Ui::TableComponent.new do |table| %>
+      <% table.with_column { '#' } %>
+      <% table.with_column { Day.human_attribute_name(:label) } %>
+      <% table.with_column { Day.human_attribute_name(:date) } %>
+      <% table.with_column { t('admin.shared.actions') } %>
+      <%= render @days %>
+    <% end %>
+  <% end %>
+</div>

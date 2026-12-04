@@ -205,11 +205,9 @@ zh-TW:
   activerecord:
     models:
       admin_user: 管理員
-      agenda: 議程
-      agenda_day: 日期
-      agenda_tag: 標籤
       agenda_time: 時段
       block: 區塊
+      day: 日期
       game: 遊戲
       indie_space/game: 獨立遊戲
       menu_item: 選單項目
@@ -217,11 +215,13 @@ zh-TW:
       night_market/game: 夜市遊戲
       plan: 方案
       room: 場地
+      session: 議程
       site: 網站
       slider: 輪播
       speaker: 講者
       sponsor: 合作夥伴
       sponsor_level: 夥伴等級
+      tag: 標籤
     attributes:
       admin_user:
         email: 電子信箱
@@ -230,24 +230,6 @@ zh-TW:
         password_confirmation: 確認密碼
         super_admin: 超級管理員
         deactivated_at: 停用時間
-      agenda:
-        subject: 主題
-        description: 描述
-        language: 語言
-        translated_language: 翻譯語言
-        translated_type: 翻譯方式
-        room: 場地
-        time: 時段
-        begin_at: 開始時間
-        end_at: 結束時間
-        order: 排序
-        speakers: 講者
-        tags: 標籤
-      agenda_day:
-        date: 日期
-        label: 顯示名稱
-      agenda_tag:
-        name: 名稱
       agenda_time:
         label: 顯示名稱
         day: 日期
@@ -259,6 +241,9 @@ zh-TW:
         component_type: 區塊類型
         content: 內容
         order: 排序
+      day:
+        date: 日期
+        label: 顯示名稱
       game:
         name: 名稱
         team: 團隊
@@ -290,6 +275,19 @@ zh-TW:
       room:
         name: 名稱
         order: 排序
+      session:
+        subject: 主題
+        description: 描述
+        language: 語言
+        translated_language: 翻譯語言
+        translated_type: 翻譯方式
+        room: 場地
+        time: 時段
+        begin_at: 開始時間
+        end_at: 結束時間
+        order: 排序
+        speakers: 講者
+        tags: 標籤
       site:
         name: 名稱
         domain: 網域
@@ -345,17 +343,19 @@ zh-TW:
       sponsor_level:
         name: 名稱
         order: 排序
-      agenda/language:
+      tag:
+        name: 名稱
+      session/language:
         ZH: 中文
         EN: 英文
         JP: 日文
         KR: 韓文
-      agenda/translated_language:
+      session/translated_language:
         ZH: 中文
         EN: 英文
         JP: 日文
         KR: 韓文
-      agenda/translated_type:
+      session/translated_type:
         sentence: 逐句翻譯
         synchronize: 同步翻譯
         subtitle: 字幕
@@ -374,6 +374,6 @@ zh-TW:
               last_one_active: 至少需保留一位啟用中的帳號
   helpers:
     placeholder:
-      agenda:
+      session:
         begin_at: 例如：10:00
         end_at: 例如：11:00

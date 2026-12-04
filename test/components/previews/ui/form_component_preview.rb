@@ -14,7 +14,7 @@ module Ui
     def default
       agenda_time = AgendaTime.new
       agenda_time.errors.add(:label, :blank)
-      days = [ Date.new(2026, 7, 15), Date.new(2026, 7, 16) ].each_with_index.map { |date, index| AgendaDay.new(id: index + 1, label: "Day #{index + 1}", date:) }
+      days = [ Date.new(2026, 7, 15), Date.new(2026, 7, 16) ].each_with_index.map { |date, index| Day.new(id: index + 1, label: "Day #{index + 1}", date:) }
       render_with_template(locals: { agenda_time:, days: })
     end
 

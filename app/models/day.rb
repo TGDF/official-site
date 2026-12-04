@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class AgendaDay < ApplicationRecord
+class Day < ApplicationRecord
   acts_as_tenant :site
 
   has_many :times, class_name: "AgendaTime", inverse_of: :day,

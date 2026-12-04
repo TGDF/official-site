@@ -9,7 +9,7 @@ class AgendaComponentTest < ViewComponent::TestCase
   }.freeze
 
   setup do
-    @day = agenda_days(:day_one)
+    @day = days(:day_one)
     @room = Room.create!(name: "R0", order: 1)
   end
 
@@ -148,10 +148,10 @@ class AgendaComponentTest < ViewComponent::TestCase
   end
 
   def create_session(attributes, order:, time:)
-    agenda = Agenda.create!(subject: attributes[:subject], description: "<p>議程介紹</p>", language: :ZH, order:,
+    agenda = Session.create!(subject: attributes[:subject], description: "<p>議程介紹</p>", language: :ZH, order:,
                             time:, room: @room, begin_at: attributes[:begin_at], end_at: attributes[:end_at])
     Array(attributes[:speaker]).each_with_index { |name, index| create_speaker(agenda, name, index) }
-    AgendasTagging.create!(agenda:, tag: agenda_tags(:game_design))
+    SessionTagging.create!(session: agenda, tag: tags(:game_design))
   end
 
   def create_time(label, single: false)
@@ -161,6 +161,6 @@ class AgendaComponentTest < ViewComponent::TestCase
   def create_speaker(agenda, name, index)
     speaker = Speaker.create!(name:, slug: "speaker-#{agenda.order}-#{index}", description: "<p>講者介紹</p>",
                               avatar: fixture_file_upload("Aotoki.jpg"))
-    AgendasSpeaker.create!(agenda:, speaker:)
+    SessionSpeaker.create!(session: agenda, speaker:)
   end
 end

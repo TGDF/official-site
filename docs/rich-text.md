@@ -12,7 +12,7 @@ Each field uses one of two Action Text forms, chosen by whether it is translated
 
 | Form | Fields |
 |---|---|
-| `translates :x, backend: …RichText` | `News#content`, `Speaker#description`, `Agenda#description`, `Plan#content`, `Sponsor#description`, `Game#description`, `Site#description`, `Site#indie_space_description` |
+| `translates :x, backend: …RichText` | `News#content`, `Speaker#description`, `Session#description`, `Plan#content`, `Sponsor#description`, `Game#description`, `Site#description`, `Site#indie_space_description` |
 | `has_rich_text :x` | `Block#content`, `Site#cfp_description` |
 
 Block keeps one row per language, and `cfp_description` is not translated, so both use plain `has_rich_text`.

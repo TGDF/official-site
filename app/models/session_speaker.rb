@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-class AgendasSpeaker < ApplicationRecord
+class SessionSpeaker < ApplicationRecord
   acts_as_tenant :site
 
-  belongs_to :agenda
+  belongs_to :session
   belongs_to :speaker
 end

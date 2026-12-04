@@ -6,7 +6,7 @@ module Admin
   class AgendaTimesTest < ApplicationSystemTestCase
     setup do
       sign_in_through_form
-      @day = AgendaDay.create!(label: "Day1", date: "2024-07-10")
+      @day = Day.create!(label: "Day1", date: "2024-07-10")
     end
 
     test "lists all agenda times" do

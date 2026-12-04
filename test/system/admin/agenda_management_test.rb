@@ -7,7 +7,7 @@ module Admin
     setup { sign_in_through_form }
 
     test "lists the agenda tags" do
-      AgendaTag.create!(name: "Programming")
+      Tag.create!(name: "Programming")
 
       visit_admin "標籤", group: "議程"
 
@@ -16,25 +16,25 @@ module Admin
 
     test "creates an agenda tag" do
       visit_admin "新增標籤", group: "議程"
-      fill_in_form :agenda_tag, name: "Music"
+      fill_in_form :tag, name: "Music"
       submit_with "新增標籤"
 
       assert_css "tr td", text: "Music"
     end
 
     test "edits an agenda tag" do
-      AgendaTag.create!(name: "Programming")
+      Tag.create!(name: "Programming")
 
       visit_admin "標籤", group: "議程"
       click_on_row "Programming", "編輯"
-      fill_in_form :agenda_tag, name: "Music"
+      fill_in_form :tag, name: "Music"
       submit_with "更新標籤"
 
       assert_css "tr td", text: "Music"
     end
 
     test "deletes an agenda tag" do
-      AgendaTag.create!(name: "Programming")
+      Tag.create!(name: "Programming")
 
       visit_admin "標籤", group: "議程"
       click_on_row "Programming", "刪除"
@@ -90,7 +90,7 @@ module Admin
 
     test "creates an agenda day" do
       visit_admin "新增日期", group: "議程"
-      fill_in_form :agenda_day, label: "Day1", date: "2024-07-10"
+      fill_in_form :day, label: "Day1", date: "2024-07-10"
       submit_with "新增日期"
 
       assert_css "tr td", text: "Day1"
@@ -101,7 +101,7 @@ module Admin
       create_days
 
       visit_admin "日期", group: "議程"
-      edit_row "Day1", :agenda_day, label: "Day3", date: "2024-07-12", submit: "更新日期"
+      edit_row "Day1", :day, label: "Day3", date: "2024-07-12", submit: "更新日期"
 
       assert_css "tr td", text: "Day3"
       assert_css "tr td", text: "2024-07-12"
@@ -186,12 +186,12 @@ module Admin
     end
 
     def create_day1
-      AgendaDay.create!(label: "Day1", date: "2024-07-10")
+      Day.create!(label: "Day1", date: "2024-07-10")
     end
 
     def create_days
       create_day1
-      AgendaDay.create!(label: "Day2", date: "2024-07-11")
+      Day.create!(label: "Day2", date: "2024-07-11")
     end
 
     def create_times
@@ -201,7 +201,7 @@ module Admin
     end
 
     def create_agenda
-      Agenda.create!(subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024")
+      Session.create!(subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024")
     end
   end
 end

@@ -1,23 +1,23 @@
 # frozen_string_literal: true
 
 module Admin
-  class AgendasController < Admin::BaseController
-    before_action :find_agenda, except: %i[index new create]
+  class SessionsController < Admin::BaseController
+    before_action :find_session, except: %i[index new create]
 
     def index
-      @agendas = Agenda.all
+      @sessions = Session.all
     end
 
     def new
-      @agenda = Agenda.new
+      @session = Session.new
     end
 
     def edit; end
 
     def create
       Mobility.with_locale(I18n.default_locale) do
-        @agenda = Agenda.new(agenda_params)
-        return redirect_to(admin_agendas_path) if @agenda.save
+        @session = Session.new(session_params)
+        return redirect_to(admin_sessions_path) if @session.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,26 +25,26 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_agendas_path) if @agenda.update(agenda_params)
+        return redirect_to(admin_sessions_path) if @session.update(session_params)
 
         render :edit, status: :unprocessable_content
       end
     end
 
     def destroy
-      @agenda.destroy
-      redirect_to admin_agendas_path
+      @session.destroy
+      redirect_to admin_sessions_path
     end
 
     private
 
-    def find_agenda
-      @agenda = Agenda.find(params[:id])
+    def find_session
+      @session = Session.find(params[:id])
     end
 
-    def agenda_params
+    def session_params
       params
-        .require(:agenda)
+        .require(:session)
         .permit(:subject, :description, :room_id, :time_id,
                 :language, :translated_language, :translated_type,
                 :begin_at, :end_at,

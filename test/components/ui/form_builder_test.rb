@@ -13,9 +13,9 @@ module Ui
     end
 
     test "labels a field with the given text" do
-      render_form(Agenda.new) { |f| f.field(:room_id, label: "Room") { f.text_field :room_id } }
+      render_form(Session.new) { |f| f.field(:room_id, label: "Room") { f.text_field :room_id } }
 
-      assert_selector "label[for=agenda_room_id]", text: "Room"
+      assert_selector "label[for=session_room_id]", text: "Room"
     end
 
     test "submits through a button" do
@@ -53,11 +53,11 @@ module Ui
 
     test "lists a labelled checkbox per record, sending the checked ones as an array" do
       rooms = [ Room.new(id: 1, name: "A"), Room.new(id: 2, name: "B") ]
-      render_form(Agenda.new) { |f| f.collection_check_boxes(:room_ids, rooms, :id, :name, checked: [ "2" ]) }
+      render_form(Session.new) { |f| f.collection_check_boxes(:room_ids, rooms, :id, :name, checked: [ "2" ]) }
 
-      assert_selector "div.flex.gap-2 > input[type=checkbox][name='agenda[room_ids][]'][value='1']#agenda_room_ids_1 + label[for=agenda_room_ids_1]", text: "A"
-      assert_selector "input#agenda_room_ids_2[checked]"
-      assert_no_selector "input#agenda_room_ids_1[checked]"
+      assert_selector "div.flex.gap-2 > input[type=checkbox][name='session[room_ids][]'][value='1']#session_room_ids_1 + label[for=session_room_ids_1]", text: "A"
+      assert_selector "input#session_room_ids_2[checked]"
+      assert_no_selector "input#session_room_ids_1[checked]"
     end
 
     test "spaces the fields of the form body" do

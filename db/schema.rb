@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -76,21 +76,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
     t.index ["unlock_token"], name: "index_admin_users_on_unlock_token", unique: true
   end
 
-  create_table "agenda_days", force: :cascade do |t|
-    t.string "label"
-    t.date "date", default: -> { "now()" }, null: false
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id", null: false
-    t.index ["site_id"], name: "index_agenda_days_on_site_id"
-  end
-
-  create_table "agenda_tags", force: :cascade do |t|
-    t.jsonb "name", default: {}
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-  end
-
   create_table "agenda_times", force: :cascade do |t|
     t.string "label"
     t.integer "order", default: 0, null: false
@@ -103,44 +88,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
     t.index ["site_id"], name: "index_agenda_times_on_site_id"
   end
 
-  create_table "agendas", force: :cascade do |t|
-    t.jsonb "subject", default: {}
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.bigint "time_id"
-    t.bigint "room_id"
-    t.integer "order", default: 0, null: false
-    t.integer "language"
-    t.integer "translated_language"
-    t.integer "translated_type"
-    t.string "begin_at"
-    t.string "end_at"
-    t.bigint "site_id", null: false
-    t.index ["room_id"], name: "index_agendas_on_room_id"
-    t.index ["site_id"], name: "index_agendas_on_site_id"
-    t.index ["time_id"], name: "index_agendas_on_time_id"
-  end
-
-  create_table "agendas_speakers", force: :cascade do |t|
-    t.bigint "agenda_id"
-    t.bigint "speaker_id"
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id", null: false
-    t.index ["agenda_id"], name: "index_agendas_speakers_on_agenda_id"
-    t.index ["site_id"], name: "index_agendas_speakers_on_site_id"
-    t.index ["speaker_id"], name: "index_agendas_speakers_on_speaker_id"
-  end
-
-  create_table "agendas_taggings", force: :cascade do |t|
-    t.bigint "agenda_id"
-    t.bigint "agenda_tag_id"
-    t.datetime "created_at", precision: nil, null: false
-    t.datetime "updated_at", precision: nil, null: false
-    t.bigint "site_id", null: false
-    t.index ["site_id"], name: "index_agendas_taggings_on_site_id"
-  end
-
   create_table "blocks", force: :cascade do |t|
     t.string "language", default: "zh-TW", null: false
     t.string "page", null: false
@@ -150,6 +97,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
     t.integer "order", default: 0, null: false
     t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_blocks_on_site_id"
+  end
+
+  create_table "days", force: :cascade do |t|
+    t.string "label"
+    t.date "date", default: -> { "now()" }, null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.bigint "site_id", null: false
+    t.index ["site_id"], name: "index_days_on_site_id"
   end
 
   create_table "flipper_features", force: :cascade do |t|
@@ -226,6 +182,44 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
     t.bigint "site_id", null: false
   end
 
+  create_table "session_speakers", force: :cascade do |t|
+    t.bigint "session_id"
+    t.bigint "speaker_id"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.bigint "site_id", null: false
+    t.index ["session_id"], name: "index_session_speakers_on_session_id"
+    t.index ["site_id"], name: "index_session_speakers_on_site_id"
+    t.index ["speaker_id"], name: "index_session_speakers_on_speaker_id"
+  end
+
+  create_table "session_taggings", force: :cascade do |t|
+    t.bigint "session_id"
+    t.bigint "tag_id"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.bigint "site_id", null: false
+    t.index ["site_id"], name: "index_session_taggings_on_site_id"
+  end
+
+  create_table "sessions", force: :cascade do |t|
+    t.jsonb "subject", default: {}
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.bigint "time_id"
+    t.bigint "room_id"
+    t.integer "order", default: 0, null: false
+    t.integer "language"
+    t.integer "translated_language"
+    t.integer "translated_type"
+    t.string "begin_at"
+    t.string "end_at"
+    t.bigint "site_id", null: false
+    t.index ["room_id"], name: "index_sessions_on_room_id"
+    t.index ["site_id"], name: "index_sessions_on_site_id"
+    t.index ["time_id"], name: "index_sessions_on_time_id"
+  end
+
   create_table "sites", force: :cascade do |t|
     t.string "domain", null: false
     t.jsonb "name", default: {}
@@ -276,24 +270,30 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_084621) do
     t.index ["site_id", "level_id"], name: "index_sponsors_on_site_id_and_level_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.jsonb "name", default: {}
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
-  add_foreign_key "agenda_days", "sites", on_delete: :cascade
-  add_foreign_key "agenda_times", "agenda_days", column: "day_id"
+  add_foreign_key "agenda_times", "days"
   add_foreign_key "agenda_times", "sites", on_delete: :cascade
-  add_foreign_key "agendas", "agenda_times", column: "time_id"
-  add_foreign_key "agendas", "rooms"
-  add_foreign_key "agendas", "sites", on_delete: :cascade
-  add_foreign_key "agendas_speakers", "agendas"
-  add_foreign_key "agendas_speakers", "sites", on_delete: :cascade
-  add_foreign_key "agendas_speakers", "speakers"
-  add_foreign_key "agendas_taggings", "sites", on_delete: :cascade
   add_foreign_key "blocks", "sites", on_delete: :cascade
+  add_foreign_key "days", "sites", on_delete: :cascade
   add_foreign_key "games", "sites", on_delete: :cascade
   add_foreign_key "menu_items", "sites", on_delete: :cascade
   add_foreign_key "news", "sites", on_delete: :cascade
   add_foreign_key "plans", "sites", on_delete: :cascade
   add_foreign_key "rooms", "sites", on_delete: :cascade
+  add_foreign_key "session_speakers", "sessions"
+  add_foreign_key "session_speakers", "sites", on_delete: :cascade
+  add_foreign_key "session_speakers", "speakers"
+  add_foreign_key "session_taggings", "sites", on_delete: :cascade
+  add_foreign_key "sessions", "agenda_times", column: "time_id"
+  add_foreign_key "sessions", "rooms"
+  add_foreign_key "sessions", "sites", on_delete: :cascade
   add_foreign_key "sliders", "sites", on_delete: :cascade
   add_foreign_key "speakers", "sites", on_delete: :cascade
   add_foreign_key "sponsor_levels", "sites", on_delete: :cascade
