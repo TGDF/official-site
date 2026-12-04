@@ -3,6 +3,7 @@
 class Speaker < ApplicationRecord
   extend FriendlyId
   include HasImageAttachment
+  include CopiesFromSite
 
   acts_as_tenant :site
   translates :name, :title
@@ -18,4 +19,10 @@ class Speaker < ApplicationRecord
 
   validates :name, :slug, :description, presence: true
   validates_uniqueness_to_tenant :slug
+
+  # FriendlyId clears the slug on dup; a copy keeps it so a clash with this year's
+  # speakers fails instead of minting a new one.
+  def copy(**attributes)
+    super(slug:, **attributes)
+  end
 end

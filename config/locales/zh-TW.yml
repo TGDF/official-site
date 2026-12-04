@@ -113,6 +113,7 @@ zh-TW:
         tenant_features: 年度功能
         list: 列表
         new: 新增
+        copy: 從其他年份複製
         news: 新聞
         slider: 輪播
         blocks: 區塊
@@ -149,6 +150,11 @@ zh-TW:
       new_title: 新增%{model}
       edit_title: 編輯%{model}
       order_help: 數字越小越前面
+      copy_title: 從其他年份複製%{model}
+      copy_description: 選擇年份並勾選要複製的資料，內容、順序與圖片都沿用該年份
+      source_site: 來源年份
+      list_source_rows: 列出資料
+      copy: 複製
       resource_locale: 內容語言
       "yes": 是
       "no": 否

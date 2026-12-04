@@ -1,0 +1,8 @@
+<%= form_with url:, method: :get, local: true, class: 'space-y-6' do |f| %>
+  <%= f.body do %>
+    <%= f.field(:source_site_id, label: t('admin.shared.source_site')) { f.collection_select :source_site_id, source_sites, :id, :name, selected: source_site&.id } %>
+  <% end %>
+  <%= f.actions do %>
+    <%= f.submit t('admin.shared.list_source_rows'), variant: :outline %>
+  <% end %>
+<% end %>

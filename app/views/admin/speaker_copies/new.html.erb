@@ -1,0 +1,20 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: t('admin.shared.copy_title', model: Speaker.model_name.human), description: t('admin.shared.copy_description')) do %>
+    <%= render 'admin/shared/source_site_form', url: new_admin_speaker_copy_path, source_sites: @source_sites, source_site: @source_site %>
+  <% end %>
+  <% if @source_site %>
+    <%= render Ui::CardComponent.new(title: @source_site.name) do %>
+      <%= form_with url: admin_speaker_copy_path, local: true, class: 'space-y-6' do |f| %>
+        <%= render Ui::FormErrorsComponent.new(@failed_copy) if @failed_copy %>
+        <%= hidden_field_tag :source_site_id, @source_site.id %>
+        <%= f.body do %>
+          <%= f.field(:speaker_ids, label: Speaker.model_name.human) { f.collection_check_boxes :speaker_ids, @speakers, :id, :name, checked: params[:speaker_ids] } %>
+        <% end %>
+        <%= f.actions do %>
+          <%= f.submit t('admin.shared.copy') %>
+          <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_speakers_path)) { t('admin.shared.cancel') } %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

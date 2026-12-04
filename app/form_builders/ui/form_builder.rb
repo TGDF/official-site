@@ -32,6 +32,19 @@ module Ui
                                                  **objectify_options(options)))
     end
 
+    # A checkbox and label per record, sending the checked values as `method[]`.
+    def collection_check_boxes(method, collection, value_method, text_method, options = {}, _html_options = {})
+      checked = Array(options[:checked]).map(&:to_s)
+      @template.safe_join(collection.map do |item|
+        value = item.public_send(value_method)
+        id = field_id(method, value)
+        @template.render(Ui::CheckFieldComponent.new) do
+          check_box(method, { multiple: true, id:, checked: checked.include?(value.to_s) }, value, nil) +
+            label(method, item.public_send(text_method), for: id)
+        end
+      end)
+    end
+
     def file_field(method, options = {})
       self.multipart = true
       @template.render(Ui::FileInputComponent.new(object_name: @object_name, method:, **objectify_options(options)))

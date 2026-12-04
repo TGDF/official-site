@@ -62,6 +62,7 @@
     <%= admin_sidebar_treeview :sponsor, icon: 'money' do |group| %>
       <% group.with_item(href: admin_sponsors_path, icon: 'list') { t('.list') } %>
       <% group.with_item(href: new_admin_sponsor_path, icon: 'plus') { t('.new') } %>
+      <% group.with_item(href: new_admin_sponsor_copy_path, icon: 'copy') { t('.copy') } %>
       <% group.with_item(href: admin_sponsor_levels_path, icon: 'diamond') { t('.levels') } %>
       <% group.with_item(href: new_admin_sponsor_level_path, icon: 'plus') { t('.new_level') } %>
     <% end %>
@@ -69,6 +70,7 @@
     <%= admin_sidebar_treeview :speaker, icon: 'users' do |group| %>
       <% group.with_item(href: admin_speakers_path, icon: 'list') { t('.list') } %>
       <% group.with_item(href: new_admin_speaker_path, icon: 'plus') { t('.new') } %>
+      <% group.with_item(href: new_admin_speaker_copy_path, icon: 'copy') { t('.copy') } %>
     <% end %>
 
     <%= admin_sidebar_treeview :agenda, icon: 'file-text' do |group| %>

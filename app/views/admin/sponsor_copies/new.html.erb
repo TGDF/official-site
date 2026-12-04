@@ -1,0 +1,21 @@
+<div class="space-y-6">
+  <%= render Ui::CardComponent.new(title: t('admin.shared.copy_title', model: Sponsor.model_name.human), description: t('admin.shared.copy_description')) do %>
+    <%= render 'admin/shared/source_site_form', url: new_admin_sponsor_copy_path, source_sites: @source_sites, source_site: @source_site %>
+  <% end %>
+  <% if @source_site %>
+    <%= render Ui::CardComponent.new(title: @source_site.name) do %>
+      <%= form_with url: admin_sponsor_copy_path, local: true, class: 'space-y-6' do |f| %>
+        <%= render Ui::FormErrorsComponent.new(@failed_copy) if @failed_copy %>
+        <%= hidden_field_tag :source_site_id, @source_site.id %>
+        <%= f.body do %>
+          <%= f.field(:level_id, label: Sponsor.human_attribute_name(:level)) { f.collection_select :level_id, SponsorLevel.all, :id, :name, selected: params[:level_id] } %>
+          <%= f.field(:sponsor_ids, label: Sponsor.model_name.human) { f.collection_check_boxes :sponsor_ids, @sponsors, :id, :name, checked: params[:sponsor_ids] } %>
+        <% end %>
+        <%= f.actions do %>
+          <%= f.submit t('admin.shared.copy') %>
+          <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_sponsors_path)) { t('admin.shared.cancel') } %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

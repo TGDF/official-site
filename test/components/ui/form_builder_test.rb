@@ -51,6 +51,15 @@ module Ui
       assert_selector "div.flex.gap-2 > input[type=checkbox] + label"
     end
 
+    test "lists a labelled checkbox per record, sending the checked ones as an array" do
+      rooms = [ Room.new(id: 1, name: "A"), Room.new(id: 2, name: "B") ]
+      render_form(Agenda.new) { |f| f.collection_check_boxes(:room_ids, rooms, :id, :name, checked: [ "2" ]) }
+
+      assert_selector "div.flex.gap-2 > input[type=checkbox][name='agenda[room_ids][]'][value='1']#agenda_room_ids_1 + label[for=agenda_room_ids_1]", text: "A"
+      assert_selector "input#agenda_room_ids_2[checked]"
+      assert_no_selector "input#agenda_room_ids_1[checked]"
+    end
+
     test "spaces the fields of the form body" do
       render_form(Room.new) { |f| f.body(columns: 2) { f.field(:name) { f.text_field :name } } }
 

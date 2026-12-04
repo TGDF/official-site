@@ -2,6 +2,7 @@
 
 class Sponsor < ApplicationRecord
   include HasImageAttachment
+  include CopiesFromSite
 
   acts_as_tenant :site
 

@@ -52,8 +52,10 @@ Rails.application.routes.draw do
 
     resources :sponsor_levels, except: :show
     resources :sponsors, except: :show
+    resource :sponsor_copy, only: %i[new create]
 
     resources :speakers, except: :show
+    resource :speaker_copy, only: %i[new create]
     resources :agendas, except: :show
     resources :rooms, except: :show
     resources :agenda_times, except: :show

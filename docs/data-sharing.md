@@ -52,3 +52,17 @@ The diagram shows how each table reaches its year.
 Speakers and sponsors stay per year even when the same person or organisation returns. Titles, backgrounds, logos and links change between years, so each year keeps what it published.
 
 Derivable tables keep `site_id`. Admin reads them directly with `.all` and `.find`, so scoping through a join would let a missed condition reach another year.
+
+## Copying Rows
+
+Admin copies speakers and sponsors from another year, so a returning one is not typed again. The copy is a new row of the current year; editing it leaves the source year alone.
+
+| Part | Copy holds |
+|---|---|
+| Translations, rich text, `order` | The source's values |
+| Images | The source's blob, shared |
+| Speaker slug | The source's slug |
+| Sponsor level | A level of the current year |
+| Agenda links | Nothing |
+
+A blob is purged only when no year holds it. One invalid row, such as a slug the current year already uses, saves none of the batch.
