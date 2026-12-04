@@ -10,8 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_110000) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
 
   create_table "action_text_rich_texts", force: :cascade do |t|
@@ -180,6 +181,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_100000) do
     t.datetime "created_at", precision: nil, null: false
     t.datetime "updated_at", precision: nil, null: false
     t.bigint "site_id", null: false
+    t.index ["site_id", "order"], name: "index_rooms_on_site_id_and_order", unique: true
   end
 
   create_table "session_speakers", force: :cascade do |t|
@@ -215,8 +217,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_100000) do
     t.string "begin_at"
     t.string "end_at"
     t.bigint "site_id", null: false
+    t.bigint "slot_id"
     t.index ["room_id"], name: "index_sessions_on_room_id"
     t.index ["site_id"], name: "index_sessions_on_site_id"
+    t.index ["slot_id"], name: "index_sessions_on_slot_id", unique: true
     t.index ["time_id"], name: "index_sessions_on_time_id"
   end
 
@@ -237,6 +241,35 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_100000) do
     t.integer "interval", default: 5000
     t.bigint "site_id", null: false
     t.index ["site_id"], name: "index_sliders_on_site_id"
+  end
+
+  create_table "slot_rooms", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.bigint "slot_id", null: false
+    t.bigint "room_id", null: false
+    t.bigint "day_id", null: false
+    t.time "starts_at", null: false
+    t.time "ends_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["room_id"], name: "index_slot_rooms_on_room_id"
+    t.index ["site_id"], name: "index_slot_rooms_on_site_id"
+    t.index ["slot_id", "room_id"], name: "index_slot_rooms_on_slot_id_and_room_id", unique: true
+    t.exclusion_constraint "room_id WITH =, day_id WITH =, tsrange(('2000-01-01'::date + starts_at), ('2000-01-01'::date + ends_at), '[)'::text) WITH &&", using: :gist, name: "slot_rooms_no_overlap"
+  end
+
+  create_table "slots", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.bigint "day_id", null: false
+    t.time "starts_at", null: false
+    t.time "ends_at", null: false
+    t.jsonb "title", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["day_id"], name: "index_slots_on_day_id"
+    t.index ["id", "day_id", "starts_at", "ends_at"], name: "index_slots_on_placement", unique: true
+    t.index ["site_id"], name: "index_slots_on_site_id"
+    t.check_constraint "ends_at > starts_at", name: "slots_ends_after_start"
   end
 
   create_table "speakers", force: :cascade do |t|
@@ -294,7 +327,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_100000) do
   add_foreign_key "sessions", "agenda_times", column: "time_id"
   add_foreign_key "sessions", "rooms"
   add_foreign_key "sessions", "sites", on_delete: :cascade
+  add_foreign_key "sessions", "slots", on_delete: :nullify
   add_foreign_key "sliders", "sites", on_delete: :cascade
+  add_foreign_key "slot_rooms", "rooms"
+  add_foreign_key "slot_rooms", "sites", on_delete: :cascade
+  add_foreign_key "slot_rooms", "slots", column: ["slot_id", "day_id", "starts_at", "ends_at"], primary_key: ["id", "day_id", "starts_at", "ends_at"], on_update: :cascade, on_delete: :cascade
+  add_foreign_key "slots", "days"
+  add_foreign_key "slots", "sites", on_delete: :cascade
   add_foreign_key "speakers", "sites", on_delete: :cascade
   add_foreign_key "sponsor_levels", "sites", on_delete: :cascade
   add_foreign_key "sponsors", "sites", on_delete: :cascade

@@ -1,4 +1,4 @@
 main_hall:
   site: main
   name: Main Hall
-  order: 1
+  order: 99

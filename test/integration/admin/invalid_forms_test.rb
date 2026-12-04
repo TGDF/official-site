@@ -30,13 +30,13 @@ module Admin
       assert_rejected AgendaTime, :label
     end
 
-    test "refuses to create an agenda without a subject" do
+    test "refuses to create a session without a subject" do
       post admin_sessions_path, params: { session: { subject: "", description: "<p>介紹</p>" } }
 
       assert_rejected Session, :subject
     end
 
-    test "refuses to blank the subject of an agenda" do
+    test "refuses to blank the subject of a session" do
       patch admin_session_path(sessions(:keynote)), params: { session: { subject: "" } }
 
       assert_rejected Session, :subject
@@ -106,6 +106,12 @@ module Admin
       patch admin_room_path(rooms(:main_hall)), params: { room: { name: "" } }
 
       assert_rejected Room, :name
+    end
+
+    test "refuses a room whose order another room of the year holds" do
+      post admin_rooms_path, params: { room: { name: "Side Hall", order: rooms(:main_hall).order } }
+
+      assert_rejected Room, :order, :taken, value: rooms(:main_hall).order
     end
 
     test "refuses to create a sponsor level without a name" do
