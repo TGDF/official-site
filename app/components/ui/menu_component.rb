@@ -3,7 +3,7 @@
 module Ui
   # Actions or links from a button: the ui-sdk Menu, which opens its panel in the top layer and
   # moves through its items with the arrow keys, typeahead and Escape. The trigger is a ghost
-  # Button, the panel a floating card, each entry a MenuItem. A header labels the items, such as
+  # Button showing who or what the menu is about, the panel a floating card, each entry a MenuItem. A header labels the items, such as
   # the signed-in account, and a rule sets the footer items apart from those above them; the
   # registry's `menu` places the three. `width:` says whether the trigger is as wide as its content
   # (fit) or fills the frame it sits in (full).
@@ -16,7 +16,30 @@ module Ui
       end: "end"
     }.freeze
 
-    renders_one :trigger
+    # What the trigger shows: an avatar (`:site` for the site's mark, or the `src:` an Avatar takes),
+    # the label given as content, and a caret saying the button opens a menu.
+    class TriggerComponent < ViewComponent::Base
+      def initialize(avatar: nil)
+        super()
+        @avatar = avatar
+      end
+
+      def call
+        safe_join([ avatar,
+                    (render(Ui::TextComponent.new(tone: :inherit, role: :label, weight: :strong, flow: :truncate, class: "block")) { content } if content?),
+                    render(Ui::IconComponent.new(name: "caret-down", tone: :muted, class: ("ml-auto shrink-0" if content?))) ].compact)
+      end
+
+      private
+
+      def avatar
+        return unless @avatar
+
+        render(Ui::AvatarComponent.new(src: (@avatar unless @avatar == :site)))
+      end
+    end
+
+    renders_one :trigger, TriggerComponent
     renders_many :items, "Ui::MenuItemComponent"
     renders_many :footer_items, "Ui::MenuItemComponent"
     renders_one :header

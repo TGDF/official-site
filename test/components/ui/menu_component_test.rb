@@ -11,6 +11,25 @@ module Ui
       assert_selector "ui-menu > ui-menu-content ui-menu-item[as-child] > a[href='/profile']", text: "Profile", visible: :all
     end
 
+    test "shows the avatar, the label and a caret on its trigger" do
+      render_inline(MenuComponent.new) do |menu|
+        menu.with_trigger(avatar: :site) { "TGDF 2026" }
+      end
+
+      assert_selector "button > span[class*=rounded] + span.truncate", text: "TGDF 2026"
+      assert_selector "button > span.truncate + i.fa-caret-down.ml-auto"
+    end
+
+    test "shows an avatar picture and a caret without a label" do
+      render_inline(MenuComponent.new) do |menu|
+        menu.with_trigger(avatar: ->(size) { "https://example.com/#{size}.png" })
+      end
+
+      assert_selector "button > span > img[src='https://example.com/32.png']"
+      assert_selector "button > i.fa-caret-down:not(.ml-auto)"
+      assert_no_selector "button .truncate"
+    end
+
     test "renders open when asked" do
       render_menu(open: true)
 

@@ -1,11 +1,7 @@
 <%= render Ui::SidebarComponent.new do |sidebar| %>
 <% sidebar.with_header do %>
   <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
-    <% menu.with_trigger do %>
-      <%= render Ui::AvatarComponent.new %>
-      <%= render(Ui::TextComponent.new(tone: :inherit, role: :label, weight: :strong, flow: :truncate, class: "block")) { tenant_site? ? current_site.name : t('site_name') } %>
-      <%= render Ui::IconComponent.new(name: "caret-down", tone: :muted, class: "ml-auto shrink-0") %>
-    <% end %>
+    <% menu.with_trigger(avatar: :site) { tenant_site? ? current_site.name : t('site_name') } %>
     <% navbar_sites.each do |site| %>
       <% menu.with_item(href: admin_root_url(host: site.domain), current: site == current_site) { site.name } %>
     <% end %>
