@@ -42,6 +42,18 @@ Each row is a stock `ActionText::RichText`, so attachments, rendering, `touch` a
 |---|---|---|
 | `read` | Returns the locale's row, or nil; never builds one | Forms and blank checks match `has_rich_text`; dirty tracking saves no empty row |
 | `define_after_destroy_callback` | Destroys only `RichText` rows | Mobility's own translation tables do not exist here |
+| `setup` | Adds the `with_rich_text_translations` scope | A list loads every record's rows in one query |
+
+## List Preloading
+
+A list that renders rich text preloads its rows, so each record reads them without a query of its own. Each form has its own scope, and a nested association names the rows itself.
+
+| Form | Top-level list | Nested list |
+|---|---|---|
+| `translates` | `News.with_rich_text_translations` | `includes(sessions: :rich_text_translations)` |
+| `has_rich_text` | `Block.with_rich_text_content` | `includes(blocks: :rich_text_content)` |
+
+Images inside rich text still load one by one, because Action Text finds each attachment by its signed id while rendering ([rails#36177](https://github.com/rails/rails/issues/36177)).
 
 ## Blank Content
 
