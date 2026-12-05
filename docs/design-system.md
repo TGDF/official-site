@@ -87,13 +87,13 @@ The foundations are every kind of look decision, following the foundations of [C
 
 | Foundation | Roles | Utility |
 |---|---|---|
-| Colour | 16 roles and their pairs | `bg-card`, `text-muted-foreground` |
+| Colour | 17 roles, their pairs and derived states | `bg-card`, `hover:bg-primary-hover` |
 | Type | 6 roles | `text-body` |
 | Spacing | 8 steps | `p-4`, `gap-2` |
 | Shape | 4 roles | `rounded-control` |
 | Elevation | 4 levels | `shadow-raised` |
 | Border | 2 widths, 2 styles | `border`, `border-dashed` |
-| Size | 3 control sizes, 3 icon sizes | `h-9`, `size-4` |
+| Size | 4 control sizes, 3 icon sizes | `h-9`, `size-4` |
 | Layer | 3 layers | `z-raised` |
 | Motion | 1 duration, 1 easing | `duration-base` |
 | Breakpoint | Tailwind's 5 | `lg:` |
@@ -116,12 +116,20 @@ Each role has one use, following [shadcn/ui theming](https://ui.shadcn.com/docs/
 | `selected` | The current or selected item |
 | `border`, `input`, `ring` | Edges, form fields and focus |
 | `destructive`, `success`, `warning`, `info` | Status, with `-muted` for its quiet surface |
+| `scrim` | The shade behind a dialog |
 
-Variants such as `primary-hover` and `destructive-muted-foreground` live in `theme.css` beside their role.
+A state colour, such as `primary-hover`, is a token derived from its role, never a colour picked on its own. The mix is a variable, so a theme tunes every state at once. Markup never adds an opacity modifier such as `/90`.
+
+```css
+@theme inline {
+  --color-primary-hover: color-mix(in oklab, var(--theme-primary) var(--state-hover), var(--theme-foreground));
+  --color-scrim: color-mix(in oklab, var(--theme-foreground) var(--state-scrim), transparent);
+}
+```
 
 ### Type Roles
 
-Type is named by use, as Material 3 and Carbon name it, never by size. One utility sets the size, line height and weight together.
+Type is named by use, as Material 3 and Carbon name it, never by size. One utility sets the size, line height and weight together. Each role points at a step of Tailwind's rem scale, and a theme picks the step.
 
 | Role | Use |
 |---|---|
@@ -136,10 +144,12 @@ Type is named by use, as Material 3 and Carbon name it, never by size. One utili
 
 ```css
 @theme inline {
-  --text-body: var(--type-body-size);
-  --text-body--line-height: var(--type-body-leading);
-  --text-body--font-weight: var(--type-body-weight);
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-caption--font-weight: var(--type-caption-weight);
 }
+
+[data-theme="front"] { --type-caption: var(--text-sm); --type-caption-leading: var(--text-sm--line-height); }
 ```
 
 ### Spacing
@@ -149,9 +159,9 @@ Spacing uses eight steps of Tailwind's scale, each a multiple of `--spacing`. A 
 | Step | Size | Use |
 |---|---|---|
 | `1` | 4px | Inside a compact part, such as a badge |
-| `2` | 8px | Between an icon and its text; inside a control |
-| `3` | 12px | Inside a control, sideways |
-| `4` | 16px | Between parts of a molecule |
+| `2` | 8px | Between an icon and its text; between a label and its control |
+| `3` | 12px | Inside a small control, sideways |
+| `4` | 16px | Inside a control, sideways; between parts of a molecule |
 | `6` | 24px | Between molecules; inside a card |
 | `8` | 32px | Between sections of a page |
 | `12` | 48px | Around a front section |
@@ -166,7 +176,7 @@ A shape role names the kind of part it rounds, as Material 3 assigns a corner si
 | `rounded-none` | A full-width band or bar |
 | `rounded-control` | Buttons, inputs, menu and navigation items |
 | `rounded-surface` | Cards, dialogs, menus and slots |
-| `rounded-full` | Badges, avatars and the brand mark |
+| `rounded-full` | Badges, avatars and pill controls |
 
 ### Elevation
 
@@ -181,7 +191,7 @@ An elevation level says how far a surface sits above the page; its shadow is a v
 
 ### Border
 
-A border is one pixel wide; a two-pixel border marks the item in use, such as the current tab. A solid border frames a part, and a dashed border marks a place still empty or a drop zone. A border draws in `border`, `input` or a status role.
+A border is one pixel wide; a two-pixel border marks the item in use, such as the current tab. A solid border frames a part, and a dashed border marks a place still empty or a drop zone. A border draws in `border`, `input` or a status role; on a filled surface, such as the primary band, it draws in that surface's `-foreground`.
 
 | Width | Style | Draws |
 |---|---|---|
@@ -191,15 +201,28 @@ A border is one pixel wide; a two-pixel border marks the item in use, such as th
 
 ### Size
 
-A control's height and an icon's box come from three sizes, so controls side by side line up.
+A control's height and an icon's box come from a fixed set of sizes, so controls side by side line up.
 
 | Size | Control height | Icon box |
 |---|---|---|
 | `sm` | `h-8` | `size-3.5` |
 | `md` | `h-9` | `size-4` |
 | `lg` | `h-10` | `size-5` |
+| `xl` | `h-12` | `size-5` |
 
 An image's box comes from its variant, and a content width from Tailwind's `max-w-*` containers.
+
+### Surfaces
+
+A panel is a surface role and an elevation level, drawn by the `Card` atom. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
+
+| Panel | Surface | Elevation |
+|---|---|---|
+| Card on the page | `card` | Raised |
+| Menu, popover, drag copy | `popover` | Floating |
+| Dialog | `popover` | Modal |
+| Sidebar | `card` | Flat |
+| Tab or segment track | `muted` | Flat |
 
 ### Layers and Motion
 
@@ -221,7 +244,7 @@ A state changes a part through the role made for it, never through a role that m
 
 | State | Draws with | `Ui::States` |
 |---|---|---|
-| Hover | `accent`, or a role's `-hover` value on a filled part | `HOVER` |
+| Hover | `accent`, or a filled role's derived `-hover` token | `HOVER` |
 | Current, selected | `selected` | `CURRENT`, `SELECTED` |
 | Focus | `ring` | `FOCUS` |
 | Disabled | `opacity-50` | `DISABLED` |
@@ -259,7 +282,7 @@ An atom renders one part: a button, a badge, an input. It owns that part's look 
 
 | Rule | Reason |
 |---|---|
-| Takes no slots and renders no other component | Its parts are fixed |
+| Takes no slots; a frame atom may render an `Icon` or a `Heading` | Its parts are fixed |
 | Draws only with tokens: no site name, no hard-coded value | A theme changes it |
 | Styles states from attributes: `aria-*`, `data-*`, `disabled` | State and look never disagree |
 | Names every control: visible label or `aria-label` | Assistive technology can announce it |
@@ -305,6 +328,7 @@ A frame atom, such as a card, wraps the content it is given and spaces it with `
 | `CARRIED` | Carried to another list | `data-dragging`, `data-drag-preview` |
 | `MOVED` | Following the pointer itself | `data-dragging`, `data-resizing` |
 | `DROP_TARGET` | Where a drop would land | `data-active` |
+| `EMPTY` | A place with nothing in it yet | `data-empty` |
 
 A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
@@ -360,8 +384,8 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 
 | Level | Rows | Owns a look |
 |---|---|---|
-| Atom | 26 | Yes |
-| Molecule | 11 general, 10 domain | No |
+| Atom | 28 | Yes |
+| Molecule | 14 general, 10 domain | No |
 | Organism | 15 | No |
 | Template | 5 | No |
 
@@ -378,10 +402,11 @@ Each atom is one part a person sees or uses, so it is the only place a look is w
 | `Badge` | — | A short label on a record |
 | `Icon` | — | A glyph beside the text naming it |
 | `Image` | — | An attached picture at its variant's size |
+| `Embed` | — | A video or a stream from another site |
 | `Avatar` | Avatar | A round picture of a person or the site |
 | `Separator` | Separator | Divides content |
 | `Button` | Button | Runs an action, or a link drawn as one |
-| `Input` | Input, Textarea | Enters text |
+| `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date, a time or a password |
 | `Select` | Select | Chooses from a popup list |
 | `Checkbox` | Checkbox | Turns one option on or off |
 | `FileInput` | File Input | Chooses a file |
@@ -392,6 +417,7 @@ Each atom is one part a person sees or uses, so it is the only place a look is w
 | `Topbar` | — | The bar across the top of a page |
 | `Alert` | — | Announces a status |
 | `NavItem` | Navigation link | One entry of a navigation, marked current |
+| `Tab` | Tabs tab | One view of a page, marked current |
 | `MenuItem` | Menu item | One action or link in a menu |
 | `Segment` | Segmented Control item | One option of a segmented control |
 | `TableRow`, `TableCell`, `TableHeaderCell` | — | One row, value or column of a table |
@@ -408,11 +434,14 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `PageHeader` | — | A page's title and description |
 | `OutlineCard` | — | A titled card with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view |
-| `SegmentedNav` | — | Links between views of one page |
+| `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a button |
 | `NavGroup` | Collapsible | Navigation entries that expand |
 | `Breadcrumb` | — | The trail from the home page |
 | `RowActions` | — | The actions on one table row |
+| `Toolbar` | Toolbar | Controls acting on one view, one tab stop |
+| `Toast` | Toast | A notice that leaves by itself |
+| `EmptyState` | — | What a list shows with nothing in it, and how to add |
 
 ### Domain Molecules
 
@@ -435,7 +464,7 @@ Each organism is one section of a page, built from the molecules above.
 
 | Organism | ui-sdk component | Use |
 |---|---|---|
-| `Navigation` | Navigation Menu | The front site's header |
+| `Navigation` | Collapsible | The front site's header |
 | `Sidebar` | — | The admin's navigation |
 | `Footer` | — | The front site's foot |
 | `Section` | — | A titled section of a front page |
@@ -470,13 +499,19 @@ The behaviour axis decides who drives a part, in this order.
 |---|---|---|
 | Native element | Its own behaviour, inside the ui-sdk part that wraps it | `<button>`, `<input>`, `<a>` |
 | ui-sdk part | Keys, focus, ARIA and state attributes for the person's task | Button, Dialog, Menu, Tabs |
-| Stimulus controller | Glue to the server: writing, refreshing, remembering a setting | `agenda-editor` |
+| Stimulus controller | Glue: from a part's events to its properties or to the server | `agenda-editor` |
 
-A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/references/build-interface.md) uses that component, with the native element inside it. A task it does not list, such as dragging slots across rooms, gets a primitive of our own built from ui-sdk's behaviours. A link or plain content needs no part. A `role` such as `menu`, `dialog` or `tablist` comes only from a ui-sdk part.
+A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/references/build-interface.md) uses that component, with the native element inside it where ui-sdk wraps one. Checkbox, Select, File Input and Segmented Control have no native element and join the form once upgraded. A page with them needs JavaScript, as every admin page does. A task it does not list, such as dragging slots across rooms, gets a primitive of our own built from ui-sdk's behaviours. A link or plain content needs no part. A `role` such as `menu`, `dialog` or `tablist` comes only from a ui-sdk part.
 
 ### Glue Controllers
 
-A Stimulus controller listens to a part's events and talks to the server. It holds no state that a part's attributes do not show.
+A Stimulus controller listens to a part's documented events and sets its documented properties, or talks to the server. It holds no state that a part's attributes do not show. Events do not bubble, so the action sits on the part itself.
+
+| Glue | Listens to | Sets |
+|---|---|---|
+| Slide interval | The carousel's `pagechange` | Its `interval`, from the slide |
+| Room range | The checkbox group's `valuechange` | Its `value`, with the rooms between |
+| Agenda editor | The editor's change events | A request to the server |
 
 | Bundle | Controllers |
 |---|---|
@@ -527,7 +562,7 @@ A scheduled session is part of its slot, and only an unscheduled one is carried,
 
 ## Forms
 
-`Ui::FormBuilder` renders every control through its atom, such as `Ui::InputComponent`, and the molecules around it, inside the `Form` organism.
+`Ui::FormBuilder` renders every control through its atom, such as `Ui::InputComponent`, and the molecules around it, inside the `Form` organism. It keeps Rails' conventions around the ui-sdk controls. A check box still sends its hidden unchecked value first, and a server error sets the `Field`'s `invalid` and fills its error.
 
 ```erb
 <%= f.errors %>
@@ -584,8 +619,9 @@ Lookbook runs at `/lookbook` in development.
 | No arbitrary values | Herb rule `design-system-arbitrary-value` |
 | Roles only from ui-sdk parts | Herb rule `design-system-hand-rolled-role` |
 | Only atoms style parts | Herb rule `design-system-layout-style`, RuboCop `DesignSystem/ElementLook` |
+| Every look is a foundation role | Herb rule `design-system-foundation-role`, RuboCop `DesignSystem/FoundationRole` |
 | Tokens and scale in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
 | Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Markup, ERB and accessibility | Herb's default rules |
 
-Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). ESLint checks the scripts with `eslint.config.mjs`. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
+The Herb rules and the cops read the atom list and the foundation roles from `config/design_system.json`. The catalogue and the checks thus name the same set. Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). ESLint checks the scripts with `eslint.config.mjs`. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
