@@ -33,8 +33,12 @@ module Admin
       add_passkey(@authenticator, admin)
 
       visit new_admin_user_session_path
+      execute_script("document.body.dataset.leaving = ''")
       click_on "使用通行金鑰登入"
 
+      # The refusal comes back to the same path, so wait for the page itself to be replaced: a query
+      # that meets the page as it goes fails in Chrome without a retry.
+      page.document.synchronize { raise Capybara::ExpectationNotMet if evaluate_script("document.body.hasAttribute('data-leaving')") }
       assert_text "帳號已停用"
       assert_current_path new_admin_user_session_path
     end
