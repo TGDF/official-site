@@ -2,7 +2,7 @@
 
 module Ui
   # The label of a form control. Its frame places it: above the control in a Field, after the
-  # checkbox in a CheckField.
+  # checkbox in a Field's check layout.
   class LabelComponent < ViewComponent::Base
     BASE = "text-label text-foreground"
 

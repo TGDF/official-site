@@ -22,16 +22,6 @@ module Ui
       assert_selector "span.text-label.font-semibold:not([class*=foreground])"
     end
 
-    test "maps an old size and tone to a role and a tone" do
-      render_inline(TextComponent.new(tone: :subtle, size: :xs)) { "10:00" }
-
-      assert_selector "span.text-caption.text-muted-foreground", text: "10:00"
-
-      render_inline(TextComponent.new(tone: :default, size: :lg)) { "TGDF" }
-
-      assert_selector "span.text-label", text: "TGDF"
-    end
-
     test "changes only its own classes with each axis" do
       { tone: TextComponent::TONES, role: TextComponent::ROLES, weight: TextComponent::WEIGHTS }.each do |axis, values|
         values.keys.each_cons(2) do |first, second|

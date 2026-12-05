@@ -9,7 +9,7 @@ module Ui
   # - Level: Atom
   # - Kind: Media
   # - Used in: `app/views/admin/shared/_header.html.erb` (the account menu),
-  #   `app/views/admin/shared/_sidebar.html.erb` (the site switcher, through BrandMark)
+  #   `app/views/admin/shared/_sidebar.html.erb` (the site switcher)
   class AvatarComponentPreview < ViewComponent::Preview
     # An administrator's Gravatar, with a 2x source for sharp screens.
     def default

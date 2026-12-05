@@ -1,9 +1,0 @@
-<%= render Ui::TopbarComponent.new do %>
-  <%= render Ui::MenuComponent.new(label: "帳號", width: :fit, open: true) do |menu| %>
-    <% menu.with_trigger { "admin" } %>
-    <% menu.with_header do %>
-      <%= render(Ui::MenuHeaderComponent.new) { text } %>
-    <% end %>
-    <% menu.with_footer_item(href: "#") { "個人資料" } %>
-  <% end %>
-<% end %>

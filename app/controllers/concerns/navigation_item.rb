@@ -23,9 +23,7 @@ module NavigationItem
   end
 
   def secondary_menu_items
-    @secondary_menu_items ||= menu_query.execute(:secondary).map do |item|
-      { **item, variant: :button }
-    end
+    @secondary_menu_items ||= menu_query.execute(:secondary)
   end
 
   def closed?

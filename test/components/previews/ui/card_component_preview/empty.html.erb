@@ -1,8 +1,8 @@
 <div class="grid grid-cols-2 gap-4">
   <%= render Ui::CardComponent.new(variant: :raised, padding: :none, class: "p-2") do %>
-    <%= render(Ui::TextComponent.new(size: :xs)) { "10:00 - 11:00" } %>
+    <%= render(Ui::TextComponent.new(role: :caption)) { "10:00 - 11:00" } %>
   <% end %>
   <%= render Ui::CardComponent.new(variant: :outline, data: { empty: true }, class: "p-2") do %>
-    <%= render(Ui::TextComponent.new(size: :xs)) { "11:00 - 12:00" } %>
+    <%= render(Ui::TextComponent.new(role: :caption)) { "11:00 - 12:00" } %>
   <% end %>
 </div>

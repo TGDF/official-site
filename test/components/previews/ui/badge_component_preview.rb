@@ -8,7 +8,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Text
-  # - Used in: `app/components/agenda_session_component.html.erb` (`info` for the language, `primary` for tags)
+  # - Used in: `app/components/agenda/slot_component.html.erb` (`info` for the language, `primary` for tags)
   class BadgeComponentPreview < ViewComponent::Preview
     # Labels in a session's line, as on the agenda.
     # @param variant select {{ Ui::BadgeComponent::VARIANTS.keys }}

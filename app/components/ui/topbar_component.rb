@@ -9,13 +9,11 @@ module Ui
       bar: "flex h-16 items-center justify-end gap-4 border-b border-border bg-card px-6",
       plain: "bg-background"
     }.freeze
-    # Alias for callers not yet moved.
-    VARIANT_ALIASES = { admin: :bar }.freeze
     POSITIONS = { static: nil, sticky: "sticky top-0 z-sticky" }.freeze
 
     def initialize(variant: :bar, position: :static, **html)
       super()
-      @variant = VARIANT_ALIASES.fetch(variant, variant)
+      @variant = variant
       @position = position
       @html = html
     end

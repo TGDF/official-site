@@ -1,12 +1,10 @@
 <%= render Ui::TopbarComponent.new do %>
-  <%= render Ui::DropdownMenuComponent.new(label: "帳號", width: :fit) do |menu| %>
+  <%= render Ui::MenuComponent.new(label: "帳號", width: :fit) do |menu| %>
     <% menu.with_trigger do %>
       <%= render Ui::AvatarComponent.new(src: ->(size) { AdminUser.new(email: "admin@example.com").avatar(size:) }) %>
-      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
+      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :muted) %>
     <% end %>
-    <% menu.with_header do %>
-      <%= render(Ui::MenuHeaderComponent.new) { "admin@example.com" } %>
-    <% end %>
+    <% menu.with_header { "admin@example.com" } %>
     <% menu.with_footer_item(href: "#") { "個人資料" } %>
     <% menu.with_footer_item(href: "#", method: :delete) { "登出" } %>
   <% end %>

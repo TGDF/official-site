@@ -10,20 +10,14 @@ class NavigationComponent < ViewComponent::Base
 
   renders_many :primary_items, "Ui::NavItemComponent"
   # A call to action from the site's secondary menu, as a primary Button; a hidden or incomplete
-  # item renders nothing. Every one is a Button, so `variant:` is ignored.
-  # Alias for callers not yet moved: NavigationItem#secondary_menu_items still passes `variant: :button`.
-  renders_many :secondary_items, lambda { |name:, path:, visible: true, target: nil, **|
+  # item renders nothing.
+  renders_many :secondary_items, lambda { |name:, path:, visible: true, target: nil|
     next "" unless visible && name.present? && path.present?
 
     Ui::ButtonComponent.new(href: path, target:).with_content(name)
   }
 
   attr_reader :current_site, :current_locale
-
-  # The other language a page offers, as LanguageSwitchButtonComponent names it too.
-  def self.other_locale(current_locale)
-    (current_locale || :"zh-TW") == :"zh-TW" ? :en : :"zh-TW"
-  end
 
   def initialize(current_site:, current_locale:, open: false)
     super()
@@ -39,8 +33,9 @@ class NavigationComponent < ViewComponent::Base
 
   private
 
+  # The other language a page offers.
   def other_locale
-    self.class.other_locale(current_locale)
+    (current_locale || :"zh-TW") == :"zh-TW" ? :en : :"zh-TW"
   end
 
   # The links out of the site in its header, each a primary Button: watching or pre-registering

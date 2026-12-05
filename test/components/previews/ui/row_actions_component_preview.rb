@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Part of Table
   # - Kind: Frames
-  # - Used in: app/views/admin/days/_day.html.erb, app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 13 more
+  # - Used in: app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 12 more
   class RowActionsComponentPreview < ViewComponent::Preview
     # Edit and delete actions in a room's row.
     def default

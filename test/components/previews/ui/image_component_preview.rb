@@ -11,9 +11,9 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Media
-  # - Used in: speaker cards and page (`speaker_list_item_component`, `speakers/show`), partner logos
+  # - Used in: speaker cards and page (`speaker_item_component`, `speakers/show`), partner logos
   #   and cards, game cards, news thumbnails, the navigation logo, slider and about banners
-  #   (`width: :full`), `Ui::ImageFieldComponent`, and the sliders table (through ImagePreview)
+  #   (`width: :full`), `Ui::ImageFieldComponent`, and the sliders table (`admin/sliders/_slider`)
   class ImageComponentPreview < ViewComponent::Preview
     include PreviewImages
 

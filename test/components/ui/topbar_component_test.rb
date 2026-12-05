@@ -15,15 +15,5 @@ module Ui
 
       assert_selector "header.bg-background.sticky.top-0.z-sticky:not(.border-b)", text: "Menu"
     end
-
-    test "draws the old admin variant as the bar" do
-      assert_equal header_classes(variant: :bar), header_classes(variant: :admin)
-    end
-
-    private
-
-    def header_classes(**)
-      render_inline(TopbarComponent.new(**)) { "Menu" }.at_css("header")[:class]
-    end
   end
 end

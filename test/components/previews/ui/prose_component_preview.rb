@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Text
-  # - Used in: `app/components/block_component.html.erb`, `app/components/news_article_component.html.erb`, `app/components/news_list_item_component.html.erb`, `app/views/indie_spaces/index.html.erb`, and 2 more
+  # - Used in: `app/components/block_component.html.erb`, `app/components/news_article_component.html.erb`, `app/components/news_item_component.html.erb`, `app/views/indie_spaces/index.html.erb`, and 7 more
   class ProseComponentPreview < ViewComponent::Preview
     # Full-width rich text on the page; the inverse tone sits on the primary band.
     # @param width select {{ Ui::ProseComponent::WIDTHS.keys }}

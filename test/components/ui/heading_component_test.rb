@@ -26,20 +26,6 @@ module Ui
       assert_selector "h3.text-primary"
     end
 
-    test "maps an old size and weight to a role" do
-      render_inline(HeadingComponent.new(level: 2, size: "4xl")) { "About" }
-
-      assert_selector "h2.text-display"
-
-      render_inline(HeadingComponent.new(level: 1, size: "2xl")) { "Sign in" }
-
-      assert_selector "h1.text-headline"
-
-      render_inline(HeadingComponent.new(level: 2, size: "2xl", weight: :bold)) { "Game" }
-
-      assert_selector "h2.text-title:not([class*=font-])"
-    end
-
     test "keeps a visually hidden heading in the outline" do
       render_inline(HeadingComponent.new(level: 1, visibility: :visually_hidden)) { "Agenda" }
 

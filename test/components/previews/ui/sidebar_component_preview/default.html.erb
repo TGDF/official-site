@@ -1,16 +1,16 @@
 <%= render Ui::SidebarComponent.new(open:) do |sidebar| %>
   <% sidebar.with_header do %>
-    <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+    <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
       <% menu.with_trigger do %>
-        <%= render Ui::BrandMarkComponent.new %>
-        <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "block truncate")) { "TGDF 2026" } %>
-        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
+        <%= render Ui::AvatarComponent.new %>
+        <%= render(Ui::TextComponent.new(tone: :default, role: :label, weight: :semibold, class: "block truncate")) { "TGDF 2026" } %>
+        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :muted, class: "ml-auto shrink-0") %>
       <% end %>
       <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
       <% menu.with_item(href: "#") { "TGDF 2025" } %>
     <% end %>
   <% end %>
-  <%= render(Ui::SidebarItemComponent.new(href: "#", icon: "tachometer")) { "總覽" } %>
+  <%= render Ui::NavItemComponent.new(name: "總覽", path: "#", icon: "tachometer", size: :sm) %>
   <%= render Ui::SidebarSectionComponent.new(label: "一般") do %>
     <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>
       <% group.with_item(href: "#", icon: "list", current: true) { "列表" } %>
@@ -26,9 +26,12 @@
       <% group.with_item(href: "#", icon: "list") { "列表" } %>
       <% group.with_item(href: "#", icon: "plus") { "新增" } %>
     <% end %>
-    <%= render(Ui::SidebarItemComponent.new(href: "#", icon: "gear")) { "設定" } %>
+    <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear", size: :sm) %>
   <% end %>
   <% sidebar.with_footer do %>
-    <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } %>
+    <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+      <%= render Ui::IconComponent.new(name: "info-circle") %>
+      <span>Version dev</span>
+    <% end %>
   <% end %>
 <% end %>

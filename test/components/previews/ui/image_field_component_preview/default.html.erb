@@ -1,7 +1,7 @@
 <%= render Ui::CardComponent.new do %>
   <%= render Ui::ImageFieldComponent.new(record: slider, field: :image, variant: :thumb) do |field| %>
     <% field.with_remove do %>
-      <%= render Ui::CheckFieldComponent.new do %>
+      <%= render Ui::FieldComponent.new(layout: :check) do %>
         <%= render Ui::CheckboxComponent.new(object_name: :slider, method: :remove_image) %>
         <%= render Ui::LabelComponent.new(object_name: :slider, method: :remove_image, object: slider) %>
       <% end %>

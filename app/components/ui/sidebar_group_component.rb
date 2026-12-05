@@ -7,8 +7,8 @@ module Ui
   # shows the state before the script upgrades the group; ui-sdk then hides a closed panel.
   class SidebarGroupComponent < ViewComponent::Base
     # An item is current when `current:` says so; without it, `current_page` decides from its href.
-    renders_many :items, lambda { |href:, icon:, current: @current_page.call(href)|
-      Ui::SidebarItemComponent.new(href:, icon:, current:)
+    renders_many :items, lambda { |href:, icon:, current: @current_page.call(href), &name|
+      Ui::NavItemComponent.new(name: name.call, path: href, icon:, current:, size: :sm)
     }
 
     # current_page: a callable that answers whether a path is the page being shown.

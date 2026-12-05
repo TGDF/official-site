@@ -8,7 +8,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Media
-  # - Used in: `app/components/news_list_item_component.html.erb`, `app/views/speakers/show.html.erb`,
+  # - Used in: `app/components/news_item_component.html.erb`, `app/views/speakers/show.html.erb`,
   #   `app/components/agenda/editor_component.html.erb`
   class SeparatorComponentPreview < ViewComponent::Preview
     # A rule between a news item's title and excerpt; the item's gap spaces it.

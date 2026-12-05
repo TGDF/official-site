@@ -60,16 +60,6 @@ module Ui
       assert_selector "ui-menu.w-full > ui-menu-trigger > button.w-full"
     end
 
-    test "keeps the old names for callers not yet moved" do
-      render_inline(DropdownMenuComponent.new) { |menu| menu.with_trigger { "Me" } }
-
-      assert_selector "ui-menu > ui-menu-trigger > button", text: "Me"
-
-      render_inline(MenuHeaderComponent.new) { "admin@example.com" }
-
-      assert_equal "admin@example.com", page.native.text.strip
-    end
-
     private
 
     def render_menu(**options)

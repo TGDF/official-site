@@ -8,8 +8,8 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Media
-  # - Used in: none yet; the night market's Twitch block (`block_component`), the call for proposals
-  #   (`proposal_form_component`) and the indie space form (`indie_spaces/index`) move to it
+  # - Used in: the night market's Twitch block (`block_component`), the call for proposals
+  #   (`proposal_form_component`) and the indie space form (`indie_spaces/index`)
   class EmbedComponentPreview < ViewComponent::Preview
     # A stream at 16:9, or a form at its starting height.
     # @param kind select {{ Ui::EmbedComponent::KINDS.keys }}

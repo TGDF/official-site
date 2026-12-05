@@ -9,7 +9,7 @@ module Admin
     end
 
     def admin_sidebar_item(name, path, icon:)
-      render Ui::NavItemComponent.new(name:, path:, icon:, current: current_admin_path_under?(path), size: :sm, list_item: false)
+      render Ui::NavItemComponent.new(name:, path:, icon:, current: current_admin_path_under?(path), size: :sm)
     end
 
     # A group of sidebar items under the label admin.shared.sidebar.<key>, marking the item on or

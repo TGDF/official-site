@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Tables
-  # - Used in: app/views/admin/days/_day.html.erb, app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 13 more
+  # - Used in: app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 12 more
   class TableCellComponentPreview < ViewComponent::Preview
     # A room's name and a date in each variant; in a narrow table the date wraps unless wrap is none.
     # @display max_width 360px

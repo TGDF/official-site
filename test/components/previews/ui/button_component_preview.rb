@@ -10,7 +10,7 @@ module Ui
   # - Kind: Actions
   # - Used in: admin form actions (`f.submit` and each form's cancel), admin table row actions,
   #   the alert dialog's cancel and destructive confirm (`alert_dialog_component`),
-  #   the admin sign-in button, `app/components/news_list_item_component.html.erb` (read more), and the
+  #   the admin sign-in button, `app/components/news_item_component.html.erb` (read more), and the
   #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
     # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at lg
@@ -52,7 +52,7 @@ module Ui
     # The admin sign-in button, as wide as its form (448px less its padding).
     # @display max_width 400px
     def block
-      render(Ui::ButtonComponent.new(type: "submit", size: :block)) { "登入" }
+      render(Ui::ButtonComponent.new(type: "submit", size: :lg, class: "w-full")) { "登入" }
     end
 
     # The read more link under a news summary.

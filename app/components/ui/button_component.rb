@@ -25,19 +25,11 @@ module Ui
     }.freeze
     SHAPES = { control: "rounded-control", full: "rounded-full" }.freeze
 
-    # Alias for callers not yet moved.
-    SIZE_ALIASES = { block: :lg, inline: :md }.freeze
-    # Alias for callers not yet moved.
-    SHAPE_ALIASES = { rounded: :control, pill: :full, square: :control }.freeze
-    # Alias for callers not yet moved: `size: :block` also spans its container.
-    BLOCK = "w-full"
-
     def initialize(variant: :primary, size: :md, shape: :control, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
       super()
       @variant = variant
-      @block = size == :block
-      @size = SIZE_ALIASES.fetch(size, size)
-      @shape = SHAPE_ALIASES.fetch(shape, shape)
+      @size = size
+      @shape = shape
       @href = href
       @method = method
       @confirm = confirm
@@ -65,8 +57,7 @@ module Ui
     end
 
     def attributes(data: {})
-      @html.merge(class: class_names(BASE, VARIANTS.fetch(@variant), SIZES.fetch(@size), SHAPES.fetch(@shape),
-                                     (BLOCK if @block), @html[:class]),
+      @html.merge(class: class_names(BASE, VARIANTS.fetch(@variant), SIZES.fetch(@size), SHAPES.fetch(@shape), @html[:class]),
                   data: data.merge(@html.fetch(:data, {})))
     end
 

@@ -41,15 +41,5 @@ module Ui
 
       assert_selector "footer > hr + div", text: "Save"
     end
-
-    test "keeps the old part names working" do
-      render_inline(FormBodyComponent.new(columns: 2)) { "Fields" }
-
-      assert_selector "div.md\\:grid-cols-2", text: "Fields"
-
-      render_inline(FormActionsComponent.new) { "Save" }
-
-      assert_selector "footer hr"
-    end
   end
 end

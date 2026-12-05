@@ -22,12 +22,6 @@ module Ui
       assert_selector "hr.border-primary-foreground:not(.border-border)"
     end
 
-    test "draws the old plain rule as a solid one" do
-      render_inline(SeparatorComponent.new(variant: :plain))
-
-      assert_selector "hr.border-border:not(.border-dashed)"
-    end
-
     test "rules down in the border colour and says so" do
       render_inline(SeparatorComponent.new(variant: :dashed, orientation: :vertical))
 

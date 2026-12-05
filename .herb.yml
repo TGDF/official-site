@@ -28,10 +28,3 @@ linter:
       include:
         - "app/views/**/*"
         - "app/components/**/*"
-      exclude:
-      # Offenders until the design system refactor reaches them; this list only shrinks.
-        - "app/components/ui/table_component.html.erb"
-    design-system-foundation-role:
-      exclude:
-      # Offenders until the design system refactor reaches them; this list only shrinks.
-        - "test/components/previews/game_component_preview/grid.html.erb"

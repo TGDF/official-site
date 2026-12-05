@@ -20,14 +20,6 @@ module Agenda
     # A row is 0.75rem per STEP, so a slot under an hour is too short for its speakers, language and
     # tags and shows only its time and heading.
     COMPACT_BELOW = 60
-    # How a part moves under the pointer; how it looks while it moves comes from `Ui::States`.
-    # A room's name follows the pointer while it is dragged; the others make room around it.
-    REORDERING = "cursor-grab touch-none data-dragging:relative data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing"
-    # A dragged slot leaves the grid's rows and columns and takes the box the drag gives it.
-    RESIZING = "touch-none data-resizing:absolute data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) " \
-               "data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing"
-    # A carried session: picked up from the keyboard it shows as selected; dragged, a copy follows the pointer.
-    CARRYING = "block cursor-grab touch-none select-none #{Ui::States::HOVER} #{Ui::States::SELECTED} #{Ui::States::CARRIED} #{Ui::States::FOCUS}".freeze
 
     def initialize(day:, rooms:, slots:, unscheduled:)
       super()
@@ -71,10 +63,12 @@ module Agenda
       "--row: #{row(minutes(slot.starts_at))} / #{row(minutes(slot.ends_at))}; --column: #{lanes.first + 2} / #{lanes.last + 3}"
     end
 
-    # An unscheduled session, carried to a slot; in its slot, a session is the slot's heading.
+    # An unscheduled session, carried to a slot; in its slot, a session is the slot's heading. Picked
+    # up from the keyboard it shows as selected.
     def session_item(session)
       render(Ui::CardComponent.new(variant: :raised, padding: :none, tag: "agenda-session", id: dom_id(session), value: session.id,
-                                   class: "px-2 py-1 #{CARRYING}")) do
+                                   class: "block px-2 py-1 #{Ui::States::HOVER} #{Ui::States::SELECTED} #{Ui::States::CARRIED} " \
+                                          "#{Ui::States::FOCUS}")) do
         render(Ui::TextComponent.new(tone: :default, role: :caption)) { session.subject }
       end
     end
@@ -86,7 +80,7 @@ module Agenda
                                        link: { href: edit_admin_slot_path(slot), draggable: false, data: { turbo_frame: FRAME } },
                                        id: dom_id(slot), value: slot.id, session: slot.session_id, **slot_place(slot), style: area(slot),
                                        data: { update_url: admin_slot_path(slot) },
-                                       class: "relative col-(--column) row-(--row) m-px overflow-hidden #{RESIZING} #{Ui::States::MOVED}"), &)
+                                       class: "relative col-(--column) row-(--row) m-px overflow-hidden #{Ui::States::RESIZED} #{Ui::States::MOVED}"), &)
     end
 
     # The form the controller fills in and sends for each change; it carries the method and the

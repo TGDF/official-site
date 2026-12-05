@@ -316,7 +316,7 @@ A frame atom, such as a card, wraps the content it is given and spaces it with `
 
 ### States
 
-`Ui::States` holds the classes each state draws, so every control shows it the same way.
+`Ui::States` holds the classes each state draws, so every control shows it the same way. It belongs to the atoms, so the look checks pass it as they pass an atom.
 
 | Constant | State | Set by |
 |---|---|---|
@@ -325,9 +325,12 @@ A frame atom, such as a card, wraps the content it is given and spaces it with `
 | `INVALID` | Failed validation | `aria-invalid`, from `field_error_proc` |
 | `CURRENT` | The current page or item | `aria-current` |
 | `HOVER` | Under the pointer | `:hover` |
+| `HIGHLIGHTED` | Under the pointer or keys in a ui-sdk list or menu | `data-highlighted` |
 | `SELECTED` | Picked up or chosen in a list | `aria-selected` |
-| `CARRIED` | Carried to another list | `data-dragging`, `data-drag-preview` |
+| `CARRIED` | Grabbed and carried to another list | `data-dragging`, `data-drag-preview` |
 | `MOVED` | Following the pointer itself | `data-dragging`, `data-resizing` |
+| `REORDERED` | Grabbed and moved along its row | `data-dragging`, `--drag-x` |
+| `RESIZED` | Taking the box the drag gives it | `data-resizing`, `--resize-*` |
 | `DROP_TARGET` | Where a drop would land | `data-active` |
 | `EMPTY` | A place with nothing in it yet | `data-empty` |
 

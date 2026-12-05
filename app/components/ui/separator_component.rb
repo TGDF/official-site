@@ -6,13 +6,11 @@ module Ui
   # draws in its foreground colour.
   class SeparatorComponent < ViewComponent::Base
     VARIANTS = { solid: "border-border", dashed: "border-dashed border-border", inverse: "border-primary-foreground" }.freeze
-    # Alias for callers not yet moved.
-    VARIANT_ALIASES = { plain: :solid }.freeze
     ORIENTATIONS = { horizontal: nil, vertical: "h-full border-t-0 border-l" }.freeze
 
     def initialize(variant: :solid, orientation: :horizontal, **html)
       super()
-      @variant = VARIANT_ALIASES.fetch(variant, variant)
+      @variant = variant
       @orientation = orientation
       @html = html
     end

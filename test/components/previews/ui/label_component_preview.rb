@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Ui
-  # The label of a form control. It has no margin: a Field puts it above its control, a
-  # CheckField after its checkbox.
+  # The label of a form control. It has no margin: a Field puts it above its control, or
+  # after its checkbox in the check layout.
   #
   # - Level: Atom
   # - Kind: Form controls

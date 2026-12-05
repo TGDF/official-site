@@ -33,14 +33,13 @@ module Ui
     end
 
     # A checkbox and label per record in a ui-sdk Checkbox Group, which sends the checked values as
-    # `method[]`. `native: true` keeps native checkboxes for the slot form's room range.
+    # `method[]`.
     def collection_check_boxes(method, collection, value_method, text_method, options = {}, _html_options = {})
       checked = Array(options[:checked]).map(&:to_s)
       boxes = collection.map do |item|
         value = item.public_send(value_method)
-        check_box_item(method, value, item.public_send(text_method), checked.include?(value.to_s), native: options[:native])
+        check_box_item(method, value, item.public_send(text_method), checked.include?(value.to_s))
       end
-      return @template.safe_join(boxes) if options[:native]
 
       @template.tag.ui_checkbox_group(@template.safe_join(boxes), name: field_name(method, multiple: true),
                                                                   "default-value": checked.join(",").presence,
@@ -102,11 +101,11 @@ module Ui
       object.respond_to?(:errors) ? object.errors[method] : []
     end
 
-    # A record's checkbox and label: in the group, which names it, or native for the room range.
-    def check_box_item(method, value, text, checked, native:)
+    # A record's checkbox and label in the group, which names it.
+    def check_box_item(method, value, text, checked)
       id = field_id(method, value)
-      box = check_box(method, { id:, checked:, multiple: true, **(native ? { native: true } : { group: true }) }, value, nil)
-      @template.render(Ui::CheckFieldComponent.new) { box + label(method, text, for: id) }
+      box = check_box(method, { id:, checked:, multiple: true, group: true }, value, nil)
+      @template.render(Ui::FieldComponent.new(layout: :check)) { box + label(method, text, for: id) }
     end
   end
 end

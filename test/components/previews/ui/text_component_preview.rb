@@ -9,7 +9,7 @@ module Ui
   # - Level: Atom
   # - Kind: Text
   # - Used in: `app/components/agenda/slot_component.html.erb`, `app/components/agenda/editor_component.html.erb`,
-  #   `app/components/footer_component.rb`, `app/components/speaker_list_item_component.html.erb`, and 7 more
+  #   `app/components/footer_component.rb`, `app/components/speaker_item_component.html.erb`, and 7 more
   class TextComponentPreview < ViewComponent::Preview
     # A muted caption, as a session's time on the agenda.
     # @param tone select {{ Ui::TextComponent::TONES.keys }}

@@ -32,13 +32,6 @@ module Ui
       assert_no_selector "input[type=hidden]", visible: :all
     end
 
-    test "keeps the native checkbox when asked" do
-      render_inline(CheckboxComponent.new(object_name: :menu_item, method: :visible, native: true))
-
-      assert_selector "input[type=checkbox]#menu_item_visible"
-      assert_no_selector "ui-checkbox"
-    end
-
     test "draws the checked box in the primary colour with the shared focus ring" do
       render_inline(CheckboxComponent.new(object_name: :menu_item, method: :visible))
 

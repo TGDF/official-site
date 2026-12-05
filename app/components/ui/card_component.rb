@@ -26,11 +26,7 @@ module Ui
       inverse: "bg-background text-primary",
       scrim: "bg-scrim"
     }.freeze
-    # Alias for callers not yet moved.
-    VARIANT_ALIASES = { outline_subtle: :outline, empty: :outline }.freeze
     SHAPES = { surface: "rounded-surface", none: "rounded-none" }.freeze
-    # Alias for callers not yet moved.
-    SHAPE_ALIASES = { md: :surface, sm: :surface, square: :none }.freeze
     PADDINGS = { none: nil, md: "p-6", lg: "p-8" }.freeze
     # The shape and padding each variant takes when the caller names none: a raised card holding a
     # form or a list is padded; a record, a panel and a filled part pad themselves.
@@ -52,12 +48,12 @@ module Ui
       super()
       @title = title
       @description = description
-      @variant = VARIANT_ALIASES.fetch(variant, variant)
+      @variant = variant
       defaults = DEFAULTS.fetch(@variant)
-      @shape = shape ? SHAPE_ALIASES.fetch(shape, shape) : defaults[:shape]
+      @shape = shape || defaults[:shape]
       @padding = padding || defaults[:padding]
       @tag = tag
-      @html = variant == :empty ? html.merge(data: { **html.fetch(:data, {}), empty: "" }) : html
+      @html = html
     end
 
     def frame_class

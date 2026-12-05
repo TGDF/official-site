@@ -1,8 +1,0 @@
-<%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
-  <% sidebar.with_header do %>
-    <%= render Ui::BrandMarkComponent.new %>
-  <% end %>
-  <% sidebar.with_footer do %>
-    <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } %>
-  <% end %>
-<% end %>

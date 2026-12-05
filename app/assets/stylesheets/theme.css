@@ -261,12 +261,6 @@
   --tw-prose-td-borders: var(--theme-primary-foreground);
 }
 
-/* Generated content, named so markup needs no arbitrary values. */
-@utility content-slash {
-  --tw-content: "/";
-  content: var(--tw-content);
-}
-
 /* Rich text arrives wrapped in .trix-content, so the typography plugin's first/last child
    margin trim reaches its blocks only through that wrapper. */
 .prose > .trix-content > :first-child {

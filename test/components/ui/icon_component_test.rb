@@ -28,12 +28,10 @@ module Ui
       assert_equal "fa fa-clock-o", page.find("i", visible: :all)[:class]
     end
 
-    test "takes the muted tone, also by its old name" do
-      %i[muted subtle].each do |tone|
-        render_inline(IconComponent.new(name: "caret-down", tone:))
+    test "takes the muted tone" do
+      render_inline(IconComponent.new(name: "caret-down", tone: :muted))
 
-        assert_selector "i.fa-caret-down.text-muted-foreground", visible: :all
-      end
+      assert_selector "i.fa-caret-down.text-muted-foreground", visible: :all
     end
   end
 end

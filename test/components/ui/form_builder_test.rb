@@ -62,13 +62,6 @@ module Ui
       assert_no_selector "ui-checkbox#session_room_ids_1[data-checked]"
     end
 
-    test "keeps native checkboxes per record when asked" do
-      render_form(Session.new) { |f| f.collection_check_boxes(:room_ids, [ Room.new(id: 1, name: "A") ], :id, :name, native: true) }
-
-      assert_selector "input[type=checkbox][name='session[room_ids][]']#session_room_ids_1 + label[for=session_room_ids_1]"
-      assert_no_selector "ui-checkbox-group"
-    end
-
     test "renders selects and file inputs as ui-sdk elements" do
       render_form(Speaker.new) do |f|
         f.select(:name, %w[A B]) + f.collection_select(:slug, [ Room.new(id: 1, name: "A") ], :id, :name) + f.file_field(:avatar)

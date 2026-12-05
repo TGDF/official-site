@@ -10,12 +10,12 @@
       </ui-collapsible-trigger>
       <%= tag.ui_collapsible_panel(id: "main-menu-items", class: "grow basis-full max-xl:hidden max-xl:group-data-open/menu:block xl:flex xl:basis-auto xl:items-center") do %>
         <ul class="flex flex-col xl:flex-row">
-          <% primary_items.each do |item| %>
-            <%= item %>
+          <% primary_items.map(&:to_s).compact_blank.each do |item| %>
+            <li><%= item %></li>
           <% end %>
         </ul>
         <ul class="ml-auto flex flex-col gap-2 xl:flex-row">
-          <%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale)) %>
+          <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale)) %></li>
           <% secondary_items.map(&:to_s).compact_blank.each do |button| %>
             <li><%= button %></li>
           <% end %>

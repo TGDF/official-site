@@ -31,9 +31,8 @@ DesignSystem/ElementLook:
     - app/components/**/*.rb
     - app/helpers/**/*.rb
   Exclude:
-    # Offenders until the design system refactor reaches them; this list only shrinks.
+    # Ui::States holds the look of each state the atoms share, so it is part of the atoms.
     - app/components/ui/states.rb
-    - app/components/ui/tabs_component.rb
 
 DesignSystem/FoundationRole:
   Enabled: true
@@ -41,6 +40,3 @@ DesignSystem/FoundationRole:
     - app/components/**/*.rb
     - app/helpers/**/*.rb
     - app/form_builders/**/*.rb
-  Exclude:
-    # Offenders until the design system refactor reaches them; this list only shrinks.
-    - app/components/ui/sidebar_section_component.rb

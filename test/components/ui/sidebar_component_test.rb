@@ -37,12 +37,5 @@ module Ui
 
       assert_selector "ui-collapsible[default-open][data-open] button[aria-expanded=true]"
     end
-
-    test "shows an item without a link as information" do
-      render_inline(SidebarItemComponent.new(icon: "info-circle")) { "Version dev" }
-
-      assert_no_selector "a"
-      assert_selector "div.text-muted-foreground i.fa-info-circle[aria-hidden=true] + span", text: "Version dev"
-    end
   end
 end

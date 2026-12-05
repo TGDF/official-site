@@ -11,10 +11,4 @@ export default class extends Controller {
 
     frame.replaceChildren()
   }
-
-  // Alias for callers not yet moved: a cancel link closes the dialog instead of following its href.
-  close(event) {
-    event?.preventDefault()
-    this.element.api.close()
-  }
 }

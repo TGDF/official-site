@@ -89,15 +89,6 @@ module Ui
       assert_selector "div.break-words:not(.overflow-hidden)"
     end
 
-    test "maps the old variants and shapes onto the new ones" do
-      assert_equal frame_classes(variant: :outline, shape: :surface), frame_classes(variant: :outline_subtle, shape: :sm)
-      assert_equal frame_classes(variant: :muted, shape: :surface), frame_classes(variant: :muted, shape: :md)
-      assert_equal frame_classes(variant: :secondary), frame_classes(variant: :secondary, shape: :square)
-
-      render_inline(CardComponent.new(variant: :empty, tag: "agenda-slot", data: { update_url: "/slots/1" })) { "11:00" }
-      assert_selector "agenda-slot[data-empty][data-update-url='/slots/1'].border.border-border.rounded-surface"
-    end
-
     test "changes only the edge and surface with the variant" do
       raised = frame_classes(variant: :raised, shape: :surface, padding: :md)
 

@@ -1,12 +1,15 @@
 <%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
   <% sidebar.with_header do %>
-    <%= render Ui::BrandMarkComponent.new %>
+    <%= render Ui::AvatarComponent.new %>
   <% end %>
   <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>
     <% group.with_item(href: "#", icon: "list", current: true) { "列表" } %>
     <% group.with_item(href: "#", icon: "plus") { "新增" } %>
   <% end %>
   <% sidebar.with_footer do %>
-    <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version dev" } %>
+    <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+      <%= render Ui::IconComponent.new(name: "info-circle") %>
+      <span>Version dev</span>
+    <% end %>
   <% end %>
 <% end %>

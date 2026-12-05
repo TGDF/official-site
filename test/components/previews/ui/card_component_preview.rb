@@ -12,7 +12,7 @@ module Ui
   # - Used in: admin index and form pages (raised, with a title), sign-in (raised, padding lg),
   #   `agenda/editor_component` (dashed tray, muted rooms, raised or empty slots), `agenda/slot_component` (muted),
   #   `agenda/day_component` (secondary), `game_component`, `partner_item_component`,
-  #   `speaker_list_item_component` (outline), `news_thumbnail_component` (inverse)
+  #   `speaker_item_component` (outline), `news_thumbnail_component` (inverse)
   class CardComponentPreview < ViewComponent::Preview
     # A raised card under a title and its description, as an admin index page shows it. The sign-in
     # page pads its card more widely.

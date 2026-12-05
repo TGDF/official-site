@@ -20,14 +20,12 @@ module Ui
       warning: "text-warning",
       info: "text-info"
     }.freeze
-    # Alias for callers not yet moved.
-    TONE_ALIASES = { subtle: :muted }.freeze
 
     def initialize(name:, size: :md, tone: :inherit, **html)
       super()
       @name = name
       @size = size
-      @tone = TONE_ALIASES.fetch(tone, tone)
+      @tone = tone
       @html = html
     end
 

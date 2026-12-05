@@ -37,15 +37,6 @@ module Ui
       assert_selector "a.inline-flex.text-label"
     end
 
-    test "keeps the old sizes and shapes working as the new ones" do
-      { { size: :inline, shape: :square } => { size: :md, shape: :control },
-        { size: :lg, shape: :pill } => { size: :lg, shape: :full },
-        { shape: :rounded } => { shape: :control } }.each do |old, new|
-        assert_equal classes_for(**new), classes_for(**old)
-      end
-      assert_equal (classes_for(size: :lg) + %w[w-full]).sort, classes_for(size: :block)
-    end
-
     test "every look takes keyboard focus" do
       ButtonComponent::VARIANTS.each_key do |variant|
         render_inline(ButtonComponent.new(variant:, href: "/")) { "Go" }

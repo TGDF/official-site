@@ -8,17 +8,10 @@ module Ui
     TONES = { default: nil, muted: "text-muted-foreground", primary: "text-primary", destructive: "text-destructive" }.freeze
     WEIGHTS = { normal: nil, medium: "font-medium", semibold: "font-semibold" }.freeze
 
-    # Alias for callers not yet moved.
-    # Small print is a caption, the sidebar's site name a label, and the agenda day's date takes its
-    # heading's role.
-    SIZE_ROLES = { base: :none, xs: :caption, sm: :caption, lg: :label, xl: :none }.freeze
-    # Alias for callers not yet moved.
-    TONE_ALIASES = { subtle: :muted }.freeze
-
-    def initialize(tone: :muted, role: nil, weight: :normal, tag: :span, size: :base, **html)
+    def initialize(tone: :muted, role: :none, weight: :normal, tag: :span, **html)
       super()
-      @tone = TONE_ALIASES.fetch(tone, tone)
-      @role = role || SIZE_ROLES.fetch(size.to_sym)
+      @tone = tone
+      @role = role
       @weight = weight
       @tag = tag
       @html = html

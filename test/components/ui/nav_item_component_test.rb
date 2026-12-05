@@ -28,12 +28,6 @@ module Ui
       assert_selector "[target=_blank]"
     end
 
-    test "renders a primary Button when displayed as a button" do
-      render_nav_item(path: "/", variant: :button)
-
-      assert_selector "li > a.bg-primary.text-primary-foreground", text: "Home"
-    end
-
     test "changes only its box between sizes" do
       small = link_classes(size: :sm)
       large = link_classes(size: :lg)
@@ -53,17 +47,10 @@ module Ui
       assert_selector "a > i.fa-list + span", text: "Home"
     end
 
-    test "stands alone outside a list" do
-      render_nav_item(list_item: false)
-
-      assert_no_selector "li"
-      assert_link "Home"
-    end
-
     test "renders nothing when hidden" do
       render_nav_item(visible: false)
 
-      assert_no_selector "li"
+      assert_no_selector "a"
     end
 
     private

@@ -63,9 +63,15 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_link "English", href: "/en"
   end
 
+  test "switches to Traditional Chinese from English" do
+    render_navigation(locale: :en)
+
+    assert_link "繁體中文", href: "/zh-TW"
+  end
+
   test "draws the visible secondary items as primary buttons" do
     render_navigation do |navigation|
-      navigation.with_secondary_item(name: "志工招募", path: "/volunteers", visible: true, variant: :button)
+      navigation.with_secondary_item(name: "志工招募", path: "/volunteers", visible: true)
       navigation.with_secondary_item(name: "隱藏", path: "/hidden", visible: false)
     end
 
@@ -75,10 +81,10 @@ class NavigationComponentTest < ViewComponent::TestCase
 
   private
 
-  def render_navigation(open: false, **options)
+  def render_navigation(open: false, locale: nil, **options)
     site = Site.new(name: "TGDF", domain: "nav.example.localhost", **options)
     with_request_url("/") do
-      render_inline(NavigationComponent.new(current_site: site, current_locale: nil, open:)) do |navigation|
+      render_inline(NavigationComponent.new(current_site: site, current_locale: locale, open:)) do |navigation|
         navigation.with_primary_item(name: "講者", path: "/speakers")
         yield navigation if block_given?
       end

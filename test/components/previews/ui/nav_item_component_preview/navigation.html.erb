@@ -2,7 +2,4 @@
   <% primary.each do |name, path| %>
     <% navigation.with_primary_item(name:, path: path == :current ? request.path : path) %>
   <% end %>
-  <% secondary.each do |item| %>
-    <% navigation.with_secondary_item(**item) %>
-  <% end %>
 <% end %>

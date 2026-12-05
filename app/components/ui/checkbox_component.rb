@@ -13,24 +13,18 @@ module Ui
            "#{States::FOCUS} #{States::DISABLED} #{States::INVALID}".freeze
     # A mixed parent of a group shows a dash instead of the check.
     INDICATOR = "group hidden data-checked:inline-flex data-indeterminate:inline-flex"
-    # Alias for callers not yet moved: the slot form's room range reads native checkboxes.
-    NATIVE = "size-4 rounded-control border-input text-primary focus:ring-0 focus:ring-offset-0 " \
-             "focus-visible:ring-offset-2 #{States::FOCUS} #{States::DISABLED} #{States::INVALID}".freeze
 
-    def initialize(object_name:, method:, checked_value: "1", unchecked_value: "0", group: false, native: false, **options)
+    def initialize(object_name:, method:, checked_value: "1", unchecked_value: "0", group: false, **options)
       super()
       @object_name = object_name
       @method = method
       @checked_value = checked_value
       @unchecked_value = unchecked_value
       @group = group
-      @native = native
       @options = options
     end
 
     def call
-      return native_check_box if @native
-
       safe_join([ hidden_unchecked_value, checkbox ].compact)
     end
 
@@ -73,10 +67,6 @@ module Ui
       when String then value == @checked_value.to_s
       else value.respond_to?(:include?) ? value.include?(@checked_value) : value.to_i == @checked_value.to_i
       end
-    end
-
-    def native_check_box
-      check_box(@object_name, @method, @options.merge(class: class_names(NATIVE, @options[:class])), @checked_value, @unchecked_value)
     end
   end
 end
