@@ -9,7 +9,7 @@ module Ui
     end
 
     def call
-      tag.tr(content, class: "border-b border-border data-disabled:text-subtle-foreground", data: { disabled: @disabled || nil })
+      tag.tr(content, class: "border-b border-border data-disabled:text-muted-foreground", data: { disabled: @disabled || nil })
     end
   end
 end

@@ -11,7 +11,7 @@ module Ui
     VARIANTS = {
       raised: "border border-border bg-card shadow-xs",
       outline: "border border-border",
-      outline_subtle: "border border-border-subtle",
+      outline_subtle: "border border-border",
       dashed: "border border-dashed border-border",
       empty: "border border-dashed border-input bg-muted",
       muted: "bg-muted",

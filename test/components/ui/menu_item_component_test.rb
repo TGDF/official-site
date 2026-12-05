@@ -29,7 +29,7 @@ module Ui
       end
 
       assert_equal %w[text-foreground], default - link
-      assert_equal %w[text-primary hover:text-link-hover], link - default
+      assert_equal %w[text-primary hover:text-primary-hover], link - default
     end
   end
 end

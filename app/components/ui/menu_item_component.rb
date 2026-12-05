@@ -8,7 +8,7 @@ module Ui
     # The colour of the entry's text; hover and current are the same for every variant.
     VARIANTS = {
       default: "text-foreground",
-      link: "text-primary hover:text-link-hover"
+      link: "text-primary hover:text-primary-hover"
     }.freeze
 
     def initialize(href:, method: nil, current: false, variant: :default)

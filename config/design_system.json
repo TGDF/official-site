@@ -1,0 +1,14 @@
+{
+  "atoms": [
+    "heading", "text", "prose", "link", "badge", "icon", "image", "embed", "avatar", "separator",
+    "button", "input", "select", "checkbox", "file_input", "label", "hint",
+    "card", "band", "topbar", "alert", "nav_item", "tab", "menu_item", "segment",
+    "table_row", "table_cell", "table_header_cell"
+  ],
+  "scales": {
+    "spacing": ["0", "px", "1", "2", "3", "4", "6", "8", "12", "16", "auto", "reverse"],
+    "weight": ["medium", "semibold"],
+    "border": ["0", "2"],
+    "opacity": ["50"]
+  }
+}

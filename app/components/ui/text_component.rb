@@ -6,7 +6,7 @@ module Ui
     TONES = {
       default: nil,
       muted: "text-muted-foreground",
-      subtle: "text-subtle-foreground",
+      subtle: "text-muted-foreground",
       primary: "text-primary"
     }.freeze
     SIZES = { base: nil, xs: "text-xs", sm: "text-sm", lg: "text-lg", xl: "text-xl" }.freeze

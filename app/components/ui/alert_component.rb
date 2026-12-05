@@ -52,7 +52,7 @@ module Ui
     end
 
     def dismiss_class
-      class_names("shrink-0 rounded-md text-subtle-foreground hover:text-muted-foreground-hover", States::FOCUS)
+      class_names("shrink-0 rounded-md text-muted-foreground hover:text-foreground", States::FOCUS)
     end
   end
 end

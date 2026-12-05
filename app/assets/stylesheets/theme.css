@@ -10,8 +10,8 @@
 @source "../app/javascript/**/*.js";
 
 /*
- * Semantic colour tokens (docs/design-system.md#tokens). Markup uses only these names;
- * each theme sets their values, so `bg-primary` follows the theme of the page.
+ * The foundations (docs/design-system.md#foundations). Markup uses only these roles; each theme
+ * sets their values, so `bg-primary` or `text-title` follows the theme of the page.
  */
 @theme inline {
   --color-background: var(--theme-background);
@@ -20,29 +20,24 @@
   --color-popover: var(--theme-popover);
   --color-primary: var(--theme-primary);
   --color-primary-foreground: var(--theme-primary-foreground);
-  --color-primary-hover: var(--theme-primary-hover);
-  --color-link-hover: var(--theme-link-hover);
+  --color-primary-hover: color-mix(in oklab, var(--theme-primary) var(--state-hover), var(--theme-foreground));
   --color-secondary: var(--theme-secondary);
   --color-secondary-foreground: var(--theme-secondary-foreground);
   --color-muted: var(--theme-muted);
   --color-muted-foreground: var(--theme-muted-foreground);
-  --color-muted-foreground-hover: var(--theme-muted-foreground-hover);
-  --color-subtle-foreground: var(--theme-subtle-foreground);
   --color-accent: var(--theme-accent);
   --color-selected: var(--theme-selected);
   --color-selected-foreground: var(--theme-selected-foreground);
   --font-sans: var(--theme-font-sans);
   --color-accent-foreground: var(--theme-accent-foreground);
   --color-border: var(--theme-border);
-  --color-border-subtle: var(--theme-border-subtle);
   --color-input: var(--theme-input);
   --color-ring: var(--theme-ring);
   --color-destructive: var(--theme-destructive);
   --color-destructive-foreground: var(--theme-destructive-foreground);
-  --color-destructive-hover: var(--theme-destructive-hover);
+  --color-destructive-hover: color-mix(in oklab, var(--theme-destructive) var(--state-hover), var(--theme-foreground));
   --color-destructive-muted: var(--theme-destructive-muted);
   --color-destructive-muted-foreground: var(--theme-destructive-muted-foreground);
-  --color-destructive-border: var(--theme-destructive-border);
   --color-success: var(--theme-success);
   --color-success-muted: var(--theme-success-muted);
   --color-success-muted-foreground: var(--theme-success-muted-foreground);
@@ -53,6 +48,66 @@
   --color-info-foreground: var(--theme-info-foreground);
   --color-info-muted: var(--theme-info-muted);
   --color-info-muted-foreground: var(--theme-info-muted-foreground);
+  --color-scrim: color-mix(in oklab, var(--theme-foreground) var(--state-scrim), transparent);
+
+  --text-display: var(--text-4xl);
+  --text-display--line-height: var(--text-4xl--line-height);
+  --text-display--font-weight: var(--font-weight-semibold);
+  --text-headline: var(--type-headline);
+  --text-headline--line-height: var(--type-headline-leading);
+  --text-headline--font-weight: var(--font-weight-semibold);
+  --text-title: var(--type-title);
+  --text-title--line-height: var(--type-title-leading);
+  --text-title--font-weight: var(--font-weight-semibold);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-leading);
+  --text-label: var(--text-sm);
+  --text-label--line-height: var(--text-sm--line-height);
+  --text-label--font-weight: var(--font-weight-medium);
+  --text-caption: var(--text-sm);
+  --text-caption--line-height: var(--text-sm--line-height);
+
+  --radius-control: var(--radius-md);
+  --radius-surface: var(--shape-surface);
+
+  --shadow-raised: var(--shadow-xs);
+  --shadow-floating: var(--shadow-lg);
+  --shadow-modal: var(--shadow-lg);
+
+  --ease-base: var(--ease-in-out);
+}
+
+/* Tailwind has no theme namespace for layers or durations (docs/design-system.md#layers-and-motion). */
+:root {
+  --state-hover: 85%;
+  --state-scrim: 50%;
+  --layer-raised: 10;
+  --layer-sticky: 20;
+  --layer-overlay: 50;
+  --motion-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}
+
+@utility z-raised {
+  z-index: var(--layer-raised);
+}
+
+@utility z-sticky {
+  z-index: var(--layer-sticky);
+}
+
+@utility z-overlay {
+  z-index: var(--layer-overlay);
+}
+
+@utility duration-base {
+  --tw-duration: var(--motion-duration);
+  transition-duration: var(--motion-duration);
 }
 
 [data-theme="front"] {
@@ -63,28 +118,21 @@
   --theme-popover: var(--color-white);
   --theme-primary: var(--color-red-500);
   --theme-primary-foreground: var(--color-white);
-  --theme-primary-hover: var(--color-red-600);
-  --theme-link-hover: var(--color-red-700);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
   --theme-muted: var(--color-gray-50);
   --theme-muted-foreground: var(--color-gray-500);
-  --theme-muted-foreground-hover: var(--color-gray-600);
-  --theme-subtle-foreground: var(--color-gray-400);
   --theme-accent: var(--color-gray-50);
   --theme-accent-foreground: var(--color-black);
   --theme-selected: var(--color-red-50);
   --theme-selected-foreground: var(--color-red-600);
   --theme-border: var(--color-gray-300);
-  --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-red-500);
   --theme-destructive: var(--color-red-600);
   --theme-destructive-foreground: var(--color-white);
-  --theme-destructive-hover: var(--color-red-700);
   --theme-destructive-muted: var(--color-red-50);
   --theme-destructive-muted-foreground: var(--color-red-800);
-  --theme-destructive-border: var(--color-red-200);
   --theme-success: var(--color-green-500);
   --theme-success-muted: var(--color-green-50);
   --theme-success-muted-foreground: var(--color-green-800);
@@ -95,6 +143,13 @@
   --theme-info-foreground: var(--color-white);
   --theme-info-muted: var(--color-blue-50);
   --theme-info-muted-foreground: var(--color-blue-800);
+  --type-headline: var(--text-3xl);
+  --type-headline-leading: var(--text-3xl--line-height);
+  --type-title: var(--text-2xl);
+  --type-title-leading: var(--text-2xl--line-height);
+  --type-body: var(--text-base);
+  --type-body-leading: var(--text-base--line-height);
+  --shape-surface: var(--radius-sm);
 }
 
 [data-theme="admin"] {
@@ -105,28 +160,21 @@
   --theme-popover: var(--color-white);
   --theme-primary: var(--color-blue-600);
   --theme-primary-foreground: var(--color-white);
-  --theme-primary-hover: var(--color-blue-700);
-  --theme-link-hover: var(--color-blue-800);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
   --theme-muted: var(--color-gray-100);
   --theme-muted-foreground: var(--color-gray-500);
-  --theme-muted-foreground-hover: var(--color-gray-600);
-  --theme-subtle-foreground: var(--color-gray-400);
   --theme-accent: var(--color-gray-100);
   --theme-accent-foreground: var(--color-gray-900);
   --theme-selected: var(--color-blue-50);
   --theme-selected-foreground: var(--color-blue-700);
   --theme-border: var(--color-gray-200);
-  --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-blue-500);
   --theme-destructive: var(--color-red-600);
   --theme-destructive-foreground: var(--color-white);
-  --theme-destructive-hover: var(--color-red-700);
   --theme-destructive-muted: var(--color-red-50);
   --theme-destructive-muted-foreground: var(--color-red-800);
-  --theme-destructive-border: var(--color-red-200);
   --theme-success: var(--color-green-500);
   --theme-success-muted: var(--color-green-50);
   --theme-success-muted-foreground: var(--color-green-800);
@@ -137,6 +185,13 @@
   --theme-info-foreground: var(--color-white);
   --theme-info-muted: var(--color-blue-50);
   --theme-info-muted-foreground: var(--color-blue-800);
+  --type-headline: var(--text-xl);
+  --type-headline-leading: var(--text-xl--line-height);
+  --type-title: var(--text-base);
+  --type-title-leading: var(--text-base--line-height);
+  --type-body: var(--text-sm);
+  --type-body-leading: var(--text-sm--line-height);
+  --shape-surface: var(--radius-md);
 }
 
 /* Each theme paints the page it names; layouts set no colour of their own. */
@@ -146,7 +201,7 @@
   }
 
   [data-theme] ::placeholder {
-    @apply text-subtle-foreground;
+    @apply text-muted-foreground;
   }
 
   [data-theme="admin"] {
@@ -196,7 +251,7 @@
   --tw-prose-captions: var(--theme-primary-foreground);
   --tw-prose-code: var(--theme-primary-foreground);
   --tw-prose-pre-code: var(--theme-primary-foreground);
-  --tw-prose-pre-bg: var(--theme-primary-hover);
+  --tw-prose-pre-bg: var(--color-primary-hover);
   --tw-prose-th-borders: var(--theme-primary-foreground);
   --tw-prose-td-borders: var(--theme-primary-foreground);
 }

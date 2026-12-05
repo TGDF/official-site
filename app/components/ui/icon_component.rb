@@ -13,7 +13,7 @@ module Ui
     }.freeze
     TONES = {
       inherit: nil,
-      subtle: "text-subtle-foreground",
+      subtle: "text-muted-foreground",
       destructive: "text-destructive",
       success: "text-success",
       warning: "text-warning",

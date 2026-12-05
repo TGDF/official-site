@@ -6,8 +6,8 @@ module Ui
     BASE = "text-primary #{States::FOCUS}".freeze
     VARIANTS = {
       underline: "hover:underline",
-      emphasis: "hover:text-link-hover",
-      inline: "underline hover:text-link-hover",
+      emphasis: "hover:text-primary-hover",
+      inline: "underline hover:text-primary-hover",
       # A link around an image, its focus ring rounded to the image's corners.
       image: "inline-block rounded"
     }.freeze

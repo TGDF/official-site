@@ -19,7 +19,7 @@ module Ui
     test "keeps extra classes and attributes" do
       render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, class: "underline", target: "_blank")) { "Mail" }
 
-      assert_selector "a.underline.hover\\:text-link-hover[target=_blank]", text: "Mail"
+      assert_selector "a.underline.hover\\:text-primary-hover[target=_blank]", text: "Mail"
     end
 
     test "underlines an inline link" do

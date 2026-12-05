@@ -11,10 +11,12 @@ module Ui
     # An option picked up from the keyboard, or chosen in a list.
     SELECTED = "aria-selected:bg-selected aria-selected:text-selected-foreground"
     # A carried item: its place fades while a copy on a popover surface follows the pointer.
-    CARRIED = "data-dragging:border-dashed data-dragging:opacity-50 data-drag-preview:bg-popover data-drag-preview:shadow-lg"
+    CARRIED = "data-dragging:border-dashed data-dragging:opacity-50 data-drag-preview:bg-popover data-drag-preview:shadow-floating"
     # An item that follows the pointer itself, as it is reordered or resized, lifts above the others.
-    MOVED = "data-dragging:z-10 data-dragging:shadow-lg data-resizing:z-10 data-resizing:shadow-lg"
+    MOVED = "data-dragging:z-raised data-dragging:shadow-floating data-resizing:z-raised data-resizing:shadow-floating"
     # Where a drop would land.
     DROP_TARGET = "data-active:border-primary data-active:bg-accent data-active:text-accent-foreground"
+    # A place with nothing in it yet.
+    EMPTY = "data-empty:border-dashed data-empty:border-input data-empty:bg-muted"
   end
 end

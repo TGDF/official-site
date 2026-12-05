@@ -154,7 +154,7 @@ Type is named by use, as Material 3 and Carbon name it, never by size. One utili
 
 ### Spacing
 
-Spacing uses eight steps of Tailwind's scale, each a multiple of `--spacing`. A theme changes density by changing `--spacing`.
+Spacing uses eight steps of Tailwind's scale, each a multiple of `--spacing`. A theme changes density by changing `--spacing`. `0`, `auto` and the hairline `px` are not steps and stay allowed.
 
 | Step | Size | Use |
 |---|---|---|
@@ -624,4 +624,4 @@ Lookbook runs at `/lookbook` in development.
 | Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Markup, ERB and accessibility | Herb's default rules |
 
-The Herb rules and the cops read the atom list and the foundation roles from `config/design_system.json`. The catalogue and the checks thus name the same set. Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). ESLint checks the scripts with `eslint.config.mjs`. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
+The Herb rules and the cops read the roles from `theme.css`, and the atom list and the fixed scales from `config/design_system.json`. The catalogue, the theme and the checks thus name the same set. Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). ESLint checks the scripts with `eslint.config.mjs`. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.

@@ -25,7 +25,7 @@ module Ui
     test "takes the subtle tone" do
       render_inline(IconComponent.new(name: "caret-down", tone: :subtle))
 
-      assert_selector "i.fa-caret-down.text-subtle-foreground", visible: :all
+      assert_selector "i.fa-caret-down.text-muted-foreground", visible: :all
     end
   end
 end
