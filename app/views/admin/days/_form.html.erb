@@ -6,6 +6,6 @@
   <% end %>
   <%= f.actions do %>
     <%= f.submit %>
-    <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_days_path)) { t('admin.shared.cancel') } %>
+    <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_days_path, data: { action: 'dialog#close' })) { t('admin.shared.cancel') } %>
   <% end %>
 <% end %>
