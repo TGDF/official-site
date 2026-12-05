@@ -15,6 +15,16 @@ module Admin
       @room = rooms(:main_hall)
     end
 
+    test "holds the editor in a card titled like other admin pages" do
+      get admin_agenda_path
+
+      assert_select "main div.shadow-xs:has(h2)" do
+        assert_select "h2", text: "議程編輯"
+        assert_select "[role=tablist]"
+        assert_select "[data-controller=agenda-editor]"
+      end
+    end
+
     test "shows the first day's tab and grid when no day is asked for" do
       get admin_agenda_path
 

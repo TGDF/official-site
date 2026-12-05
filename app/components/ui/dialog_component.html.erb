@@ -3,7 +3,12 @@
   <div class="flex flex-col gap-6">
     <div class="flex items-start justify-between gap-4">
       <%= render(Ui::HeadingComponent.new(level: 2, size: "base", id: title_id)) { @title } %>
-      <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "times", aria: { label: @close }, data: { action: "dialog#close" }) %>
+      <div class="flex items-center gap-1">
+        <% actions.each do |action| %>
+          <%= action %>
+        <% end %>
+        <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "times", aria: { label: @close }, data: { action: "dialog#close" }) %>
+      </div>
     </div>
     <div><%= content %></div>
   </div>

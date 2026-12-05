@@ -25,5 +25,19 @@ module Admin
         assert_select "a[data-action='dialog#close']", text: "取消"
       end
     end
+
+    test "offers to delete the record beside the dialog's title, outside its form" do
+      get edit_admin_day_path(days(:day_one)), headers: { "Turbo-Frame" => "agenda_dialog" }
+
+      assert_select "dialog h2 + div form[action='#{admin_day_path(days(:day_one))}'] button[aria-label=刪除][data-turbo-confirm]"
+      assert_select "dialog form[action='#{admin_day_path(days(:day_one))}'] input[name=_method][value=delete]", count: 1
+    end
+
+    test "offers to delete the record above the form when the page shows on its own" do
+      get edit_admin_room_path(rooms(:main_hall))
+
+      assert_select "form[action='#{admin_room_path(rooms(:main_hall))}'] input[name=_method][value=delete]", count: 1
+      assert_select "form[action='#{admin_room_path(rooms(:main_hall))}'] button[aria-label=刪除]"
+    end
   end
 end

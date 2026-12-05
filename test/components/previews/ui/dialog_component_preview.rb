@@ -16,5 +16,13 @@ module Ui
     def default(title: "編輯時段", body: "時段的表單在這裡")
       render(Ui::DialogComponent.new(title:, close: "關閉")) { body }
     end
+
+    # An edit dialog with actions beside the close button, in the order they are added; the
+    # admin's edit panels add one, to delete the record.
+    # @param duplicate text
+    # @param destroy text
+    def with_actions(duplicate: "複製", destroy: "刪除")
+      render_with_template(locals: { duplicate:, destroy: })
+    end
   end
 end

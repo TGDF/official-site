@@ -1,7 +1,3 @@
-<%= admin_form_panel(t('admin.shared.edit_title', model: Day.model_name.human)) do %>
-  <div class="space-y-6">
-    <%= render 'form', day: @day %>
-    <%# Outside the form: a delete button inside it would send its method with every save. %>
-    <%= render(Ui::ButtonComponent.new(variant: :destructive, href: admin_day_path(@day), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
-  </div>
+<%= admin_form_panel(t('admin.shared.edit_title', model: Day.model_name.human), destroy: admin_day_path(@day)) do %>
+  <%= render 'form', day: @day %>
 <% end %>

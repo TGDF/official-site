@@ -21,7 +21,7 @@ export default class extends Controller {
 
   ask(message, submitter) {
     this.messageTarget.textContent = message
-    this.confirmTarget.textContent = submitter?.textContent.trim() || this.defaultLabel
+    this.confirmTarget.textContent = submitter?.getAttribute("aria-label") || submitter?.textContent.trim() || this.defaultLabel
     this.element.returnValue = ""
     this.element.showModal()
     return new Promise((resolve) => { this.answer = resolve })

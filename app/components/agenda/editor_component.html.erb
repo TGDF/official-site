@@ -7,7 +7,7 @@
       <% control.with_item(value: scale, checked: scale == DEFAULT_SCALE) { t(".minutes", count: scale) } %>
     <% end %>
   <% end %>
-  <div class="overflow-x-auto rounded-md border border-border bg-card p-4">
+  <div class="overflow-x-auto">
     <%= tag.div(class: "grid select-none", style: grid_style) do %>
       <% @rooms.each.with_index(2) do |room, column| %>
         <%= link_to edit_admin_room_path(room), data: { turbo_frame: FRAME }, style: "grid-row: 1; grid-column: #{column}",
