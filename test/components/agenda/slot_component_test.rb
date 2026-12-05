@@ -57,6 +57,18 @@ module Agenda
       assert_no_selector "h3"
     end
 
+    test "makes its time and heading one link of its own, with its speakers as plain text, as the editor's part" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), tag: "agenda-slot", link: { href: "/slots/1/edit" }, value: 1)) do
+        "handles"
+      end
+
+      element = page.find("agenda-slot[value='1']")
+      element.assert_selector "a[href='/slots/1/edit']", text: /10:00 - 11:00.*開幕演講/m
+      element.assert_text speakers(:speaker).name
+      element.assert_selector "a[href]", count: 1
+      element.assert_text "handles"
+    end
+
     private
 
     def place(starts_at, ends_at, **attributes)

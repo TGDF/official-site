@@ -1,0 +1,18 @@
+<%= render Templates::FormComponent.new(title: t("admin.shared.edit_title", model: Tag.model_name.human), layout:) do |page| %>
+  <% page.with_tabs do %>
+    <%= render Ui::TabsComponent.new(label: t("admin.shared.resource_locale")) do |tabs| %>
+      <% I18n.available_locales.each do |locale| %>
+        <% tabs.with_tab(href: "?resource_locale=#{locale}", selected: locale == I18n.default_locale) { locale.to_s.upcase } %>
+      <% end %>
+    <% end %>
+  <% end %>
+  <%= render Ui::FormComponent.new(model: Tag.new(name: "Programming"), url: "#") do |f| %>
+    <%= f.body do %>
+      <%= f.field(:name) { f.text_field :name } %>
+    <% end %>
+    <%= f.actions do %>
+      <%= f.submit %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { t("admin.shared.cancel") } %>
+    <% end %>
+  <% end %>
+<% end %>

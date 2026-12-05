@@ -1,10 +1,19 @@
-<section id="<%= @id %>" class="swiper" data-controller="carousel" data-carousel-options-value="<%= options.to_json %>">
-  <div class="swiper-wrapper">
-    <% if @sliders.empty? %>
-      <div class="swiper-slide">
-        <%= image_tag "sliders/slide_1.jpg", class: "w-full" %>
-      </div>
-    <% end %>
-    <%= render SliderItemComponent.with_collection(@sliders) %>
-  </div>
-</section>
+<%= tag.ui_carousel(id: @id, class: "block", aria: { label: t(".label") }, loop: loop? || nil, "default-playing": true,
+                    interval: interval_of(@sliders.first), data: { controller: "slide-interval", action: "pagechange->slide-interval#follow" }) do %>
+  <ui-carousel-viewport class="block scrollbar-none">
+    <ui-carousel-content class="flex">
+      <% if @sliders.empty? %>
+        <ui-carousel-item class="block basis-full">
+          <%= image_tag "sliders/slide_1.jpg", class: "w-full", alt: "" %>
+        </ui-carousel-item>
+      <% end %>
+      <% @sliders.each do |slider| %>
+        <% cache slider do %>
+          <%= tag.ui_carousel_item(class: "block basis-full", data: { slide_interval_target: "slide", interval: interval_of(slider) }) do %>
+            <%= render Ui::ImageComponent.new(record: slider, field: :image, variant: :large, width: :full) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </ui-carousel-content>
+  </ui-carousel-viewport>
+<% end %>

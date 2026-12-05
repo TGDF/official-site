@@ -7,7 +7,7 @@ module Ui
     test "labels a section" do
       render_inline(SidebarSectionComponent.new(label: "General")) { "items" }
 
-      assert_selector "div.uppercase", text: "General"
+      assert_selector "div.text-caption.text-muted-foreground", text: "General"
     end
 
     test "frames the header, navigation and footer behind a toggle" do
@@ -17,22 +17,25 @@ module Ui
         "Nav"
       end
 
-      assert_selector "button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar] + aside#admin-sidebar"
-      assert_selector "aside > div.border-b", text: "Site"
+      assert_selector "ui-collapsible-trigger button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]"
+      assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-card + hr[aria-orientation=vertical]"
+      assert_selector "aside > div > div + hr", visible: :all
+      assert_selector "aside > div", text: "Site"
       assert_selector "aside > nav[aria-label='側邊選單']", text: "Nav"
-      assert_selector "aside > div.border-t", text: "Version"
+      assert_selector "aside > hr + div", text: "Version"
     end
 
     test "leaves out the header and footer it is not given" do
       render_inline(SidebarComponent.new) { "Nav" }
 
       assert_no_selector "aside > div"
+      assert_no_selector "aside > hr"
     end
 
     test "renders opened below lg when open" do
       render_inline(SidebarComponent.new(open: true)) { "Nav" }
 
-      assert_selector "button[data-open][aria-expanded=true] + aside#admin-sidebar"
+      assert_selector "ui-collapsible[default-open][data-open] button[aria-expanded=true]"
     end
 
     test "shows an item without a link as information" do

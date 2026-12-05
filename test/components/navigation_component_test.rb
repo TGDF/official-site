@@ -9,18 +9,24 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_link "講者", href: "/speakers"
   end
 
-  test "names the menu toggle and points it at the menu" do
+  test "collapses the menus behind a named toggle that points at them" do
     render_navigation
 
-    assert_selector "button[aria-label='選單'][aria-expanded=false][aria-controls=main-menu-items]"
-    assert_selector "#main-menu-items.hidden"
+    assert_selector "ui-collapsible:not([default-open]):not([data-open]) ui-collapsible-trigger " \
+                    "button[aria-label='選單'][aria-expanded=false][aria-controls=main-menu-items]"
+    assert_selector "ui-collapsible ui-collapsible-panel#main-menu-items"
   end
 
-  test "shows the menu expanded when open" do
+  test "shows the menus expanded when open" do
     render_navigation(open: true)
 
-    assert_selector "button[aria-expanded=true]"
-    assert_selector "#main-menu-items:not(.hidden)"
+    assert_selector "ui-collapsible[default-open][data-open] button[aria-expanded=true]"
+  end
+
+  test "keeps the menus open as a row from xl" do
+    render_navigation
+
+    assert_selector "ui-collapsible[data-controller=menu-breakpoint][data-menu-breakpoint-media-value='(min-width: 80rem)']"
   end
 
   test "names the logo link after the site" do
@@ -30,10 +36,41 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_selector "a[href='/'] img[alt='TGDF']"
   end
 
-  test "offers the ticket link while streaming is off" do
+  test "offers the ticket link as a primary button while streaming is off" do
     render_navigation(ticket_buy_link: "https://tickets.example")
 
-    assert_link "立即購票", href: "https://tickets.example"
+    assert_selector "li a.bg-primary[href='https://tickets.example'][target=_blank]", text: "立即購票"
+  end
+
+  test "offers the streams instead of tickets while streaming" do
+    render_navigation(ticket_buy_link: "https://tickets.example", streaming_enabled: true,
+                      streaming_track_1_url: "https://watch.example", streaming_track_3_url: "https://register.example")
+
+    assert_link "前往參與", href: "https://watch.example"
+    assert_link "事前登錄", href: "https://register.example"
+    assert_no_link "立即購票"
+  end
+
+  test "offers the survey once it opens" do
+    render_navigation(survey_url: "https://survey.example", survey_enabled_at: 1.day.ago)
+
+    assert_link "會後問卷", href: "https://survey.example"
+  end
+
+  test "switches to the other language" do
+    render_navigation
+
+    assert_link "English", href: "/en"
+  end
+
+  test "draws the visible secondary items as primary buttons" do
+    render_navigation do |navigation|
+      navigation.with_secondary_item(name: "志工招募", path: "/volunteers", visible: true, variant: :button)
+      navigation.with_secondary_item(name: "隱藏", path: "/hidden", visible: false)
+    end
+
+    assert_selector "li a.bg-primary[href='/volunteers']", text: "志工招募"
+    assert_no_link "隱藏"
   end
 
   private
@@ -43,6 +80,7 @@ class NavigationComponentTest < ViewComponent::TestCase
     with_request_url("/") do
       render_inline(NavigationComponent.new(current_site: site, current_locale: nil, open:)) do |navigation|
         navigation.with_primary_item(name: "講者", path: "/speakers")
+        yield navigation if block_given?
       end
     end
   end

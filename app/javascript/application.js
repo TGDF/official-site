@@ -1,14 +1,15 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import { Application } from "@hotwired/stimulus"
-import 'swiper/css'
+import "@ui-sdk/web/carousel"
+import "@ui-sdk/web/collapsible"
 
-import CarouselController from "./controllers/carousel_controller"
-import NavbarController from "./controllers/navbar_controller"
+import MenuBreakpointController from "./controllers/menu_breakpoint_controller"
+import SlideIntervalController from "./controllers/slide_interval_controller"
 
 window.Stimulus = Application.start()
 
-Stimulus.register('navbar', NavbarController)
-Stimulus.register('carousel', CarouselController)
+Stimulus.register('menu-breakpoint', MenuBreakpointController)
+Stimulus.register('slide-interval', SlideIntervalController)
 
 // JotForm
 window.handleIFrameMessage = function(e) {

@@ -1,10 +1,10 @@
 <%= render Ui::TopbarComponent.new do %>
-  <%= render Ui::DropdownMenuComponent.new(label: t('.account'), width: :fit) do |menu| %>
+  <%= render Ui::MenuComponent.new(label: t('.account'), width: :fit) do |menu| %>
     <% menu.with_trigger do %>
       <%= render Ui::AvatarComponent.new(src: ->(size) { current_admin_user.avatar(size:) }) %>
-      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle) %>
+      <%= render Ui::IconComponent.new(name: "caret-down", tone: :muted) %>
     <% end %>
-    <% menu.with_header { render(Ui::MenuHeaderComponent.new) { current_admin_user.email } } %>
+    <% menu.with_header { current_admin_user.email } %>
     <% menu.with_footer_item(href: admin_passkeys_path) { WebauthnCredential.model_name.human } %>
     <% menu.with_footer_item(href: destroy_admin_user_session_path, method: :delete) { t('.sign_out') } %>
   <% end %>

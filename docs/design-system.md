@@ -221,6 +221,7 @@ A panel is a surface role and an elevation level, drawn by the `Card` atom. shad
 | Card on the page | `card` | Raised |
 | Menu, popover, drag copy | `popover` | Floating |
 | Dialog | `popover` | Modal |
+| Dialog backdrop | `scrim` | Flat |
 | Sidebar | `card` | Flat |
 | Tab or segment track | `muted` | Flat |
 
@@ -505,13 +506,18 @@ A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skill
 
 ### Glue Controllers
 
-A Stimulus controller listens to a part's documented events and sets its documented properties, or talks to the server. It holds no state that a part's attributes do not show. Events do not bubble, so the action sits on the part itself.
+A Stimulus controller listens to a part's documented events, or to a media query, and sets the part's documented properties or talks to the server. It holds no state that a part's attributes do not show. Events do not bubble, so the action sits on the part itself.
 
 | Glue | Listens to | Sets |
 |---|---|---|
 | Slide interval | The carousel's `pagechange` | Its `interval`, from the slide |
 | Room range | The checkbox group's `valuechange` | Its `value`, with the rooms between |
-| Agenda editor | The editor's change events | A request to the server |
+| Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
+| Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
+| Dialog | The dialog's close | Its frame, emptied |
+| Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |
+| Toast | A flash rendered into the region | A toast, timed for a notice |
+| Sidebar, menu breakpoint | The `lg` or `xl` media query | The collapsible, open on a wide screen |
 
 | Bundle | Controllers |
 |---|---|
@@ -539,7 +545,7 @@ The admin opens two kinds of dialog.
 
 | Dialog | Opened by | Closed by |
 |---|---|---|
-| `AlertDialog` | A `confirm:` button | Cancel, confirm, Escape, outside click |
+| `AlertDialog` | A `confirm:` button | Cancel, confirm, Escape |
 | `Dialog` | Its frame showing it | Close, cancel, Escape, outside click, a save |
 
 The admin shell holds one `AlertDialog`. `Turbo.config.forms.confirm` asks through it, so every `confirm:` button uses it instead of the browser's dialog. The confirm button takes the pressed button's accessible name.

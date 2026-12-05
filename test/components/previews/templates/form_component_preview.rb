@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+module Templates
+  # @display theme admin
+  # A page holding one form: on an admin page, the title as its h1, the locale switch above the
+  # card and the form on it; centred, as the sign-in, the title inside a narrow card above the form.
+  #
+  # - Level: Template
+  # - Used in: none yet; admin new and edit pages and the sign-in are to fill it
+  class FormComponentPreview < ViewComponent::Preview
+    # An admin edit page of a translated record, with its locale switch.
+    # @param layout select {{ Templates::FormComponent::LAYOUTS.keys }}
+    def default(layout: :page)
+      render_with_template(locals: { layout: layout.to_sym })
+    end
+
+    # The sign-in: a centred narrow card holding the title and the passkey button.
+    def centered
+      render_with_template
+    end
+  end
+end

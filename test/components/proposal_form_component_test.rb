@@ -8,7 +8,7 @@ class ProposalFormComponentTest < ViewComponent::TestCase
   test "embeds the proposal form" do
     render_form(src: SRC)
 
-    assert_selector "#proposal iframe"
+    assert_selector "#proposal iframe#JotFormIFrame[src='#{SRC}'][scrolling=no][style='--embed-height: 539px']"
   end
 
   test "shows the given description" do

@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+module Templates
+  # An index page: the page's title as its h1, the actions on the whole list beside it, and the
+  # records in a Table on a card. Given an empty state, the page shows it in place of the table,
+  # so a page passes one only when it has no records.
+  class ListComponent < ViewComponent::Base
+    renders_many :actions, Ui::ButtonComponent
+    renders_one :table, Ui::TableComponent
+    renders_one :empty_state, Ui::EmptyStateComponent
+
+    def initialize(title:, description: nil)
+      super()
+      @title = title
+      @description = description
+    end
+  end
+end

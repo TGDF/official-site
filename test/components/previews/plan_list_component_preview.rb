@@ -3,7 +3,7 @@
 # @display theme front
 # The home page's plan section: the ticket types, the streaming tracks, or the site's own plans.
 #
-# - Level: Element
+# - Level: Organism
 # - Kind: Domain
 # - Used in: app/views/pages/index.html.erb
 class PlanListComponentPreview < ViewComponent::Preview

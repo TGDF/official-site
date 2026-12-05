@@ -9,8 +9,10 @@ module Ui
   class CheckboxComponent < ViewComponent::Base
     BASE = "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-control border border-input " \
            "bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary " \
+           "data-indeterminate:border-primary data-indeterminate:bg-primary " \
            "#{States::FOCUS} #{States::DISABLED} #{States::INVALID}".freeze
-    INDICATOR = "hidden data-checked:inline-flex"
+    # A mixed parent of a group shows a dash instead of the check.
+    INDICATOR = "group hidden data-checked:inline-flex data-indeterminate:inline-flex"
     # Alias for callers not yet moved: the slot form's room range reads native checkboxes.
     NATIVE = "size-4 rounded-control border-input text-primary focus:ring-0 focus:ring-offset-0 " \
              "focus-visible:ring-offset-2 #{States::FOCUS} #{States::DISABLED} #{States::INVALID}".freeze
@@ -36,7 +38,10 @@ module Ui
 
     def checkbox
       tag.ui_checkbox(**attributes) do
-        tag.ui_checkbox_indicator(render(Ui::IconComponent.new(name: "check", size: :sm)), class: INDICATOR, data: { checked: checked? || nil })
+        tag.ui_checkbox_indicator(class: INDICATOR, data: { checked: checked? || nil }) do
+          tag.span(render(Ui::IconComponent.new(name: "check", size: :sm)), class: "contents group-data-indeterminate:hidden") +
+            tag.span(render(Ui::IconComponent.new(name: "minus", size: :sm)), class: "hidden group-data-indeterminate:contents")
+        end
       end
     end
 

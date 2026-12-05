@@ -10,7 +10,7 @@ module Agenda
   #
   # - Level: Molecule
   # - Kind: Domain
-  # - Used in: `agenda/day_component`
+  # - Used in: `agenda/day_component`, `agenda/editor_component`
   class SlotComponentPreview < ViewComponent::Preview
     # A talk on the front's day, linked to its first speaker, with its translation and tags.
     # @param compact_below number

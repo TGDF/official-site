@@ -1,10 +1,10 @@
 <%= render Ui::SidebarComponent.new do |sidebar| %>
 <% sidebar.with_header do %>
-  <%= render Ui::DropdownMenuComponent.new(align: :start) do |menu| %>
+  <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
     <% menu.with_trigger do %>
-      <%= render Ui::BrandMarkComponent.new %>
-      <%= render(Ui::TextComponent.new(tone: :default, size: :lg, weight: :semibold, class: "block truncate")) { tenant_site? ? current_site.name : t('site_name') } %>
-      <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :subtle, class: "ml-auto shrink-0") %>
+      <%= render Ui::AvatarComponent.new %>
+      <%= render(Ui::TextComponent.new(tone: :default, role: :label, weight: :semibold, class: "block truncate")) { tenant_site? ? current_site.name : t('site_name') } %>
+      <%= render Ui::IconComponent.new(name: "caret-down", tone: :muted, class: "ml-auto shrink-0") %>
     <% end %>
     <% navbar_sites.each do |site| %>
       <% menu.with_item(href: admin_root_url(host: site.domain), current: site == current_site) { site.name } %>
@@ -98,6 +98,9 @@
 <% end %>
 
 <% sidebar.with_footer do %>
-  <%= render(Ui::SidebarItemComponent.new(icon: "info-circle")) { "Version #{ENV['REVISION'] || 'dev'}" } %>
+  <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+    <%= render Ui::IconComponent.new(name: "info-circle") %>
+    <span>Version <%= ENV['REVISION'] || 'dev' %></span>
+  <% end %>
 <% end %>
 <% end %>

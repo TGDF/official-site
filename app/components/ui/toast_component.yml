@@ -1,4 +1,6 @@
 en:
   dismiss: "Dismiss message"
+  label: "Notifications"
 zh-TW:
   dismiss: 關閉訊息
+  label: 通知

@@ -1,0 +1,5 @@
+<%= render Templates::FormComponent.new(title: t("site_name"), description: t("admin_users.sessions.new.hint"), layout: :centered) do %>
+  <%= render Ui::FormComponent.new(scope: :admin_user, url: "#") do |f| %>
+    <%= f.submit t("admin_users.sessions.new.login"), size: :block %>
+  <% end %>
+<% end %>

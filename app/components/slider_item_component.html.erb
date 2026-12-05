@@ -1,5 +1,0 @@
-<% cache @slider do %>
-<div class="swiper-slide" data-swiper-autoplay="<%= @slider.interval %>">
-  <%= render Ui::ImageComponent.new(record: @slider, field: :image, variant: :large, width: :full) %>
-</div>
-<% end %>

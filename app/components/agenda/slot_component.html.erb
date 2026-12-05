@@ -1,10 +1,9 @@
-<%= render card do %>
-  <%= render(Ui::TextComponent.new(role: :caption, tag: :p)) { @slot.period } %>
-  <% if @rooms && detailed? %>
-    <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: "lg:hidden")) { @rooms } %>
-  <% end %>
+<% period = capture do %>
+  <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) { @slot.period } %>
+<% end %>
+<% heading = capture do %>
   <% unless empty? %>
-    <%= render Ui::HeadingComponent.new(level: 3, role: :title, tone: speakers.any? ? :default : :primary) do %>
+    <%= render Ui::HeadingComponent.new(level: 3, role: :title, tone: speakers.any? ? :default : :primary, class: ("min-w-0 truncate" if compact?)) do %>
       <% if href %>
         <%= render(Ui::LinkComponent.new(href:, variant: :emphasis)) { @slot.heading } %>
       <% else %>
@@ -12,11 +11,28 @@
       <% end %>
     <% end %>
   <% end %>
+<% end %>
+<%= render card do %>
+  <% if @link %>
+    <%= render(link) { period + heading } %>
+  <% elsif compact? %>
+    <%= tag.div(class: line) { period + heading } %>
+  <% else %>
+    <%= period %>
+    <% if @rooms && detailed? %>
+      <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: "lg:hidden")) { @rooms } %>
+    <% end %>
+    <%= heading %>
+  <% end %>
   <% if detailed? %>
     <% if speakers.any? %>
       <%= render Ui::TextComponent.new(role: :body, tone: :default, tag: :p) do %>
-        <% speakers.each_with_index do |speaker, index| %>
-          <%= render(Ui::LinkComponent.new(href: speaker, variant: :emphasis)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
+        <% if @link %>
+          <%= speakers.map(&:name).join(", ") %>
+        <% else %>
+          <% speakers.each_with_index do |speaker, index| %>
+            <%= render(Ui::LinkComponent.new(href: speaker, variant: :emphasis)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
+          <% end %>
         <% end %>
       <% end %>
     <% end %>

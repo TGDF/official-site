@@ -18,7 +18,7 @@ module Ui
     MOVED = "data-dragging:z-raised data-dragging:shadow-floating data-resizing:z-raised data-resizing:shadow-floating"
     # Where a drop would land.
     DROP_TARGET = "data-active:border-primary data-active:bg-accent data-active:text-accent-foreground"
-    # A place with nothing in it yet.
-    EMPTY = "data-empty:border-dashed data-empty:border-input data-empty:bg-muted"
+    # A place with nothing in it yet: an open frame, set apart from the filled surfaces around it.
+    EMPTY = "data-empty:border-dashed data-empty:border-input data-empty:bg-card"
   end
 end

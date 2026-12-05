@@ -6,10 +6,21 @@
       <%= f.field(:starts_at) { f.time_field :starts_at } %>
       <%= f.field(:ends_at) { f.time_field :ends_at } %>
       <%= f.field(:room_ids, hint: t('.rooms_hint')) do %>
-        <div data-controller="room-range" data-action="change->room-range#fill">
-          <%= render(Ui::ButtonComponent.new(type: 'button', variant: :outline, size: :sm, data: { action: 'room-range#all' })) { t('.all_rooms') } %>
-          <%= f.collection_check_boxes :room_ids, Room.all, :id, :name, checked: slot.room_ids, native: true %>
-        </div>
+        <% rooms = Room.all.to_a %>
+        <%= tag.ui_checkbox_group(name: f.field_name(:room_ids, multiple: true), 'default-value': slot.room_ids.join(',').presence,
+                                  'all-values': rooms.map(&:id).join(','), class: 'flex flex-col gap-2',
+                                  data: { controller: 'room-range', action: 'valuechange->room-range#fill' }) do %>
+          <%= render Ui::FieldComponent.new(layout: :check) do %>
+            <%= f.check_box :room_ids, { id: f.field_id(:room_ids, :all), group: true, parent: true, checked: rooms.any? && (rooms.map(&:id) - slot.room_ids).none? }, '', nil %>
+            <%= f.label :room_ids, t('.all_rooms'), for: f.field_id(:room_ids, :all) %>
+          <% end %>
+          <% rooms.each do |room| %>
+            <%= render Ui::FieldComponent.new(layout: :check) do %>
+              <%= f.check_box :room_ids, { id: f.field_id(:room_ids, room.id), group: true, checked: slot.room_ids.include?(room.id) }, room.id, nil %>
+              <%= f.label :room_ids, room.name, for: f.field_id(:room_ids, room.id) %>
+            <% end %>
+          <% end %>
+        <% end %>
       <% end %>
       <%= f.field(:session_id, hint: t('.session_hint')) { f.collection_select :session_id, Session.where(slot_id: [ nil, slot.id ].uniq), :id, :subject, { include_blank: true, selected: slot.session_id } } %>
       <%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>

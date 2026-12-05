@@ -68,7 +68,7 @@ module Ui
     test "draws a place with nothing in it yet from its empty state" do
       render_inline(CardComponent.new(variant: :outline, tag: "agenda-slot", data: { empty: true })) { "11:00" }
 
-      assert_selector "agenda-slot[data-empty].border.data-empty\\:border-dashed.data-empty\\:bg-muted", text: "11:00"
+      assert_selector "agenda-slot[data-empty].border.data-empty\\:border-dashed.data-empty\\:bg-card", text: "11:00"
     end
 
     test "dashes a frame that gathers items, without a surface" do

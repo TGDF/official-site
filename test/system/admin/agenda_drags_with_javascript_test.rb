@@ -37,7 +37,7 @@ module Admin
       visit admin_agenda_path
 
       lane = find("agenda-lane[value='#{@first.id}']", visible: :all).native.size.width
-      page.driver.browser.action.move_to(find("agenda-slot span", text: "開幕演講").native)
+      page.driver.browser.action.move_to(find("agenda-slot h3", text: "開幕演講").native)
           .click_and_hold.move_by(0, 8).move_by(lane, (36 * ROW) - 8).release.perform
 
       assert_css "agenda-slot[lane='1']", text: "13:00 - 14:00"
@@ -52,7 +52,7 @@ module Admin
       drag(at(@first, "10:30"), at(@first, "10:50"))
 
       assert_css "agenda-slot", text: "10:15 - 11:15"
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_equal "10:15", Slot.find(slot.id).starts_at.strftime("%H:%M")
     end
 
@@ -63,7 +63,7 @@ module Admin
 
       drag(at(@first, "10:30"), at(@second, "13:30"))
 
-      assert_css "dialog[open]", text: /編輯時段.*衝突/m
+      assert_css "[role=dialog][data-open]", text: /編輯時段.*衝突/m
       assert_equal "10:00", slot.reload.starts_at.strftime("%H:%M")
     end
 
@@ -75,7 +75,7 @@ module Admin
       page.driver.browser.action.send_keys(:escape).release.perform
 
       assert_css "agenda-slot:not([data-resizing])", text: "10:00 - 11:00"
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_equal [ "10:00", [ @first.id ] ], Slot.find(slot.id).then { [ _1.starts_at.strftime("%H:%M"), _1.room_ids ] }
     end
 
@@ -125,10 +125,10 @@ module Admin
 
       drag(tray_session, at(@second, "14:10"))
 
-      within("dialog[open]", text: "新增時段") do
+      within("[role=dialog][data-open]", text: "新增時段") do
         assert_match(/\A14:00/, find_field("開始時間").value)
         assert_match(/\A14:30/, find_field("結束時間").value)
-        assert_checked_field "R2"
+        assert_equal [ @second.id.to_s ], find("ui-checkbox-group").evaluate_script("this.value")
         assert_equal sessions(:keynote).id.to_s, find("ui-select[name='slot[session_id]']", visible: :all).evaluate_script("this.value")
       end
     end
@@ -156,7 +156,7 @@ module Admin
       page.driver.browser.action.release.perform
 
       assert_css "agenda-slot:not([data-resizing])", text: "10:00 - 11:00"
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_equal "10:00", Slot.find(slot.id).starts_at.strftime("%H:%M")
     end
 
@@ -177,7 +177,7 @@ module Admin
       drag(tray_session, find("main a", text: "新增時段"))
 
       assert_css "agenda-tray agenda-session:not([data-dragging])", text: "開幕演講"
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_nil sessions(:keynote).reload.slot
     end
 
@@ -196,7 +196,7 @@ module Admin
 
       drag(header("Main Hall"), header("R2"))
 
-      assert_css "dialog[open]", text: /編輯場地.*會拆開跨場地的時段：開幕/m
+      assert_css "[role=dialog][data-open]", text: /編輯場地.*會拆開跨場地的時段：開幕/m
       assert_equal %w[R1 R2 Main\ Hall], Room.all.map(&:name)
     end
 

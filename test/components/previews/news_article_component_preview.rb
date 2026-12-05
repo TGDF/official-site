@@ -4,7 +4,7 @@
 # A news article beside the latest news, as readers and the admin preview see it: side by side
 # on large screens, the latest news below the article on smaller ones.
 #
-# - Level: Element
+# - Level: Organism
 # - Kind: Domain
 # - Used in: app/views/news/show.html.erb, app/views/admin/news/preview.html.erb
 class NewsArticleComponentPreview < ViewComponent::Preview

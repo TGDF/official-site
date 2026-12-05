@@ -2,9 +2,9 @@
 
 # @display theme front
 # The sticky site header: the logo, the page links, the language switch and the calls to action.
-# Below xl the menus collapse behind the toggle.
+# Below xl the menus collapse behind the toggle, on ui-sdk Collapsible; the calls to action are primary Buttons.
 #
-# - Level: Component
+# - Level: Organism
 # - Kind: Domain
 # - Used in: app/views/layouts/application.html.erb
 class NavigationComponentPreview < ViewComponent::Preview

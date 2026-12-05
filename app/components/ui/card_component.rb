@@ -6,23 +6,25 @@ module Ui
   # panel is a dialog; a flat card is the sidebar; a muted one is a tab or segment track, or an
   # agenda slot. An outline frames a record, a dashed frame a place that gathers items, and a filled
   # card sets a part apart by its surface alone. On the primary band an outline draws in the band's
-  # foreground (outline_inverse), as a rule on it does. A place with nothing in it yet is `data-empty`,
-  # drawn by States::EMPTY on any card with an edge.
+  # foreground (outline_inverse), as a rule on it does. A scrim is the shade a dialog lays over the
+  # page behind it. A place with nothing in it yet is `data-empty`, drawn by States::EMPTY on any card
+  # with an edge.
   #
   # The frame never clips: content wider than the card breaks its words or scrolls inside its own part, such as a table.
   class CardComponent < ViewComponent::Base
     BASE = "break-words #{States::EMPTY}".freeze
     VARIANTS = {
       raised: "border border-border bg-card shadow-raised",
-      floating: "border border-border bg-popover shadow-floating",
-      modal: "border border-border bg-popover shadow-modal",
+      floating: "border border-border bg-popover text-foreground shadow-floating",
+      modal: "border border-border bg-popover text-foreground shadow-modal",
       flat: "bg-card",
       muted: "bg-muted",
       outline: "border border-border",
       outline_inverse: "border border-primary-foreground",
       dashed: "border border-dashed border-border",
       secondary: "bg-secondary text-secondary-foreground",
-      inverse: "bg-background text-primary"
+      inverse: "bg-background text-primary",
+      scrim: "bg-scrim"
     }.freeze
     # Alias for callers not yet moved.
     VARIANT_ALIASES = { outline_subtle: :outline, empty: :outline }.freeze
@@ -42,7 +44,8 @@ module Ui
       outline_inverse: { shape: :none, padding: :none },
       dashed: { shape: :surface, padding: :none },
       secondary: { shape: :none, padding: :none },
-      inverse: { shape: :none, padding: :none }
+      inverse: { shape: :none, padding: :none },
+      scrim: { shape: :none, padding: :none }
     }.freeze
 
     def initialize(title: nil, description: nil, variant: :raised, shape: nil, padding: nil, tag: :div, **html)

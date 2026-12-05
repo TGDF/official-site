@@ -22,35 +22,23 @@ module Ui
       info: { frame: "bg-info-muted", text: "text-info-muted-foreground",
               icon: "info-circle", live: "polite" }
     }.freeze
-    DISMISS = "shrink-0 rounded-control text-muted-foreground #{States::HOVER} #{States::FOCUS}".freeze
     FLASH_VARIANTS = { "alert" => :destructive, "notice" => :success, "warning" => :warning }.freeze
 
     def self.for_flash(type, message, **)
       new(variant: FLASH_VARIANTS.fetch(type.to_s, :info), message:, **)
     end
 
-    # A floating alert cannot be dismissed; an inline one may dismiss itself after a while, unless it
-    # stays until what it reports is fixed.
-    def initialize(message:, variant: :info, mode: :inline, auto_dismiss: false, dismissible: true)
+    # It stays until what it reports is fixed; a notice that leaves by itself is a Toast.
+    def initialize(message:, variant: :info, mode: :inline)
       super()
       @message = message
       @variant = variant
       @style = VARIANTS.fetch(variant)
       @mode = mode
-      @auto_dismiss = auto_dismiss
-      @dismissible = dismissible
     end
 
     def root_class
       class_names(BASE, MODES.fetch(@mode), @style[:frame])
-    end
-
-    def floating?
-      @mode == :floating
-    end
-
-    def dismissible?
-      @dismissible && !floating?
     end
   end
 end

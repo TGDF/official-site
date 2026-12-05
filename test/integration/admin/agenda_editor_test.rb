@@ -64,11 +64,11 @@ module Admin
     test "fills a new slot's form with the day, time and rooms a drag selected" do
       get new_admin_slot_path(slot: { day_id: @second.id, starts_at: "10:15", ends_at: "11:00", room_ids: [ @room.id ] }), headers: FRAME
 
-      assert_select "turbo-frame#agenda_dialog dialog" do
+      assert_select "turbo-frame#agenda_dialog ui-dialog" do
         assert_select "ui-select[name='slot[day_id]'][default-value='#{@second.id}']"
         assert_select "input[name='slot[starts_at]'][value^='10:15']"
         assert_select "input[name='slot[ends_at]'][value^='11:00']"
-        assert_select "input[type=checkbox][value='#{@room.id}'][checked]"
+        assert_select "ui-checkbox-group[name='slot[room_ids][]'][default-value='#{@room.id}'] ui-checkbox[value='#{@room.id}'][data-checked]"
       end
     end
 
@@ -107,7 +107,7 @@ module Admin
       patch admin_room_position_path(@room), params: { position: 1 }, headers: FRAME
 
       assert_response :unprocessable_content
-      assert_select "turbo-frame#agenda_dialog dialog", text: /會拆開跨場地的時段：開幕/
+      assert_select "turbo-frame#agenda_dialog ui-dialog", text: /會拆開跨場地的時段：開幕/
       assert_equal [ side, third, @room ], Room.all.to_a
     end
 
@@ -136,7 +136,7 @@ module Admin
       post admin_slots_path, params: { slot: { day_id: @first.id, starts_at: "10:30", ends_at: "11:30", room_ids: [ @room.id ] } }, headers: FRAME
 
       assert_response :unprocessable_content
-      assert_select "turbo-frame#agenda_dialog dialog", text: /先排/
+      assert_select "turbo-frame#agenda_dialog ui-dialog", text: /先排/
     end
 
     test "reloads the editor once a day or a room changes from its dialog" do
@@ -158,7 +158,7 @@ module Admin
       delete admin_room_path(@room), headers: FRAME
 
       assert_response :unprocessable_content
-      assert_select "turbo-frame#agenda_dialog dialog", text: /佔用中/
+      assert_select "turbo-frame#agenda_dialog ui-dialog", text: /佔用中/
       assert Room.exists?(@room.id)
     end
 

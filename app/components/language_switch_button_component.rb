@@ -1,30 +1,14 @@
 # frozen_string_literal: true
 
+# Alias for callers not yet moved: NavigationComponent renders the language switch itself.
 # The navigation link to the same page in the other language, named in that language.
-# NavigationComponent renders it at the head of its secondary menu.
 class LanguageSwitchButtonComponent < ViewComponent::Base
   def initialize(current_locale:)
     super()
-    @current_locale = current_locale || :'zh-TW'
+    @target_locale = NavigationComponent.other_locale(current_locale)
   end
 
-  def zh?
-    @current_locale == :'zh-TW'
-  end
-
-  def target_locale
-    @target_locale ||= if zh?
-                         :en
-    else
-                         :'zh-TW'
-    end
-  end
-
-  def name
-    t("locale.name.#{target_locale}")
-  end
-
-  def path
-    url_for(lang: target_locale)
+  def call
+    render Ui::NavItemComponent.new(name: t("locale.name.#{@target_locale}"), path: url_for(lang: @target_locale))
   end
 end

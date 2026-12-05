@@ -4,7 +4,7 @@
 # A sponsor level on the sponsors page: its name as a band, then a card for each of its sponsors.
 # The page stacks the levels in its container.
 #
-# - Level: Element
+# - Level: Organism
 # - Kind: Domain
 # - Used in: app/views/sponsors/index.html.erb
 class PartnerGroupComponentPreview < ViewComponent::Preview

@@ -11,7 +11,7 @@ module Admin
     test "shows a form a frame loads in a dialog inside that frame" do
       get edit_admin_day_path(days(:day_one)), headers: { "Turbo-Frame" => "agenda_dialog" }
 
-      assert_select "turbo-frame#agenda_dialog dialog[data-controller=dialog]" do
+      assert_select "turbo-frame#agenda_dialog ui-dialog[data-controller=dialog]" do
         assert_select "h2", text: "編輯日期"
         assert_select "button[aria-label=關閉]"
         assert_select "form[action='#{admin_day_path(days(:day_one))}']"
@@ -22,8 +22,8 @@ module Admin
     test "offers to delete the record beside the dialog's title, outside its form" do
       get edit_admin_day_path(days(:day_one)), headers: { "Turbo-Frame" => "agenda_dialog" }
 
-      assert_select "dialog h2 + div form[action='#{admin_day_path(days(:day_one))}'] button[aria-label=刪除][data-turbo-confirm]"
-      assert_select "dialog form[action='#{admin_day_path(days(:day_one))}'] input[name=_method][value=delete]", count: 1
+      assert_select "ui-dialog ui-dialog-title + div form[action='#{admin_day_path(days(:day_one))}'] button[aria-label=刪除][data-turbo-confirm]"
+      assert_select "ui-dialog form[action='#{admin_day_path(days(:day_one))}'] input[name=_method][value=delete]", count: 1
     end
 
     test "shows the editor at a slot's day for its form asked for on its own" do

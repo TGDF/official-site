@@ -1,0 +1,12 @@
+<%= render Templates::EditorComponent.new(title: t("admin.shared.sidebar.agenda_editor")) do |page| %>
+  <% page.with_toolbar(label: Day.model_name.human) do |toolbar| %>
+    <% toolbar.with_item_link(href: "#", icon: "plus", variant: :outline, size: :sm) { t("admin.shared.sidebar.new_day") } %>
+    <% toolbar.with_item_link(href: "#", icon: "pencil", variant: :outline, size: :sm) { t("admin.agendas.show.edit_day") } %>
+    <% toolbar.with_item_link(href: "#", icon: "plus", variant: :outline, size: :sm) { t("admin.shared.sidebar.new_slot") } %>
+  <% end %>
+  <%= render Ui::TabsComponent.new(label: Day.model_name.human) do |tabs| %>
+    <% tabs.with_tab(href: "?day=1", selected: true) { "Day 1" } %>
+    <% tabs.with_tab(href: "?day=2") { "Day 2" } %>
+    <%= render(Ui::EmptyStateComponent.new) { t("admin.agendas.show.no_rooms") } %>
+  <% end %>
+<% end %>

@@ -4,17 +4,17 @@ require "test_helper"
 
 module Ui
   class DialogComponentTest < ViewComponent::TestCase
-    test "is named by its title for assistive technology" do
+    test "names the dialog by its title part" do
       render_inline(DialogComponent.new(title: "編輯時段", close: "關閉")) { "表單" }
 
-      title_id = page.find("h2", text: "編輯時段", visible: :all)[:id]
-      assert_selector "dialog[aria-labelledby='#{title_id}']", text: "表單", visible: :all
+      assert_selector "ui-dialog ui-dialog-content ui-dialog-title h2", text: "編輯時段", visible: :all
+      assert_selector "ui-dialog-content", text: "表單", visible: :all
     end
 
-    test "closes through a button named for assistive technology" do
+    test "closes through a close part holding a button named for assistive technology" do
       render_inline(DialogComponent.new(title: "編輯時段", close: "關閉"))
 
-      assert_selector "dialog button[type=button][aria-label='關閉'][data-action='dialog#close']", visible: :all
+      assert_selector "ui-dialog-close button[type=button][aria-label='關閉']", visible: :all
     end
 
     test "puts its actions beside the close button, in the order they are added" do
@@ -23,14 +23,15 @@ module Ui
         dialog.with_action { "刪除" }
       end
 
-      assert_selector "h2 + div", text: /複製\s*刪除/, visible: :all
-      assert_selector "h2 + div button[aria-label='關閉']", visible: :all
+      assert_selector "ui-dialog-title + div", text: /複製\s*刪除/, visible: :all
+      assert_selector "ui-dialog-title + div ui-dialog-close button[aria-label='關閉']", visible: :all
     end
 
-    test "leaves opening to its controller, which shows it as a modal" do
+    test "opens as it appears, over a scrim, and empties its frame once closed" do
       render_inline(DialogComponent.new(title: "編輯時段", close: "關閉"))
 
-      assert_selector "dialog[data-controller=dialog]:not([open])", visible: :all
+      assert_selector "ui-dialog[default-open][data-controller=dialog][data-action='openchangecomplete->dialog#discard']", visible: :all
+      assert_selector "ui-dialog > ui-dialog-backdrop[hidden].bg-scrim + ui-dialog-content[hidden].bg-popover.shadow-modal", visible: :all
     end
   end
 end

@@ -77,17 +77,18 @@ module Ui
       end
     end
 
-    # The fields of the form, one rhythm apart: `f.body { f.field(:title) { … } }`.
+    # The Form's body, its fields one rhythm apart: `f.body { f.field(:title) { … } }`.
     def body(columns: 1, &)
-      @template.render(Ui::FormBodyComponent.new(columns:), &)
+      @template.render(Ui::FormComponent::BodyComponent.new(columns:), &)
     end
 
     def errors
       @template.render(Ui::FormErrorsComponent.new(object))
     end
 
+    # The Form's actions, under a rule.
     def actions(&)
-      @template.render(Ui::FormActionsComponent.new, &)
+      @template.render(Ui::FormComponent::ActionsComponent.new, &)
     end
 
     private

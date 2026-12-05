@@ -32,11 +32,6 @@ DesignSystem/ElementLook:
     - app/helpers/**/*.rb
   Exclude:
     # Offenders until the design system refactor reaches them; this list only shrinks.
-    - app/components/ui/dialog_component.rb
-    - app/components/ui/form_actions_component.rb
-    - app/components/ui/section_component.rb
-    - app/components/ui/sidebar_component.rb
-    - app/components/ui/sidebar_section_component.rb
     - app/components/ui/states.rb
     - app/components/ui/tabs_component.rb
 
@@ -48,6 +43,4 @@ DesignSystem/FoundationRole:
     - app/form_builders/**/*.rb
   Exclude:
     # Offenders until the design system refactor reaches them; this list only shrinks.
-    - app/components/ui/dialog_component.rb
-    - app/components/ui/sidebar_component.rb
     - app/components/ui/sidebar_section_component.rb

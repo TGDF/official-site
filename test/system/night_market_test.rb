@@ -35,7 +35,7 @@ class NightMarketTest < ApplicationSystemTestCase
 
     visit_night_market
 
-    assert_css "#slider .swiper-slide", count: 1
+    assert_css "#slider ui-carousel-item", count: 1
   end
 
   test "shows a text block" do

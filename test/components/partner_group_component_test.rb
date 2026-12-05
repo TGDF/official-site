@@ -7,6 +7,6 @@ class PartnerGroupComponentTest < ViewComponent::TestCase
     group = SponsorLevel.create!(name: "媒體夥伴")
     with_request_url("/") { render_inline(PartnerGroupComponent.new(group:)) }
 
-    assert_text "媒體夥伴"
+    assert_selector "h2", text: "媒體夥伴"
   end
 end

@@ -1,12 +1,10 @@
 <section id="proposal">
   <% if description? %>
-  <div class="container mx-auto px-4 py-8">
-    <%= render Ui::ProseComponent.new do %>
-      <%= @description %>
-    <% end %>
-  </div>
+    <div class="container mx-auto px-4 py-8">
+      <%= render Ui::ProseComponent.new do %>
+        <%= @description %>
+      <% end %>
+    </div>
   <% end %>
-  <div class="w-full">
-    <iframe id="JotFormIFrame" title="<%= t('.title') %>" src="<%= @src %>" allowtransparency="true" frameborder="0" class="h-(--embed-height) w-px min-w-full border-none" style="--embed-height: 539px" scrolling="no"></iframe>
-  </div>
+  <%= render Ui::EmbedComponent.new(src: @src, title: t(".title"), kind: :form, height: HEIGHT, id: "JotFormIFrame") %>
 </section>

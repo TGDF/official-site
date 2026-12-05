@@ -3,10 +3,11 @@
 module Ui
   # @display theme admin
   #
-  # A modal holding a form under a title. The agenda editor loads a form into a turbo-frame, and the
-  # form arrives inside this dialog, which opens itself over the page.
+  # A focused task over the page on ui-sdk Dialog: a form under a title, on a modal card over a scrim.
+  # The agenda editor loads a form into a turbo-frame, and the form arrives inside this dialog, which
+  # opens itself over the page.
   #
-  # - Level: Component
+  # - Level: Organism
   # - Kind: Dialogs
   # - Used in: app/helpers/admin/page_helper.rb
   class DialogComponentPreview < ViewComponent::Preview

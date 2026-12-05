@@ -1,38 +1,29 @@
-<%= render Ui::TopbarComponent.new(variant: :plain, class: "sticky top-0 z-50") do %>
-  <nav id="main-menu" class="flex flex-wrap items-center justify-between gap-x-4 px-4 py-2" data-controller="navbar">
-    <%= render Ui::LinkComponent.new(href: root_path, variant: :image) do %>
-      <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
+<%= render Ui::TopbarComponent.new(variant: :plain, position: :sticky) do %>
+  <nav id="main-menu">
+    <%= tag.ui_collapsible(class: "group/menu flex flex-wrap items-center justify-between gap-x-4 px-4 py-2", "default-open": open? || nil,
+                           data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
+      <%= render Ui::LinkComponent.new(href: root_path, variant: :image) do %>
+        <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
+      <% end %>
+      <ui-collapsible-trigger class="xl:hidden">
+        <%= render Ui::ButtonComponent.new(variant: :outline, size: :sm, icon: "bars", aria: { label: t(".menu"), expanded: open?.to_s, controls: "main-menu-items" }) %>
+      </ui-collapsible-trigger>
+      <%= tag.ui_collapsible_panel(id: "main-menu-items", class: "grow basis-full max-xl:hidden max-xl:group-data-open/menu:block xl:flex xl:basis-auto xl:items-center") do %>
+        <ul class="flex flex-col xl:flex-row">
+          <% primary_items.each do |item| %>
+            <%= item %>
+          <% end %>
+        </ul>
+        <ul class="ml-auto flex flex-col gap-2 xl:flex-row">
+          <%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale)) %>
+          <% secondary_items.map(&:to_s).compact_blank.each do |button| %>
+            <li><%= button %></li>
+          <% end %>
+          <% calls_to_action.each do |key, url| %>
+            <li><%= render(Ui::ButtonComponent.new(href: url, target: "_blank")) { t(".#{key}") } %></li>
+          <% end %>
+        </ul>
+      <% end %>
     <% end %>
-    <%= render Ui::ButtonComponent.new(variant: :outline, size: :sm, icon: "bars", class: "xl:hidden",
-                                       aria: { label: t(".menu"), expanded: open?, controls: "main-menu-items" },
-                                       data: { navbar_target: "button", action: "navbar#toggle" }) %>
-    <div id="main-menu-items" data-navbar-target="collapse" class="<%= class_names({ "hidden" => !open? }, "grow basis-full xl:flex xl:basis-auto xl:items-center") %>">
-      <ul class="flex flex-col xl:flex-row">
-        <% primary_items.each do |item| %>
-          <%= item %>
-        <% end %>
-      </ul>
-      <ul class="flex flex-col gap-2 ml-auto xl:flex-row">
-        <%= render LanguageSwitchButtonComponent.new(current_locale: current_locale) %>
-        <% secondary_items.each do |item| %>
-          <%= item %>
-        <% end %>
-        <% if current_site.streaming_enabled? %>
-          <% if current_site.streaming_track_1_url.present? %>
-            <%= render Ui::NavItemComponent.new(name: t('.watch_now'), path: current_site.streaming_track_1_url, target: '_blank', variant: :button) %>
-          <% end %>
-          <% if current_site.streaming_track_3_url.present? %>
-            <%= render Ui::NavItemComponent.new(name: t('.pre_register'), path: current_site.streaming_track_3_url, target: '_blank', variant: :button) %>
-          <% end %>
-        <% else %>
-          <% if current_site.ticket_buy_link.present? %>
-            <%= render Ui::NavItemComponent.new(name: t('.buy_ticket'), path: current_site.ticket_buy_link, target: '_blank', variant: :button) %>
-          <% end %>
-        <% end %>
-        <% if current_site.survey_enabled_at.present? && current_site.survey_enabled_at <= Time.zone.now.beginning_of_day %>
-          <%= render Ui::NavItemComponent.new(name: t('.survey'), path: current_site.survey_url, target: '_blank', variant: :button) %>
-        <% end %>
-      </ul>
-    </div>
   </nav>
 <% end %>

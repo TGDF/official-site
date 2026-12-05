@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
+    <% if actions? %>
+      <div class="flex flex-wrap gap-2">
+        <% actions.each do |action| %>
+          <%= action %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <% if empty_state? %>
+    <%= empty_state %>
+  <% else %>
+    <%= render Ui::CardComponent.new do %>
+      <%= table %>
+    <% end %>
+  <% end %>
+</div>

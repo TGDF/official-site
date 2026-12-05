@@ -4,7 +4,7 @@
 # The call-for-proposals form embedded from JotForm, with an optional description above it.
 # JotForm sets the form's height through its messages, so the placeholder keeps the initial one.
 #
-# - Level: Element
+# - Level: Organism
 # - Kind: Domain
 # - Used in: app/views/pages/index.html.erb (with the site's description), app/views/agendas/show.html.erb (without)
 class ProposalFormComponentPreview < ViewComponent::Preview

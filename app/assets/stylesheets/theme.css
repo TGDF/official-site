@@ -204,16 +204,14 @@
 /* Each theme paints the page it names; layouts set no colour of their own. */
 @layer base {
   [data-theme] {
-    @apply bg-background font-sans text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
   }
 
   [data-theme] ::placeholder {
     @apply text-muted-foreground;
   }
 
-  [data-theme="admin"] {
-    @apply antialiased;
-  }
+
 }
 
 /* aria-current is "page" on the current page and "true" on its section. */

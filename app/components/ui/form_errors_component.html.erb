@@ -1,4 +1,4 @@
-<%= render Ui::AlertComponent.new(variant: :destructive, dismissible: false,
+<%= render Ui::AlertComponent.new(variant: :destructive,
                                   message: t("errors.template.header", count: @record.errors.count, model: @record.model_name.human)) do %>
   <ul class="grid list-inside list-disc gap-1">
     <% @record.errors.full_messages.each do |message| %>

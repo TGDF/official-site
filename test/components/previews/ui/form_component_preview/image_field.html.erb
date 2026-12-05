@@ -1,5 +1,5 @@
 <%= render Ui::CardComponent.new do %>
-  <%= form_with model: slider, url: "#", builder: Ui::FormBuilder do |f| %>
+  <%= render Ui::FormComponent.new(model: slider, url: "#") do |f| %>
     <%= f.body do %>
       <%= f.field(:image) { f.image_field :image, variant: :thumb } %>
     <% end %>

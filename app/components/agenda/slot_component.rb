@@ -7,15 +7,21 @@ module Agenda
   # its title. A slot holding neither is `data-empty` and shows only its time.
   #
   # A slot shorter than `compact_below` minutes is `data-compact` and shows only its time and
-  # heading, so a grid scaled to time keeps it readable. The front's rows grow with their content,
-  # so by default no slot is compact.
+  # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
+  # with their content, so by default no slot is compact.
+  #
+  # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
+  # link its time and heading become, so a press on it opens the slot's form and its speakers stay
+  # plain text, and its content, such as the editor's handles, follows the slot's own parts.
   class SlotComponent < ViewComponent::Base
-    def initialize(slot:, rooms: nil, compact_below: nil, **html)
+    def initialize(slot:, rooms: nil, compact_below: nil, tag: :article, link: nil, **html)
       super()
       @slot = slot
       @session = slot.session
       @rooms = rooms
       @compact_below = compact_below
+      @tag = tag
+      @link = link
       @html = html
     end
 
@@ -29,7 +35,8 @@ module Agenda
 
     def tags = @session&.tags.to_a
 
-    def href = speakers.first
+    # The heading's own link, to the first speaker; inside the slot's link it links nowhere else.
+    def href = (speakers.first unless @link)
 
     def language
       @session.translated? ? "#{@session.language} → #{@session.translated_language}" : @session.language
@@ -37,10 +44,15 @@ module Agenda
 
     # An empty slot is a place on an edged card; a filled one sits on its muted surface.
     def card
-      Ui::CardComponent.new(variant: empty? ? :outline : :muted, shape: :surface, tag: :article, **@html,
+      Ui::CardComponent.new(variant: empty? ? :outline : :muted, shape: :surface, tag: @tag, **@html,
                             data: { **@html.fetch(:data, {}), **states },
-                            class: class_names("flex flex-col gap-1 p-4 text-center", @html[:class]))
+                            class: class_names("flex flex-col gap-1 text-center", compact? ? "px-2 py-1" : "p-4", @html[:class]))
     end
+
+    def link = Ui::LinkComponent.new(**@link, variant: :emphasis, class: line)
+
+    # A compact slot keeps its time and heading on one line, so a short slot still names its session.
+    def line = compact? ? "flex min-w-0 items-baseline gap-2 text-start" : "flex flex-col gap-1"
 
     private
 

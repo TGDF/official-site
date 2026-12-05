@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
-  # The admin sidebar: a header, the navigation as content, and a footer. From lg it stays beside
-  # the page; below lg it hides behind a toggle in the top bar and opens over the page under it.
-  # `open` renders it opened below lg, as the toggle shows it.
+  # The admin's navigation: a header, the navigation as content, and a footer, on a flat Card ruled
+  # off from the page by a vertical Separator. It is the panel of a ui-sdk Collapsible. Below lg it
+  # opens over the page, under the top bar, from a toggle Button there; from lg it stays beside the
+  # page, which the sidebar controller keeps open. `open` renders it opened below lg, as the
+  # toggle shows it.
   class SidebarComponent < ViewComponent::Base
-    TOGGLE = "peer fixed top-3 left-3 z-20 inline-flex size-10 cursor-pointer items-center justify-center rounded-md " \
-             "text-muted-foreground #{States::HOVER} lg:hidden #{States::FOCUS}".freeze
-
     renders_one :header
     renders_one :footer
 

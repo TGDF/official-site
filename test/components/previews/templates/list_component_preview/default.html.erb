@@ -1,0 +1,19 @@
+<%= render Templates::ListComponent.new(title: WebauthnCredential.model_name.human, description: t("admin.shared.index_description", model: WebauthnCredential.model_name.human)) do |page| %>
+  <% page.with_action(icon: "plus", href: "#") { t("admin.shared.new_title", model: WebauthnCredential.model_name.human) } %>
+  <% page.with_table do |table| %>
+    <% table.with_column { WebauthnCredential.human_attribute_name(:name) } %>
+    <% table.with_column { WebauthnCredential.human_attribute_name(:created_at) } %>
+    <% table.with_column { t("admin.shared.actions") } %>
+    <% [ "MacBook", "iPhone" ].each do |name| %>
+      <%= render Ui::TableRowComponent.new do %>
+        <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { name } %>
+        <%= render(Ui::TableCellComponent.new(wrap: :none)) { l(Time.zone.local(2026, 12, 3, 16, 4), format: :short) } %>
+        <%= render Ui::TableCellComponent.new do %>
+          <%= render Ui::RowActionsComponent.new do %>
+            <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { t("admin.shared.edit") } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

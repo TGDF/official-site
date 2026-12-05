@@ -96,7 +96,8 @@ const agenda = definePrimitive({
         min: () => ({ width: grid.laneWidth, height: grid.rowHeight }),
         bounds: () => grid.bounds(),
         snap: (box, { key, handle }) => grid.snap(box, key === NEW ? "draw" : handle, unit()),
-        label: (slot) => grid.element?.querySelector(`[data-slot=agenda-slot][value="${slot}"]`)?.textContent.replace(/\s+/g, " ").trim(),
+        // A slot is named by its link, its time and heading, not by the speakers and tags below it.
+        label: (slot) => grid.element?.querySelector(`[data-slot=agenda-slot][value="${slot}"] a`)?.textContent.replace(/\s+/g, " ").trim(),
         // A slot moved over the unscheduled ones gives its session back there, and an empty one
         // changes nothing; either way the slot stays where it was.
         onDraftChange: (draft, { event }) => {
@@ -424,7 +425,6 @@ function writeHint(el, part) {
   if (hint && text && hint.textContent !== text) hint.textContent = text
 }
 
-// Whether a session is being carried out of its slot onto the unscheduled ones.
 // The key that moved between two orders of the same keys.
 function moved(before, after) {
   return before.find((key) => {

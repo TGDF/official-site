@@ -11,13 +11,13 @@
   <div class="flex items-start gap-4">
     <%= render Ui::CardComponent.new(variant: :dashed, tag: "agenda-tray", aria: { label: t(".unscheduled") }, data: { list: "tray" },
                                      class: "group sticky top-4 flex max-h-screen w-56 shrink-0 flex-col gap-2 overflow-y-auto p-2 #{Ui::States::DROP_TARGET}") do %>
-      <%= render(Ui::TextComponent.new(tone: :default, size: :sm, weight: :medium, tag: :h3)) { t(".unscheduled") } %>
-      <%= render(Ui::TextComponent.new(tone: :default, size: :xs, weight: :medium, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
+      <%= render(Ui::HeadingComponent.new(level: 3)) { t(".unscheduled") } %>
+      <%= render(Ui::TextComponent.new(tone: :default, role: :caption, weight: :medium, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
       <% @unscheduled.each do |session| %>
         <%= session_item(session) %>
       <% end %>
       <% if @unscheduled.none? %>
-        <%= render(Ui::TextComponent.new(size: :xs, tag: :p)) { t(".all_scheduled") } %>
+        <%= render(Ui::EmptyStateComponent.new) { t(".all_scheduled") } %>
       <% end %>
     <% end %>
     <div class="min-w-0 flex-1 overflow-x-auto">
@@ -25,10 +25,10 @@
         <agenda-rooms aria-label="<%= t(".rooms") %>">
           <% @rooms.each.with_index(2) do |room, column| %>
             <%= tag.div(class: "col-(--column) row-start-1 mx-px mb-2 flex items-center gap-1", style: "--column: #{column}", data: { room_column: true }) do %>
-              <%= render Ui::CardComponent.new(variant: :muted, shape: :md, tag: "agenda-room", value: room.id, data: { position_url: admin_room_position_path(room) },
+              <%= render Ui::CardComponent.new(variant: :muted, shape: :surface, tag: "agenda-room", value: room.id, data: { position_url: admin_room_position_path(room) },
                                                class: "min-w-0 flex-1 truncate px-2 py-2 text-center #{REORDERING} #{Ui::States::HOVER} #{Ui::States::SELECTED} " \
                                                       "#{Ui::States::MOVED} #{Ui::States::FOCUS}") do %>
-                <%= render(Ui::TextComponent.new(tone: :default, size: :sm, weight: :medium)) { room.name } %>
+                <%= render(Ui::TextComponent.new(tone: :default, role: :label)) { room.name } %>
               <% end %>
               <%= render Ui::ButtonComponent.new(href: edit_admin_room_path(room), variant: :ghost, size: :sm, icon: "pencil",
                                                  aria: { label: t(".edit_room", name: room.name) }, data: { turbo_frame: FRAME }) %>
@@ -39,7 +39,7 @@
                                            aria: { label: t(".new_room") }, data: { turbo_frame: FRAME }, style: "grid-row: 1; grid-column: #{@rooms.size + 2}") %>
 
         <% hours.each do |hour| %>
-          <%= render(Ui::TextComponent.new(size: :xs, tag: :div, class: "self-start -translate-y-1/2 pr-3 text-right", style: hour_style(hour))) { clock(hour) } %>
+          <%= render(Ui::TextComponent.new(role: :caption, tag: :div, class: "self-start -translate-y-1/2 pr-3 text-right", style: hour_style(hour))) { clock(hour) } %>
         <% end %>
         <% marks.each do |mark| %>
           <%= render Ui::SeparatorComponent.new(variant: mark % 60 == 0 ? :solid : :dashed, hidden: mark % DEFAULT_SCALE != 0, style: line_style(mark),
@@ -51,19 +51,11 @@
         <% end %>
         <%= render Ui::CardComponent.new(variant: :dashed, tag: "agenda-hint", hidden: true, data: { active: "" },
                                          class: "pointer-events-none col-(--column) row-(--row) m-px px-2 py-1 #{Ui::States::DROP_TARGET}") do %>
-          <%= render Ui::TextComponent.new(tone: :default, size: :xs) %>
+          <%= render Ui::TextComponent.new(tone: :default, role: :caption) %>
         <% end %>
 
         <% @slots.each do |slot| %>
-          <%= render Ui::CardComponent.new(variant: slot.heading ? :raised : :empty, padding: :none, tag: "agenda-slot",
-                                           id: dom_id(slot), value: slot.id, session: slot.session_id, **slot_place(slot), style: area(slot), data: { update_url: admin_slot_path(slot) },
-                                           class: "group relative col-(--column) row-(--row) m-px flex flex-col gap-1 overflow-hidden px-2 py-1 #{RESIZING} #{Ui::States::MOVED}") do %>
-            <%= link_to edit_admin_slot_path(slot), draggable: false, data: { turbo_frame: FRAME }, class: "flex flex-col gap-1 #{Ui::States::FOCUS}" do %>
-              <%= render(Ui::TextComponent.new(size: :xs)) { slot.period } %>
-              <% if slot.heading %>
-                <%= render(Ui::TextComponent.new(tone: :default, size: :xs, weight: :medium)) { slot.heading } %>
-              <% end %>
-            <% end %>
+          <%= slot_item(slot) do %>
             <% unless slot.session %>
               <%= tag.agenda_hold(value: slot.id, aria: { label: slot.period }, data: { list: "slot:#{slot.id}" }, class: "min-h-4 flex-1") %>
             <% end %>

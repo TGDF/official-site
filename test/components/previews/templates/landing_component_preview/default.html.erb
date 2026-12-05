@@ -1,0 +1,12 @@
+<%= render Templates::LandingComponent.new(title: t("sponsors.index.title")) do |page| %>
+  <% page.with_section do %>
+    <%= render(Ui::SectionComponent.new(title: t("pages.index.about.heading"), level: 2, class: "my-16")) do %>
+      <%= render(Ui::ProseComponent.new) { tag.p("Taipei Game Developers Forum") } %>
+    <% end %>
+  <% end %>
+  <% page.with_section(width: :full) do %>
+    <%= render(Ui::BandComponent.new(padding: :lg)) do %>
+      <%= render(Ui::TextComponent.new(tone: :default, role: :body, tag: :p, class: "text-center")) { t("sponsors.index.description") } %>
+    <% end %>
+  <% end %>
+<% end %>

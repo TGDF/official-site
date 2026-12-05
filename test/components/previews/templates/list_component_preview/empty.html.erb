@@ -1,0 +1,6 @@
+<%= render Templates::ListComponent.new(title: News.model_name.human, description: t("admin.shared.index_description", model: News.model_name.human)) do |page| %>
+  <% page.with_empty_state do |empty| %>
+    <% empty.with_action(icon: "plus", href: "#") { t("admin.shared.new_title", model: News.model_name.human) } %>
+    尚無新聞
+  <% end %>
+<% end %>

@@ -17,6 +17,6 @@ class HomeTest < ApplicationSystemTestCase
 
     visit "/"
 
-    assert_css "#slider .swiper-slide", count: 1
+    assert_css "#slider ui-carousel-item", count: 1
   end
 end

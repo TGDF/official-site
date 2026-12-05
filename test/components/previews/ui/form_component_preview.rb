@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
-  # An admin form as Ui::FormBuilder lays it out in its card: errors, the body of fields and the actions.
+  # The form of one record, as an admin page places it on its card: errors, the body of fields
+  # and the actions under a rule, filled through Ui::FormBuilder.
   #
-  # - Level: none (Ui::FormBuilder composes the form Elements; there is no form component)
+  # - Level: Organism
   # - Kind: Forms
-  # - Used in: app/controllers/admin/base_controller.rb (default form builder), app/views/admin/slots/_form.html.erb, app/views/admin/users/_form.html.erb, app/views/admin_users/sessions/new.html.erb and 18 more
+  # - Used in: app/form_builders/ui/form_builder.rb (`f.body`, `f.actions`), app/views/admin/*/_form.html.erb, app/views/admin_users/sessions/new.html.erb
   # @display theme admin
   class FormComponentPreview < ViewComponent::Preview
     include PreviewImages
@@ -15,6 +16,12 @@ module Ui
       menu_item = MenuItem.new
       menu_item.errors.add(:name, :blank)
       render_with_template(locals: { menu_item: })
+    end
+
+    # Ticket prices, in one column or in the columns the site options set them in.
+    # @param columns select {{ Ui::FormComponent::BodyComponent::COLUMNS.keys }}
+    def columns(columns: 1)
+      render_with_template(locals: { columns: columns.to_i })
     end
 
     # An image field with an attached image and its remove checkbox.

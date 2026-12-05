@@ -1,0 +1,11 @@
+<%= render Templates::ArticleComponent.new do |page| %>
+  <% page.with_related do %>
+    <%= render(Ui::HeadingComponent.new(level: 2)) { t("news.show.latest_news") } %>
+    <%= render NewsItemComponent.with_collection(latest, layout: :side) %>
+  <% end %>
+  <article>
+    <%= render NewsThumbnailComponent.new(news:) %>
+    <%= render(Ui::HeadingComponent.new(level: 1, tone: :primary, class: "mt-4")) { news.title } %>
+    <%= render(Ui::ProseComponent.new(class: "mt-2")) { news.content } %>
+  </article>
+<% end %>

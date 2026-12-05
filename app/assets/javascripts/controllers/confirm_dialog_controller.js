@@ -1,16 +1,20 @@
 import { Controller } from "@hotwired/stimulus"
 import { Turbo } from "@hotwired/turbo-rails"
-import { clickedBackdrop } from "../backdrop"
+import { createConfirm } from "@ui-sdk/web/alert-dialog"
 
-// Asks through the alert dialog instead of the browser's confirm for every data-turbo-confirm.
-// The confirm button takes the label of the button that was pressed, and Turbo submits only when
-// the dialog closes through it; Escape, cancel and a click outside the panel answer no.
+// Glue on the ui-sdk Alert Dialog: every data-turbo-confirm asks through it instead of the
+// browser's confirm. Each question is the dialog's payload, which fills the message and gives the
+// confirm button the label of the button that was pressed; Turbo submits only when the dialog
+// closes through confirm.
 export default class extends Controller {
   static targets = ["message", "confirm"]
 
   connect() {
     this.defaultLabel = this.confirmTarget.textContent
-    this.confirmMethod = (message, _form, submitter) => this.ask(message, submitter)
+    this.confirm = createConfirm()
+    this.element.controller = this.confirm.controller
+    this.confirmMethod = (message, _form, submitter) =>
+      this.confirm({ message, label: submitter?.getAttribute("aria-label") || submitter?.textContent.trim() || this.defaultLabel })
     Turbo.config.forms.confirm = this.confirmMethod
   }
 
@@ -19,20 +23,10 @@ export default class extends Controller {
     if (Turbo.config.forms.confirm === this.confirmMethod) Turbo.config.forms.confirm = undefined
   }
 
-  ask(message, submitter) {
-    this.messageTarget.textContent = message
-    this.confirmTarget.textContent = submitter?.getAttribute("aria-label") || submitter?.textContent.trim() || this.defaultLabel
-    this.element.returnValue = ""
-    this.element.showModal()
-    return new Promise((resolve) => { this.answer = resolve })
-  }
+  fill({ detail: { value } }) {
+    if (!value) return
 
-  settle() {
-    this.answer?.(this.element.returnValue === "confirm")
-    this.answer = null
-  }
-
-  dismissOnBackdrop(event) {
-    if (clickedBackdrop(event, this.element)) this.element.close()
+    this.messageTarget.textContent = value.message
+    this.confirmTarget.textContent = value.label
   }
 }

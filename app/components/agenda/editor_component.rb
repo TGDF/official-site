@@ -17,6 +17,9 @@ module Agenda
     SCALES = [ 5, 10, 15, 30 ].freeze
     DEFAULT_SCALE = 15
     FRAME = "agenda_dialog"
+    # A row is 0.75rem per STEP, so a slot under an hour is too short for its speakers, language and
+    # tags and shows only its time and heading.
+    COMPACT_BELOW = 60
     # How a part moves under the pointer; how it looks while it moves comes from `Ui::States`.
     # A room's name follows the pointer while it is dragged; the others make room around it.
     REORDERING = "cursor-grab touch-none data-dragging:relative data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing"
@@ -72,8 +75,18 @@ module Agenda
     def session_item(session)
       render(Ui::CardComponent.new(variant: :raised, padding: :none, tag: "agenda-session", id: dom_id(session), value: session.id,
                                    class: "px-2 py-1 #{CARRYING}")) do
-        render(Ui::TextComponent.new(tone: :default, size: :xs)) { session.subject }
+        render(Ui::TextComponent.new(tone: :default, role: :caption)) { session.subject }
       end
+    end
+
+    # A slot drawn by Agenda::Slot as the editor's part: its time and heading open its form, and its
+    # place on the grid is what the element reads and moves.
+    def slot_item(slot, &)
+      render(Agenda::SlotComponent.new(slot:, compact_below: COMPACT_BELOW, tag: "agenda-slot",
+                                       link: { href: edit_admin_slot_path(slot), draggable: false, data: { turbo_frame: FRAME } },
+                                       id: dom_id(slot), value: slot.id, session: slot.session_id, **slot_place(slot), style: area(slot),
+                                       data: { update_url: admin_slot_path(slot) },
+                                       class: "relative col-(--column) row-(--row) m-px overflow-hidden #{RESIZING} #{Ui::States::MOVED}"), &)
     end
 
     # The form the controller fills in and sends for each change; it carries the method and the

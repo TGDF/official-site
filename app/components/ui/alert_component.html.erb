@@ -1,5 +1,4 @@
-<%= tag.div(class: root_class, role: "alert", aria: { live: @style[:live] },
-            data: (dismissible? ? { controller: "flash-message", auto_dismiss: @auto_dismiss } : {})) do %>
+<%= tag.div(class: root_class, role: "alert", aria: { live: @style[:live] }) do %>
   <div class="flex min-w-0 flex-col gap-2">
     <div class="flex min-w-0 items-center gap-2">
       <%= render Ui::IconComponent.new(name: @style[:icon], size: :lg, tone: @variant) %>
@@ -9,9 +8,4 @@
       <div class="text-body <%= @style[:text] %>"><%= content %></div>
     <% end %>
   </div>
-  <% if dismissible? %>
-    <button type="button" class="<%= Ui::AlertComponent::DISMISS %>" aria-label="<%= t(".dismiss") %>" data-action="click->flash-message#dismiss">
-      <%= render Ui::IconComponent.new(name: "times", size: :lg) %>
-    </button>
-  <% end %>
 <% end %>

@@ -78,12 +78,12 @@ module Admin
 
     def delete_on_row(name)
       click_on_row name, "刪除"
-      within("dialog[open]") { click_on "刪除" }
+      within("[role=alertdialog][data-open]") { click_on "刪除" }
     end
 
     def reset_on_row(email)
       click_on_row email, "重設登入方式"
-      within("dialog[open]") { click_on "重設登入方式" }
+      within("[role=alertdialog][data-open]") { click_on "重設登入方式" }
     end
   end
 end

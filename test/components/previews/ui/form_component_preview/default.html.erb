@@ -1,5 +1,5 @@
 <%= render Ui::CardComponent.new do %>
-  <%= form_with model: menu_item, url: "#", builder: Ui::FormBuilder, html: { class: "space-y-6" } do |f| %>
+  <%= render Ui::FormComponent.new(model: menu_item, url: "#") do |f| %>
     <%= f.errors %>
     <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>

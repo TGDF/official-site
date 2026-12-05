@@ -2,7 +2,8 @@
 
 module Ui
   # @display theme admin
-  # A labelled run of sidebar entries, spaced from its siblings by the Sidebar's navigation.
+  # A labelled run of sidebar entries under a muted caption, spaced from its siblings by the Sidebar's
+  # navigation.
   #
   # - Level: Part of Sidebar
   # - Kind: Frames

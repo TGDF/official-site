@@ -7,13 +7,13 @@ module Ui
     test "frames a video at 16:9 across its container, full screen allowed" do
       render_inline(EmbedComponent.new(src: "https://player.example/1", title: "Stream", id: "stream"))
 
-      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen].aspect-video.w-full.rounded-surface:not([style])"
+      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen]:not([scrolling]).aspect-video.w-full.rounded-surface:not([style])"
     end
 
     test "frames a form as tall as the height its page reports" do
       render_inline(EmbedComponent.new(src: "https://form.example/1", title: "Apply", kind: :form, height: 539))
 
-      assert_selector "iframe[title='Apply'][style='--embed-height: 539px'].h-\\(--embed-height\\):not([allowfullscreen]):not(.aspect-video)"
+      assert_selector "iframe[title='Apply'][style='--embed-height: 539px'][scrolling=no].h-\\(--embed-height\\).min-w-full:not([allowfullscreen]):not(.aspect-video)"
     end
 
     test "changes only the box with the kind" do

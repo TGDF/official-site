@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-6">
+  <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
+  <% if empty_state? %>
+    <%= empty_state %>
+  <% else %>
+    <%= render Ui::CardComponent.new do %>
+      <div class="flex flex-col gap-6">
+        <%= toolbar %>
+        <%= content %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

@@ -1,17 +1,19 @@
 <%= tag.section(id: "news", **@html, class: class_names("container mx-auto px-4", @html[:class])) do %>
   <div class="flex flex-col gap-8 lg:flex-row">
-    <article class="lg:basis-2/3">
+    <article class="flex flex-col gap-4 lg:basis-2/3">
       <%= render NewsThumbnailComponent.new(news: @news) %>
-      <%= render(Ui::HeadingComponent.new(level: 1, tone: :primary, class: "mt-4")) { @news.title } %>
-      <%= render Ui::ProseComponent.new(class: "mt-2") do %>
-        <%= @news.content %>
-      <% end %>
+      <div class="flex flex-col gap-2">
+        <%= render(Ui::HeadingComponent.new(level: 1, tone: :primary)) { @news.title } %>
+        <%= render Ui::ProseComponent.new do %>
+          <%= @news.content %>
+        <% end %>
+      </div>
     </article>
     <aside class="flex flex-col gap-6 lg:basis-1/3">
-      <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl")) { @latest_title } %>
+      <%= render(Ui::HeadingComponent.new(level: 2, role: :title)) { @latest_title } %>
       <% if @latest.present? %>
         <div class="flex flex-col gap-4 pb-2">
-          <%= render NewsSideItemComponent.with_collection(@latest) %>
+          <%= render NewsItemComponent.with_collection(@latest, layout: :side) %>
         </div>
       <% end %>
     </aside>

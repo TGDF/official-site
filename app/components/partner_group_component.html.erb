@@ -1,4 +1,6 @@
 <section class="flex flex-col gap-4">
-  <%= render(Ui::BandComponent.new(tag: :h2, class: "px-4 py-2")) { name } %>
+  <%= render Ui::BandComponent.new(padding: :sm) do %>
+    <%= render(Ui::HeadingComponent.new(level: 2)) { name } %>
+  <% end %>
   <%= render PartnerItemComponent.with_collection(items) %>
 </section>

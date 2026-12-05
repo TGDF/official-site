@@ -11,12 +11,6 @@ module Ui
       assert_text "List"
     end
 
-    test "sets its heading antialiased" do
-      render_inline(SectionComponent.new(title: "About", level: 2))
-
-      assert_selector "h2.antialiased"
-    end
-
     test "strips unsafe markup from the title" do
       render_inline(SectionComponent.new(title: "<script>x</script>News", level: 2))
 

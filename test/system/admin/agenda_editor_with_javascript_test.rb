@@ -27,7 +27,7 @@ module Admin
       within_dialog("編輯時段") { fill_in "標題", with: "午餐" }
       within_dialog("編輯時段") { click_on "更新時段" }
 
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_css "a", text: "午餐"
       assert_equal "午餐", slot.reload.title
       assert_current_path admin_agenda_path
@@ -39,11 +39,11 @@ module Admin
 
       click_on "午休"
       within_dialog("編輯時段") { click_on "取消" }
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_current_path admin_agenda_path
 
       click_on "午休"
-      assert_css "dialog[open]", text: "編輯時段"
+      assert_css "[role=dialog][data-open]", text: "編輯時段"
     end
 
     test "turns a drag over two rooms into a new slot snapped to the scale" do
@@ -53,13 +53,12 @@ module Admin
       within_dialog("新增時段") do
         assert_match(/\A10:00/, find_field("開始時間").value)
         assert_match(/\A10:45/, find_field("結束時間").value)
-        assert_checked_field "R1"
-        assert_checked_field "R2"
+        assert_equal [ @first.id, @second.id ].map(&:to_s), find("ui-checkbox-group").evaluate_script("this.value")
         fill_in "標題", with: "開幕"
         click_on "新增時段"
       end
 
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
       assert_css "a", text: "開幕"
       assert_equal [ @first.id, @second.id ], Slot.last.room_ids.sort
     end
@@ -86,7 +85,7 @@ module Admin
       page.driver.browser.action.click_and_hold.move_to(lane.native, 0, offset(lane, "10:50")).perform
       assert_css "agenda-hint[data-drawing]", text: "10:15 – 11:00"
       page.driver.browser.action.send_keys(:escape).release.perform
-      assert_no_css "dialog[open]"
+      assert_no_css "[role=dialog][data-open]"
     end
 
     test "keeps the time scale picked and draws its lines" do
@@ -133,7 +132,7 @@ module Admin
 
       click_on "編輯此日"
       within_dialog("編輯日期") { click_on "刪除" }
-      within("dialog[role=alertdialog][open]") { click_on "刪除" }
+      within("[role=alertdialog][data-open]") { click_on "刪除" }
       assert_no_css "[role=tab]", text: "第二天"
       assert_equal [ "Day 1" ], Day.pluck(:label)
     end
@@ -157,7 +156,7 @@ module Admin
 
       find("a[aria-label='編輯會議室']").click
       within_dialog("編輯場地") { click_on "刪除" }
-      within("dialog[role=alertdialog][open]") { click_on "刪除" }
+      within("[role=alertdialog][data-open]") { click_on "刪除" }
       assert_no_css "agenda-room", text: "會議室"
       assert_not Room.exists?(name: "會議室")
     end
@@ -165,7 +164,7 @@ module Admin
     private
 
     def within_dialog(title, &)
-      within(find("dialog[open]", text: title), &)
+      within(find("[role=dialog][data-open]", text: title), &)
     end
 
     def visible_lines = all("[data-agenda-editor-target=line]").size

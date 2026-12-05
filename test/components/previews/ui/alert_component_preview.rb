@@ -3,15 +3,14 @@
 module Ui
   # @display theme admin
   #
-  # A status message across the page, such as a flash or a form's errors: one frame for every status,
-  # on the status's quiet surface.
+  # A status that stays on the page until it is fixed, such as a form's errors: one frame for every
+  # status, on the status's quiet surface. A notice that leaves by itself is a Toast.
   #
   # - Level: Atom
   # - Kind: Status
-  # - Used in: `app/views/admin/shared/_flash_messages.html.erb`, `app/views/layouts/admin_login.html.erb`,
-  #   `app/components/ui/form_errors_component.html.erb`
+  # - Used in: `app/views/layouts/admin_login.html.erb`, `app/components/ui/form_errors_component.html.erb`
   class AlertComponentPreview < ViewComponent::Preview
-    # A dismissible alert in the page, as the admin's flash messages; floating, it overlays the page.
+    # An alert in the page; floating, it overlays the page.
     # @param variant select {{ Ui::AlertComponent::VARIANTS.keys }}
     # @param mode select {{ Ui::AlertComponent::MODES.keys }}
     # @param message text
@@ -19,7 +18,7 @@ module Ui
       render(Ui::AlertComponent.new(variant: variant.to_sym, message:, mode: mode.to_sym))
     end
 
-    # A floating alert over the page without a dismiss button, as on the sign-in page.
+    # A floating alert over the page, as on the sign-in page.
     def floating
       render(Ui::AlertComponent.new(variant: :destructive, message: "Invalid Email or password.", mode: :floating))
     end
@@ -28,7 +27,7 @@ module Ui
     # @display theme front
     # @param variant select {{ Ui::AlertComponent::VARIANTS.keys }}
     def front(variant: :success)
-      render(Ui::AlertComponent.new(variant: variant.to_sym, message: "已送出。", dismissible: false))
+      render(Ui::AlertComponent.new(variant: variant.to_sym, message: "已送出。"))
     end
   end
 end

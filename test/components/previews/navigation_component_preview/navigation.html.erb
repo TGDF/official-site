@@ -4,7 +4,7 @@
       <% navigation.with_primary_item(name: t("shared.nav.#{key}"), path:) %>
     <% end %>
     <% secondary_items.each do |item| %>
-      <% navigation.with_secondary_item(**item, variant: :button) %>
+      <% navigation.with_secondary_item(**item) %>
     <% end %>
   <% end %>
 <% end %>

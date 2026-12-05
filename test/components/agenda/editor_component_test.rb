@@ -59,7 +59,7 @@ module Agenda
 
       render_editor
 
-      assert_selector "agenda-slot.bg-card:not(.border-dashed)", text: "午休"
+      assert_selector "agenda-slot:not([data-empty])", text: "午休"
       assert_selector "agenda-slot[data-empty]", text: "11:00 - 12:00"
     end
 
@@ -89,9 +89,37 @@ module Agenda
 
       render_editor
 
-      session, title = [ "閉幕", "午休" ].map { page.find("agenda-slot span", text: _1)[:class] }
+      session, title = [ "閉幕", "午休" ].map { page.find("agenda-slot a h3", text: _1)[:class] }
       assert_equal title, session
       assert_no_selector "agenda-slot .bg-card"
+    end
+
+    test "shows a long slot's speakers, language and tags as the front does, inside one link to its form" do
+      talk = sessions(:keynote)
+      talk.update!(language: "ZH", translated_language: "EN")
+      SessionSpeaker.create!(session: talk, speaker: speakers(:speaker))
+      talk.tags << tags(:game_design)
+      slot = place("10:00", "11:00", @rooms[0], session_id: talk.id)
+
+      render_editor
+
+      element = page.find("agenda-slot[value='#{slot.id}']:not([data-compact])")
+      element.assert_selector "a[href='/admin/slots/#{slot.id}/edit'] h3", text: talk.subject
+      element.assert_text speakers(:speaker).name
+      element.assert_text "ZH → EN"
+      element.assert_text "遊戲設計"
+      element.assert_selector "a[href]", count: 1
+    end
+
+    test "shows only the time and heading of a slot under an hour" do
+      talk = sessions(:keynote)
+      SessionSpeaker.create!(session: talk, speaker: speakers(:speaker))
+      place("10:00", "10:45", @rooms[0], session_id: talk.id)
+
+      render_editor
+
+      assert_selector "agenda-slot[data-compact]", text: talk.subject
+      assert_no_text speakers(:speaker).name
     end
 
     private

@@ -13,22 +13,20 @@
     <%= javascript_include_tag 'admin', 'data-turbo-track': 'reload', defer: true %>
     <%= yield :head %>
   </head>
-  <body data-theme="admin" class="min-h-screen">
+  <body data-theme="admin" class="min-h-screen lg:flex">
     <%= render 'admin/shared/sidebar' %>
 
     <!-- Main content -->
-    <div class="flex h-screen flex-col lg:ml-64">
+    <div class="flex h-screen min-w-0 flex-1 flex-col">
       <!-- Header -->
       <%= render 'admin/shared/header' %>
-
-      <!-- Flash Messages -->
-      <%= render 'admin/shared/flash_messages' %>
 
       <!-- Page content -->
       <main class="flex-1 p-6 overflow-auto overscroll-contain">
         <%= yield %>
       </main>
     </div>
+    <%= render Ui::ToastComponent.new(flash:) %>
     <%= render Ui::AlertDialogComponent.new(cancel: t('admin.shared.cancel'), confirm: t('admin.shared.confirm')) %>
   </body>
 </html>

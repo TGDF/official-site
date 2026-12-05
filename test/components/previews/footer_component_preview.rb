@@ -3,7 +3,7 @@
 # @display theme front
 # The copyright line at the foot of every front page.
 #
-# - Level: Element
+# - Level: Organism
 # - Kind: Domain
 # - Used in: app/views/layouts/application.html.erb
 class FooterComponentPreview < ViewComponent::Preview

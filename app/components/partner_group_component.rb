@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# PartnerGroup: the partners of one level under its name on the primary band.
 class PartnerGroupComponent < ViewComponent::Base
   with_collection_parameter :group
 

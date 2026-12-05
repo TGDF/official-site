@@ -1,10 +1,18 @@
-<%= tag.dialog(class: PANEL, role: "alertdialog", open: @open, aria: { labelledby: message_id },
-               data: { controller: "confirm-dialog", action: "click->confirm-dialog#dismissOnBackdrop close->confirm-dialog#settle" }) do %>
-  <form method="dialog" class="flex flex-col gap-6">
-    <p id="<%= message_id %>" class="text-sm" data-confirm-dialog-target="message"><%= content %></p>
-    <div class="flex justify-end gap-2">
-      <%= render(Ui::ButtonComponent.new(variant: :outline, type: "submit", value: "cancel", autofocus: true)) { @cancel } %>
-      <%= render(Ui::ButtonComponent.new(variant: :destructive, type: "submit", value: "confirm", data: { confirm_dialog_target: "confirm" })) { @confirm } %>
+<%= tag.ui_alert_dialog("default-open": @open || nil, data: { controller: "confirm-dialog", action: "payloadchange->confirm-dialog#fill" }) do %>
+  <%= render Ui::CardComponent.new(variant: :scrim, tag: "ui-alert-dialog-backdrop", hidden: true, class: "fixed inset-0 size-full") %>
+  <%= render Ui::CardComponent.new(variant: :modal, padding: :md, tag: "ui-alert-dialog-content", hidden: true, class: "fixed inset-0 m-auto h-fit w-full max-w-md") do %>
+    <div class="flex flex-col gap-6">
+      <ui-alert-dialog-title>
+        <%= render(Ui::TextComponent.new(role: :body, tone: :default, data: { confirm_dialog_target: "message" })) { content } %>
+      </ui-alert-dialog-title>
+      <div class="flex justify-end gap-2">
+        <ui-alert-dialog-close value="cancel">
+          <%= render(Ui::ButtonComponent.new(variant: :outline)) { @cancel } %>
+        </ui-alert-dialog-close>
+        <ui-alert-dialog-close value="confirm">
+          <%= render(Ui::ButtonComponent.new(variant: :destructive, data: { confirm_dialog_target: "confirm" })) { @confirm } %>
+        </ui-alert-dialog-close>
+      </div>
     </div>
-  </form>
+  <% end %>
 <% end %>

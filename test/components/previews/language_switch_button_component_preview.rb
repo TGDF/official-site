@@ -4,9 +4,9 @@
 # The navigation link to the same page in the other language, named in that language.
 # Shown in its real root, the opened navigation of a site with no page links or calls to action.
 #
-# - Level: Part of Navigation
+# - Level: Part of Navigation (alias for callers not yet moved; Navigation renders the switch itself)
 # - Kind: Domain
-# - Used in: app/components/navigation_component.html.erb
+# - Used in: none; app/components/navigation_component.html.erb draws the same link
 class LanguageSwitchButtonComponentPreview < ViewComponent::Preview
   # A Chinese page, linking to English.
   def default

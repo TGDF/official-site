@@ -16,31 +16,22 @@ module Ui
       assert_selector "[role=alert][aria-live=polite].bg-info-muted", text: "Note"
     end
 
-    test "names its dismiss button and shows its keyboard focus" do
-      render_inline(AlertComponent.for_flash("notice", "Saved", auto_dismiss: true))
-
-      assert_selector "[data-controller=flash-message][data-auto-dismiss=true] button[aria-label]"
-      assert_selector "button.focus-visible\\:ring-ring"
-    end
-
     test "frames every status alike, without an accent stripe" do
       render_inline(AlertComponent.for_flash("alert", "Failed"))
 
       assert_selector "[role=alert].border.border-border.rounded-surface:not([class*=border-l])"
     end
 
-    test "floats without a dismiss button" do
+    test "floats over the page" do
       render_inline(AlertComponent.for_flash("notice", "Saved", mode: :floating))
 
       assert_selector ".fixed.inset-x-4.z-overlay.shadow-floating[role=alert]", text: "Saved"
-      assert_no_selector "button"
-      assert_no_selector "[data-controller]"
     end
 
     test "lists what it reports under the message and stays until it is fixed" do
-      render_inline(AlertComponent.new(variant: :destructive, message: "2 errors", dismissible: false)) { "<ul><li>Name is blank</li></ul>".html_safe }
+      render_inline(AlertComponent.new(variant: :destructive, message: "2 errors")) { "<ul><li>Name is blank</li></ul>".html_safe }
 
-      assert_selector "[role=alert].bg-destructive-muted:not([data-controller]) li", text: "Name is blank"
+      assert_selector "[role=alert].bg-destructive-muted li", text: "Name is blank"
       assert_no_selector "button"
     end
 
