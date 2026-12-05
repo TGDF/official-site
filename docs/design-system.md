@@ -437,7 +437,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 26 | Yes |
-| Molecule | 14 general, 10 domain | No |
+| Molecule | 15 general, 11 domain | No |
 | Organism | 15 | No |
 | Template | 6 | No |
 
@@ -477,8 +477,9 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `OutlineCard` | — | A titled card with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view |
 | `Tabs` | Tabs | Links between views of one page |
-| `Menu` | Menu | Actions or links from a button |
+| `Menu` | Menu | Actions or links from a trigger showing an avatar and a label |
 | `SidebarGroup` | Collapsible | Navigation entries that expand |
+| `SidebarSection` | — | A labelled group of sidebar entries |
 | `Breadcrumb` | — | The trail from the home page |
 | `RowActions` | — | The actions on one table row |
 | `Toolbar` | Toolbar | Controls acting on one view, one tab stop |
@@ -491,7 +492,8 @@ A domain molecule draws one record, the same way on both sites.
 
 | Molecule | Use |
 |---|---|
-| `Agenda::Slot` | A slot: time, title, speakers, language, tags |
+| `Agenda::Slot` | A slot in the agenda: time, title, speakers, language badge, tags |
+| `SessionItem` | A speaker's session: time, title, language and translation, description |
 | `NewsItem` | A news entry, in a list or beside an article |
 | `NewsThumbnail` | A news picture with its date |
 | `SpeakerItem` | A speaker's picture, name and title |
@@ -507,10 +509,10 @@ Each organism is one section of a page, built from the molecules above.
 | Organism | ui-sdk component | Use |
 |---|---|---|
 | `Navigation` | Collapsible | The front site's header |
-| `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s |
+| `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot |
 | `Section` | — | A titled section of a front page |
-| `Table`, `Form` | — | Records in rows; a record's errors, fields and actions |
+| `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | — | One day of the agenda as a grid |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
@@ -526,7 +528,7 @@ Each template is one kind of page, shared by both sites.
 | Template | Holds | Views |
 |---|---|---|
 | `List` | `PageHeader`, a `Table` in a `Card` | Admin indexes |
-| `Form` | `PageHeader`, a `Form` in a `Card` | Admin new and edit, sign-in |
+| `Form` | `PageHeader`, a `Form` in a `Card`, a secondary action | Admin new and edit, sign-in |
 | `Editor` | `PageHeader`, one editing organism | The agenda editor |
 | `Article` | An article beside related entries | A news article |
 | `Profile` | A person, then their sessions on the band | A speaker |
@@ -638,6 +640,7 @@ An empty slot dropped on the unscheduled ones changes nothing.
 | `check_box_field` | A checkbox before its label |
 | `image_field` | File input, the attached image at `variant:` and remove checkbox |
 | `errors`, `actions` | `FormErrors`, and the `Form`'s actions |
+| `section` | A titled group of a long form's fields, ending in a submit |
 
 Admin controllers set it as the default builder. A form outside them passes `builder: Ui::FormBuilder` ([ViewComponent known issues](https://viewcomponent.org/known_issues.html)).
 
@@ -662,11 +665,12 @@ Every component, domain components included, has a Lookbook preview under `test/
 | Part of a preview | Shows in Lookbook |
 |---|---|
 | Comment above the class and each scenario | Notes: its level and where it is used |
+| `@logical_path` | Its level's group: atoms, molecules, organisms, templates |
 | `@param` for each axis | Params that switch every value |
-| `@display theme`, `@display max_width` | The theme and the width of its real container |
+| `@display theme`, `@display max_width` | A fixed theme, and the width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 
-A `@param` may list an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`. A scenario shows combinations the app uses, and opens a state through the component's own argument. A shared part has a scenario in each theme.
+A `@param` may list an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`. A scenario shows combinations the app uses, and opens a state through the component's own argument. Without a fixed theme, the toolbar switches a shared part between the two themes; a scenario fixes the theme only for one site's use.
 
 ### Files
 
