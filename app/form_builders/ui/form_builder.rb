@@ -82,6 +82,14 @@ module Ui
       @template.render(Ui::FormComponent::BodyComponent.new(columns:), &)
     end
 
+    # A group of a long form's fields under its title and description, ending in a submit:
+    # `f.section(title:, description:) { f.body { … } }`.
+    def section(title:, description:, &)
+      @template.render(Ui::FormComponent::SectionComponent.new(title:, description:)) do
+        @template.capture(&) + actions { submit }
+      end
+    end
+
     def errors
       @template.render(Ui::FormErrorsComponent.new(object))
     end

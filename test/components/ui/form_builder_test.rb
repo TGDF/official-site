@@ -79,6 +79,14 @@ module Ui
       assert_selector "div.grid.md\\:grid-cols-2 > ui-field label[for=room_name]"
     end
 
+    test "groups fields under a titled section ending in its own submit" do
+      render_form(Room.new) { |f| f.section(title: "一般", description: "基本設定") { f.body { f.field(:name) { f.text_field :name } } } }
+
+      assert_selector "section > div > h2 + p", text: "基本設定"
+      assert_selector "section > div + div ui-field label[for=room_name]"
+      assert_selector "section > div + footer button[type=submit]"
+    end
+
     test "shows an attached image above its remove checkbox" do
       speaker = speakers(:speaker)
       speaker.avatar.attach(io: file_fixture("Aotoki.jpg").open, filename: "Aotoki.jpg")

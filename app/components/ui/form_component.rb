@@ -3,7 +3,7 @@
 module Ui
   # The form of one record: its errors, its body of fields and its actions, one rhythm apart
   # (docs/design-system.md#forms). It takes `form_with`'s options and yields a Ui::FormBuilder,
-  # whose `errors`, `body` and `actions` render the parts:
+  # whose `errors`, `body` and `actions` render the parts, and `section` groups a long form's fields:
   #
   #   render Ui::FormComponent.new(model: [:admin, tag]) do |f|
   #     f.errors + f.body { f.field(:name) { f.text_field :name } } + f.actions { f.submit }
@@ -35,6 +35,28 @@ module Ui
       def call
         tag.footer(class: look(:stack, gap: :part)) do
           render(Ui::SeparatorComponent.new) + tag.div(content, class: look(:row, gap: :snug, wrap: true, justify: :end))
+        end
+      end
+    end
+
+    # One group of a long form's fields under its title and description, ending in its own submit;
+    # every submit saves the whole form.
+    class SectionComponent < ViewComponent::Base
+      include LooksHelper
+
+      def initialize(title:, description:)
+        super()
+        @title = title
+        @description = description
+      end
+
+      def call
+        tag.section(class: look(:stack, gap: :cluster)) do
+          safe_join([ tag.div(class: look(:stack, gap: :related)) do
+                        render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title } +
+                          render(Ui::TextComponent.new(role: :body, tag: :p)) { @description }
+                      end,
+                      content ])
         end
       end
     end

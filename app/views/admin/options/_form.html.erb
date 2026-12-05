@@ -1,13 +1,13 @@
 <%= render Ui::FormComponent.new(model: current_site, url: admin_options_path) do |f| %>
   <%= f.errors %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.general'), description: t('admin.options.form.general_description') } do %>
+  <%= f.section(title: t('admin.options.form.general'), description: t('admin.options.form.general_description')) do %>
     <%= f.body do %>
       <%= f.field(:google_analytics_id) { f.text_field :google_analytics_id } %>
     <% end %>
   <% end %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.ticket'), description: t('admin.options.form.ticket_description') } do %>
+  <%= f.section(title: t('admin.options.form.ticket'), description: t('admin.options.form.ticket_description')) do %>
     <%= f.body(columns: 3) do %>
       <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
         <%= f.field(:"ticket_#{field}") { f.number_field :"ticket_#{field}" } %>
@@ -17,7 +17,7 @@
     <% end %>
   <% end %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.streaming'), description: t('admin.options.form.streaming_description') } do %>
+  <%= f.section(title: t('admin.options.form.streaming'), description: t('admin.options.form.streaming_description')) do %>
     <%= f.body(columns: 2) do %>
       <%= f.field(:streaming_enabled) { f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
       <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
@@ -26,7 +26,7 @@
     <% end %>
   <% end %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.call_for_paper'), description: t('admin.options.form.cfp_description') } do %>
+  <%= f.section(title: t('admin.options.form.call_for_paper'), description: t('admin.options.form.cfp_description')) do %>
     <%= f.body(columns: 2) do %>
       <% [:cfp_only_mode, :cfp_on_agenda_mode].each do |opt| %>
         <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
@@ -40,7 +40,7 @@
     <% end %>
   <% end %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.indie_space'), description: t('admin.options.form.indie_space_description') } do %>
+  <%= f.section(title: t('admin.options.form.indie_space'), description: t('admin.options.form.indie_space_description')) do %>
     <%= f.body(columns: 2) do %>
       <% [:indie_space_disabled, :indie_space_apply_mode].each do |opt| %>
         <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
@@ -51,13 +51,13 @@
     <% end %>
   <% end %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.night_market'), description: t('admin.options.form.night_market_description') } do %>
+  <%= f.section(title: t('admin.options.form.night_market'), description: t('admin.options.form.night_market_description')) do %>
     <%= f.body do %>
       <%= f.field(:night_market_enabled) { f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
     <% end %>
   <% end %>
 
-  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.survey'), description: t('admin.options.form.survey_description') } do %>
+  <%= f.section(title: t('admin.options.form.survey'), description: t('admin.options.form.survey_description')) do %>
     <%= f.body(columns: 2) do %>
       <%= f.field(:survey_url) { f.url_field :survey_url } %>
       <%= f.field(:survey_enabled_at) { f.date_field :survey_enabled_at } %>
