@@ -11,8 +11,8 @@ module Ui
 
     def call
       tag.div(class: "flex flex-col gap-2 break-words") do
-        safe_join([ render(Ui::HeadingComponent.new(level: 1, size: "xl")) { @title },
-                    (render(Ui::TextComponent.new(size: :sm, tag: :p)) { @description } if @description) ].compact)
+        safe_join([ render(Ui::HeadingComponent.new(level: 1)) { @title },
+                    (render(Ui::TextComponent.new(role: :body, tag: :p)) { @description } if @description) ].compact)
       end
     end
   end

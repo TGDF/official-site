@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
-  # A checkbox and its label on one line, one gap apart.
+  # Alias for callers not yet moved: a Field in its `:check` layout, given the checkbox and its
+  # label together as content.
   class CheckFieldComponent < ViewComponent::Base
     def call
-      tag.div(content, class: "flex items-center gap-2")
+      render(Ui::FieldComponent.new(layout: :check)) { content }
     end
   end
 end

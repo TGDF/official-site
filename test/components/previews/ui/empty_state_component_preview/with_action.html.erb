@@ -1,0 +1,4 @@
+<%= render Ui::EmptyStateComponent.new do |empty| %>
+  <% empty.with_action(href: "#") { "新增新聞" } %>
+  <%= message %>
+<% end %>

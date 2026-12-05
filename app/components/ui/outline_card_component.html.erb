@@ -1,7 +1,9 @@
-<%= tag.article(**@html, class: root_class) do %>
-  <%= render(Ui::HeadingComponent.new(level: @level, size: "3xl", class: part_class)) { @title } %>
-  <%= content %>
-  <% if action? %>
-    <%= tag.div(action, class: class_names("mt-auto", part_class)) %>
-  <% end %>
+<%= render Ui::CardComponent.new(variant: :outline_inverse, tag: :article, **@html) do %>
+  <div class="<%= body_class %>">
+    <%= render(Ui::HeadingComponent.new(level: @level, role: :title, class: part_class)) { @title } %>
+    <%= content %>
+    <% if action? %>
+      <%= tag.div(action, class: class_names("mt-auto", part_class)) %>
+    <% end %>
+  </div>
 <% end %>

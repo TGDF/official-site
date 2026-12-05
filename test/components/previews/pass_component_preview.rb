@@ -3,7 +3,7 @@
 # @display theme front
 # A ticket type in the ticket section: its name, price, description, terms and buy button.
 #
-# - Level: Part of PlanList
+# - Level: Domain Molecule
 # - Kind: Domain
 # - Used in: app/components/plan_list_component.rb
 class PassComponentPreview < ViewComponent::Preview
@@ -23,6 +23,12 @@ class PassComponentPreview < ViewComponent::Preview
   # @param plan select {{ Settings.ticket.types }}
   def early_bird_ended(plan: "personal")
     render_in_plan_list(plan, site(ticket_early_bird_due_to: 1.month.ago))
+  end
+
+  # A ticket type on the admin theme's band, where the primary colour and the type differ.
+  # @display theme admin
+  def admin
+    render_in_plan_list("personal", site)
   end
 
   private

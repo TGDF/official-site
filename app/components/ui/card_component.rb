@@ -5,7 +5,8 @@ module Ui
   # on the page and may hold a title; a floating panel is a menu, a popover or a carried copy; a modal
   # panel is a dialog; a flat card is the sidebar; a muted one is a tab or segment track, or an
   # agenda slot. An outline frames a record, a dashed frame a place that gathers items, and a filled
-  # card sets a part apart by its surface alone. A place with nothing in it yet is `data-empty`,
+  # card sets a part apart by its surface alone. On the primary band an outline draws in the band's
+  # foreground (outline_inverse), as a rule on it does. A place with nothing in it yet is `data-empty`,
   # drawn by States::EMPTY on any card with an edge.
   #
   # The frame never clips: content wider than the card breaks its words or scrolls inside its own part, such as a table.
@@ -18,6 +19,7 @@ module Ui
       flat: "bg-card",
       muted: "bg-muted",
       outline: "border border-border",
+      outline_inverse: "border border-primary-foreground",
       dashed: "border border-dashed border-border",
       secondary: "bg-secondary text-secondary-foreground",
       inverse: "bg-background text-primary"
@@ -37,6 +39,7 @@ module Ui
       flat: { shape: :none, padding: :none },
       muted: { shape: :none, padding: :none },
       outline: { shape: :surface, padding: :none },
+      outline_inverse: { shape: :none, padding: :none },
       dashed: { shape: :surface, padding: :none },
       secondary: { shape: :none, padding: :none },
       inverse: { shape: :none, padding: :none }

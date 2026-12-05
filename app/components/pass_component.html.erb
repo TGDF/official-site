@@ -11,12 +11,12 @@
       <% end %>
     </ul>
     <% if @site.ticket_early_bird_due_to.present? %>
-      <%= render(Ui::TextComponent.new(tone: :default, size: :sm, tag: :p)) do %>
+      <%= render(Ui::TextComponent.new(tone: :default, role: :caption, tag: :p)) do %>
         <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
       <% end %>
     <% end %>
   </div>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
+    <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
   <% end %>
 <% end %>

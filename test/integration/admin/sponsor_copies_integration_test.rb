@@ -17,8 +17,8 @@ module Admin
       get new_admin_sponsor_copy_path(source_site_id: @source_site.id)
 
       assert_select "label", text: "去年的夥伴"
-      assert_select "select[name=level_id] option", text: sponsor_levels(:platinum).name
-      assert_select "select[name=level_id] option", text: "去年的等級", count: 0
+      assert_select "ui-select[name=level_id] ui-select-item", text: sponsor_levels(:platinum).name
+      assert_select "ui-select[name=level_id] ui-select-item", text: "去年的等級", count: 0
     end
 
     test "copies the checked sponsors into the chosen level" do

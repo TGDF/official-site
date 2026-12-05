@@ -1,12 +1,6 @@
 <section class="container mx-auto px-4 <%= type_class %>">
   <% if twitch_live? %>
-    <iframe
-      id="<%= dom_id(@block, :twitch_embed) %>"
-      title="Twitch <%= channel %>"
-      class="aspect-video min-h-75 w-full border-0"
-      src="<%= player_url %>"
-      allowfullscreen>
-    </iframe>
+    <%= render Ui::EmbedComponent.new(src: player_url, title: "Twitch #{channel}", id: dom_id(@block, :twitch_embed)) %>
   <% else %>
     <%= render Ui::ProseComponent.new do %>
       <%= @block.content %>

@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require "application_system_test_case"
+require "javascript_system_test_case"
 
 module Admin
-  class SliderUploadsTest < ApplicationSystemTestCase
+  class SliderUploadsWithJavaScriptTest < JavaScriptSystemTestCase
     setup do
       sign_in admin_users(:admin)
       @slider = Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "home")
@@ -37,14 +37,14 @@ module Admin
 
     def remove_image
       visit edit_admin_slider_path(@slider)
-      check "slider_remove_image"
-      click_on "更新輪播"
+      check_in_form :slider, :remove_image
+      submit_with "更新輪播"
     end
 
     def switch_language_to_english
       visit edit_admin_slider_path(@slider)
-      select "English", from: "slider_language"
-      click_on "更新輪播"
+      select_option "English", from: "slider_language"
+      submit_with "更新輪播"
     end
   end
 end

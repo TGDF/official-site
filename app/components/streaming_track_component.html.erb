@@ -3,6 +3,6 @@
     <li><%= t("streaming.track_#{@track}.description") %></li>
   </ul>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: @site.send("streaming_track_#{@track}_url"), target: '_blank')) { t('streaming.watch_now') } %>
+    <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: @site.send("streaming_track_#{@track}_url"), target: '_blank')) { t('streaming.watch_now') } %>
   <% end %>
 <% end %>

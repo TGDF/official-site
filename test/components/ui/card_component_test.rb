@@ -53,6 +53,12 @@ module Ui
       assert_no_selector "article > div"
     end
 
+    test "outlines a part on the primary band in the band's foreground, square like the band" do
+      render_inline(CardComponent.new(variant: :outline_inverse, tag: :article)) { "Pass" }
+
+      assert_selector "article.border.border-primary-foreground.rounded-none:not(.border-2)", text: "Pass"
+    end
+
     test "sets a filled part apart by its surface, with no edge or corners" do
       render_inline(CardComponent.new(variant: :secondary, tag: :div)) { "Main Hall" }
 

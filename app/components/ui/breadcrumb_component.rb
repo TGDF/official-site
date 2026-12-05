@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
 module Ui
-  # The trail of links from the home page to the current page. The trail wraps between
-  # crumbs on a narrow screen, and a long crumb such as a news title breaks inside itself.
+  # The trail of links from the home page to the current page, on a muted Card. The trail wraps
+  # between crumbs on a narrow screen, and a long crumb such as a news title breaks inside itself.
+  # A slash, hidden from assistive technology, follows every crumb but the last.
   class BreadcrumbComponent < ViewComponent::Base
-    CRUMB = "min-w-0 break-words not-last:after:ml-2 not-last:after:inline-block not-last:after:content-slash"
-
     delegate_missing_to :@breadcrumbs
 
     def initialize(breadcrumbs:)
@@ -21,9 +20,13 @@ module Ui
     end
 
     def crumb(link)
-      return tag.span(link.text, aria: { current: "page" }) if link.current?
+      return render(Ui::TextComponent.new(aria: { current: "page" })) { link.text } if link.current?
 
       render(Ui::LinkComponent.new(href: link.url, variant: :emphasis)) { link.text }
+    end
+
+    def separator
+      render(Ui::TextComponent.new(class: "ml-2 inline-block", aria: { hidden: true })) { "/" }
     end
   end
 end

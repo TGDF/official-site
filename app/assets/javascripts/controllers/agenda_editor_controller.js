@@ -13,16 +13,19 @@ export default class extends Controller {
   static targets = ["line", "writer"]
   static values = { day: Number, newSlotUrl: String, frame: String }
 
-  connect() {
-    const saved = this.element.querySelector(`input[name=scale][value="${localStorage.getItem(SCALE_KEY)}"]`)
-    if (saved) saved.checked = true
+  async connect() {
+    await customElements.whenDefined("ui-segmented-control")
+    const saved = localStorage.getItem(SCALE_KEY)
+    if (this.scaleControl.querySelector(`ui-segmented-control-item[value="${saved}"]`)) this.scaleControl.value = saved
     this.rescale()
   }
 
-  rescale() {
-    localStorage.setItem(SCALE_KEY, this.scale)
-    this.element.scale = this.scale
-    this.lineTargets.forEach((line) => { line.hidden = Number(line.dataset.minute) % this.scale !== 0 })
+  // The time scale control's valuechange carries the value it is about to take.
+  rescale(event) {
+    const scale = Number(event?.detail.value ?? this.scale)
+    localStorage.setItem(SCALE_KEY, scale)
+    this.element.scale = scale
+    this.lineTargets.forEach((line) => { line.hidden = Number(line.dataset.minute) % scale !== 0 })
   }
 
   // A session into a slot, back to the unscheduled ones, or onto a room for a new slot's form.
@@ -51,7 +54,11 @@ export default class extends Controller {
   }
 
   get scale() {
-    return Number(this.element.querySelector("input[name=scale]:checked")?.value)
+    return Number(this.scaleControl.value)
+  }
+
+  get scaleControl() {
+    return this.element.querySelector("ui-segmented-control[name=scale]")
   }
 
   slot(id) {

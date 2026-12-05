@@ -1,17 +1,15 @@
 # frozen_string_literal: true
 
 module Ui
-  # A row of options of which one is checked, for a setting that changes the view. The options are
-  # native radios, so the browser moves between them with the arrow keys behind a single tab stop.
+  # A row of options of which one is checked, for a setting that changes the view: the ui-sdk
+  # Segmented Control on a muted track, each option a Segment. It moves between options with the
+  # arrow keys behind a single tab stop, reports a change as `valuechange` with the new `value`,
+  # and submits under `name` through ElementInternals. The server writes only where the value starts,
+  # so a morph of a refreshed page never marks a second option checked beside the one picked since.
   class SegmentedControlComponent < ViewComponent::Base
-    ITEM = "inline-flex cursor-pointer items-center justify-center rounded-sm px-3 py-1 text-sm font-medium whitespace-nowrap text-muted-foreground " \
-           "hover:text-foreground has-checked:bg-background has-checked:text-foreground has-checked:shadow-sm " \
-           "has-focus-visible:ring-2 has-focus-visible:ring-ring".freeze
-
-    renders_many :items, lambda { |value:, checked: false, &block|
-      tag.label(class: ITEM) do
-        safe_join([ radio_button_tag(@name, value, checked, id: nil, class: "sr-only"), capture(&block) ])
-      end
+    renders_many :items, lambda { |value:, checked: false|
+      @value = value if checked
+      Ui::SegmentComponent.new(value:)
     }
 
     def initialize(label:, name:, **html)
@@ -22,9 +20,11 @@ module Ui
     end
 
     def call
-      tag.div(**@html, role: "radiogroup", aria: { label: @label },
-                       class: class_names("inline-flex h-9 items-center gap-1 rounded-md bg-muted p-1", @html[:class])) do
-        safe_join(items)
+      segments = items # sets the checked value
+      render Ui::CardComponent.new(**@html, variant: :muted, shape: :surface, tag: "ui-segmented-control", name: @name,
+                                            "default-value": @value, aria: { label: @label },
+                                            class: class_names("inline-flex h-9 items-center gap-1 p-1", @html[:class])) do
+        safe_join(segments)
       end
     end
   end

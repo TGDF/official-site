@@ -4,7 +4,7 @@
 # A game card on the indie space and night market pages: its picture, team, video, name and description.
 # It is shown in the pages' game grid, three columns from lg and one column below.
 #
-# - Level: Element
+# - Level: Domain Molecule
 # - Kind: Domain
 # - Used in: app/views/indie_spaces/index.html.erb, app/views/night_market/index.html.erb
 class GameComponentPreview < ViewComponent::Preview
@@ -24,6 +24,12 @@ class GameComponentPreview < ViewComponent::Preview
   # A long team name wraps beside the video link, which keeps its line.
   def long_team
     render_in_grid(game(team: "獨立遊戲開發者聯合工作室與他們的朋友們", website: "#", video: "#"))
+  end
+
+  # A game in the admin theme, where the primary colour and the type differ.
+  # @display theme admin
+  def admin
+    render_in_grid(game(website: "#", video: "#"))
   end
 
   private

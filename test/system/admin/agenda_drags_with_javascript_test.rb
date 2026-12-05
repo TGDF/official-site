@@ -129,7 +129,7 @@ module Admin
         assert_match(/\A14:00/, find_field("開始時間").value)
         assert_match(/\A14:30/, find_field("結束時間").value)
         assert_checked_field "R2"
-        assert_equal sessions(:keynote).id.to_s, find_field("議程").value
+        assert_equal sessions(:keynote).id.to_s, find("ui-select[name='slot[session_id]']", visible: :all).evaluate_script("this.value")
       end
     end
 

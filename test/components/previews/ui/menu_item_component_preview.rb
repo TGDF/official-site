@@ -2,12 +2,12 @@
 
 module Ui
   # @display theme admin
-  # A link or button in a dropdown menu panel; the current entry is marked with aria-current and drawn as selected.
+  # A link or button in a menu; the current entry is marked with aria-current and drawn as selected.
   # Each scenario renders the item in an open site switcher, the sidebar header menu it is used in.
   #
   # - Level: Atom
   # - Kind: Actions
-  # - Used in: app/components/ui/dropdown_menu_component.rb
+  # - Used in: app/components/ui/menu_component.html.erb
   class MenuItemComponentPreview < ViewComponent::Preview
     # An item that is not the current page: a site (`default`), or the footer link to every site under a site (`link`).
     # @param variant select {{ Ui::MenuItemComponent::VARIANTS.keys }}

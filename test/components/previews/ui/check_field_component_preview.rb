@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
-  # A checkbox and its label on one line, one gap apart.
+  # Alias for callers not yet moved: a Field in its check layout, given a checkbox and its label.
   #
-  # - Level: Element
-  # - Kind: Frames
-  # - Used in: app/form_builders/ui/form_builder.rb (`f.check_box_field`, the remove control of `f.image_field`), app/views/admin/menu_items/_form.html.erb, app/views/admin/users/_form.html.erb and 6 more
+  # - Level: Molecule
+  # - Kind: Forms
+  # - Used in: app/form_builders/ui/form_builder.rb (each record of `f.collection_check_boxes`)
   # @display theme admin
   class CheckFieldComponentPreview < ViewComponent::Preview
     # A checkbox and its label, unchecked or checked.

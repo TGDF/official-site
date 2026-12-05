@@ -10,7 +10,7 @@
           <%= link_with_icon(video, t(".view_video"), "video-camera") %>
         </div>
       </div>
-      <%= render(Ui::HeadingComponent.new(level: 2, size: "2xl", tone: :primary, weight: :bold, class: "indie-game__name break-words")) { name } %>
+      <%= render(Ui::HeadingComponent.new(level: 2, tone: :primary, class: "indie-game__name break-words")) { name } %>
     </header>
     <% if description.present? %>
       <%= render Ui::ProseComponent.new(class: "indie-game__description") do %>

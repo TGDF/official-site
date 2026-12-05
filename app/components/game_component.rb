@@ -19,7 +19,9 @@ class GameComponent < ViewComponent::Base
                                           alt: website.present? ? name : ""))
     return image if website.blank?
 
-    link_to(image, website, target: "_blank", rel: "noopener", class: "block #{Ui::States::FOCUS}")
+    tag.div(class: "flex") do
+      render(Ui::LinkComponent.new(href: website, variant: :image, target: "_blank", rel: "noopener", class: "w-full")) { image }
+    end
   end
 
   def link_with_icon(link, label, icon_name)

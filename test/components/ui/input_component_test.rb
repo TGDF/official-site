@@ -29,11 +29,11 @@ module Ui
       assert_selector "input#session_duration[type=number]"
     end
 
-    test "marks the control of an invalid attribute without wrapping it" do
+    test "leaves the control of an invalid attribute unwrapped; its Field marks it invalid" do
       room = Room.new.tap(&:validate)
       render_inline(InputComponent.new(object_name: :room, method: :name, object: room))
 
-      assert_selector "input#room_name[aria-invalid=true]"
+      assert_selector "input#room_name:not([aria-invalid])"
       assert_no_selector ".field_with_errors"
     end
 

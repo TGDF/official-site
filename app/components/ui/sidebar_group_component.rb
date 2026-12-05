@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
-  # A sidebar entry that expands to its items; it starts open when one of them is current.
-  # A closed group hides its items, so Tab skips them.
+  # NavGroup: navigation entries under a ghost Button that expands them, on ui-sdk Collapsible. It
+  # starts open when one of its items is current. A closed group hides its items, so Tab skips them.
+  # The server writes the open state ui-sdk keeps on the root, and the panel shows from it, so the page
+  # shows the state before the script upgrades the group; ui-sdk then hides a closed panel.
   class SidebarGroupComponent < ViewComponent::Base
-    BUTTON = "flex w-full cursor-pointer items-center justify-between rounded-md px-2.5 py-1.5 text-muted-foreground " \
-             "#{States::HOVER} #{States::FOCUS}".freeze
-
     # An item is current when `current:` says so; without it, `current_page` decides from its href.
     renders_many :items, lambda { |href:, icon:, current: @current_page.call(href)|
       Ui::SidebarItemComponent.new(href:, icon:, current:)

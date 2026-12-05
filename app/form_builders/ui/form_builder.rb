@@ -29,25 +29,27 @@ module Ui
 
     def check_box(method, options = {}, checked_value = "1", unchecked_value = "0")
       @template.render(Ui::CheckboxComponent.new(object_name: @object_name, method:, checked_value:, unchecked_value:,
-                                                 **objectify_options(options)))
+                                                 **element_options(options)))
     end
 
-    # A checkbox and label per record, sending the checked values as `method[]`.
+    # A checkbox and label per record in a ui-sdk Checkbox Group, which sends the checked values as
+    # `method[]`. `native: true` keeps native checkboxes for the slot form's room range.
     def collection_check_boxes(method, collection, value_method, text_method, options = {}, _html_options = {})
       checked = Array(options[:checked]).map(&:to_s)
-      @template.safe_join(collection.map do |item|
+      boxes = collection.map do |item|
         value = item.public_send(value_method)
-        id = field_id(method, value)
-        @template.render(Ui::CheckFieldComponent.new) do
-          check_box(method, { multiple: true, id:, checked: checked.include?(value.to_s) }, value, nil) +
-            label(method, item.public_send(text_method), for: id)
-        end
-      end)
+        check_box_item(method, value, item.public_send(text_method), checked.include?(value.to_s), native: options[:native])
+      end
+      return @template.safe_join(boxes) if options[:native]
+
+      @template.tag.ui_checkbox_group(@template.safe_join(boxes), name: field_name(method, multiple: true),
+                                                                  "default-value": checked.join(",").presence,
+                                                                  class: "flex flex-col gap-2")
     end
 
     def file_field(method, options = {})
       self.multipart = true
-      @template.render(Ui::FileInputComponent.new(object_name: @object_name, method:, **objectify_options(options)))
+      @template.render(Ui::FileInputComponent.new(object_name: @object_name, method:, **element_options(options)))
     end
 
     def submit(value = nil, options = {})
@@ -57,13 +59,14 @@ module Ui
 
     # A labelled control: `f.field(:title) { f.text_field :title }`. `label:` replaces the
     # attribute's name, such as an association's name for its foreign key.
+    # The attribute's errors show under the control and mark it invalid.
     def field(method, label: nil, hint: nil, &)
-      @template.render(Ui::FieldComponent.new(label: self.label(method, label), hint:), &)
+      @template.render(Ui::FieldComponent.new(label: self.label(method, label), hint:, errors: errors_on(method)), &)
     end
 
     # A checkbox followed by its label.
     def check_box_field(method, **options)
-      @template.render(Ui::CheckFieldComponent.new) { check_box(method, options) + label(method) }
+      @template.render(Ui::FieldComponent.new(label: label(method), errors: errors_on(method), layout: :check)) { check_box(method, options) }
     end
 
     # A file input for an image, with the attached image at `variant` and its remove checkbox.
@@ -85,6 +88,24 @@ module Ui
 
     def actions(&)
       @template.render(Ui::FormActionsComponent.new, &)
+    end
+
+    private
+
+    # The builder's options a ui-sdk element takes; the rest only steer Rails' own tag helpers.
+    def element_options(options)
+      objectify_options(options).except(:skip_default_ids, :allow_method_names_outside_object)
+    end
+
+    def errors_on(method)
+      object.respond_to?(:errors) ? object.errors[method] : []
+    end
+
+    # A record's checkbox and label: in the group, which names it, or native for the room range.
+    def check_box_item(method, value, text, checked, native:)
+      id = field_id(method, value)
+      box = check_box(method, { id:, checked:, multiple: true, **(native ? { native: true } : { group: true }) }, value, nil)
+      @template.render(Ui::CheckFieldComponent.new) { box + label(method, text, for: id) }
     end
   end
 end

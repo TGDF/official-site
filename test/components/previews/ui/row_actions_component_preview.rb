@@ -18,5 +18,11 @@ module Ui
     def single
       render_with_template
     end
+
+    # Edit and delete actions in the front theme, as a shared part shows in each theme.
+    # @display theme front
+    def front
+      render_with_template(template: "ui/row_actions_component_preview/default")
+    end
   end
 end

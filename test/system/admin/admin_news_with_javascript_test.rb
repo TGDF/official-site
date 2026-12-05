@@ -11,7 +11,7 @@ module Admin
       fill_in "news_title", with: "Example"
       fill_in "news_slug", with: "example"
       fill_in_rich_text "news_content", with: "Example Content"
-      attach_file "news_thumbnail", file_fixture("TGDF.png")
+      attach_file_to "news_thumbnail", "TGDF.png"
       click_on "新增新聞"
 
       assert_table text: "Example"

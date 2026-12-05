@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Navigation
-  # - Used in: none yet; Tabs (the agenda's days) is to render it
+  # - Used in: app/components/ui/tabs_component.rb
   class TabComponentPreview < ViewComponent::Preview
     # The agenda's days, one selected.
     # @param selected select { choices: [1, 2, 3] }

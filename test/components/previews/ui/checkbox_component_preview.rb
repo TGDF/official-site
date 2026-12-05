@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Ui
-  # A checkbox for one boolean attribute of an admin form, drawn in the primary colour.
+  # A checkbox for one boolean attribute of an admin form: the ui-sdk Checkbox, filled in the
+  # primary colour when checked.
   #
   # - Level: Atom
   # - Kind: Form controls

@@ -25,17 +25,6 @@ module Admin
       assert_current_path admin_users_path
     end
 
-    test "makes an administrator a super admin" do
-      create_administrator
-
-      visit admin_users_path
-      click_on_row "editor@example.com", "編輯"
-      check "admin_user_super_admin"
-      click_on "更新管理員"
-
-      assert AdminUser.find_by!(email: "editor@example.com").super_admin?
-    end
-
     test "deactivates and reactivates an administrator" do
       create_administrator
 

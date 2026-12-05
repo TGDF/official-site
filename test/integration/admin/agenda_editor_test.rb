@@ -20,7 +20,7 @@ module Admin
 
       assert_select "main div.shadow-raised:has(h2)" do
         assert_select "h2", text: "議程編輯"
-        assert_select "[role=tablist]"
+        assert_select "ui-tabs-list"
         assert_select "[data-controller=agenda-editor]"
       end
     end
@@ -28,8 +28,8 @@ module Admin
     test "shows the first day's tab and grid when no day is asked for" do
       get admin_agenda_path
 
-      assert_select "[role=tab][aria-selected=true]", text: /Day 1/
-      assert_select "[role=tab][aria-selected=false][href='#{admin_agenda_path(day: @second.id)}']", text: /Day 2/
+      assert_select "ui-tabs-tab > a[data-selected]", text: /Day 1/
+      assert_select "ui-tabs-tab > a:not([data-selected])[href='#{admin_agenda_path(day: @second.id)}']", text: /Day 2/
       assert_select "[data-controller=agenda-editor][data-agenda-editor-day-value='#{@first.id}']"
       assert_select "turbo-frame#agenda_dialog"
     end
@@ -37,7 +37,7 @@ module Admin
     test "shows the day its tab asks for" do
       get admin_agenda_path(day: @second.id)
 
-      assert_select "[role=tab][aria-selected=true]", text: /Day 2/
+      assert_select "ui-tabs-tab > a[data-selected]", text: /Day 2/
       assert_select "[data-agenda-editor-day-value='#{@second.id}']"
     end
 
@@ -46,7 +46,7 @@ module Admin
 
       get admin_agenda_path
 
-      assert_select "[role=tablist]", count: 0
+      assert_select "ui-tabs-list", count: 0
       assert_select "p", text: "還沒有日期，先新增一天再安排時段"
       assert_select "a[href='#{new_admin_day_path}'][data-turbo-frame=agenda_dialog]"
     end
@@ -56,16 +56,16 @@ module Admin
 
       get admin_agenda_path
 
-      assert_select "[role=tabpanel] [data-controller=agenda-editor]", count: 0
-      assert_select "[role=tabpanel] p", text: "這一天還沒有場地，新增場地後就能在格子上拖出時段"
-      assert_select "[role=tabpanel] a[href='#{new_admin_room_path}'][data-turbo-frame=agenda_dialog]"
+      assert_select "ui-tabs-panel [data-controller=agenda-editor]", count: 0
+      assert_select "ui-tabs-panel p", text: "這一天還沒有場地，新增場地後就能在格子上拖出時段"
+      assert_select "ui-tabs-panel a[href='#{new_admin_room_path}'][data-turbo-frame=agenda_dialog]"
     end
 
     test "fills a new slot's form with the day, time and rooms a drag selected" do
       get new_admin_slot_path(slot: { day_id: @second.id, starts_at: "10:15", ends_at: "11:00", room_ids: [ @room.id ] }), headers: FRAME
 
       assert_select "turbo-frame#agenda_dialog dialog" do
-        assert_select "select[name='slot[day_id]'] option[selected][value='#{@second.id}']"
+        assert_select "ui-select[name='slot[day_id]'][default-value='#{@second.id}']"
         assert_select "input[name='slot[starts_at]'][value^='10:15']"
         assert_select "input[name='slot[ends_at]'][value^='11:00']"
         assert_select "input[type=checkbox][value='#{@room.id}'][checked]"
@@ -76,7 +76,7 @@ module Admin
       get new_admin_slot_path(slot: { day_id: @first.id, starts_at: "10:00", ends_at: "10:30", room_ids: [ @room.id ],
                                       session_id: sessions(:keynote).id }), headers: FRAME
 
-      assert_select "select[name='slot[session_id]'] option[selected][value='#{sessions(:keynote).id}']"
+      assert_select "ui-select[name='slot[session_id]'][default-value='#{sessions(:keynote).id}']"
     end
 
     test "lists only the sessions no slot holds beside the grid" do

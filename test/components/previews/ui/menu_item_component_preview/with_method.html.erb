@@ -1,9 +1,7 @@
 <%= render Ui::TopbarComponent.new do %>
-  <%= render Ui::DropdownMenuComponent.new(label: "帳號", width: :fit, open: true) do |menu| %>
+  <%= render Ui::MenuComponent.new(label: "帳號", width: :fit, open: true) do |menu| %>
     <% menu.with_trigger { "admin" } %>
-    <% menu.with_header do %>
-      <%= render(Ui::MenuHeaderComponent.new) { "admin@example.com" } %>
-    <% end %>
+    <% menu.with_header { "admin@example.com" } %>
     <% menu.with_footer_item(href: "#", method: :delete) { "登出" } %>
   <% end %>
 <% end %>

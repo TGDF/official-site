@@ -1,7 +1,7 @@
-<nav class="bg-muted p-4" aria-label="<%= t('.label') %>">
-  <ol class="flex flex-wrap gap-x-2 text-muted-foreground">
-    <% each do |link| %>
-      <li class="<%= CRUMB %>"><%= crumb(link) %></li>
+<%= render Ui::CardComponent.new(variant: :muted, tag: :nav, class: "p-4", aria: { label: t(".label") }) do %>
+  <ol class="flex flex-wrap gap-x-2">
+    <% each_with_index do |link, index| %>
+      <li class="min-w-0 break-words"><%= crumb(link) %><%= separator if index < size - 1 %></li>
     <% end %>
   </ol>
-</nav>
+<% end %>

@@ -4,33 +4,47 @@ require "test_helper"
 
 module Ui
   class SelectComponentTest < ViewComponent::TestCase
-    test "lists the choices" do
-      render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: %w[ZH EN]))
+    test "lists the choices in a ui-sdk select named for the attribute" do
+      render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: [ %w[中文 ZH], %w[英文 EN] ]))
 
-      assert_selector "select#agenda_language.border-input option", count: 2
+      assert_selector "ui-select[name='agenda[language]'] ui-select-item", count: 2
+      assert_selector "ui-select-item[value='EN']", text: "英文"
     end
 
-    test "lists a collection of records" do
+    test "opens from a trigger with the attribute's id, drawn like an input" do
+      render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: %w[ZH EN]))
+
+      assert_empty InputComponent::BASE.split - page.find("ui-select-trigger > button#agenda_language[type=button]")[:class].split
+    end
+
+    test "lists a collection of records after its blank choice" do
       render_inline(SelectComponent.new(object_name: :agenda, method: :room_id, collection: [ Room.new(id: 7, name: "R7") ],
                                         options: { include_blank: true }))
 
-      assert_selector "select#agenda_room_id option[value='7']", text: "R7"
-      assert_selector "select#agenda_room_id option[value='']"
+      assert_selector "ui-select-item:first-child[value='']"
+      assert_selector "ui-select-item[value='7']", text: "R7"
     end
 
-    test "shares the input's box and changes only its padding when it takes several values" do
-      single = select_classes
-      multiple = select_classes(multiple: true)
+    test "starts at the record's value and sends it unchanged before the select's own" do
+      render_inline(SelectComponent.new(object_name: :session, method: :language, choices: %w[ZH EN],
+                                        options: { object: Session.new(language: "EN") }))
 
-      assert_empty InputComponent::BASE.split - single
-      assert_equal single - SelectComponent::MULTIPLE[false].split, multiple - SelectComponent::MULTIPLE[true].split
+      assert_selector "input[type=hidden][name='session[language]'][value='EN'] + ui-select[default-value='EN']", visible: :all
     end
 
-    private
+    test "starts at the first choice without a value, as a native select does" do
+      render_inline(SelectComponent.new(object_name: :slot, method: :day_id, collection: [ Day.new(id: 3, label: "D3") ],
+                                        text_method: :label, options: { object: Slot.new }))
 
-    def select_classes(**html)
-      render_inline(SelectComponent.new(object_name: :agenda, method: :room_id, choices: %w[A B], **html))
-      page.find("select")[:class].split
+      assert_selector "input[type=hidden][value='3'] + ui-select[default-value='3']", visible: :all
+    end
+
+    test "takes several values after Rails' empty one" do
+      rooms = [ Room.new(id: 1, name: "A"), Room.new(id: 2, name: "B") ]
+      render_inline(SelectComponent.new(object_name: :session, method: :room_ids, collection: rooms, multiple: true,
+                                        options: { selected: [ 1, 2 ] }))
+
+      assert_selector "input[type=hidden][name='session[room_ids][]'][value=''] + ui-select[multiple][default-value='1,2']", visible: :all
     end
   end
 end

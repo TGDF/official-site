@@ -2,10 +2,10 @@
 
 module Ui
   # @display theme admin
-  # Text that labels a dropdown menu panel, such as the signed-in account; a long address is truncated.
+  # Text that labels a menu, such as the signed-in account; a long address is truncated.
   # Rendered in the open account menu at the end of the topbar, where it is used.
   #
-  # - Level: Part of DropdownMenu
+  # - Level: Part of Menu (alias for callers not yet moved; Menu draws its header itself)
   # - Kind: Navigation
   # - Used in: app/views/admin/shared/_header.html.erb
   class MenuHeaderComponentPreview < ViewComponent::Preview

@@ -19,5 +19,11 @@ module Ui
     def without_description
       render(Ui::PageHeaderComponent.new(title: "Dashboard"))
     end
+
+    # A title with its description in the front theme, as a shared part shows in each theme.
+    # @display theme front
+    def front
+      render(Ui::PageHeaderComponent.new(title: "Rooms", description: "Manage every room"))
+    end
   end
 end

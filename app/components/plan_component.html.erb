@@ -6,7 +6,7 @@
   <% end %>
   <% if button_label.present? %>
     <% card.with_action do %>
-      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: button_target, target: '_blank')) { button_label } %>
+      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: button_target, target: '_blank')) { button_label } %>
     <% end %>
   <% end %>
 <% end %>

@@ -8,6 +8,8 @@ module Ui
     INVALID = "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive"
     CURRENT = "aria-current:bg-selected aria-current:text-selected-foreground"
     HOVER = "hover:bg-accent hover:text-accent-foreground"
+    # The item a ui-sdk list or menu has under the pointer or keyboard focus.
+    HIGHLIGHTED = "data-highlighted:bg-accent data-highlighted:text-accent-foreground"
     # An option picked up from the keyboard, or chosen in a list.
     SELECTED = "aria-selected:bg-selected aria-selected:text-selected-foreground"
     # A carried item: its place fades while a copy on a popover surface follows the pointer.

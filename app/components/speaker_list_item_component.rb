@@ -1,13 +1,15 @@
 # frozen_string_literal: true
 
-# A speaker card on the speakers page: the avatar at its variant size, then the name linking
-# to the speaker and the speaker's title. The avatar repeats the name's link for pointer
-# users only, so keyboard and screen reader users meet one link per speaker.
+# Alias for callers not yet moved: a speaker card is SpeakerItemComponent.
 class SpeakerListItemComponent < ViewComponent::Base
   with_collection_parameter :speaker
 
   def initialize(speaker:)
     super()
     @speaker = speaker
+  end
+
+  def call
+    render SpeakerItemComponent.new(speaker: @speaker)
   end
 end

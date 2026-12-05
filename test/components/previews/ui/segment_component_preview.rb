@@ -8,7 +8,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Forms
-  # - Used in: none yet; SegmentedControl (the agenda editor's time scale) is to render it
+  # - Used in: app/components/ui/segmented_control_component.rb
   class SegmentComponentPreview < ViewComponent::Preview
     # The agenda editor's time scale, one option checked.
     # @param checked select { choices: [5, 10, 15, 30] }

@@ -11,17 +11,17 @@ module Ui
       end
     end
 
-    test "groups its options under its label" do
-      assert_selector "[role=radiogroup][aria-label='時間刻度'] input[type=radio][name=scale]", count: 2, visible: :all
+    test "names its options and starts at the one given" do
+      assert_selector "ui-segmented-control[aria-label='時間刻度'][name=scale][default-value='15']"
     end
 
-    test "names each option by its text and checks the one given" do
-      assert_selector "label", text: "5 分" do
-        assert_selector "input[value='5']:not([checked])", visible: :all
-      end
-      assert_selector "label", text: "15 分" do
-        assert_selector "input[value='15'][checked]", visible: :all
-      end
+    test "draws each option as a Segment on a muted track" do
+      assert_selector "ui-segmented-control.bg-muted > ui-segmented-control-item[value='5']", text: "5 分"
+      assert_selector "ui-segmented-control.bg-muted > ui-segmented-control-item[value='15']", text: "15 分"
+    end
+
+    test "leaves the checked mark to ui-sdk, so a refreshed page never marks two options" do
+      assert_no_selector "[data-checked]"
     end
   end
 end

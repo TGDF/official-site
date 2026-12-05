@@ -2,10 +2,10 @@
 
 module Ui
   # @display theme admin
-  # Links that switch between views of one page, such as the locale a translated record is edited in.
-  # It fills the width of the admin page it heads.
+  # Alias for callers not yet moved: links that switch between views of one page, such as the locale a
+  # translated record is edited in, render Tabs.
   #
-  # - Level: Component
+  # - Level: Molecule
   # - Kind: Navigation
   # - Used in: app/helpers/admin/page_helper.rb
   class SegmentedNavComponentPreview < ViewComponent::Preview

@@ -33,19 +33,12 @@ DesignSystem/ElementLook:
   Exclude:
     # Offenders until the design system refactor reaches them; this list only shrinks.
     - app/components/ui/dialog_component.rb
-    - app/components/ui/dropdown_menu_component.rb
     - app/components/ui/form_actions_component.rb
-    - app/components/ui/menu_header_component.rb
-    - app/components/ui/outline_card_component.rb
     - app/components/ui/section_component.rb
-    - app/components/ui/segmented_control_component.rb
-    - app/components/ui/segmented_nav_component.rb
     - app/components/ui/sidebar_component.rb
-    - app/components/ui/sidebar_group_component.rb
     - app/components/ui/sidebar_section_component.rb
     - app/components/ui/states.rb
     - app/components/ui/tabs_component.rb
-
 
 DesignSystem/FoundationRole:
   Enabled: true
@@ -56,11 +49,5 @@ DesignSystem/FoundationRole:
   Exclude:
     # Offenders until the design system refactor reaches them; this list only shrinks.
     - app/components/ui/dialog_component.rb
-    - app/components/ui/dropdown_menu_component.rb
-    - app/components/ui/menu_header_component.rb
-    - app/components/ui/segmented_control_component.rb
-    - app/components/ui/segmented_nav_component.rb
     - app/components/ui/sidebar_component.rb
-    - app/components/ui/sidebar_group_component.rb
     - app/components/ui/sidebar_section_component.rb
-    - app/components/ui/tabs_component.rb

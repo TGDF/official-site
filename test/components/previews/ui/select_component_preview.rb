@@ -2,7 +2,7 @@
 
 module Ui
   # A select for one attribute of an admin form, from choices or from records, in the admin
-  # form's card. It is as tall as an input.
+  # form's card: the ui-sdk Select, whose trigger is as tall as an input.
   #
   # - Level: Atom
   # - Kind: Form controls
@@ -18,7 +18,7 @@ module Ui
     end
 
     # Choices from a collection of records, with the record's day chosen; a multiple select takes
-    # several values, as a session picks its speakers, and needs no room for the chevron.
+    # several values, as a session picks its speakers.
     # @param multiple toggle
     def collection(multiple: false)
       if multiple

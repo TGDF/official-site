@@ -2,7 +2,7 @@
   <%= render Ui::OutlineCardComponent.new(title:, level: 3, centered:) do |card| %>
     <p class="grow">Body of the card</p>
     <% card.with_action do %>
-      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: "#")) { "Buy now" } %>
+      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: "#")) { "Buy now" } %>
     <% end %>
   <% end %>
 <% end %>

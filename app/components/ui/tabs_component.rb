@@ -1,27 +1,20 @@
 # frozen_string_literal: true
 
 module Ui
-  # Route tabs: each tab is a link to the same page showing another view in the one panel below,
-  # so only the selected tab's view is rendered. The tabs controller moves between tabs with the
-  # arrow keys, Home and End, following each link as it selects it.
+  # Route tabs: the ui-sdk Tabs with each tab a link to another view of the same page, drawn by the
+  # Tab atom above a rule. Only the selected tab's view is rendered, in the one panel below; without
+  # content the tabs head a view the page renders itself, such as the locale a record is edited in.
+  # The arrow keys follow a tab's link as they select it, and the tabs controller puts focus back on
+  # the tabs in the page that arrives.
   class TabsComponent < ViewComponent::Base
-    TAB = "-mb-px inline-flex items-center border-b-2 border-transparent px-3 py-2 text-sm font-medium whitespace-nowrap " \
-          "text-muted-foreground hover:text-foreground aria-selected:border-primary aria-selected:text-foreground #{States::FOCUS}".freeze
-
     renders_many :tabs, lambda { |href:, selected: false, &block|
-      link_to(href, class: TAB, role: "tab", id: (selected_tab_id if selected), tabindex: (selected ? 0 : -1),
-                    aria: { selected:, controls: panel_id }, data: { tabs_target: "tab", action: "keydown->tabs#move" }, &block)
+      @value = href if selected
+      tag.ui_tabs_tab(value: href) { render(Ui::TabComponent.new(href:, selected:), &block) }
     }
 
     def initialize(label:)
       super()
       @label = label
     end
-
-    private
-
-    def panel_id = "tabs-panel-#{object_id}"
-
-    def selected_tab_id = "tabs-selected-#{object_id}"
   end
 end

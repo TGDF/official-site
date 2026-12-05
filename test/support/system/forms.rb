@@ -22,16 +22,33 @@ module System
     end
 
     def select_in_form(form, **options)
-      options.each { |key, option| select option, from: "#{form}_#{key}" }
+      options.each { |key, option| select_option option, from: "#{form}_#{key}" }
     end
 
     def check_in_form(form, *keys)
-      keys.each { |key| check "#{form}_#{key}" }
+      keys.each { |key| find("label[for='#{form}_#{key}']").click }
     end
 
     # Attaches files from test/fixtures/files.
     def attach_in_form(form, **files)
-      files.each { |key, name| attach_file "#{form}_#{key}", file_fixture(name) }
+      files.each { |key, name| attach_file_to "#{form}_#{key}", name }
+    end
+
+    # Opens a ui-sdk select from its trigger and picks the option, as a person does.
+    def select_option(option, from:)
+      trigger = find("##{from}")
+      trigger.click
+      trigger.ancestor("ui-select").find("ui-select-item", text: option, exact_text: true).click
+    end
+
+    # Checks a ui-sdk checkbox through its label, which a person clicks.
+    def check_label(text)
+      find("label", text:, exact_text: true).click
+    end
+
+    # Chooses a file from test/fixtures/files through a ui-sdk file input's trigger.
+    def attach_file_to(trigger, name)
+      attach_file(file_fixture(name)) { find("##{trigger}").click }
     end
   end
 end

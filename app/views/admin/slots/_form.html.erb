@@ -8,7 +8,7 @@
       <%= f.field(:room_ids, hint: t('.rooms_hint')) do %>
         <div data-controller="room-range" data-action="change->room-range#fill">
           <%= render(Ui::ButtonComponent.new(type: 'button', variant: :outline, size: :sm, data: { action: 'room-range#all' })) { t('.all_rooms') } %>
-          <%= f.collection_check_boxes :room_ids, Room.all, :id, :name, checked: slot.room_ids %>
+          <%= f.collection_check_boxes :room_ids, Room.all, :id, :name, checked: slot.room_ids, native: true %>
         </div>
       <% end %>
       <%= f.field(:session_id, hint: t('.session_hint')) { f.collection_select :session_id, Session.where(slot_id: [ nil, slot.id ].uniq), :id, :subject, { include_blank: true, selected: slot.session_id } } %>

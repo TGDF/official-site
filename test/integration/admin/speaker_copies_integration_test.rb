@@ -12,8 +12,8 @@ module Admin
     test "lists the other years to copy from" do
       get new_admin_speaker_copy_path
 
-      assert_select "select[name=source_site_id] option", text: "Other Site"
-      assert_select "select[name=source_site_id] option", text: "Main Site", count: 0
+      assert_select "ui-select[name=source_site_id] ui-select-item", text: "Other Site"
+      assert_select "ui-select[name=source_site_id] ui-select-item", text: "Main Site", count: 0
     end
 
     test "lists the speakers of the chosen year" do

@@ -93,11 +93,11 @@ module Admin
       visit admin_agenda_path
       assert_equal 36, visible_lines
 
-      choose "5 分", allow_label_click: true
+      find("ui-segmented-control-item", exact_text: "5 分").click
       assert_equal 108, visible_lines
 
       visit admin_agenda_path
-      assert_checked_field "5 分", visible: :all
+      assert_css "ui-segmented-control-item[data-checked]", exact_text: "5 分"
       assert_equal 108, visible_lines
     end
 

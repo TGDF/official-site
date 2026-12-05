@@ -1,15 +1,14 @@
-<%= tag.div class: "group/sidebar-group flex flex-col gap-1", data: { controller: "disclosure", open: open? || nil } do %>
-  <button type="button" class="<%= BUTTON %>"
-          aria-expanded="<%= open? %>" aria-controls="<%= @id %>" data-disclosure-target="button" data-action="click->disclosure#toggle">
-    <span class="flex items-center gap-2.5">
-      <%= render Ui::IconComponent.new(name: @icon) %>
-      <span class="text-sm"><%= @label %></span>
-    </span>
-    <%= render Ui::IconComponent.new(name: "caret-down", class: "transition-transform duration-200 group-data-open/sidebar-group:rotate-180") %>
-  </button>
-  <div id="<%= @id %>" class="hidden flex-col gap-0.5 pl-6 transition-opacity duration-200 group-data-open/sidebar-group:flex starting:opacity-0">
-    <% items.each do |item| %>
-      <%= item %>
+<%= tag.ui_collapsible(class: "group/nav-group flex flex-col gap-1", "default-open": open? || nil, data: { open: open? || nil }) do %>
+  <ui-collapsible-trigger class="block">
+    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, class: "w-full", aria: { expanded: open?.to_s, controls: @id }) do %>
+      <span class="flex flex-1 items-center gap-2">
+        <%= render Ui::IconComponent.new(name: @icon) %>
+        <span><%= @label %></span>
+      </span>
+      <%= render Ui::IconComponent.new(name: "caret-down", class: "transition-transform duration-base ease-base group-data-open/nav-group:rotate-180") %>
     <% end %>
-  </div>
+  </ui-collapsible-trigger>
+  <%= tag.ui_collapsible_panel(id: @id, class: "hidden flex-col gap-1 pl-6 group-data-open/nav-group:flex") do %>
+    <%= safe_join(items) %>
+  <% end %>
 <% end %>

@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
-require "application_system_test_case"
+require "javascript_system_test_case"
 
 module Admin
-  class CopyFromAnotherYearTest < ApplicationSystemTestCase
+  class CopyFromAnotherYearWithJavaScriptTest < JavaScriptSystemTestCase
     include System::Admin::SponsorData
 
     setup do
@@ -27,7 +27,7 @@ module Admin
       ActsAsTenant.with_tenant(@source_site) { create_sponsor "去年的夥伴", level: "去年的等級" }
 
       copy_from_source "合作夥伴", row: "去年的夥伴" do
-        select "白金級", from: "level_id"
+        select_option "白金級", from: "level_id"
       end
 
       assert_css "tr", text: /去年的夥伴.*白金級/
@@ -37,9 +37,9 @@ module Admin
 
     def copy_from_source(group, row:)
       visit_admin "從其他年份複製", group: group
-      select @source_site.name, from: "source_site_id"
+      select_option @source_site.name, from: "source_site_id"
       submit_with "列出資料"
-      check row
+      check_label row
       yield if block_given?
       submit_with "複製"
     end

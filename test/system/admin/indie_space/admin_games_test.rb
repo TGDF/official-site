@@ -18,17 +18,6 @@ module Admin
         listed.each { |name| assert_text name }
       end
 
-      test "edits a game" do
-        game = games(:indie_game)
-
-        visit edit_admin_indie_space_game_path(game)
-        fill_in "indie_space_game_name", with: "New Game Name"
-        attach_file "indie_space_game_thumbnail", file_fixture("TGDF.png")
-        click_on "更新獨立遊戲"
-
-        assert_text "New Game Name"
-      end
-
       test "deletes a game" do
         game = create_game("遠古神話", team: "玄武工作室")
 

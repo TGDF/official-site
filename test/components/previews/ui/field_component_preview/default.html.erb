@@ -1,5 +1,9 @@
 <%= render Ui::CardComponent.new do %>
-  <%= form_with model: room, url: "#", builder: Ui::FormBuilder do |f| %>
-    <%= f.field(:name, hint:) { f.text_field :name } %>
+  <%= form_with model: record, url: "#", builder: Ui::FormBuilder do |f| %>
+    <% if layout == :check %>
+      <%= f.check_box_field :visible %>
+    <% else %>
+      <%= f.field(:name, hint:) { f.text_field :name } %>
+    <% end %>
   <% end %>
 <% end %>

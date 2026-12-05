@@ -1,19 +1,27 @@
-<% cache [I18n.locale, @item] do %>
-<%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "flex flex-col gap-4 p-6 lg:flex-row") do %>
-  <div class="lg:w-1/4">
-    <%= link_to url, target: "_blank", class: "block #{Ui::States::FOCUS}" do %>
-      <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
-    <% end %>
-  </div>
-  <div class="flex min-w-0 flex-1 flex-col gap-2 break-words">
-    <%= render Ui::HeadingComponent.new(level: 3, size: "xl") do %>
-      <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
-    <% end %>
-    <% if description.present? %>
-      <%= render Ui::ProseComponent.new do %>
-        <%= description %>
-      <% end %>
-    <% end %>
-  </div>
+<% cache [I18n.locale, @layout, @item] do %>
+<% if logo? %>
+  <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
+    <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
+  <% end %>
+<% else %>
+  <%= render Ui::CardComponent.new(variant: :outline, tag: :article) do %>
+    <div class="flex flex-col gap-4 p-6 lg:flex-row">
+      <div class="flex lg:w-1/4">
+        <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
+          <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
+        <% end %>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-col gap-2 break-words">
+        <%= render Ui::HeadingComponent.new(level: 3) do %>
+          <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
+        <% end %>
+        <% if description.present? %>
+          <%= render Ui::ProseComponent.new do %>
+            <%= description %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
 <% end %>
 <% end %>

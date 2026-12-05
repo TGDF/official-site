@@ -1,6 +1,6 @@
 <%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
   <% sidebar.with_header do %>
-    <%= render Ui::DropdownMenuComponent.new(align: :start, width: :full, open: true) do |menu| %>
+    <%= render Ui::MenuComponent.new(align: :start, width: :full, open: true) do |menu| %>
       <% menu.with_trigger { "TGDF 2026" } %>
       <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
       <% menu.with_item(href: "#") { "TGDF 2025" } %>

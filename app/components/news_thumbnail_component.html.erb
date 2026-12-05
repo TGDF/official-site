@@ -1,5 +1,5 @@
 <%= tag.div(**frame_attributes) do %>
-  <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: @size, width: :full) %>
+  <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: @size, width: image_width) %>
   <% if calendar_visible? %>
     <%= render Ui::CardComponent.new(variant: :inverse, tag: :time, datetime: created_at.iso8601, class: "absolute top-4 right-4 p-4 text-center") do %>
       <%= created_at.day %><br>

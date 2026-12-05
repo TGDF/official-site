@@ -2,7 +2,7 @@
                       data: { controller: "agenda-editor",
                               action: "sessionmove->agenda-editor#placeSession slotchange->agenda-editor#moveSlot slotdraw->agenda-editor#drawSlot roommove->agenda-editor#moveRoom",
                               agenda_editor_day_value: @day.id, agenda_editor_new_slot_url_value: new_admin_slot_path, agenda_editor_frame_value: FRAME }) do %>
-  <%= render Ui::SegmentedControlComponent.new(label: t(".scale"), name: "scale", class: "self-start", data: { action: "change->agenda-editor#rescale" }) do |control| %>
+  <%= render Ui::SegmentedControlComponent.new(label: t(".scale"), name: "scale", class: "self-start", data: { action: "valuechange->agenda-editor#rescale" }) do |control| %>
     <% SCALES.each do |scale| %>
       <% control.with_item(value: scale, checked: scale == DEFAULT_SCALE) { t(".minutes", count: scale) } %>
     <% end %>

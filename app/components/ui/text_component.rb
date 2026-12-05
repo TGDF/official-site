@@ -5,7 +5,7 @@ module Ui
   # Without a role it takes its container's, as inside a heading.
   class TextComponent < ViewComponent::Base
     ROLES = { none: nil, body: "text-body", label: "text-label", caption: "text-caption" }.freeze
-    TONES = { default: nil, muted: "text-muted-foreground", primary: "text-primary" }.freeze
+    TONES = { default: nil, muted: "text-muted-foreground", primary: "text-primary", destructive: "text-destructive" }.freeze
     WEIGHTS = { normal: nil, medium: "font-medium", semibold: "font-semibold" }.freeze
 
     # Alias for callers not yet moved.

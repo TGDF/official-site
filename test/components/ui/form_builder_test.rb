@@ -7,9 +7,9 @@ module Ui
     test "labels a field and styles its control" do
       render_form(Room.new) { |f| f.field(:name, hint: "Shown on the agenda") { f.text_field :name } }
 
-      assert_selector "div.flex-col.gap-2 > label[for=room_name] + input#room_name"
-      assert_selector "input#room_name.border-input"
-      assert_selector "p", text: "Shown on the agenda"
+      assert_selector "ui-field.flex-col.gap-2 > ui-field-label > label[for=room_name]"
+      assert_selector "ui-field-label + input#room_name.border-input"
+      assert_selector "ui-field-description > p", text: "Shown on the agenda"
     end
 
     test "labels a field with the given text" do
@@ -38,32 +38,52 @@ module Ui
       assert_no_selector "[role=alert]"
     end
 
-    test "keeps the label next to its control when the attribute is invalid" do
+    test "marks an invalid attribute's field and shows its error, keeping the control unwrapped" do
       room = Room.new.tap(&:validate)
       render_form(room) { |f| f.field(:name) { f.text_field :name } }
 
-      assert_selector "div.gap-2 > label[for=room_name] + input#room_name[aria-invalid=true]"
+      assert_selector "ui-field[invalid] > ui-field-label + input#room_name + ui-field-error", text: room.errors[:name].first
+      assert_no_selector ".field_with_errors"
     end
 
     test "puts a checkbox before its label, one gap apart" do
-      render_form(Room.new) { |f| f.check_box_field :name }
+      render_form(MenuItem.new) { |f| f.check_box_field :visible }
 
-      assert_selector "div.flex.gap-2 > input[type=checkbox] + label"
+      assert_selector "ui-field div.flex.gap-2 > ui-checkbox#menu_item_visible + ui-field-label > label[for=menu_item_visible]"
     end
 
-    test "lists a labelled checkbox per record, sending the checked ones as an array" do
+    test "lists a labelled checkbox per record in a group sending the checked ones as an array" do
       rooms = [ Room.new(id: 1, name: "A"), Room.new(id: 2, name: "B") ]
       render_form(Session.new) { |f| f.collection_check_boxes(:room_ids, rooms, :id, :name, checked: [ "2" ]) }
 
-      assert_selector "div.flex.gap-2 > input[type=checkbox][name='session[room_ids][]'][value='1']#session_room_ids_1 + label[for=session_room_ids_1]", text: "A"
-      assert_selector "input#session_room_ids_2[checked]"
-      assert_no_selector "input#session_room_ids_1[checked]"
+      assert_selector "ui-checkbox-group[name='session[room_ids][]'][default-value='2'] ui-checkbox#session_room_ids_1[value='1'] + label[for=session_room_ids_1]",
+                      text: "A"
+      assert_selector "ui-checkbox#session_room_ids_2[data-checked]"
+      assert_no_selector "ui-checkbox#session_room_ids_1[data-checked]"
+    end
+
+    test "keeps native checkboxes per record when asked" do
+      render_form(Session.new) { |f| f.collection_check_boxes(:room_ids, [ Room.new(id: 1, name: "A") ], :id, :name, native: true) }
+
+      assert_selector "input[type=checkbox][name='session[room_ids][]']#session_room_ids_1 + label[for=session_room_ids_1]"
+      assert_no_selector "ui-checkbox-group"
+    end
+
+    test "renders selects and file inputs as ui-sdk elements" do
+      render_form(Speaker.new) do |f|
+        f.select(:name, %w[A B]) + f.collection_select(:slug, [ Room.new(id: 1, name: "A") ], :id, :name) + f.file_field(:avatar)
+      end
+
+      assert_selector "ui-select[name='speaker[name]']"
+      assert_selector "ui-select[name='speaker[slug]'] ui-select-item[value='1']"
+      assert_selector "ui-file-input[name='speaker[avatar]']"
+      assert_no_selector "[skip_default_ids], [allow_method_names_outside_object]"
     end
 
     test "spaces the fields of the form body" do
       render_form(Room.new) { |f| f.body(columns: 2) { f.field(:name) { f.text_field :name } } }
 
-      assert_selector "div.grid.md\\:grid-cols-2 > div > label[for=room_name]"
+      assert_selector "div.grid.md\\:grid-cols-2 > ui-field label[for=room_name]"
     end
 
     test "shows an attached image above its remove checkbox" do
@@ -71,8 +91,8 @@ module Ui
       speaker.avatar.attach(io: file_fixture("Aotoki.jpg").open, filename: "Aotoki.jpg")
       render_form(speaker) { |f| f.image_field :avatar, variant: :v1 }
 
-      assert_selector "input[type=file]#speaker_avatar"
-      assert_selector "img[alt=''][width='270'] + div input[type=checkbox]#speaker_remove_avatar"
+      assert_selector "ui-file-input button#speaker_avatar"
+      assert_selector "img[alt=''][width='270'] + ui-field ui-checkbox#speaker_remove_avatar"
     end
 
     test "leaves out the preview without an attachment" do

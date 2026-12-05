@@ -26,6 +26,7 @@ module Admin
     private
 
     def open_account_menu
+      assert_no_link "登出"
       find("button[aria-label='帳號']").click
     end
   end

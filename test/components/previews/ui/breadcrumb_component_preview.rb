@@ -28,5 +28,11 @@ module Ui
       render(Ui::BreadcrumbComponent.new(breadcrumbs: [ Crumb.new("首頁", "#", false), Crumb.new("最新消息", "#", false),
                                                         Crumb.new(title, "#", true) ]))
     end
+
+    # One level under the home page in the admin theme, as a shared part shows in each theme.
+    # @display theme admin
+    def admin
+      default
+    end
   end
 end

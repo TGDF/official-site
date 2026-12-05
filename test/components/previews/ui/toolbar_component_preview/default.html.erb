@@ -1,0 +1,5 @@
+<%= render Ui::ToolbarComponent.new(label: "議程") do |toolbar| %>
+  <% toolbar.with_item_link(href: "#", icon: "plus", variant: :outline, size: :sm) { "新增日期" } %>
+  <% toolbar.with_item_link(href: "#", icon: "pencil", variant: :outline, size: :sm) { "編輯此日" } %>
+  <% toolbar.with_item_link(href: "#", icon: "plus", variant: :outline, size: :sm) { "新增時段" } %>
+<% end %>
