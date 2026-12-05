@@ -43,14 +43,35 @@ Colour names follow [shadcn/ui theming](https://ui.shadcn.com/docs/theming): a s
 
 ### Colour Roles
 
-Each role below comes with the variants that exist in `theme.css`, such as `primary-hover` or `destructive-muted-foreground`.
+Each role has one use, following shadcn/ui, so the role a part needs is known before it is drawn. Two roles may share a value in a theme; markup still picks the role by its use.
 
 | Role | Use |
 |---|---|
-| `background`, `foreground`, `card`, `popover` | Page and surfaces |
-| `primary`, `secondary`, `accent`, `muted` | Emphasis, from strong to quiet |
-| `border`, `input`, `ring` | Edges and focus |
-| `destructive`, `success`, `warning`, `info` | Status |
+| `background`, `foreground` | The page and its text |
+| `card` | A surface resting on the page |
+| `popover` | A surface floating above the page |
+| `primary` | The main action, and the mark of an item in use |
+| `secondary` | A filled surface of lower emphasis |
+| `muted` | A quiet surface; `muted-foreground` for secondary text |
+| `accent` | An interactive item under the pointer or carried |
+| `selected` | The current or selected item |
+| `border`, `input`, `ring` | Edges, form fields and focus |
+| `destructive`, `success`, `warning`, `info` | Status, with `-muted` for its quiet surface |
+
+Variants such as `primary-hover` and `destructive-muted-foreground` live in `theme.css` beside their role.
+
+### Interaction States
+
+A state changes a part through the role made for it, never through a role that means something else.
+
+| State | Draws with |
+|---|---|
+| Hover | `accent`, or a role's `-hover` value on a filled part |
+| Current, selected | `selected` (`Ui::States::CURRENT`) |
+| Focus | `ring` (`Ui::States::FOCUS`) |
+| Disabled | Lowered opacity (`Ui::States::DISABLED`) |
+| Dragged | The source fades; its preview is a `popover` surface |
+| Drop target | `accent` with a `primary` edge |
 
 ### Themes
 
