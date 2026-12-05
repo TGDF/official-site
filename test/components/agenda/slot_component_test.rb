@@ -69,6 +69,14 @@ module Agenda
       element.assert_text "handles"
     end
 
+    test "names its time from period:, as a speaker's page names the day or a session not yet in a slot" do
+      render_inline(SlotComponent.new(slot: Slot.new(session: @talk), period: "TBA")) { "description" }
+
+      assert_selector "article p", text: "TBA"
+      assert_selector "article h3", text: "開幕演講"
+      assert_text "description"
+    end
+
     private
 
     def place(starts_at, ends_at, **attributes)

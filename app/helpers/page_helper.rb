@@ -1,10 +1,6 @@
 # frozen_string_literal: true
 
 module PageHelper
-  def banner(path)
-    content_for(:page_banner, path)
-  end
-
   def original_url
     url_for(only_path: false)
   end

@@ -1,4 +1,4 @@
-<%= form_with model: user, local: true, html: { class: 'space-y-6' } do |f| %>
+<%= render Ui::FormComponent.new(model: user) do |f| %>
   <%= f.errors %>
 
   <%= f.body do %>

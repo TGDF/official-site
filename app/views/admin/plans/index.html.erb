@@ -1,10 +1,15 @@
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: Plan.model_name.human, description: t('admin.shared.index_description', model: Plan.model_name.human)) do %>
-    <%= render Ui::TableComponent.new do |table| %>
+<%= render Templates::ListComponent.new(title: Plan.model_name.human, description: t('admin.shared.index_description', model: Plan.model_name.human)) do |page| %>
+  <% if @plans.empty? %>
+    <% page.with_empty_state do |empty| %>
+      <% empty.with_action(icon: 'plus', href: new_admin_plan_path) { t('admin.shared.new_title', model: Plan.model_name.human) } %>
+      <%= t('admin.shared.empty', model: Plan.model_name.human) %>
+    <% end %>
+  <% else %>
+    <% page.with_table do |table| %>
       <% table.with_column { '#' } %>
       <% table.with_column { Plan.human_attribute_name(:name) } %>
       <% table.with_column { t('admin.shared.actions') } %>
       <%= render @plans %>
     <% end %>
   <% end %>
-</div>
+<% end %>

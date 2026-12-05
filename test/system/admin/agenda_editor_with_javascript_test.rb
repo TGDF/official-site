@@ -122,7 +122,8 @@ module Admin
       assert_css "[role=tab]", text: "Day 2"
 
       click_on "Day 2"
-      assert_css "[role=tab][aria-selected=true]", text: "Day 2"
+      # The tab shows selected before its page arrives; the toolbar names the day once it has.
+      assert_link "編輯此日", href: edit_admin_day_path(Day.find_by!(label: "Day 2"))
       click_on "編輯此日"
       within_dialog("編輯日期") do
         fill_in "顯示名稱", with: "第二天"

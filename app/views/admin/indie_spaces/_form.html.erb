@@ -1,5 +1,5 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= form_with model: current_site, url: admin_indie_space_path, local: true, html: { class: 'space-y-6' } do |f| %>
+  <%= render Ui::FormComponent.new(model: current_site, url: admin_indie_space_path) do |f| %>
     <%= f.errors %>
     <%= f.body do %>
       <%= f.field(:indie_space_description) { rich_textarea_for(f, :indie_space_description) } %>

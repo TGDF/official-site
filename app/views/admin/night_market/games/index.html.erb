@@ -1,12 +1,17 @@
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: NightMarket::Game.model_name.human, description: t('admin.shared.index_description', model: NightMarket::Game.model_name.human)) do %>
-    <%= render Ui::TableComponent.new do |table| %>
+<%= render Templates::ListComponent.new(title: NightMarket::Game.model_name.human, description: t('admin.shared.index_description', model: NightMarket::Game.model_name.human)) do |page| %>
+  <% if @games.empty? %>
+    <% page.with_empty_state do |empty| %>
+      <% empty.with_action(icon: 'plus', href: new_admin_night_market_game_path) { t('admin.shared.new_title', model: NightMarket::Game.model_name.human) } %>
+      <%= t('admin.shared.empty', model: NightMarket::Game.model_name.human) %>
+    <% end %>
+  <% else %>
+    <% page.with_table do |table| %>
       <% table.with_column { '#' } %>
       <% table.with_column { NightMarket::Game.human_attribute_name(:name) } %>
       <% table.with_column { NightMarket::Game.human_attribute_name(:team) } %>
       <% table.with_column { NightMarket::Game.human_attribute_name(:order) } %>
       <% table.with_column { t('admin.shared.actions') } %>
-      <%= render partial: 'game', collection: @games, as: :game %>
+      <%= render partial: 'admin/games/game', collection: @games, as: :game %>
     <% end %>
   <% end %>
-</div>
+<% end %>

@@ -6,7 +6,7 @@ module Templates
   # records in a table on a card, or an empty state when there are none.
   #
   # - Level: Template
-  # - Used in: app/views/admin/tags/index.html.erb; the other admin indexes are to fill it
+  # - Used in: every admin index page
   class ListComponentPreview < ViewComponent::Preview
     # The passkeys: a page action beside the title and a table of records.
     def default

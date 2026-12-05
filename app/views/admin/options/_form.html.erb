@@ -1,108 +1,66 @@
-<%= form_with model: current_site, url: admin_options_path, local: true, html: { class: 'space-y-6' } do |f| %>
+<%= render Ui::FormComponent.new(model: current_site, url: admin_options_path) do |f| %>
   <%= f.errors %>
 
-  <%# General Settings %>
-  <%= render Ui::CardComponent.new(title: t('.general'), description: t('.general_description')) do %>
-    <div class="space-y-6">
-      <%= f.body do %>
-        <%= f.field(:google_analytics_id) { f.text_field :google_analytics_id } %>
-      <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.general'), description: t('admin.options.form.general_description') } do %>
+    <%= f.body do %>
+      <%= f.field(:google_analytics_id) { f.text_field :google_analytics_id } %>
+    <% end %>
   <% end %>
 
-  <%# Ticket Settings %>
-  <%= render Ui::CardComponent.new(title: t('.ticket'), description: t('.ticket_description')) do %>
-    <div class="space-y-6">
-      <%= f.body(columns: 3) do %>
-        <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
-          <%= f.field(:"ticket_#{field}") { f.number_field :"ticket_#{field}" } %>
-        <% end %>
-        <%= f.field(:ticket_early_bird_due_to) { f.date_field :ticket_early_bird_due_to } %>
-        <%= f.field(:ticket_buy_link) { f.url_field :ticket_buy_link } %>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.ticket'), description: t('admin.options.form.ticket_description') } do %>
+    <%= f.body(columns: 3) do %>
+      <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
+        <%= f.field(:"ticket_#{field}") { f.number_field :"ticket_#{field}" } %>
       <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+      <%= f.field(:ticket_early_bird_due_to) { f.date_field :ticket_early_bird_due_to } %>
+      <%= f.field(:ticket_buy_link) { f.url_field :ticket_buy_link } %>
+    <% end %>
   <% end %>
 
-  <%# Streaming Settings %>
-  <%= render Ui::CardComponent.new(title: t('.streaming'), description: t('.streaming_description')) do %>
-    <div class="space-y-6">
-      <%= f.body(columns: 2) do %>
-        <%= f.field(:streaming_enabled) { f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-        <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
-          <%= f.field(:"streaming_#{track}") { f.url_field :"streaming_#{track}" } %>
-        <% end %>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.streaming'), description: t('admin.options.form.streaming_description') } do %>
+    <%= f.body(columns: 2) do %>
+      <%= f.field(:streaming_enabled) { f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
+      <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
+        <%= f.field(:"streaming_#{track}") { f.url_field :"streaming_#{track}" } %>
       <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+    <% end %>
   <% end %>
 
-  <%# Call for Paper Settings %>
-  <%= render Ui::CardComponent.new(title: t('.call_for_paper'), description: t('.cfp_description')) do %>
-    <div class="space-y-6">
-      <%= f.body(columns: 2) do %>
-        <% [:cfp_only_mode, :cfp_on_agenda_mode].each do |opt| %>
-          <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-        <% end %>
-        <div class="md:col-span-2">
-          <%= f.field(:cfp_form_url) { f.url_field :cfp_form_url } %>
-        </div>
-        <div class="md:col-span-2">
-          <%= f.field(:cfp_description) { rich_textarea_for(f, :cfp_description) } %>
-        </div>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.call_for_paper'), description: t('admin.options.form.cfp_description') } do %>
+    <%= f.body(columns: 2) do %>
+      <% [:cfp_only_mode, :cfp_on_agenda_mode].each do |opt| %>
+        <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
       <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+      <div class="md:col-span-2">
+        <%= f.field(:cfp_form_url) { f.url_field :cfp_form_url } %>
+      </div>
+      <div class="md:col-span-2">
+        <%= f.field(:cfp_description) { rich_textarea_for(f, :cfp_description) } %>
+      </div>
+    <% end %>
   <% end %>
 
-  <%# Indie Space Settings %>
-  <%= render Ui::CardComponent.new(title: t('.indie_space'), description: t('.indie_space_description')) do %>
-    <div class="space-y-6">
-      <%= f.body(columns: 2) do %>
-        <% [:indie_space_disabled, :indie_space_apply_mode].each do |opt| %>
-          <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-        <% end %>
-        <div class="md:col-span-2">
-          <%= f.field(:indie_space_form_url) { f.url_field :indie_space_form_url } %>
-        </div>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.indie_space'), description: t('admin.options.form.indie_space_description') } do %>
+    <%= f.body(columns: 2) do %>
+      <% [:indie_space_disabled, :indie_space_apply_mode].each do |opt| %>
+        <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
       <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+      <div class="md:col-span-2">
+        <%= f.field(:indie_space_form_url) { f.url_field :indie_space_form_url } %>
+      </div>
+    <% end %>
   <% end %>
 
-  <%# Night Market Settings %>
-  <%= render Ui::CardComponent.new(title: t('.night_market'), description: t('.night_market_description')) do %>
-    <div class="space-y-6">
-      <%= f.body do %>
-        <%= f.field(:night_market_enabled) { f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-      <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.night_market'), description: t('admin.options.form.night_market_description') } do %>
+    <%= f.body do %>
+      <%= f.field(:night_market_enabled) { f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
+    <% end %>
   <% end %>
 
-  <%# Survey Settings %>
-  <%= render Ui::CardComponent.new(title: t('.survey'), description: t('.survey_description')) do %>
-    <div class="space-y-6">
-      <%= f.body(columns: 2) do %>
-        <%= f.field(:survey_url) { f.url_field :survey_url } %>
-        <%= f.field(:survey_enabled_at) { f.date_field :survey_enabled_at } %>
-      <% end %>
-      <%= f.actions do %>
-        <%= f.submit %>
-      <% end %>
-    </div>
+  <%= render layout: 'section', locals: { f:, title: t('admin.options.form.survey'), description: t('admin.options.form.survey_description') } do %>
+    <%= f.body(columns: 2) do %>
+      <%= f.field(:survey_url) { f.url_field :survey_url } %>
+      <%= f.field(:survey_enabled_at) { f.date_field :survey_enabled_at } %>
+    <% end %>
   <% end %>
 <% end %>

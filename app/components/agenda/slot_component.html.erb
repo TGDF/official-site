@@ -1,5 +1,5 @@
 <% period = capture do %>
-  <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) { @slot.period } %>
+  <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) { @period } %>
 <% end %>
 <% heading = capture do %>
   <% unless empty? %>

@@ -1,6 +1,11 @@
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: Block.model_name.human, description: t('admin.shared.index_description', model: Block.model_name.human)) do %>
-    <%= render Ui::TableComponent.new do |table| %>
+<%= render Templates::ListComponent.new(title: Block.model_name.human, description: t('admin.shared.index_description', model: Block.model_name.human)) do |page| %>
+  <% if @blocks.empty? %>
+    <% page.with_empty_state do |empty| %>
+      <% empty.with_action(icon: 'plus', href: new_admin_block_path) { t('admin.shared.new_title', model: Block.model_name.human) } %>
+      <%= t('admin.shared.empty', model: Block.model_name.human) %>
+    <% end %>
+  <% else %>
+    <% page.with_table do |table| %>
       <% table.with_column { '#' } %>
       <% table.with_column { Block.human_attribute_name(:content) } %>
       <% table.with_column { Block.human_attribute_name(:language) } %>
@@ -9,4 +14,4 @@
       <%= render @blocks %>
     <% end %>
   <% end %>
-</div>
+<% end %>

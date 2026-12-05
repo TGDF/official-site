@@ -1,10 +1,10 @@
-<%= form_with model: [:admin, room], local: true, html: { class: 'space-y-6' } do |f| %>
+<%= render Ui::FormComponent.new(model: [:admin, room]) do |f| %>
   <%= f.errors %>
   <%= f.body do %>
     <%= f.field(:name) { f.text_field :name } %>
   <% end %>
   <%= f.actions do %>
     <%= f.submit %>
-    <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_agenda_path, data: { action: 'dialog#close' })) { t('admin.shared.cancel') } %>
+    <%= tag.ui_dialog_close { render(Ui::ButtonComponent.new(variant: :outline)) { t('admin.shared.cancel') } } %>
   <% end %>
 <% end %>

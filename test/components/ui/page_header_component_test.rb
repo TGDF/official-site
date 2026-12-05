@@ -11,6 +11,12 @@ module Ui
       assert_selector "h1 + p.text-muted-foreground", text: "Manage every room"
     end
 
+    test "sets its description as a caption" do
+      render_inline(PageHeaderComponent.new(title: "TGDF", description: "使用通行金鑰", description_role: :caption))
+
+      assert_selector "h1 + p.text-caption.text-muted-foreground", text: "使用通行金鑰"
+    end
+
     test "leaves out a missing description" do
       render_inline(PageHeaderComponent.new(title: "Rooms"))
 

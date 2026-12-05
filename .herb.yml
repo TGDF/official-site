@@ -34,7 +34,4 @@ linter:
     design-system-foundation-role:
       exclude:
       # Offenders until the design system refactor reaches them; this list only shrinks.
-        - "app/views/agendas/show.html.erb"
-        - "app/views/indie_spaces/index.html.erb"
-        - "app/views/night_market/index.html.erb"
         - "test/components/previews/game_component_preview/grid.html.erb"

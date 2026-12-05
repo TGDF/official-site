@@ -1,6 +1,15 @@
 <% title @news.title %>
 <% description truncate(@news.content&.to_plain_text, length: 150) %>
 <% set_meta_tags og: { image: { _: polymorphic_url(@news.thumbnail_url(:medium)), width: 770, height: 420 }, type: 'article' } %>
-<% banner @news.thumbnail_url(:large) %>
 <% breadcrumb :news, @news %>
-<%= render NewsArticleComponent.new(news: @news, latest: @latest, latest_title: t('.latest_news'), class: "my-8") %>
+<%= render Templates::ArticleComponent.new do |page| %>
+  <% page.with_related do %>
+    <%= render(Ui::HeadingComponent.new(level: 2)) { t('.latest_news') } %>
+    <% if @latest.present? %>
+      <div class="flex flex-col gap-4 pb-2">
+        <%= render NewsItemComponent.with_collection(@latest, layout: :side) %>
+      </div>
+    <% end %>
+  <% end %>
+  <%= render NewsArticleComponent.new(news: @news, id: "news") %>
+<% end %>

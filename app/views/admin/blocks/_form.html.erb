@@ -1,4 +1,4 @@
-<%= form_with model: [:admin, block], local: true, html: { class: 'space-y-6' } do |f| %>
+<%= render Ui::FormComponent.new(model: [:admin, block]) do |f| %>
   <%= f.errors %>
   <%= f.body do %>
     <%= f.field(:content) { rich_textarea_for(f, :content) } %>

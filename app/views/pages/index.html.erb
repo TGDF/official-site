@@ -1,17 +1,34 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(:large)) } } %>
-<%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { current_site.name } %>
-<% if cfp_only? %>
-  <%= render ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description) %>
-<% else %>
-  <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
-  <%= render 'pages/index/about' %>
-  <% if @plans.any? %>
-    <%= render PlanListComponent.new(site: current_site, class: "my-16") do %>
-      <%= render PlanComponent.with_collection(@plans) %>
+<%= render Templates::LandingComponent.new(title: current_site.name) do |page| %>
+  <% if cfp_only? %>
+    <% page.with_section(width: :full) do %>
+      <%= render ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description) %>
     <% end %>
   <% else %>
-    <%= render PlanListComponent.new(site: current_site, class: "my-16") %>
+    <% page.with_section(width: :full) do %>
+      <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
+    <% end %>
+    <% page.with_section(width: :full) do %>
+      <%= render 'pages/index/about' %>
+    <% end %>
+    <% page.with_section(width: :full) do %>
+      <% if @plans.any? %>
+        <%= render PlanListComponent.new(site: current_site, class: "my-16") do %>
+          <%= render PlanComponent.with_collection(@plans) %>
+        <% end %>
+      <% else %>
+        <%= render PlanListComponent.new(site: current_site, class: "my-16") %>
+      <% end %>
+    <% end %>
+    <% if @news.exists? %>
+      <% page.with_section do %>
+        <%= render 'pages/index/news', news: @news %>
+      <% end %>
+    <% end %>
+    <% if Sponsor.exists? %>
+      <% page.with_section do %>
+        <%= render 'pages/index/partner', sponsors: @sponsors %>
+      <% end %>
+    <% end %>
   <% end %>
-  <%= render 'pages/index/news', news: @news if @news.exists? %>
-  <%= render 'pages/index/partner', sponsors: @sponsors if Sponsor.exists? %>
 <% end %>

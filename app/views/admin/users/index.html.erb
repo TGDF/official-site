@@ -1,12 +1,10 @@
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: AdminUser.model_name.human, description: t('admin.shared.index_description', model: AdminUser.model_name.human)) do %>
-    <%= render Ui::TableComponent.new do |table| %>
-      <% table.with_column { '#' } %>
-      <% table.with_column { AdminUser.human_attribute_name(:email) } %>
-      <% table.with_column { AdminUser.human_attribute_name(:super_admin) } %>
-      <% table.with_column { AdminUser.human_attribute_name(:deactivated_at) } %>
-      <% table.with_column { t('admin.shared.actions') } %>
-      <%= render partial: 'user', collection: @users %>
-    <% end %>
+<%= render Templates::ListComponent.new(title: AdminUser.model_name.human, description: t('admin.shared.index_description', model: AdminUser.model_name.human)) do |page| %>
+  <% page.with_table do |table| %>
+    <% table.with_column { '#' } %>
+    <% table.with_column { AdminUser.human_attribute_name(:email) } %>
+    <% table.with_column { AdminUser.human_attribute_name(:super_admin) } %>
+    <% table.with_column { AdminUser.human_attribute_name(:deactivated_at) } %>
+    <% table.with_column { t('admin.shared.actions') } %>
+    <%= render partial: 'user', collection: @users %>
   <% end %>
-</div>
+<% end %>

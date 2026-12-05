@@ -15,11 +15,12 @@ module Admin
       @room = rooms(:main_hall)
     end
 
-    test "holds the editor in a card titled like other admin pages" do
+    test "titles the page and holds the day's actions, tabs and editor in a card" do
       get admin_agenda_path
 
-      assert_select "main div.shadow-raised:has(h2)" do
-        assert_select "h2", text: "議程編輯"
+      assert_select "main h1", text: "議程編輯"
+      assert_select "main div.shadow-raised" do
+        assert_select "ui-toolbar[aria-label=日期] ui-toolbar-link a[href='#{new_admin_day_path}'][data-turbo-frame=agenda_dialog]", text: "新增日期"
         assert_select "ui-tabs-list"
         assert_select "[data-controller=agenda-editor]"
       end

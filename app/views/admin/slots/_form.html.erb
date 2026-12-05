@@ -1,18 +1,18 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= form_with model: [:admin, slot], local: true, html: { class: 'space-y-6' } do |f| %>
+  <%= render Ui::FormComponent.new(model: [:admin, slot]) do |f| %>
     <%= f.errors %>
     <%= f.body do %>
       <%= f.field(:day_id, label: Slot.human_attribute_name(:day)) { f.collection_select :day_id, Day.all, :id, :name } %>
       <%= f.field(:starts_at) { f.time_field :starts_at } %>
       <%= f.field(:ends_at) { f.time_field :ends_at } %>
-      <%= f.field(:room_ids, hint: t('.rooms_hint')) do %>
+      <%= f.field(:room_ids, hint: t('admin.slots.form.rooms_hint')) do %>
         <% rooms = Room.all.to_a %>
         <%= tag.ui_checkbox_group(name: f.field_name(:room_ids, multiple: true), 'default-value': slot.room_ids.join(',').presence,
                                   'all-values': rooms.map(&:id).join(','), class: 'flex flex-col gap-2',
                                   data: { controller: 'room-range', action: 'valuechange->room-range#fill' }) do %>
           <%= render Ui::FieldComponent.new(layout: :check) do %>
             <%= f.check_box :room_ids, { id: f.field_id(:room_ids, :all), group: true, parent: true, checked: rooms.any? && (rooms.map(&:id) - slot.room_ids).none? }, '', nil %>
-            <%= f.label :room_ids, t('.all_rooms'), for: f.field_id(:room_ids, :all) %>
+            <%= f.label :room_ids, t('admin.slots.form.all_rooms'), for: f.field_id(:room_ids, :all) %>
           <% end %>
           <% rooms.each do |room| %>
             <%= render Ui::FieldComponent.new(layout: :check) do %>
@@ -22,12 +22,12 @@
           <% end %>
         <% end %>
       <% end %>
-      <%= f.field(:session_id, hint: t('.session_hint')) { f.collection_select :session_id, Session.where(slot_id: [ nil, slot.id ].uniq), :id, :subject, { include_blank: true, selected: slot.session_id } } %>
-      <%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>
+      <%= f.field(:session_id, hint: t('admin.slots.form.session_hint')) { f.collection_select :session_id, Session.where(slot_id: [ nil, slot.id ].uniq), :id, :subject, { include_blank: true, selected: slot.session_id } } %>
+      <%= f.field(:title, hint: t('admin.slots.form.title_hint')) { f.text_field :title } %>
     <% end %>
     <%= f.actions do %>
       <%= f.submit %>
-      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_agenda_path, data: { action: 'dialog#close' })) { t('admin.shared.cancel') } %>
+      <%= tag.ui_dialog_close { render(Ui::ButtonComponent.new(variant: :outline)) { t('admin.shared.cancel') } } %>
     <% end %>
   <% end %>
 <% end %>

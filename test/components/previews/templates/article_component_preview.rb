@@ -6,7 +6,7 @@ module Templates
   # related entries below the article on smaller ones.
   #
   # - Level: Template
-  # - Used in: none yet; app/views/news/show.html.erb and app/views/admin/news/preview.html.erb are to fill it
+  # - Used in: app/views/news/show.html.erb, which the admin preview renders too
   class ArticleComponentPreview < ViewComponent::Preview
     include PreviewImages
 

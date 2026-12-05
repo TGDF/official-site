@@ -1,8 +1,15 @@
 <%= render Templates::ListComponent.new(title: Tag.model_name.human, description: t('admin.shared.index_description', model: Tag.model_name.human)) do |page| %>
-  <% page.with_table do |table| %>
-    <% table.with_column { '#' } %>
-    <% table.with_column { Tag.human_attribute_name(:name) } %>
-    <% table.with_column { t('admin.shared.actions') } %>
-    <%= render @tags %>
+  <% if @tags.empty? %>
+    <% page.with_empty_state do |empty| %>
+      <% empty.with_action(icon: 'plus', href: new_admin_tag_path) { t('admin.shared.new_title', model: Tag.model_name.human) } %>
+      <%= t('admin.shared.empty', model: Tag.model_name.human) %>
+    <% end %>
+  <% else %>
+    <% page.with_table do |table| %>
+      <% table.with_column { '#' } %>
+      <% table.with_column { Tag.human_attribute_name(:name) } %>
+      <% table.with_column { t('admin.shared.actions') } %>
+      <%= render @tags %>
+    <% end %>
   <% end %>
 <% end %>

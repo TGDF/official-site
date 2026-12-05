@@ -1,11 +1,10 @@
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: t('.title'), description: t('.description', email: @user.email)) do %>
-    <%= render(Ui::FieldComponent.new(label: render(Ui::LabelComponent.new(object_name: :enrollment, method: :url, text: t('.title'))))) do %>
+<%= render Templates::FormComponent.new(title: t('.title'), description: t('.description', email: @user.email)) do %>
+  <div class="flex flex-col gap-6">
+    <%= render(Ui::FieldComponent.new(label: render(Ui::LabelComponent.new(object_name: :enrollment, method: :url, text: t('admin.users.enrollment.title'))))) do %>
       <%= render Ui::InputComponent.new(object_name: :enrollment, method: :url, value: @link, readonly: true) %>
     <% end %>
-  <% end %>
-
-  <div>
-    <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_users_path)) { t('.done') } %>
+    <%= render Ui::FormComponent::ActionsComponent.new do %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_users_path)) { t('admin.users.enrollment.done') } %>
+    <% end %>
   </div>
-</div>
+<% end %>

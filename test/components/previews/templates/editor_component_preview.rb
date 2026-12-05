@@ -6,7 +6,7 @@ module Templates
   # acting on the view above the editing organism, or an empty state when there is nothing to edit.
   #
   # - Level: Template
-  # - Used in: none yet; app/views/admin/agendas/show.html.erb is to fill it
+  # - Used in: app/views/admin/agendas/show.html.erb
   class EditorComponentPreview < ViewComponent::Preview
     # The agenda of one day: the toolbar, the day tabs and the editor's place.
     def default

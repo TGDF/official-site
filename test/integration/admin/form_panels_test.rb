@@ -15,7 +15,7 @@ module Admin
         assert_select "h2", text: "編輯日期"
         assert_select "button[aria-label=關閉]"
         assert_select "form[action='#{admin_day_path(days(:day_one))}']"
-        assert_select "a[data-action='dialog#close']", text: "取消"
+        assert_select "form ui-dialog-close button", text: "取消"
       end
     end
 

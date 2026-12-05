@@ -1,37 +1,31 @@
 <% turbo_refreshes_with method: :morph, scroll: :preserve %>
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: t('admin.shared.sidebar.agenda_editor')) do %>
-    <% if @day %>
-      <div class="flex flex-col gap-6">
-        <div class="flex flex-wrap items-center gap-2">
-          <%= render(Ui::ButtonComponent.new(href: new_admin_day_path, icon: 'plus', variant: :outline, size: :sm, data: { turbo_frame: 'agenda_dialog' })) { t('admin.shared.sidebar.new_day') } %>
-          <%= render(Ui::ButtonComponent.new(href: edit_admin_day_path(@day), icon: 'pencil', variant: :outline, size: :sm, data: { turbo_frame: 'agenda_dialog' })) { t('.edit_day') } %>
-          <% if @rooms.any? %>
-            <%= render(Ui::ButtonComponent.new(href: new_admin_slot_path(slot: { day_id: @day.id }), icon: 'plus', variant: :outline, size: :sm, data: { turbo_frame: 'agenda_dialog' })) { t('admin.shared.sidebar.new_slot') } %>
-          <% end %>
-        </div>
-
-        <%= render Ui::TabsComponent.new(label: Day.model_name.human) do |tabs| %>
-          <% @days.each do |day| %>
-            <% tabs.with_tab(href: admin_agenda_path(day: day.id), selected: day == @day) { "#{day.label} · #{l(day.date, format: :short)}" } %>
-          <% end %>
-          <% if @rooms.any? %>
-            <%= render Agenda::EditorComponent.new(day: @day, rooms: @rooms, slots: @slots, unscheduled: @unscheduled) %>
-          <% else %>
-            <div class="flex flex-col items-center gap-4 py-8">
-              <%= render(Ui::TextComponent.new(tag: :p)) { t('.no_rooms') } %>
-              <%= render(Ui::ButtonComponent.new(href: new_admin_room_path, icon: 'plus', data: { turbo_frame: 'agenda_dialog' })) { t('admin.shared.sidebar.new_room') } %>
-            </div>
-          <% end %>
+<%= render Templates::EditorComponent.new(title: t('admin.shared.sidebar.agenda_editor')) do |page| %>
+  <% if @day %>
+    <% page.with_toolbar(label: Day.model_name.human) do |toolbar| %>
+      <% toolbar.with_item_link(href: new_admin_day_path, icon: 'plus', variant: :outline, size: :sm, data: { turbo_frame: 'agenda_dialog' }) { t('admin.shared.sidebar.new_day') } %>
+      <% toolbar.with_item_link(href: edit_admin_day_path(@day), icon: 'pencil', variant: :outline, size: :sm, data: { turbo_frame: 'agenda_dialog' }) { t('.edit_day') } %>
+      <% if @rooms.any? %>
+        <% toolbar.with_item_link(href: new_admin_slot_path(slot: { day_id: @day.id }), icon: 'plus', variant: :outline, size: :sm, data: { turbo_frame: 'agenda_dialog' }) { t('admin.shared.sidebar.new_slot') } %>
+      <% end %>
+    <% end %>
+    <%= render Ui::TabsComponent.new(label: Day.model_name.human) do |tabs| %>
+      <% @days.each do |day| %>
+        <% tabs.with_tab(href: admin_agenda_path(day: day.id), selected: day == @day) { "#{day.label} · #{l(day.date, format: :short)}" } %>
+      <% end %>
+      <% if @rooms.any? %>
+        <%= render Agenda::EditorComponent.new(day: @day, rooms: @rooms, slots: @slots, unscheduled: @unscheduled) %>
+      <% else %>
+        <%= render Ui::EmptyStateComponent.new do |empty| %>
+          <% empty.with_action(href: new_admin_room_path, icon: 'plus', data: { turbo_frame: 'agenda_dialog' }) { t('admin.shared.sidebar.new_room') } %>
+          <%= t('.no_rooms') %>
         <% end %>
-      </div>
-    <% else %>
-      <div class="flex flex-col items-center gap-4 py-8">
-        <%= render(Ui::TextComponent.new(tag: :p)) { t('.no_days') } %>
-        <%= render(Ui::ButtonComponent.new(href: new_admin_day_path, icon: 'plus', data: { turbo_frame: 'agenda_dialog' })) { t('admin.shared.sidebar.new_day') } %>
-      </div>
+      <% end %>
+    <% end %>
+  <% else %>
+    <% page.with_empty_state do |empty| %>
+      <% empty.with_action(href: new_admin_day_path, icon: 'plus', data: { turbo_frame: 'agenda_dialog' }) { t('admin.shared.sidebar.new_day') } %>
+      <%= t('.no_days') %>
     <% end %>
   <% end %>
-
-  <%= turbo_frame_tag 'agenda_dialog' %>
-</div>
+<% end %>
+<%= turbo_frame_tag 'agenda_dialog' %>

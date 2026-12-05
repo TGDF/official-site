@@ -46,9 +46,11 @@ module Ui
       super(view_context, **, &nil)
     end
 
+    # The page's view builds the form, so the builder reaches every view helper its controls call,
+    # such as Action Text's editor tag.
     def call
       html = @options.fetch(:html, {})
-      form_with(**@options, builder: Ui::FormBuilder, html: html.merge(class: class_names("flex flex-col gap-6", html[:class]))) do |builder|
+      view_context.form_with(**@options, builder: Ui::FormBuilder, html: html.merge(class: class_names("flex flex-col gap-6", html[:class]))) do |builder|
         view_context.capture(builder, &@form)
       end
     end

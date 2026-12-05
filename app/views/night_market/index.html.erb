@@ -1,16 +1,17 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(:large)) } } %>
 <% content_for :disable_breadcrumb, true %>
-<%= render(Ui::HeadingComponent.new(level: 1, visibility: :visually_hidden)) { t('shared.nav.night_market') } %>
-<%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
-<% if @blocks.any? %>
-  <div class="my-5 space-y-5">
-    <%= render BlockComponent.with_collection(@blocks) %>
-  </div>
+<%= render Templates::LandingComponent.new(title: t('shared.nav.night_market')) do |page| %>
+  <% page.with_section(width: :full) do %>
+    <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
+  <% end %>
+  <% if @blocks.any? %>
+    <% page.with_section(width: :full) do %>
+      <div class="my-4 flex flex-col gap-4">
+        <%= render BlockComponent.with_collection(@blocks) %>
+      </div>
+    <% end %>
+  <% end %>
+  <% page.with_section do %>
+    <%= render "shared/games", games: @games, id: "night-market" %>
+  <% end %>
 <% end %>
-<section id="night-market">
-  <div class="container px-4 mx-auto mt-5 mb-4">
-    <div class="grid gap-4 lg:grid-cols-3">
-      <%= render GameComponent.with_collection(@games) %>
-    </div>
-  </div>
-</section>

@@ -1,5 +1,5 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= form_with model: [:admin, sponsor_level], local: true, html: { class: 'space-y-6' } do |f| %>
+  <%= render Ui::FormComponent.new(model: [:admin, sponsor_level]) do |f| %>
     <%= f.errors %>
     <%= f.body do %>
       <%= f.field(:name) { f.text_field :name } %>

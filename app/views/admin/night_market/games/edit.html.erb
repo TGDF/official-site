@@ -1,7 +1,4 @@
-<div class="space-y-6">
-  <%= admin_locale_navtab %>
-
-  <%= render Ui::CardComponent.new(title: t('admin.shared.edit_title', model: NightMarket::Game.model_name.human)) do %>
-    <%= render 'form', game: @game %>
-  <% end %>
-</div>
+<%= render Templates::FormComponent.new(title: t('admin.shared.edit_title', model: NightMarket::Game.model_name.human)) do |page| %>
+  <% page.with_tabs { admin_locale_navtab } %>
+  <%= render 'form', game: @game %>
+<% end %>

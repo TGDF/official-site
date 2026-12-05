@@ -11,8 +11,9 @@ module Ui
   class PageHeaderComponentPreview < ViewComponent::Preview
     # A title with its description.
     # @param title text
-    def default(title: "Rooms")
-      render(Ui::PageHeaderComponent.new(title:, description: "Manage every room"))
+    # @param description_role select {{ %i[body caption] }}
+    def default(title: "Rooms", description_role: :body)
+      render(Ui::PageHeaderComponent.new(title:, description: "Manage every room", description_role: description_role.to_sym))
     end
 
     # A title alone.

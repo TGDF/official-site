@@ -18,7 +18,7 @@ module Ui
       floating: "border border-border bg-popover text-foreground shadow-floating",
       modal: "border border-border bg-popover text-foreground shadow-modal",
       flat: "bg-card",
-      muted: "bg-muted",
+      muted: "bg-muted text-foreground",
       outline: "border border-border",
       outline_inverse: "border border-primary-foreground",
       dashed: "border border-dashed border-border",

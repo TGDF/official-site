@@ -1,5 +1,3 @@
-<div class="space-y-6">
-  <%= render Ui::CardComponent.new(title: t('admin.shared.new_title', model: Slider.model_name.human)) do %>
-    <%= render 'form', slider: @slider %>
-  <% end %>
-</div>
+<%= render Templates::FormComponent.new(title: t('admin.shared.new_title', model: Slider.model_name.human)) do %>
+  <%= render 'form', slider: @slider %>
+<% end %>

@@ -242,6 +242,7 @@ zh-TW:
       destroy_confirm: 確定要刪除嗎？
       edit: 編輯
       edit_title: 編輯%{model}
+      empty: 還沒有%{model}
       header:
         account: 帳號
         sign_out: 登出

@@ -6,7 +6,7 @@ module Templates
   # card and the form on it; centred, as the sign-in, the title inside a narrow card above the form.
   #
   # - Level: Template
-  # - Used in: none yet; admin new and edit pages and the sign-in are to fill it
+  # - Used in: every admin new and edit page, app/views/admin/options and the sign-in pages in app/views/admin_users
   class FormComponentPreview < ViewComponent::Preview
     # An admin edit page of a translated record, with its locale switch.
     # @param layout select {{ Templates::FormComponent::LAYOUTS.keys }}

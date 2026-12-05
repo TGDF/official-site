@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
+# Whether a navigation entry leads to the page being shown, for the site header and the admin's sidebar.
 module NavbarHelper
-  def current_path_under?(path)
+  # The root, `root:`, is current only on itself, since every path is under it.
+  def current_path_under?(path, root: root_path)
     path = url_for(path)
-    return false if path == root_path && request.path != path
+    return false if path == root && request.path != path
 
     uri = URI(path)
     current_path_match?(uri) && current_params_under?(uri)

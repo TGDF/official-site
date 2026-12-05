@@ -1,9 +1,4 @@
-<div class="space-y-6">
-  <%= render Ui::PageHeaderComponent.new(title: t('.title'), description: t('.description')) %>
-
-  <%= admin_locale_navtab %>
-
-  <%= render Ui::CardComponent.new(title: Site.human_attribute_name(:indie_space_description)) do %>
-    <%= render 'form' %>
-  <% end %>
-</div>
+<%= render Templates::FormComponent.new(title: t('.title'), description: t('.description')) do |page| %>
+  <% page.with_tabs { admin_locale_navtab } %>
+  <%= render 'form' %>
+<% end %>

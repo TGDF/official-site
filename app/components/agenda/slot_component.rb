@@ -10,15 +10,19 @@ module Agenda
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
   # with their content, so by default no slot is compact.
   #
+  # A speaker's page names each slot's day beside its time, or a session not yet in a slot, through
+  # `period:`.
+  #
   # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
   # link its time and heading become, so a press on it opens the slot's form and its speakers stay
   # plain text, and its content, such as the editor's handles, follows the slot's own parts.
   class SlotComponent < ViewComponent::Base
-    def initialize(slot:, rooms: nil, compact_below: nil, tag: :article, link: nil, **html)
+    def initialize(slot:, rooms: nil, period: nil, compact_below: nil, tag: :article, link: nil, **html)
       super()
       @slot = slot
       @session = slot.session
       @rooms = rooms
+      @period = period || slot.period
       @compact_below = compact_below
       @tag = tag
       @link = link

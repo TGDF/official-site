@@ -19,6 +19,7 @@ module Templates
       render_inline(FormComponent.new(title: "TGDF", description: "使用通行金鑰", layout: :centered)) { "Form" }
 
       assert_selector "div.max-w-md .rounded-surface .text-center h1", text: "TGDF"
+      assert_selector "h1 + p.text-caption", text: "使用通行金鑰"
       assert_selector ".rounded-surface", text: "Form"
     end
   end

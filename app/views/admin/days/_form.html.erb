@@ -1,4 +1,4 @@
-<%= form_with model: [:admin, day], local: true, html: { class: 'space-y-6' } do |f| %>
+<%= render Ui::FormComponent.new(model: [:admin, day]) do |f| %>
   <%= f.errors %>
   <%= f.body do %>
     <%= f.field(:label) { f.text_field :label } %>
@@ -6,6 +6,6 @@
   <% end %>
   <%= f.actions do %>
     <%= f.submit %>
-    <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_agenda_path, data: { action: 'dialog#close' })) { t('admin.shared.cancel') } %>
+    <%= tag.ui_dialog_close { render(Ui::ButtonComponent.new(variant: :outline)) { t('admin.shared.cancel') } } %>
   <% end %>
 <% end %>

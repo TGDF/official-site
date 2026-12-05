@@ -1,0 +1,25 @@
+<%# Copies rows of `model` from another year: choose the year, then check its rows. `levels:` adds this year's level to put them in. %>
+<%# locals: (model:, rows:, source_sites:, source_site:, failed_copy:, source_url:, url:, levels: nil) %>
+<% ids = :"#{model.model_name.singular}_ids" %>
+<%= render Templates::FormComponent.new(title: t('admin.shared.copy_title', model: model.model_name.human), description: t('admin.shared.copy_description')) do %>
+  <div class="flex flex-col gap-6">
+    <%= render 'admin/shared/source_site_form', url: source_url, source_sites:, source_site: %>
+    <% if source_site %>
+      <%= render(Ui::HeadingComponent.new(level: 2)) { source_site.name } %>
+      <%= render Ui::FormComponent.new(url:) do |f| %>
+        <%= render Ui::FormErrorsComponent.new(failed_copy) if failed_copy %>
+        <%= hidden_field_tag :source_site_id, source_site.id %>
+        <%= f.body do %>
+          <% if levels %>
+            <%= f.field(:level_id, label: model.human_attribute_name(:level)) { f.collection_select :level_id, levels, :id, :name, selected: params[:level_id] } %>
+          <% end %>
+          <%= f.field(ids, label: model.model_name.human) { f.collection_check_boxes ids, rows, :id, :name, checked: params[ids] } %>
+        <% end %>
+        <%= f.actions do %>
+          <%= f.submit t('admin.shared.copy') %>
+          <%= render(Ui::ButtonComponent.new(variant: :outline, href: polymorphic_path([:admin, model]))) { t('admin.shared.cancel') } %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

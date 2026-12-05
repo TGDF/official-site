@@ -6,7 +6,8 @@ module Templates
   # page's container unless it runs the full width, as a band does.
   #
   # - Level: Template
-  # - Used in: app/views/sponsors/index.html.erb; the other front pages are to fill it
+  # - Used in: every front page but a news article: app/views/pages, news/index, speakers, sponsors,
+  #   agendas, night_market and indie_spaces
   class LandingComponentPreview < ViewComponent::Preview
     # A section in the container, then one across the full width on the primary band.
     def default

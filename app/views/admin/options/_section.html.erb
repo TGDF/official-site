@@ -1,0 +1,10 @@
+<%# One group of options: its title, its fields and a submit. Every submit saves the whole form. %>
+<%# locals: (f:, title:, description:) %>
+<section class="flex flex-col gap-6">
+  <div class="flex flex-col gap-2">
+    <%= render(Ui::HeadingComponent.new(level: 2)) { title } %>
+    <%= render(Ui::TextComponent.new(role: :body, tag: :p)) { description } %>
+  </div>
+  <%= yield %>
+  <%= f.actions { f.submit } %>
+</section>

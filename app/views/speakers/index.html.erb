@@ -1,10 +1,12 @@
 <% title t('.title') %>
 <% description t('.description') %>
 <% breadcrumb :speakers %>
-<%= render Ui::SectionComponent.new(title: t('.speakers'), level: 1, id: "speakers") do %>
-  <div class="container px-4 mx-auto">
-    <div class="grid gap-4 lg:grid-cols-5">
-      <%= render SpeakerListItemComponent.with_collection(@speakers) %>
-    </div>
-  </div>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_section do %>
+    <%= render Ui::SectionComponent.new(title: t('.speakers'), level: 1, id: "speakers") do %>
+      <div class="grid gap-4 lg:grid-cols-5">
+        <%= render SpeakerItemComponent.with_collection(@speakers) %>
+      </div>
+    <% end %>
+  <% end %>
 <% end %>
