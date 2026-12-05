@@ -155,11 +155,11 @@ A Component has a root and named parts, as a ui-sdk component does ([parts and c
 | Kind | Components |
 |---|---|
 | Cards | `OutlineCard` (action) |
-| Navigation | `Sidebar` (header, footer, `SidebarGroup` with `SidebarItem`s), `SegmentedNav` (items) |
+| Navigation | `Sidebar` (header, footer, `SidebarGroup` with `SidebarItem`s), `SegmentedNav` (items), `Tabs` (tabs, panel) |
 | Menus | `DropdownMenu` (trigger, `MenuHeader`, `MenuItem`s, footer `MenuItem`s) |
 | Tables | `Table` (`TableHeaderCell` columns; rows of `TableRow` and `TableCell`) |
-| Forms | `ImageField` (remove) |
-| Dialogs | `AlertDialog` (message, cancel, confirm) |
+| Forms | `ImageField` (remove), `SegmentedControl` (items) |
+| Dialogs | `AlertDialog` (message, cancel, confirm), `Dialog` (title, close, content) |
 
 General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `Agenda::SlotComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it.
 
@@ -188,7 +188,18 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 | `app/javascript/application.js` | `app/javascript/controllers/` |
 | `app/javascript/admin.js` | `app/assets/javascripts/controllers/` |
 
-The admin layout holds one `AlertDialog`. Its `confirm-dialog` controller sets `Turbo.config.forms.confirm`, so every `confirm:` button asks through it instead of the browser's dialog. The confirm button takes the pressed button's label.
+### Dialogs
+
+The admin opens two kinds of dialog, each from its own controller.
+
+| Dialog | Opened by | Closed by |
+|---|---|---|
+| `AlertDialog` | `confirm-dialog`, for a `confirm:` button | Cancel, confirm, Escape, outside click |
+| `Dialog` | `dialog`, as its frame shows it | Close, cancel, Escape, outside click, a save |
+
+The admin layout holds one `AlertDialog`. Its controller sets `Turbo.config.forms.confirm`, so every `confirm:` button asks through it instead of the browser's dialog. The confirm button takes the pressed button's label.
+
+A form page loaded into a turbo-frame renders inside a `Dialog` through `admin_form_panel`, so the agenda editor edits days, rooms and slots over its grid. A save answers with a page refresh, which takes the dialog away.
 
 ## Forms
 

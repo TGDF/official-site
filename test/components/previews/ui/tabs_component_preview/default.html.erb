@@ -1,0 +1,6 @@
+<%= render Ui::TabsComponent.new(label: "日期") do |tabs| %>
+  <% tabs.with_tab(href: "?day=1") { "第一天" } %>
+  <% tabs.with_tab(href: "?day=2", selected: true) { "第二天" } %>
+  <% tabs.with_tab(href: "?day=3") { "第三天" } %>
+  <%= panel %>
+<% end %>

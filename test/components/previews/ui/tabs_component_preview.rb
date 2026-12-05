@@ -13,12 +13,7 @@ module Ui
     # Three days with the second selected.
     # @param panel text
     def default(panel: "第二天的議程")
-      render(Ui::TabsComponent.new(label: "日期")) do |tabs|
-        tabs.with_tab(href: "?day=1") { "第一天" }
-        tabs.with_tab(href: "?day=2", selected: true) { "第二天" }
-        tabs.with_tab(href: "?day=3") { "第三天" }
-        panel
-      end
+      render_with_template(locals: { panel: })
     end
   end
 end

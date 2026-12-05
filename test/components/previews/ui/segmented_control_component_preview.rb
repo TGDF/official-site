@@ -13,9 +13,7 @@ module Ui
     # The agenda editor's time scale with 15 minutes checked.
     # @param checked select { choices: [5, 10, 15, 30] }
     def default(checked: 15)
-      render(Ui::SegmentedControlComponent.new(label: "時間刻度", name: "scale")) do |control|
-        [ 5, 10, 15, 30 ].each { |value| control.with_item(value:, checked: value == checked.to_i) { "#{value} 分" } }
-      end
+      render_with_template(locals: { checked: checked.to_i })
     end
   end
 end
