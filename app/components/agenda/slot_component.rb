@@ -10,10 +10,6 @@ module Agenda
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
   # with their content, so by default no slot is compact.
   #
-  # A speaker's page names each slot's day beside its time, or a session not yet in a slot, through
-  # `period:`, and lists its sessions in `context: :profile`, where the slot reads at the size of the
-  # page's text rather than the agenda grid's.
-  #
   # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
   # link its time and heading become, so a press on it opens the slot's form and its speakers stay
   # plain text, `interactions:` what the card lets the person do with it, and its content, such as
@@ -21,13 +17,12 @@ module Agenda
   class SlotComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(slot:, rooms: nil, period: nil, context: :agenda, compact_below: nil, tag: :article, link: nil, interactions: [], **html)
+    def initialize(slot:, rooms: nil, compact_below: nil, tag: :article, link: nil, interactions: [], **html)
       super()
       @slot = slot
       @session = slot.session
       @rooms = rooms
-      @period = period || slot.period
-      @context = context
+      @period = slot.period
       @compact_below = compact_below
       @tag = tag
       @link = link
@@ -40,8 +35,6 @@ module Agenda
     def compact? = @compact_below.present? && minutes < @compact_below
 
     def detailed? = !empty? && !compact?
-
-    def profile? = @context == :profile
 
     def speakers = @session&.speakers.to_a
 

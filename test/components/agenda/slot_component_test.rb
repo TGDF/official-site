@@ -85,21 +85,6 @@ module Agenda
       element.assert_text "handles"
     end
 
-    test "names its time from period:, as a speaker's page names the day or a session not yet in a slot" do
-      render_inline(SlotComponent.new(slot: Slot.new(session: @talk), period: "TBA")) { "description" }
-
-      assert_selector "article p", text: "TBA"
-      assert_selector "article h3", text: "開幕演講"
-      assert_text "description"
-    end
-
-    test "reads at the page's text size in a speaker's profile" do
-      render_inline(SlotComponent.new(slot: Slot.new(session: @talk), period: "TBA", context: :profile))
-
-      assert_empty look(:heading, role: :subtitle).split - classes(page.find("article h3"))
-      assert_empty look(:text, role: :body).split - classes(page.find("article p", text: "TBA"))
-    end
-
     private
 
     # The classes the registry gives a look, as the component asks for them.

@@ -1,0 +1,5 @@
+<%= render Ui::BandComponent.new(padding: :part) do %>
+  <div class="<%= look(:container) %>">
+    <%= render SessionItemComponent.with_collection(sessions) %>
+  </div>
+<% end %>

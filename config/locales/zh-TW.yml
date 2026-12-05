@@ -386,15 +386,7 @@ zh-TW:
       speakers: <span class="text-primary">講者</span>列表
       title: 講者一覽
     show:
-      lang:
-        en: 英文
-        jp: 日文
-        zh: 中文
-      language: 語言：
-      sentence: 逐句翻譯為%{to}
       sessions_by: "%{speaker}的議程"
-      subtitle: 演講附帶%{to}字幕
-      synchronize: 同步翻譯為%{to}
   sponsors:
     index:
       description: 合作夥伴、贊助單位詳細介紹。

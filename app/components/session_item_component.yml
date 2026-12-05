@@ -1,0 +1,18 @@
+zh-TW:
+  lang:
+    en: 英文
+    jp: 日文
+    zh: 中文
+  language: 語言：
+  sentence: 逐句翻譯為%{to}
+  subtitle: 演講附帶%{to}字幕
+  synchronize: 同步翻譯為%{to}
+en:
+  lang:
+    en: English
+    jp: Japanese
+    zh: Mandarin/Chinese
+  language: 'Language: '
+  sentence: " (consecutively interpreted into %{to})"
+  subtitle: " (accompanied with %{to} subtitles.)"
+  synchronize: " (simultaneously interpreted into %{to})"

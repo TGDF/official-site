@@ -78,15 +78,7 @@ en:
       speakers: Speakers
       title: Speakers
     show:
-      lang:
-        en: English
-        jp: Japanese
-        zh: Mandarin/Chinese
-      language: 'Language: '
-      sentence: " (consecutively interpreted into %{to})"
       sessions_by: Sessions by %{speaker}
-      subtitle: " (accompanied with %{to} subtitles.)"
-      synchronize: " (simultaneously interpreted into %{to})"
   sponsors:
     index:
       description: Introduction to our partners and sponsors.

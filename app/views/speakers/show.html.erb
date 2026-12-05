@@ -7,26 +7,7 @@
     <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1_large, width: :full) %>
   <% end %>
   <% page.with_sessions(title: t('.sessions_by', speaker: @speaker.name), id: "sessions") do %>
-    <% @speaker.sessions.each do |speaker_session| %>
-      <% slot = speaker_session.slot %>
-      <%= render Agenda::SlotComponent.new(slot: slot || Slot.new(session: speaker_session), period: slot ? "#{slot.day.label} - #{slot.period}" : 'TBA', context: :profile) do %>
-        <% if speaker_session.language.present? || speaker_session.translated? %>
-          <%= render Ui::TextComponent.new(role: :body, tone: :inherit, tag: :p) do %>
-            <% if speaker_session.language.present? %>
-              <span><%= t('.language') %></span>
-              <span><%= t(".lang.#{speaker_session.language.downcase}") %></span>
-            <% end %>
-            <% if speaker_session.translated? %>
-              <% to = t(".lang.#{speaker_session.translated_language.downcase}") %>
-              <span><%= speaker_session.translated_type.present? ? t(".#{speaker_session.translated_type}", to:) : "to #{to}" %></span>
-            <% end %>
-          <% end %>
-        <% end %>
-        <%= render Ui::ProseComponent.new do %>
-          <%= speaker_session.description %>
-        <% end %>
-      <% end %>
-    <% end %>
+    <%= render SessionItemComponent.with_collection(@speaker.sessions) %>
   <% end %>
   <%= @speaker.description %>
 <% end %>

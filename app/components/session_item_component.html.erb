@@ -1,0 +1,21 @@
+<article>
+  <%= render(Ui::HeadingComponent.new(level: 3, role: :subtitle, class: look(:session_item, :title))) { @session.subject } %>
+  <div>
+    <%= render Ui::IconComponent.new(name: "clock-o", size: :inline) %>
+    <%= period %>
+  </div>
+  <% if language? %>
+    <div>
+      <% if @session.language.present? %>
+        <span><%= t(".language") %></span>
+        <span><%= t(".lang.#{@session.language.downcase}") %></span>
+      <% end %>
+      <% if @session.translated? %>
+        <span><%= translation %></span>
+      <% end %>
+    </div>
+  <% end %>
+  <%= render Ui::ProseComponent.new(width: :readable, class: look(:session_item, :description)) do %>
+    <%= @session.description %>
+  <% end %>
+</article>

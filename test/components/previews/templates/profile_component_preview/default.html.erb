@@ -3,11 +3,7 @@
     <%= render Ui::ImageComponent.new(record: speaker, field: :avatar, variant: :v1_large, width: :full) %>
   <% end %>
   <% page.with_sessions(title: t("speakers.show.sessions_by", speaker: speaker.name)) do %>
-    <% slots.each do |slot| %>
-      <%= render Agenda::SlotComponent.new(slot:, period: slot.day ? "#{slot.day.label} - #{slot.period}" : "TBA") do %>
-        <%= render(Ui::ProseComponent.new) { tag.p("從原作到續作的設計取捨。") } %>
-      <% end %>
-    <% end %>
+    <%= render SessionItemComponent.with_collection(sessions) %>
   <% end %>
   <p>來自業界的美術總監，分享跨文化團隊的美術方向。</p>
 <% end %>
