@@ -2,6 +2,8 @@
 
 # A content block on the night market page: rich text, or a Twitch player. The caller spaces the blocks.
 class BlockComponent < ViewComponent::Base
+  include LooksHelper
+
   with_collection_parameter :block
 
   delegate_missing_to :@block
@@ -9,10 +11,6 @@ class BlockComponent < ViewComponent::Base
   def initialize(block:)
     super()
     @block = block
-  end
-
-  def type_class
-    "#{component_type}-block"
   end
 
   def channel

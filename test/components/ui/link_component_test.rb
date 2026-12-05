@@ -4,22 +4,23 @@ require "test_helper"
 
 module Ui
   class LinkComponentTest < ViewComponent::TestCase
-    test "rounds its focus ring to the image it wraps" do
-      render_inline(LinkComponent.new(href: "/", variant: :image)) { "Logo" }
-
-      assert_selector "a.inline-block.rounded-control", text: "Logo"
-    end
-
     test "underlines on hover by default" do
       render_inline(LinkComponent.new(href: "/news/1")) { "Read" }
 
-      assert_selector "a[href='/news/1'].text-primary.hover\\:underline", text: "Read"
+      assert_equal look(:link), page.find("a[href='/news/1']", text: "Read")[:class]
+      assert_selector "a.text-primary.hover\\:underline"
     end
 
-    test "keeps extra classes and attributes" do
-      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, class: "underline", target: "_blank")) { "Mail" }
+    test "rounds its focus ring to the image it wraps" do
+      render_inline(LinkComponent.new(href: "/", variant: :image)) { "Logo" }
 
-      assert_selector "a.underline.hover\\:text-primary-hover[target=_blank]", text: "Mail"
+      assert_selector "a.inline-block.rounded-surface", text: "Logo"
+    end
+
+    test "keeps the caller's layout and attributes" do
+      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, align: :start, class: "w-full", target: "_blank")) { "Mail" }
+
+      assert_selector "a.w-full.text-start.hover\\:text-link-hover[target=_blank]", text: "Mail"
     end
 
     test "underlines an inline link" do
@@ -29,11 +30,16 @@ module Ui
     end
 
     test "every variant shares the colour and keyboard focus" do
-      LinkComponent::VARIANTS.each_key do |variant|
+      %i[underline emphasis inline image].each do |variant|
         render_inline(LinkComponent.new(href: "/", variant:)) { "Go" }
 
-        assert_selector "a.text-primary.focus-visible\\:ring-2"
+        assert_selector "a.text-primary.focus-visible\\:ring-focus"
       end
     end
+
+    private
+
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
   end
 end

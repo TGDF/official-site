@@ -1,19 +1,19 @@
-<%= render Ui::CardComponent.new(variant: :outline, tag: :article, class: "indie-game") do %>
+<%= render Ui::CardComponent.new(variant: :outline, tag: :article) do %>
   <%= thumbnail_image %>
-  <div class="flex flex-col gap-4 p-4">
-    <header class="flex flex-col gap-4">
-      <div class="flex flex-row gap-4">
-        <div class="indie-game__team min-w-0 grow break-words">
+  <div class="<%= look(:game, :body) %>">
+    <header class="<%= look(:stack, gap: :part) %>">
+      <div class="<%= look(:row, gap: :part) %>">
+        <%= tag.div(class: look(:game, :team), **test_id("game-team")) do %>
           <%= link_with_icon(website, @game.team, "users") %>
-        </div>
-        <div class="indie-game__video shrink-0">
+        <% end %>
+        <%= tag.div(class: "shrink-0", **test_id("game-video")) do %>
           <%= link_with_icon(video, t(".view_video"), "video-camera") %>
-        </div>
+        <% end %>
       </div>
-      <%= render(Ui::HeadingComponent.new(level: 2, tone: :primary, class: "indie-game__name break-words")) { name } %>
+      <%= render(Ui::HeadingComponent.new(level: 2, role: :game_title, tone: :primary, flow: :wrap, **test_id("game-name"))) { name } %>
     </header>
     <% if description.present? %>
-      <%= render Ui::ProseComponent.new(class: "indie-game__description") do %>
+      <%= render Ui::ProseComponent.new(**test_id("game-description")) do %>
         <%= description %>
       <% end %>
     <% end %>

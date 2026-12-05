@@ -7,7 +7,7 @@ module Ui
     test "rounds the picture" do
       render_inline(AvatarComponent.new(src: "/me.png"))
 
-      assert_selector "span.size-8.rounded-full img[src='/me.png'][alt=''][width='32'][height='32']"
+      assert_selector "span.size-avatar.rounded-pill img[src='/me.png'][alt=''][width='32'][height='32']"
       assert_no_selector "img[srcset]"
     end
 
@@ -20,7 +20,7 @@ module Ui
     test "draws the site's mark without a picture, as phrasing content" do
       render_inline(AvatarComponent.new)
 
-      assert_selector "span.size-8.rounded-full.bg-primary > span.bg-primary-foreground"
+      assert_selector "span.size-avatar.rounded-pill.bg-primary > span.bg-primary-foreground"
       assert_no_selector "img, div"
     end
   end

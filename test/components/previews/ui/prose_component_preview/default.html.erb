@@ -1,5 +1,5 @@
 <% prose = capture do %>
-  <%= render Ui::ProseComponent.new(width:, tone:) do %>
+  <%= render Ui::ProseComponent.new(width:) do %>
     <h2>Session</h2>
     <p>Rich text from the editor, set with the typography plugin and its <a href="https://tgdf.tw">links</a>. A long paragraph shows where the reading width stops the line, so the measure stays comfortable on a wide screen while the full width runs to the edge of its column.</p>
     <ul>
@@ -8,8 +8,8 @@
     </ul>
   <% end %>
 <% end %>
-<% if tone == :inverse %>
-  <%= render(Ui::BandComponent.new(class: "p-4")) { prose } %>
+<% if on_band %>
+  <%= render(Ui::BandComponent.new) { tag.div(prose, class: look(:container)) } %>
 <% else %>
   <%= prose %>
 <% end %>

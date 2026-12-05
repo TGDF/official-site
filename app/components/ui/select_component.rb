@@ -6,15 +6,10 @@ module Ui
   # upgraded, after a hidden field holding the value a native select would send unchanged — the
   # record's value, else the blank choice, else the first — so the value it sends wins. A multiple
   # select sends Rails' empty value first, so clearing every choice still clears the attribute.
+  # Its parts are the registry's `select` slots: the trigger draws as an input, the popup as a
+  # floating card and each choice as a menu item.
   class SelectComponent < ViewComponent::Base
-    TRIGGER = "flex items-center justify-between gap-2 bg-background px-3 text-left cursor-pointer " \
-              "data-placeholder:text-muted-foreground".freeze
-    VALUE = "truncate"
-    CONTENT = "z-overlay max-h-(--available-height) min-w-(--anchor-width) overflow-auto rounded-surface border border-border " \
-              "bg-popover p-1 text-foreground shadow-floating"
-    ITEM = "flex h-8 cursor-pointer items-center justify-between gap-2 rounded-control px-3 text-body " \
-           "data-highlighted:bg-accent data-highlighted:text-accent-foreground #{States::DISABLED}".freeze
-    INDICATOR = "hidden text-primary data-selected:inline-flex"
+    include LooksHelper
 
     def initialize(object_name:, method:, choices: nil, collection: nil, value_method: :id, text_method: :name,
                    options: {}, **html)
@@ -46,21 +41,21 @@ module Ui
     def trigger
       tag.ui_select_trigger do
         tag.button(type: "button", **@html.except(:disabled, :required, :form), id: @html.fetch(:id) { field_id(@object_name, @method) },
-                                   class: class_names(InputComponent::BASE, InputComponent::LINE, TRIGGER, @html[:class])) do
-          safe_join([ tag.ui_select_value(class: VALUE), render(Ui::IconComponent.new(name: "chevron-down", size: :sm, tone: :muted)) ])
+                                   class: look(:select, :trigger, class: @html[:class])) do
+          safe_join([ tag.ui_select_value(class: look(:select, :value)), render(Ui::IconComponent.new(name: "chevron-down", size: :sm, tone: :muted)) ])
         end
       end
     end
 
     def content
-      tag.ui_select_content(class: CONTENT) do
+      tag.ui_select_content(class: look(:select, :content)) do
         safe_join(items.map { |text, value| item(text, value) })
       end
     end
 
     def item(text, value)
-      tag.ui_select_item(value:, label: text.presence, class: ITEM) do
-        safe_join([ tag.span(text), tag.ui_select_item_indicator(render(Ui::IconComponent.new(name: "check", size: :sm)), class: INDICATOR) ])
+      tag.ui_select_item(value:, label: text.presence, class: look(:select, :item)) do
+        safe_join([ tag.span(text), tag.ui_select_item_indicator(render(Ui::IconComponent.new(name: "check", size: :sm)), class: look(:select, :indicator)) ])
       end
     end
 

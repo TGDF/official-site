@@ -2,8 +2,8 @@
   <%= link_to @speaker, tabindex: -1, aria: { hidden: true } do %>
     <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full) %>
   <% end %>
-  <div class="flex flex-col gap-1 p-4 text-center">
-    <%= render Ui::HeadingComponent.new(level: 2, tone: :primary) do %>
+  <div class="<%= look(:speaker_item, :body) %>">
+    <%= render Ui::HeadingComponent.new(level: 2, role: :subtitle, tone: :primary) do %>
       <%= render(Ui::LinkComponent.new(href: @speaker, variant: :emphasis)) { @speaker.name } %>
     <% end %>
     <% if @speaker.title.present? %>

@@ -13,13 +13,19 @@ module Ui
     test "marks the selected tab with a two-pixel rule" do
       render_inline(TabComponent.new(href: "/agenda?day=2", selected: true)) { "Day 2" }
 
-      assert_selector "a[data-selected].border-b-2.data-selected\\:border-primary", text: "Day 2"
+      assert_selector "a[data-selected].border-b-strong.data-selected\\:border-primary", text: "Day 2"
     end
 
     test "keeps the attributes a Tabs gives it" do
       render_inline(TabComponent.new(href: "/", id: "tab-1", data: { turbo_frame: "panel" })) { "Day 1" }
 
       assert_selector "a#tab-1[data-turbo-frame=panel]"
+    end
+
+    test "draws the registry's tab" do
+      render_inline(TabComponent.new(href: "/")) { "Day 1" }
+
+      assert_equal DesignSystem.registry.look(:tab), page.find("a")[:class]
     end
   end
 end

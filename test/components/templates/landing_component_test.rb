@@ -11,9 +11,8 @@ module Templates
       end
 
       assert_selector "h1.sr-only", text: "合作夥伴"
-      assert_selector "div.container.mx-auto", text: "Partners"
-      assert_no_selector "div.container", text: "Band"
-      assert_text "Band"
+      assert_equal look(:landing, width: :contained), page.find("div", text: "Partners")[:class]
+      assert_nil page.find("div", text: "Band")[:class]
     end
 
     test "leaves the h1 to a section that carries it" do
@@ -21,5 +20,24 @@ module Templates
 
       assert_no_selector "h1"
     end
+
+    test "spaces a section by its rhythm and keeps its own element, id and layout" do
+      render_inline(LandingComponent.new) do |page|
+        page.with_section(tag: :section, id: "sponsors", rhythm: :page, class: "empty:hidden") { "Sponsors" }
+      end
+
+      assert_equal look(:landing, rhythm: :page, class: "empty:hidden"), page.find("section#sponsors", text: "Sponsors")[:class]
+    end
+
+    test "insets a section by the gutter with the container inside" do
+      render_inline(LandingComponent.new) { |page| page.with_section(width: :inset, rhythm: :section) { "News" } }
+
+      assert_equal look(:landing, width: :inset, rhythm: :section), page.find("div > div", text: "News").find(:xpath, "..")[:class]
+      assert_equal look(:landing, :inner, width: :inset), page.find("div > div", text: "News")[:class]
+    end
+
+    private
+
+    def look(...) = ApplicationController.helpers.look(...)
   end
 end

@@ -1,6 +1,6 @@
 <section id="proposal">
   <% if description? %>
-    <div class="container mx-auto px-4 py-8">
+    <div class="<%= look(:proposal_form, :body) %>">
       <%= render Ui::ProseComponent.new do %>
         <%= @description %>
       <% end %>

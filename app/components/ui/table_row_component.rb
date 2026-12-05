@@ -3,7 +3,7 @@
 module Ui
   # A table row; a disabled row, such as a deactivated record, is dimmed.
   class TableRowComponent < ViewComponent::Base
-    BASE = "border-b border-border data-disabled:text-muted-foreground"
+    include LooksHelper
 
     def initialize(disabled: false)
       super()
@@ -11,7 +11,7 @@ module Ui
     end
 
     def call
-      tag.tr(content, class: BASE, data: { disabled: @disabled || nil })
+      tag.tr(content, class: look(:table_row), data: { disabled: @disabled || nil })
     end
   end
 end

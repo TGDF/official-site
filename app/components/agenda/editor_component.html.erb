@@ -1,4 +1,4 @@
-<%= tag.agenda_editor(class: "flex flex-col gap-4", scale: DEFAULT_SCALE, "first-minute": first_minute, "last-minute": last_minute, step: STEP,
+<%= tag.agenda_editor(class: look(:stack, gap: :part), scale: DEFAULT_SCALE, "first-minute": first_minute, "last-minute": last_minute, step: STEP,
                       data: { controller: "agenda-editor",
                               action: "sessionmove->agenda-editor#placeSession slotchange->agenda-editor#moveSlot slotdraw->agenda-editor#drawSlot roommove->agenda-editor#moveRoom",
                               agenda_editor_day_value: @day.id, agenda_editor_new_slot_url_value: new_admin_slot_path, agenda_editor_frame_value: FRAME }) do %>
@@ -8,11 +8,10 @@
     <% end %>
   <% end %>
   <%= writer %>
-  <div class="flex items-start gap-4">
-    <%= render Ui::CardComponent.new(variant: :dashed, tag: "agenda-tray", aria: { label: t(".unscheduled") }, data: { list: "tray" },
-                                     class: "group sticky top-4 flex max-h-screen w-56 shrink-0 flex-col gap-2 overflow-y-auto p-2 #{Ui::States::DROP_TARGET}") do %>
-      <%= render(Ui::HeadingComponent.new(level: 3)) { t(".unscheduled") } %>
-      <%= render(Ui::TextComponent.new(tone: :default, role: :caption, weight: :medium, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
+  <div class="<%= look(:row, gap: :part, align: :start) %>">
+    <%= tag.agenda_tray(class: look(:agenda_editor, :tray), aria: { label: t(".unscheduled") }, data: { list: "tray" }) do %>
+      <%= render(Ui::HeadingComponent.new(level: 3, role: :title)) { t(".unscheduled") } %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, role: :caption, weight: :emphasis, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
       <% @unscheduled.each do |session| %>
         <%= session_item(session) %>
       <% end %>
@@ -24,22 +23,20 @@
       <%= tag.div(class: "relative grid select-none", style: grid_style, data: { grid: true }) do %>
         <agenda-rooms aria-label="<%= t(".rooms") %>">
           <% @rooms.each.with_index(2) do |room, column| %>
-            <%= tag.div(class: "col-(--column) row-start-1 mx-px mb-2 flex items-center gap-1", style: "--column: #{column}", data: { room_column: true }) do %>
-              <%= render Ui::CardComponent.new(variant: :muted, shape: :surface, tag: "agenda-room", value: room.id, data: { position_url: admin_room_position_path(room) },
-                                               class: "min-w-0 flex-1 truncate px-2 py-2 text-center #{Ui::States::REORDERED} #{Ui::States::HOVER} #{Ui::States::SELECTED} " \
-                                                      "#{Ui::States::MOVED} #{Ui::States::FOCUS}") do %>
-                <%= render(Ui::TextComponent.new(tone: :default, role: :label)) { room.name } %>
+            <%= tag.div(class: look(:agenda_editor, :room_column), style: "--column: #{column}", data: { room_column: true }) do %>
+              <%= tag.agenda_room(class: look(:agenda_editor, :room), value: room.id, data: { position_url: admin_room_position_path(room) }) do %>
+                <%= render(Ui::TextComponent.new(tone: :inherit, role: :label)) { room.name } %>
               <% end %>
               <%= render Ui::ButtonComponent.new(href: edit_admin_room_path(room), variant: :ghost, size: :sm, icon: "pencil",
                                                  aria: { label: t(".edit_room", name: room.name) }, data: { turbo_frame: FRAME }) %>
             <% end %>
           <% end %>
         </agenda-rooms>
-        <%= render Ui::ButtonComponent.new(href: new_admin_room_path, variant: :ghost, size: :sm, icon: "plus", class: "mx-px mb-2",
+        <%= render Ui::ButtonComponent.new(href: new_admin_room_path, variant: :ghost, size: :sm, icon: "plus", class: look(:agenda_editor, :add_room),
                                            aria: { label: t(".new_room") }, data: { turbo_frame: FRAME }, style: "grid-row: 1; grid-column: #{@rooms.size + 2}") %>
 
         <% hours.each do |hour| %>
-          <%= render(Ui::TextComponent.new(role: :caption, tag: :div, class: "self-start -translate-y-1/2 pr-3 text-right", style: hour_style(hour))) { clock(hour) } %>
+          <%= render(Ui::TextComponent.new(role: :caption, align: :right, tag: :div, class: look(:agenda_editor, :hour), style: hour_style(hour))) { clock(hour) } %>
         <% end %>
         <% marks.each do |mark| %>
           <%= render Ui::SeparatorComponent.new(variant: mark % 60 == 0 ? :solid : :dashed, hidden: mark % DEFAULT_SCALE != 0, style: line_style(mark),
@@ -49,19 +46,18 @@
           <%= render Ui::SeparatorComponent.new(variant: :solid, orientation: :vertical, style: lane_style(column)) %>
           <%= tag.agenda_lane(value: room.id, aria: { label: room.name }, data: { list: "lane:#{room.id}" }, style: lane_style(column), class: "flex cursor-crosshair flex-col") %>
         <% end %>
-        <%= render Ui::CardComponent.new(variant: :dashed, tag: "agenda-hint", hidden: true, data: { active: "" },
-                                         class: "pointer-events-none col-(--column) row-(--row) m-px px-2 py-1 #{Ui::States::DROP_TARGET}") do %>
-          <%= render Ui::TextComponent.new(tone: :default, role: :caption) %>
+        <%= tag.agenda_hint(class: look(:agenda_editor, :hint), hidden: true, data: { active: "" }) do %>
+          <%= render Ui::TextComponent.new(tone: :inherit, role: :caption) %>
         <% end %>
 
         <% @slots.each do |slot| %>
           <%= slot_item(slot) do %>
             <% unless slot.session %>
-              <%= tag.agenda_hold(value: slot.id, aria: { label: slot.period }, data: { list: "slot:#{slot.id}" }, class: "min-h-4 flex-1") %>
+              <%= tag.agenda_hold(value: slot.id, aria: { label: slot.period }, data: { list: "slot:#{slot.id}" }, class: look(:agenda_editor, :hold)) %>
             <% end %>
-            <%= tag.agenda_edge(value: "#{slot.id}:w", class: "absolute inset-y-0 left-0 w-1.5") %>
-            <%= tag.agenda_edge(value: "#{slot.id}:e", class: "absolute inset-y-0 right-0 w-1.5") %>
-            <%= tag.agenda_edge(value: "#{slot.id}:s", class: "absolute inset-x-0 bottom-0 h-1.5") %>
+            <%= tag.agenda_edge(value: "#{slot.id}:w", class: look(:agenda_editor, :edge_x, class: "left-0")) %>
+            <%= tag.agenda_edge(value: "#{slot.id}:e", class: look(:agenda_editor, :edge_x, class: "right-0")) %>
+            <%= tag.agenda_edge(value: "#{slot.id}:s", class: look(:agenda_editor, :edge_y)) %>
           <% end %>
         <% end %>
       <% end %>

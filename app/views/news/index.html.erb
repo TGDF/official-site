@@ -1,8 +1,6 @@
 <% breadcrumb :news_index %>
 <%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
-  <% page.with_section do %>
-    <section id="news" class="my-8">
-      <%= render "news/list", news: @news, heading_level: 2 %>
-    </section>
+  <% page.with_section(tag: :section, id: "news", width: :inset, rhythm: :page) do %>
+    <%= render "news/list", news: @news, heading_level: 2 %>
   <% end %>
 <% end %>

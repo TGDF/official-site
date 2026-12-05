@@ -12,7 +12,7 @@ module Ui
         "File input"
       end
 
-      assert_selector "div.flex-col.gap-2 > img[width='270'][height='270']"
+      assert_selector "div.flex-col.gap-related.items-start > img[width='270'][height='270']"
       assert_text "Remove"
     end
 

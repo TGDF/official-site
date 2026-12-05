@@ -29,6 +29,9 @@ module Tgdf
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets rubocop tasks])
+    # The design system's registry is read from these, so an edit reloads it like code.
+    config.watchable_files.push(File.expand_path("design_system.json", __dir__),
+                                File.expand_path("../app/assets/stylesheets/theme.css", __dir__))
 
     config.i18n.default_locale = :'zh-TW'
     config.i18n.fallbacks = true

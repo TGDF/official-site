@@ -1,18 +1,18 @@
 <%= tag.div(class: "contents", data: { controller: "toast", toast_messages_value: messages.to_json }) do %>
   <%= tag.ui_toast_region(id: "toasts", side: "top", align: "end", aria: { label: t(".label") }, data: { turbo_permanent: true, toast_target: "region" },
-                          class: "fixed top-4 right-4 left-4 z-overlay ml-auto max-w-sm") do %>
+                          class: look(:toast, :region)) do %>
     <template>
-      <ui-toast class="block pb-2">
-        <%= render Ui::CardComponent.new(variant: :floating, class: "flex items-center gap-3 p-4") do %>
+      <%= tag.ui_toast(class: look(:toast, :item)) do %>
+        <%= tag.div(class: look(:toast, :card)) do %>
           <% ICONS.each do |type, variant| %>
             <%= icon(type, variant) %>
           <% end %>
-          <%= render Ui::TextComponent.new(tag: "ui-toast-title", role: :body, tone: :default, weight: :medium, class: "min-w-0 flex-1") %>
+          <%= render Ui::TextComponent.new(tag: "ui-toast-title", role: :body, tone: :inherit, weight: :emphasis, class: "min-w-0 flex-1") %>
           <ui-toast-close>
             <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "times", aria: { label: t(".dismiss") }) %>
           </ui-toast-close>
         <% end %>
-      </ui-toast>
+      <% end %>
     </template>
   <% end %>
 <% end %>

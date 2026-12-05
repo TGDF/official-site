@@ -4,23 +4,22 @@ require "test_helper"
 
 module Ui
   class BandComponentTest < ViewComponent::TestCase
-    test "fills a strip with the primary colour" do
-      render_inline(BandComponent.new(tag: :h1, padding: :sm)) { "Gold" }
+    test "fills a strip in the brand colour as an inverse tone scope" do
+      render_inline(BandComponent.new(tag: :h1, padding: :heading)) { "Gold" }
 
-      assert_selector "h1.bg-primary.text-primary-foreground.px-4.py-2", text: "Gold"
+      assert_selector "h1[data-tone=inverse]", text: "Gold"
+      assert_equal look(:band, padding: :heading), classes(page.find("h1"))
     end
 
-    test "changes only the padding with the padding" do
-      none = band_classes(padding: :none)
-      large = band_classes(padding: :lg)
+    test "keeps the caller's data and layout" do
+      render_inline(BandComponent.new(tag: :section, id: "sessions", padding: :part, class: "w-full", data: { controller: "x" })) { "Talks" }
 
-      assert_equal none, large - BandComponent::PADDINGS[:lg].split
+      assert_selector "section#sessions.w-full[data-tone=inverse][data-controller=x]", text: "Talks"
     end
 
     private
 
-    def band_classes(**)
-      render_inline(BandComponent.new(**)) { "Plans" }.at_css("div")[:class].split
-    end
+    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
+    def classes(node) = node[:class].split.sort
   end
 end

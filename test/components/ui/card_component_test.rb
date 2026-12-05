@@ -7,8 +7,8 @@ module Ui
     test "shows its title and description above the content" do
       render_inline(CardComponent.new(title: "Rooms", description: "Manage every room")) { "Body" }
 
-      assert_selector "h2.text-title", text: "Rooms"
-      assert_selector "p.text-body", text: "Manage every room"
+      assert_look "h2", :card, :title, text: "Rooms"
+      assert_look "h2 + p", :card, :description, text: "Manage every room"
       assert_text "Body"
     end
 
@@ -16,102 +16,63 @@ module Ui
       render_inline(CardComponent.new) { "Body" }
 
       assert_no_selector "h2"
+      assert_no_selector "div > div"
     end
 
     test "keeps its title without padding" do
       render_inline(CardComponent.new(title: "Rooms", padding: :none)) { "Body" }
 
-      assert_selector "div > div.gap-6:not(.p-6) h2", text: "Rooms"
+      assert_look "div:has(> div > h2)", :card, :body
+      assert_equal look_classes(:card, padding: :none), classes_of("div:has(> div > div > h2)")
     end
 
-    test "rests a raised card on the page" do
+    test "rests a raised card on the page, padded" do
       render_inline(CardComponent.new) { "Body" }
 
-      assert_selector "div.bg-card.shadow-raised.rounded-surface > div.p-6", text: "Body"
+      assert_equal look_classes(:card, variant: :raised, shape: :surface, padding: :cluster), classes_of("div")
     end
 
-    test "lifts a floating panel above the page and a modal one above everything" do
-      render_inline(CardComponent.new(variant: :floating)) { "Menu" }
-      assert_selector "div.bg-popover.shadow-floating.rounded-surface", text: "Menu"
+    test "takes the shape and padding of its variant unless the caller names them" do
+      render_inline(CardComponent.new(variant: :muted)) { "Track" }
+      assert_equal look_classes(:card, variant: :muted, shape: :square, padding: :none), classes_of("div")
 
-      render_inline(CardComponent.new(variant: :modal)) { "Dialog" }
-      assert_selector "div.bg-popover.shadow-modal.rounded-surface", text: "Dialog"
+      render_inline(CardComponent.new(variant: :muted, shape: :surface, padding: :related)) { "Track" }
+      assert_equal look_classes(:card, variant: :muted, shape: :surface, padding: :related), classes_of("div")
     end
 
-    test "lays a flat panel or a track on the page without a shadow" do
-      render_inline(CardComponent.new(variant: :flat, tag: :aside)) { "Sidebar" }
-      assert_selector "aside.bg-card:not([class*=shadow-])", text: "Sidebar"
+    test "sets a highlight off the image behind it" do
+      render_inline(CardComponent.new(variant: :highlight, tag: :time)) { "5 Dec" }
 
-      render_inline(CardComponent.new(variant: :muted, shape: :surface)) { "Track" }
-      assert_selector "div.bg-muted.rounded-surface:not([class*=shadow-])", text: "Track"
+      assert_equal look_classes(:card, variant: :highlight), classes_of("time")
     end
 
-    test "outlines a record without padding of its own" do
-      render_inline(CardComponent.new(variant: :outline, tag: :article, class: "p-6")) { "Speaker" }
+    test "adds the caller's layout and refuses a look" do
+      render_inline(CardComponent.new(variant: :flat, tag: :aside, class: "flex min-w-0")) { "Sidebar" }
+      assert_selector "aside.flex.min-w-0.bg-card", text: "Sidebar"
 
-      assert_selector "article.border.border-border.rounded-surface.p-6", text: "Speaker"
-      assert_no_selector "article > div"
+      assert_raises(DesignSystem::Registry::Error) { render_inline(CardComponent.new(class: "p-6")) { "Body" } }
     end
 
-    test "outlines a part on the primary band in the band's foreground, square like the band" do
-      render_inline(CardComponent.new(variant: :outline_inverse, tag: :article)) { "Pass" }
+    test "draws what the person may do with it" do
+      render_inline(CardComponent.new(variant: :raised, padding: :compact, interactions: %i[selectable draggable], tag: "agenda-session")) { "開幕" }
 
-      assert_selector "article.border.border-primary-foreground.rounded-none:not(.border-2)", text: "Pass"
+      assert_equal look_classes(:card, variant: :raised, padding: :compact, interactions: %i[selectable draggable]), classes_of("agenda-session")
     end
 
-    test "sets a filled part apart by its surface, with no edge or corners" do
-      render_inline(CardComponent.new(variant: :secondary, tag: :div)) { "Main Hall" }
+    test "keeps its attributes" do
+      render_inline(CardComponent.new(variant: :outline, tag: "agenda-slot", data: { empty: true }, aria: { label: "11:00" })) { "11:00" }
 
-      assert_selector "div.bg-secondary.text-secondary-foreground.rounded-none:not(.border)", text: "Main Hall"
-    end
-
-    test "draws a place with nothing in it yet from its empty state" do
-      render_inline(CardComponent.new(variant: :outline, tag: "agenda-slot", data: { empty: true })) { "11:00" }
-
-      assert_selector "agenda-slot[data-empty].border.data-empty\\:border-dashed.data-empty\\:bg-card", text: "11:00"
-    end
-
-    test "dashes a frame that gathers items, without a surface" do
-      render_inline(CardComponent.new(variant: :dashed, tag: "agenda-tray")) { "待排議程" }
-
-      assert_selector "agenda-tray.border-dashed.border-border:not(.bg-muted):not(.bg-card):not([data-empty])"
-    end
-
-    test "pads a raised card more widely" do
-      render_inline(CardComponent.new(padding: :lg)) { "Sign in" }
-
-      assert_selector "div.shadow-raised > div.p-8", text: "Sign in"
-    end
-
-    test "never clips content wider than the card" do
-      render_inline(CardComponent.new) { "Body" }
-
-      assert_selector "div.break-words:not(.overflow-hidden)"
-    end
-
-    test "changes only the edge and surface with the variant" do
-      raised = frame_classes(variant: :raised, shape: :surface, padding: :md)
-
-      (CardComponent::VARIANTS.keys - [ :raised ]).each do |variant|
-        other = frame_classes(variant:, shape: :surface, padding: :md)
-
-        assert_equal raised - classes(CardComponent::VARIANTS[:raised]), other - classes(CardComponent::VARIANTS[variant])
-      end
-    end
-
-    test "changes only the radius with the shape" do
-      surface = frame_classes(shape: :surface)
-      none = frame_classes(shape: :none)
-
-      assert_equal surface - classes(CardComponent::SHAPES[:surface]), none - classes(CardComponent::SHAPES[:none])
+      assert_selector "agenda-slot[data-empty][aria-label='11:00']", text: "11:00"
     end
 
     private
 
-    def frame_classes(**)
-      classes(render_inline(CardComponent.new(**)) { "Body" }.at_css("*")[:class])
-    end
+    def classes_of(selector) = page.find(selector, visible: :all)[:class].split.sort
+    def look_classes(*, **) = DesignSystem.registry.look(*, **).split.sort
 
-    def classes(string) = string.to_s.split
+    def assert_look(selector, *, text: nil, **)
+      assert_selector selector, text:, visible: :all
+      assert_empty look_classes(*, **) - classes_of(selector)
+    end
   end
 end

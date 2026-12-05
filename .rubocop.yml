@@ -14,29 +14,10 @@ AllCops:
     - .licenses/**/*
 
 require:
-  - ./lib/rubocop/cop/design_system/utility_class
-  - ./lib/rubocop/cop/design_system/element_look
-  - ./lib/rubocop/cop/design_system/foundation_role
+  - ./lib/rubocop/cop/design_system/layout_only
 
-DesignSystem/UtilityClass:
+DesignSystem/LayoutOnly:
   Enabled: true
   Include:
-    - app/components/**/*.rb
-    - app/helpers/**/*.rb
-    - app/form_builders/**/*.rb
-
-DesignSystem/ElementLook:
-  Enabled: true
-  Include:
-    - app/components/**/*.rb
-    - app/helpers/**/*.rb
-  Exclude:
-    # Ui::States holds the look of each state the atoms share, so it is part of the atoms.
-    - app/components/ui/states.rb
-
-DesignSystem/FoundationRole:
-  Enabled: true
-  Include:
-    - app/components/**/*.rb
-    - app/helpers/**/*.rb
-    - app/form_builders/**/*.rb
+    - app/**/*.rb
+    - test/components/previews/**/*.rb

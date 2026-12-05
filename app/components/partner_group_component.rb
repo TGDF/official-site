@@ -2,6 +2,8 @@
 
 # PartnerGroup: the partners of one level under its name on the primary band.
 class PartnerGroupComponent < ViewComponent::Base
+  include LooksHelper
+
   with_collection_parameter :group
 
   delegate_missing_to :@group

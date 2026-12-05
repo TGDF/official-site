@@ -2,11 +2,10 @@
 
 module Ui
   # A rule between two parts of a block, across it or down it. A solid rule draws in the border
-  # colour; a dashed one is a minor line of a grid; an inverse one sits on the primary band and
-  # draws in its foreground colour.
+  # colour; a dashed one is a minor line of a grid; an inherit one draws in the text colour around
+  # it, as the front's rules do.
   class SeparatorComponent < ViewComponent::Base
-    VARIANTS = { solid: "border-border", dashed: "border-dashed border-border", inverse: "border-primary-foreground" }.freeze
-    ORIENTATIONS = { horizontal: nil, vertical: "h-full border-t-0 border-l" }.freeze
+    include LooksHelper
 
     def initialize(variant: :solid, orientation: :horizontal, **html)
       super()
@@ -16,7 +15,7 @@ module Ui
     end
 
     def call
-      tag.hr(**@html, class: class_names(VARIANTS.fetch(@variant), ORIENTATIONS.fetch(@orientation), @html[:class]),
+      tag.hr(**@html, class: look(:separator, variant: @variant, orientation: @orientation, class: @html[:class]).presence,
                       aria: { orientation: (@orientation if @orientation == :vertical) }.compact.presence)
     end
   end

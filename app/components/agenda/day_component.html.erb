@@ -1,16 +1,16 @@
-<%= tag.div(**@html, class: class_names("container mx-auto flex flex-col gap-4", @html[:class])) do %>
-  <%= render Ui::HeadingComponent.new(level: 2, role: :title, class: "text-center") do %>
+<%= tag.div(**@html, class: look(:stack, gap: :part, class: look(:container, gutter: :none, class: @html[:class]))) do %>
+  <%= render Ui::HeadingComponent.new(level: 2, role: :title, align: :center) do %>
     <%= @day.label %>
-    <%= render(Ui::TextComponent.new(role: :none, class: "block")) { @day.date.to_s } %>
+    <%= render(Ui::TextComponent.new(role: :subtitle, class: "block")) { @day.date.to_s } %>
   <% end %>
-  <%= tag.div(class: "flex flex-col gap-2 lg:grid lg:gap-1", style: grid_style) do %>
+  <%= tag.div(class: look(:agenda_day, :grid), style: grid_style) do %>
     <% @rooms.each.with_index(2) do |room, column| %>
-      <%= render Ui::CardComponent.new(variant: :secondary, class: "hidden lg:block py-2 text-center", style: "grid-row: 1; grid-column: #{column}") do %>
-        <%= render(Ui::TextComponent.new(tone: :default, weight: :medium)) { room.name } %>
+      <%= tag.div(class: look(:agenda_day, :room), style: "grid-row: 1; grid-column: #{column}") do %>
+        <%= render(Ui::TextComponent.new(tone: :inherit, weight: :emphasis)) { room.name } %>
       <% end %>
     <% end %>
     <% boundaries.each_cons(2) do |from, _to| %>
-      <%= render(Ui::TextComponent.new(role: :caption, tag: :div, class: "hidden lg:block py-4 pr-4", style: "grid-row: #{row(from)}; grid-column: 1")) { clock(from) } %>
+      <%= render(Ui::TextComponent.new(role: :caption, tag: :div, class: look(:agenda_day, :time), style: "grid-row: #{row(from)}; grid-column: 1")) { clock(from) } %>
     <% end %>
     <% slots.each do |slot| %>
       <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), style: placement(slot)) %>

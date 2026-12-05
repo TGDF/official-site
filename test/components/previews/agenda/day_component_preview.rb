@@ -26,7 +26,7 @@ module Agenda
     def rooms = %w[101AD 101B 101C].map.with_index(1) { |name, id| Room.new(id:, name:, order: id) }
 
     def slot(day, starts_at, ends_at, room_ids, title: nil, **session)
-      day.slots.build(id: day.slots.size + 1, starts_at:, ends_at:, title:).tap do |slot|
+      day.slots.build(starts_at:, ends_at:, title:).tap do |slot|
         room_ids.each { |room_id| slot.slot_rooms.build(room_id:) }
         slot.build_session(language: "ZH", **session) if session.any?
       end

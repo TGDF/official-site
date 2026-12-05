@@ -1,0 +1,6 @@
+<%# Two hours of the grid with the line between them: a row for a rule down, a stack for one across. %>
+<div class="<%= orientation == :vertical ? look(:row, gap: :related) : look(:stack, gap: :related) %>">
+  <%= render(Ui::TextComponent.new(role: :caption)) { "10:00" } %>
+  <%= render Ui::SeparatorComponent.new(variant:, orientation:) %>
+  <%= render(Ui::TextComponent.new(role: :caption)) { "11:00" } %>
+</div>

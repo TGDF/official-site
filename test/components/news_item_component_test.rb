@@ -23,6 +23,12 @@ class NewsItemComponentTest < ViewComponent::TestCase
     assert_link "了解更多"
   end
 
+  test "draws read more as an inline square button" do
+    render_item(create_news(title: "報名即將開始"))
+
+    assert_equal look(:button, size: :inline, shape: :square), classes(page.find_link("了解更多"))
+  end
+
   test "renders the content as HTML in a list" do
     render_item(create_news(title: "報名即將開始", content: "<p>歡迎報名</p>"))
 
@@ -56,6 +62,11 @@ class NewsItemComponentTest < ViewComponent::TestCase
   end
 
   private
+
+  # The classes the registry gives a look, as the component asks for them.
+  def look(...) = ApplicationController.helpers.look(...).split.sort
+
+  def classes(element) = element[:class].split.sort
 
   def render_item(news, **options)
     with_request_url("/") { render_inline(NewsItemComponent.new(news:, **options)) }

@@ -1,8 +1,10 @@
-<%= render Ui::BandComponent.new(class: "p-8") do %>
-  <%= render Ui::OutlineCardComponent.new(title:, level: 3, centered:) do |card| %>
-    <p class="grow">Body of the card</p>
-    <% card.with_action do %>
-      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: "#")) { "Buy now" } %>
+<%= render Ui::BandComponent.new(padding: :section) do %>
+  <div class="<%= look(:container) %>">
+    <%= render Ui::OutlineCardComponent.new(title:, level: 3, centered:) do |card| %>
+      <p class="grow">Body of the card</p>
+      <% card.with_action do %>
+        <%= render(Ui::ButtonComponent.new(size: :xl, shape: :pill, href: "#")) { "Buy now" } %>
+      <% end %>
     <% end %>
-  <% end %>
+  </div>
 <% end %>

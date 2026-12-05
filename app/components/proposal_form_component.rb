@@ -3,6 +3,8 @@
 # ProposalForm: the call for proposals, its description above the JotForm form. The form reports its
 # height to the frame `JotFormIFrame` through application.js, which the form Embed grows to.
 class ProposalFormComponent < ViewComponent::Base
+  include LooksHelper
+
   # The form's height before it reports its own.
   HEIGHT = 539
 

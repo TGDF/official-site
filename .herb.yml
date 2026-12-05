@@ -24,7 +24,8 @@ linter:
     design-system-hand-rolled-role:
       exclude:
         - "app/components/ui/**/*"
-    design-system-layout-style:
+    design-system-layout-only:
       include:
         - "app/views/**/*"
         - "app/components/**/*"
+        - "test/components/previews/**/*"

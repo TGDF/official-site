@@ -1,10 +1,10 @@
-<div class="flex flex-col gap-6">
+<div class="<%= look(:stack, gap: :cluster) %>">
   <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
   <% if empty_state? %>
     <%= empty_state %>
   <% else %>
     <%= render Ui::CardComponent.new do %>
-      <div class="flex flex-col gap-6">
+      <div class="<%= look(:stack, gap: :cluster) %>">
         <%= toolbar %>
         <%= content %>
       </div>

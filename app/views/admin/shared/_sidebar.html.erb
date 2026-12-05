@@ -3,7 +3,7 @@
   <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
     <% menu.with_trigger do %>
       <%= render Ui::AvatarComponent.new %>
-      <%= render(Ui::TextComponent.new(tone: :default, role: :label, weight: :semibold, class: "block truncate")) { tenant_site? ? current_site.name : t('site_name') } %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, role: :label, weight: :strong, flow: :truncate, class: "block")) { tenant_site? ? current_site.name : t('site_name') } %>
       <%= render Ui::IconComponent.new(name: "caret-down", tone: :muted, class: "ml-auto shrink-0") %>
     <% end %>
     <% navbar_sites.each do |site| %>
@@ -98,7 +98,7 @@
 <% end %>
 
 <% sidebar.with_footer do %>
-  <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+  <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: look(:sidebar, :footer_item)) do %>
     <%= render Ui::IconComponent.new(name: "info-circle") %>
     <span>Version <%= ENV['REVISION'] || 'dev' %></span>
   <% end %>

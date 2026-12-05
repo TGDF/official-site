@@ -7,9 +7,9 @@
     <% group.with_item(href: "#", icon: "plus") { "新增" } %>
   <% end %>
   <% sidebar.with_footer do %>
-    <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+    <%= tag.div(class: look(:sidebar, :footer_item)) do %>
       <%= render Ui::IconComponent.new(name: "info-circle") %>
-      <span>Version dev</span>
+      <%= render(Ui::TextComponent.new(role: :caption)) { "Version dev" } %>
     <% end %>
   <% end %>
 <% end %>

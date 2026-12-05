@@ -5,7 +5,7 @@ module Templates
   # switch between the record's locales sits above the card, and the form rests on the card.
   # Centred, as the sign-in, the title is centred inside a narrow card above the form, its hint a caption.
   class FormComponent < ViewComponent::Base
-    LAYOUTS = { page: "flex flex-col gap-6", centered: "mx-auto w-full max-w-md p-6" }.freeze
+    include LooksHelper
 
     renders_one :tabs
 
@@ -21,7 +21,7 @@ module Templates
     end
 
     def header
-      render Ui::PageHeaderComponent.new(title: @title, description: @description, description_role: centered? ? :caption : :body)
+      render Ui::PageHeaderComponent.new(title: @title, description: @description, context: centered? ? :card : :page)
     end
   end
 end

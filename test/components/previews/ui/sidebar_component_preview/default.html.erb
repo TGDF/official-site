@@ -3,14 +3,14 @@
     <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
       <% menu.with_trigger do %>
         <%= render Ui::AvatarComponent.new %>
-        <%= render(Ui::TextComponent.new(tone: :default, role: :label, weight: :semibold, class: "block truncate")) { "TGDF 2026" } %>
-        <%= render Ui::IconComponent.new(name: "caret-down", size: :none, tone: :muted, class: "ml-auto shrink-0") %>
+        <%= render(Ui::TextComponent.new(tone: :inherit, role: :label, weight: :strong, flow: :truncate, class: "block")) { "TGDF 2026" } %>
+        <%= render Ui::IconComponent.new(name: "caret-down", size: :inline, tone: :muted, class: "ml-auto shrink-0") %>
       <% end %>
       <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
       <% menu.with_item(href: "#") { "TGDF 2025" } %>
     <% end %>
   <% end %>
-  <%= render Ui::NavItemComponent.new(name: "總覽", path: "#", icon: "tachometer", size: :sm) %>
+  <%= render Ui::NavItemComponent.new(name: "總覽", path: "#", icon: "tachometer") %>
   <%= render Ui::SidebarSectionComponent.new(label: "一般") do %>
     <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>
       <% group.with_item(href: "#", icon: "list", current: true) { "列表" } %>
@@ -26,12 +26,12 @@
       <% group.with_item(href: "#", icon: "list") { "列表" } %>
       <% group.with_item(href: "#", icon: "plus") { "新增" } %>
     <% end %>
-    <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear", size: :sm) %>
+    <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear") %>
   <% end %>
   <% sidebar.with_footer do %>
-    <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+    <%= tag.div(class: look(:sidebar, :footer_item)) do %>
       <%= render Ui::IconComponent.new(name: "info-circle") %>
-      <span>Version dev</span>
+      <%= render(Ui::TextComponent.new(role: :caption)) { "Version dev" } %>
     <% end %>
   <% end %>
 <% end %>

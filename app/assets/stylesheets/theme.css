@@ -1,17 +1,21 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @plugin "@tailwindcss/typography";
 @plugin "@tailwindcss/forms";
 
-/* Explicit content source configuration for Rails views */
-@source "../app/views/**/*.erb";
-@source "../app/views/**/*.slim";
-@source "../app/components/**/*.{erb,slim,rb}";
-@source "../app/helpers/**/*.rb";
-@source "../app/javascript/**/*.js";
+/* Where classes are written. Paths are relative to this file; nothing else is scanned. */
+@source "../../views/**/*.erb";
+@source "../../components/**/*.{erb,rb}";
+@source "../../helpers/**/*.rb";
+@source "../../form_builders/**/*.rb";
+@source "../../javascript/**/*.js";
+@source "../../assets/javascripts/**/*.js";
+@source "../../../config/design_system.json";
+@source "../../../test/components/previews/**/*.{erb,rb}";
 
 /*
- * The foundations (docs/design-system.md#foundations). Markup uses only these roles; each theme
- * sets their values, so `bg-primary` or `text-title` follows the theme of the page.
+ * The tokens (docs/design-system.md#tokens). Every look in config/design_system.json is written with
+ * these utilities only. A token reads a `--theme-*` slot that each theme sets, so `bg-primary` or
+ * `text-title` follows the theme of the page; a fixed token has one value.
  */
 @theme inline {
   --color-background: var(--theme-background);
@@ -20,22 +24,28 @@
   --color-popover: var(--theme-popover);
   --color-primary: var(--theme-primary);
   --color-primary-foreground: var(--theme-primary-foreground);
-  --color-primary-hover: color-mix(in oklab, var(--theme-primary) var(--state-hover), var(--theme-foreground));
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-link-hover: var(--theme-link-hover);
+  --color-band: var(--theme-brand);
+  --color-band-foreground: var(--theme-on-brand);
   --color-secondary: var(--theme-secondary);
   --color-secondary-foreground: var(--theme-secondary-foreground);
   --color-muted: var(--theme-muted);
   --color-muted-foreground: var(--theme-muted-foreground);
+  --color-subtle-foreground: var(--theme-subtle-foreground);
   --color-accent: var(--theme-accent);
+  --color-accent-foreground: var(--theme-accent-foreground);
   --color-selected: var(--theme-selected);
   --color-selected-foreground: var(--theme-selected-foreground);
-  --font-sans: var(--theme-font-sans);
-  --color-accent-foreground: var(--theme-accent-foreground);
+  --color-nav-item-hover: var(--theme-nav-item-hover);
+  --color-nav-item-hover-foreground: var(--theme-nav-item-hover-foreground);
   --color-border: var(--theme-border);
+  --color-border-subtle: var(--theme-border-subtle);
   --color-input: var(--theme-input);
   --color-ring: var(--theme-ring);
   --color-destructive: var(--theme-destructive);
   --color-destructive-foreground: var(--theme-destructive-foreground);
-  --color-destructive-hover: color-mix(in oklab, var(--theme-destructive) var(--state-hover), var(--theme-foreground));
+  --color-destructive-hover: var(--theme-destructive-hover);
   --color-destructive-muted: var(--theme-destructive-muted);
   --color-destructive-muted-foreground: var(--theme-destructive-muted-foreground);
   --color-success: var(--theme-success);
@@ -48,42 +58,115 @@
   --color-info-foreground: var(--theme-info-foreground);
   --color-info-muted: var(--theme-info-muted);
   --color-info-muted-foreground: var(--theme-info-muted-foreground);
-  --color-scrim: color-mix(in oklab, var(--theme-foreground) var(--state-scrim), transparent);
+  --color-scrim: var(--theme-scrim);
 
   --text-display: var(--text-4xl);
   --text-display--line-height: var(--text-4xl--line-height);
   --text-display--font-weight: var(--font-weight-semibold);
-  --text-headline: var(--type-headline);
-  --text-headline--line-height: var(--type-headline-leading);
+  --text-headline: var(--theme-text-headline);
+  --text-headline--line-height: var(--theme-text-headline-leading);
   --text-headline--font-weight: var(--font-weight-semibold);
-  --text-title: var(--type-title);
-  --text-title--line-height: var(--type-title-leading);
+  --text-title: var(--theme-text-title);
+  --text-title--line-height: var(--theme-text-title-leading);
   --text-title--font-weight: var(--font-weight-semibold);
-  --text-body: var(--type-body);
-  --text-body--line-height: var(--type-body-leading);
+  --text-subtitle: var(--theme-text-subtitle);
+  --text-subtitle--line-height: var(--theme-text-subtitle-leading);
+  --text-subtitle--font-weight: var(--font-weight-semibold);
+  --text-teaser-title: var(--theme-text-teaser-title);
+  --text-teaser-title--line-height: var(--theme-text-teaser-title-leading);
+  --text-teaser-title--font-weight: var(--font-weight-semibold);
+  --text-slot-title: var(--text-base);
+  --text-slot-title--line-height: var(--text-base--line-height);
+  --text-slot-title--font-weight: var(--font-weight-semibold);
+  --text-game-title: var(--theme-text-game-title);
+  --text-game-title--line-height: var(--theme-text-game-title-leading);
+  --text-game-title--font-weight: var(--theme-text-game-title-weight);
+  --text-body: var(--theme-text-body);
+  --text-body--line-height: var(--theme-text-body-leading);
   --text-label: var(--text-sm);
   --text-label--line-height: var(--text-sm--line-height);
   --text-label--font-weight: var(--font-weight-medium);
   --text-caption: var(--text-sm);
   --text-caption--line-height: var(--text-sm--line-height);
+  --text-nav-item: var(--theme-text-nav-item);
+  --text-nav-item--line-height: var(--theme-text-nav-item-leading);
+  --text-nav-item--font-weight: var(--theme-text-nav-item-weight);
+  --text-icon-sm: 0.875rem;
+  --text-icon-sm--line-height: 0.875rem;
+  --text-icon-md: 1rem;
+  --text-icon-md--line-height: 1rem;
+  --text-icon-lg: 1.25rem;
+  --text-icon-lg--line-height: 1.25rem;
+
+  --font-weight-emphasis: var(--font-weight-medium);
+  --font-weight-strong: var(--font-weight-semibold);
+  --font-body: var(--theme-font-body);
+
+  --spacing-hairline: 1px;
+  --spacing-tight: 0.25rem;
+  --spacing-related: 0.5rem;
+  --spacing-snug: 0.75rem;
+  --spacing-part: 1rem;
+  --spacing-cluster: 1.5rem;
+  --spacing-region: 2rem;
+  --spacing-section: 4rem;
+  --spacing-gutter: var(--theme-spacing-gutter);
+  --spacing-showcase: var(--theme-spacing-showcase);
+  --spacing-agenda-top: var(--theme-spacing-agenda-top);
+  --spacing-footer-top: 3rem;
+  --spacing-button-gap: var(--theme-spacing-button-gap);
+  --spacing-nav-item-inline: var(--theme-spacing-nav-item-inline);
+  --spacing-nav-item-inline-row: var(--theme-spacing-nav-item-inline-row);
+  --spacing-nav-item-block: var(--theme-spacing-nav-item-block);
+  --spacing-agenda-hour: 4rem;
+  --spacing-agenda-room-min: 8rem;
+  --spacing-agenda-row: 0.75rem;
+  --spacing-resize-handle: 0.375rem;
+  --spacing-control-sm: 2rem;
+  --spacing-control-md: 2.25rem;
+  --spacing-control-lg: 2.5rem;
+  --spacing-icon-sm: 0.875rem;
+  --spacing-icon-md: 1rem;
+  --spacing-icon-lg: 1.25rem;
+  --spacing-avatar: 2rem;
+  --spacing-cell-min: 6rem;
+  --spacing-embed-min: 18.75rem;
+  --spacing-topbar: 4rem;
+  --spacing-panel-narrow: 14rem;
+  --spacing-panel: 16rem;
+  --spacing-media: 25%;
+  --spacing-news-thumbnail: 33.333333%;
+  --spacing-article-main: 66.666667%;
+  --spacing-article-aside: 33.333333%;
+
+  --container-dialog: 32rem;
+  --container-dialog-narrow: 28rem;
+  --container-toast: 24rem;
 
   --radius-control: var(--radius-md);
-  --radius-surface: var(--shape-surface);
+  --radius-surface: var(--theme-radius-surface);
+  --radius-nav-item: var(--theme-radius-surface);
+  --radius-pill: calc(infinity * 1px);
+  --radius-square: 0;
+
+  --border-width-hairline: 1px;
+  --border-width-strong: 2px;
 
   --shadow-raised: var(--shadow-xs);
   --shadow-floating: var(--shadow-lg);
   --shadow-modal: var(--shadow-lg);
 
+  --z-index-raised: 10;
+  --z-index-sticky: var(--theme-z-index-sticky);
+  --z-index-overlay: 50;
+
+  --opacity-inactive: 50%;
+  --ring-width-focus: 2px;
   --ease-base: var(--ease-in-out);
 }
 
-/* Tailwind has no theme namespace for layers or durations (docs/design-system.md#layers-and-motion). */
+/* Tailwind has no theme namespace for durations. */
 :root {
-  --state-hover: 85%;
-  --state-scrim: 50%;
-  --layer-raised: 10;
-  --layer-sticky: 20;
-  --layer-overlay: 50;
   --motion-duration: 150ms;
 }
 
@@ -93,51 +176,43 @@
   }
 }
 
-@utility z-raised {
-  z-index: var(--layer-raised);
-}
-
-@utility z-sticky {
-  z-index: var(--layer-sticky);
-}
-
-@utility z-overlay {
-  z-index: var(--layer-overlay);
-}
-
-/* A font icon's glyph fills its box (docs/design-system.md#size): `size-4 glyph-4`. */
-@utility glyph-* {
-  font-size: calc(var(--spacing) * --value(number));
-  line-height: calc(var(--spacing) * --value(number));
-}
-
 @utility duration-base {
   --tw-duration: var(--motion-duration);
   transition-duration: var(--motion-duration);
 }
 
 [data-theme="front"] {
-  --theme-font-sans: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --theme-font-body: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --theme-brand: var(--color-red-500);
+  --theme-on-brand: var(--color-white);
+  --theme-brand-hover: var(--color-red-600);
   --theme-background: var(--color-white);
   --theme-foreground: var(--color-black);
   --theme-card: var(--color-white);
   --theme-popover: var(--color-white);
-  --theme-primary: var(--color-red-500);
-  --theme-primary-foreground: var(--color-white);
+  --theme-primary: var(--theme-brand);
+  --theme-primary-foreground: var(--theme-on-brand);
+  --theme-primary-hover: var(--theme-brand-hover);
+  --theme-link-hover: var(--color-red-700);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
   --theme-muted: var(--color-gray-50);
   --theme-muted-foreground: var(--color-gray-500);
+  --theme-subtle-foreground: var(--color-gray-400);
   --theme-accent: var(--color-gray-50);
   --theme-accent-foreground: var(--color-black);
   /* The front marks the current page by its colour alone. */
   --theme-selected: transparent;
   --theme-selected-foreground: var(--color-red-500);
+  --theme-nav-item-hover: transparent;
+  --theme-nav-item-hover-foreground: var(--theme-primary);
   --theme-border: var(--color-gray-300);
+  --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
-  --theme-ring: var(--color-red-500);
+  --theme-ring: var(--theme-brand);
   --theme-destructive: var(--color-red-600);
   --theme-destructive-foreground: var(--color-white);
+  --theme-destructive-hover: var(--color-red-700);
   --theme-destructive-muted: var(--color-red-50);
   --theme-destructive-muted-foreground: var(--color-red-800);
   --theme-success: var(--color-green-500);
@@ -150,36 +225,65 @@
   --theme-info-foreground: var(--color-white);
   --theme-info-muted: var(--color-blue-50);
   --theme-info-muted-foreground: var(--color-blue-800);
-  --type-headline: var(--text-3xl);
-  --type-headline-leading: var(--text-3xl--line-height);
-  --type-title: var(--text-2xl);
-  --type-title-leading: var(--text-2xl--line-height);
-  --type-body: var(--text-base);
-  --type-body-leading: var(--text-base--line-height);
-  --shape-surface: var(--radius-sm);
+  --theme-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --theme-text-headline: var(--text-3xl);
+  --theme-text-headline-leading: var(--text-3xl--line-height);
+  --theme-text-title: var(--text-2xl);
+  --theme-text-title-leading: var(--text-2xl--line-height);
+  --theme-text-subtitle: var(--text-xl);
+  --theme-text-subtitle-leading: var(--text-xl--line-height);
+  --theme-text-teaser-title: var(--text-lg);
+  --theme-text-teaser-title-leading: var(--text-lg--line-height);
+  --theme-text-game-title: var(--text-2xl);
+  --theme-text-game-title-leading: var(--text-2xl--line-height);
+  --theme-text-game-title-weight: var(--font-weight-bold);
+  --theme-text-body: var(--text-base);
+  --theme-text-body-leading: var(--text-base--line-height);
+  --theme-text-nav-item: var(--text-base);
+  --theme-text-nav-item-leading: var(--text-base--line-height);
+  --theme-text-nav-item-weight: var(--font-weight-normal);
+  --theme-spacing-gutter: 1rem;
+  --theme-spacing-showcase: 1.25rem;
+  --theme-spacing-agenda-top: 2.5rem;
+  --theme-spacing-button-gap: 0.25rem;
+  --theme-spacing-nav-item-inline: 1rem;
+  --theme-spacing-nav-item-inline-row: 0.5rem;
+  --theme-spacing-nav-item-block: 0.5rem;
+  --theme-radius-surface: var(--radius-sm);
+  --theme-z-index-sticky: 50;
 }
 
 [data-theme="admin"] {
-  --theme-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --theme-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --theme-brand: var(--color-blue-600);
+  --theme-on-brand: var(--color-white);
+  --theme-brand-hover: var(--color-blue-700);
   --theme-background: var(--color-gray-50);
   --theme-foreground: var(--color-gray-900);
   --theme-card: var(--color-white);
   --theme-popover: var(--color-white);
-  --theme-primary: var(--color-blue-600);
-  --theme-primary-foreground: var(--color-white);
+  --theme-primary: var(--theme-brand);
+  --theme-primary-foreground: var(--theme-on-brand);
+  --theme-primary-hover: var(--theme-brand-hover);
+  --theme-link-hover: var(--color-blue-800);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
   --theme-muted: var(--color-gray-100);
   --theme-muted-foreground: var(--color-gray-500);
+  --theme-subtle-foreground: var(--color-gray-400);
   --theme-accent: var(--color-gray-100);
   --theme-accent-foreground: var(--color-gray-900);
   --theme-selected: var(--color-blue-50);
   --theme-selected-foreground: var(--color-blue-700);
+  --theme-nav-item-hover: var(--theme-accent);
+  --theme-nav-item-hover-foreground: var(--theme-accent-foreground);
   --theme-border: var(--color-gray-200);
+  --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-blue-500);
   --theme-destructive: var(--color-red-600);
   --theme-destructive-foreground: var(--color-white);
+  --theme-destructive-hover: var(--color-red-700);
   --theme-destructive-muted: var(--color-red-50);
   --theme-destructive-muted-foreground: var(--color-red-800);
   --theme-success: var(--color-green-500);
@@ -192,32 +296,64 @@
   --theme-info-foreground: var(--color-white);
   --theme-info-muted: var(--color-blue-50);
   --theme-info-muted-foreground: var(--color-blue-800);
-  --type-headline: var(--text-xl);
-  --type-headline-leading: var(--text-xl--line-height);
-  --type-title: var(--text-base);
-  --type-title-leading: var(--text-base--line-height);
-  --type-body: var(--text-sm);
-  --type-body-leading: var(--text-sm--line-height);
-  --shape-surface: var(--radius-md);
+  --theme-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --theme-text-headline: var(--text-xl);
+  --theme-text-headline-leading: var(--text-xl--line-height);
+  --theme-text-title: var(--text-base);
+  --theme-text-title-leading: var(--text-base--line-height);
+  --theme-text-subtitle: var(--text-base);
+  --theme-text-subtitle-leading: var(--text-base--line-height);
+  --theme-text-teaser-title: var(--text-base);
+  --theme-text-teaser-title-leading: var(--text-base--line-height);
+  --theme-text-game-title: var(--text-base);
+  --theme-text-game-title-leading: var(--text-base--line-height);
+  --theme-text-game-title-weight: var(--font-weight-semibold);
+  --theme-text-body: var(--text-sm);
+  --theme-text-body-leading: var(--text-sm--line-height);
+  --theme-text-nav-item: var(--text-sm);
+  --theme-text-nav-item-leading: var(--text-sm--line-height);
+  --theme-text-nav-item-weight: var(--font-weight-medium);
+  --theme-spacing-gutter: 1.5rem;
+  --theme-spacing-showcase: 1rem;
+  --theme-spacing-agenda-top: 2rem;
+  --theme-spacing-button-gap: 0.5rem;
+  --theme-spacing-nav-item-inline: 0.75rem;
+  --theme-spacing-nav-item-inline-row: 0.75rem;
+  --theme-spacing-nav-item-block: 0.375rem;
+  --theme-radius-surface: var(--radius-md);
+  --theme-z-index-sticky: 20;
+}
+
+/*
+ * On the band (`bg-band`, which keeps the brand) the brand and its foreground trade places, so every atom keeps its default
+ * look: a primary button turns white, text and rules follow the band's foreground.
+ */
+[data-tone="inverse"] {
+  --theme-primary: var(--theme-on-brand);
+  --theme-primary-foreground: var(--theme-brand);
+  --theme-primary-hover: var(--theme-on-brand);
+  --theme-foreground: var(--theme-on-brand);
+  --theme-muted-foreground: var(--theme-on-brand);
+  --theme-border: var(--theme-on-brand);
+  --theme-muted: var(--theme-brand-hover);
+  --theme-ring: var(--theme-on-brand);
 }
 
 /* Each theme paints the page it names; layouts set no colour of their own. */
 @layer base {
   [data-theme] {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-body text-foreground;
   }
 
-  [data-theme] ::placeholder {
-    @apply text-muted-foreground;
+  [data-theme="admin"] {
+    @apply antialiased;
   }
-
-
 }
 
 /* aria-current is "page" on the current page and "true" on its section. */
 @custom-variant aria-current (&[aria-current]:not([aria-current="false"]));
 
-/* Rich text colours follow the theme tokens: default on the page, inverse on a primary band. */
+/* Rich text colours follow the theme tokens, so on the band they follow its inverse scope. */
 @utility prose-theme {
   --tw-prose-body: var(--theme-foreground);
   --tw-prose-headings: var(--theme-foreground);
@@ -237,29 +373,7 @@
   --tw-prose-td-borders: var(--theme-border);
 }
 
-/* A keyboard focus ring that shows on a primary-coloured surface. */
-@utility focus-inverse {
-  --theme-ring: var(--theme-primary-foreground);
-}
 
-@utility prose-inverse {
-  --tw-prose-body: var(--theme-primary-foreground);
-  --tw-prose-headings: var(--theme-primary-foreground);
-  --tw-prose-lead: var(--theme-primary-foreground);
-  --tw-prose-links: var(--theme-primary-foreground);
-  --tw-prose-bold: var(--theme-primary-foreground);
-  --tw-prose-counters: var(--theme-primary-foreground);
-  --tw-prose-bullets: var(--theme-primary-foreground);
-  --tw-prose-hr: var(--theme-primary-foreground);
-  --tw-prose-quotes: var(--theme-primary-foreground);
-  --tw-prose-quote-borders: var(--theme-primary-foreground);
-  --tw-prose-captions: var(--theme-primary-foreground);
-  --tw-prose-code: var(--theme-primary-foreground);
-  --tw-prose-pre-code: var(--theme-primary-foreground);
-  --tw-prose-pre-bg: var(--color-primary-hover);
-  --tw-prose-th-borders: var(--theme-primary-foreground);
-  --tw-prose-td-borders: var(--theme-primary-foreground);
-}
 
 /* Rich text arrives wrapped in .trix-content, so the typography plugin's first/last child
    margin trim reaches its blocks only through that wrapper. */

@@ -11,8 +11,8 @@ module Ui
   # - Used in: `app/views/layouts/admin_login.html.erb`, `app/components/ui/form_errors_component.html.erb`
   class AlertComponentPreview < ViewComponent::Preview
     # An alert in the page; floating, it overlays the page.
-    # @param variant select {{ Ui::AlertComponent::VARIANTS.keys }}
-    # @param mode select {{ Ui::AlertComponent::MODES.keys }}
+    # @param variant select {{ Ui::AlertComponent::STATUSES.keys }}
+    # @param mode select {{ %i[inline floating] }}
     # @param message text
     def default(variant: :info, mode: :inline, message: "儲存後內容會出現在網站上。")
       render(Ui::AlertComponent.new(variant: variant.to_sym, message:, mode: mode.to_sym))
@@ -25,7 +25,7 @@ module Ui
 
     # The alert in the front theme, which takes the front's surface and shape values.
     # @display theme front
-    # @param variant select {{ Ui::AlertComponent::VARIANTS.keys }}
+    # @param variant select {{ Ui::AlertComponent::STATUSES.keys }}
     def front(variant: :success)
       render(Ui::AlertComponent.new(variant: variant.to_sym, message: "已送出。"))
     end

@@ -3,7 +3,7 @@
 module Ui
   # @display theme admin
   #
-  # A round 32px picture of a person or the site. Given a callable source, it asks for its 1x and
+  # A round picture of a person or the site. Given a callable source, it asks for its 1x and
   # 2x pictures; without a picture it draws the site's mark.
   #
   # - Level: Atom

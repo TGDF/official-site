@@ -8,13 +8,13 @@ module Ui
       render_inline(PageHeaderComponent.new(title: "Rooms", description: "Manage every room"))
 
       assert_selector "h1.text-headline", text: "Rooms"
-      assert_selector "h1 + p.text-muted-foreground", text: "Manage every room"
+      assert_equal look(:page_header, :description, context: :page), classes(page.find("h1 + p", text: "Manage every room"))
     end
 
-    test "sets its description as a caption" do
-      render_inline(PageHeaderComponent.new(title: "TGDF", description: "使用通行金鑰", description_role: :caption))
+    test "sets its description as a caption on a card" do
+      render_inline(PageHeaderComponent.new(title: "TGDF", description: "使用通行金鑰", context: :card))
 
-      assert_selector "h1 + p.text-caption.text-muted-foreground", text: "使用通行金鑰"
+      assert_equal look(:page_header, :description, context: :card), classes(page.find("h1 + p", text: "使用通行金鑰"))
     end
 
     test "leaves out a missing description" do
@@ -26,7 +26,12 @@ module Ui
     test "leaves the space after it to the page" do
       render_inline(PageHeaderComponent.new(title: "Rooms"))
 
-      assert_selector "div.gap-2:not([class*=mb-])"
+      assert_equal look(:page_header), classes(page.find("div:has(> h1)"))
     end
+
+    private
+
+    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
+    def classes(node) = node[:class].split.sort
   end
 end

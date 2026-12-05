@@ -1,7 +1,7 @@
-<%= tag.article(**@html, class: class_names("flex flex-col gap-4", @html[:class])) do %>
+<%= tag.article(**@html, class: look(:stack, gap: :part, class: @html[:class])) do %>
   <%= render NewsThumbnailComponent.new(news: @news) %>
-  <div class="flex flex-col gap-2">
-    <%= render(Ui::HeadingComponent.new(level: 1, tone: :primary)) { @news.title } %>
+  <div class="<%= look(:stack, gap: :related) %>">
+    <%= render(Ui::HeadingComponent.new(level: 1, role: :headline, tone: :primary)) { @news.title } %>
     <%= render Ui::ProseComponent.new do %>
       <%= @news.content %>
     <% end %>

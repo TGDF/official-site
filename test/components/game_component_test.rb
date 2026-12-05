@@ -12,7 +12,7 @@ class GameComponentTest < ViewComponent::TestCase
   test "shows the game description" do
     render_game
 
-    assert_selector ".indie-game__description", text: "範例遊戲"
+    assert_selector "[data-testid=game-description]", text: "範例遊戲"
   end
 
   test "fills the card's width with the thumbnail" do

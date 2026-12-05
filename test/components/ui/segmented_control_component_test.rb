@@ -20,6 +20,10 @@ module Ui
       assert_selector "ui-segmented-control.bg-muted > ui-segmented-control-item[value='15']", text: "15 分"
     end
 
+    test "draws the registry's segment track" do
+      assert_equal DesignSystem.registry.look(:segment), page.find("ui-segmented-control")[:class]
+    end
+
     test "leaves the checked mark to ui-sdk, so a refreshed page never marks two options" do
       assert_no_selector "[data-checked]"
     end

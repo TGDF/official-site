@@ -1,4 +1,4 @@
-<div class="flex items-center gap-2">
+<div class="<%= look(:row, gap: :related, align: :center) %>">
   <%= render Ui::IconComponent.new(name:, size:, tone:) %>
-  <%= render(Ui::TextComponent.new(tone: :default, role: :label)) { "編輯" } %>
+  <%= render(Ui::TextComponent.new(tone: :inherit, role: :label)) { "編輯" } %>
 </div>

@@ -1,26 +1,25 @@
 <%= tag.ui_collapsible(class: "group/sidebar contents", "default-open": @open || nil, data: { open: @open || nil, controller: "sidebar" }) do %>
-  <ui-collapsible-trigger>
-    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :lg, aria: { label: t(".toggle"), expanded: @open.to_s, controls: "admin-sidebar" },
-                                       class: "fixed top-3 left-3 z-sticky lg:hidden") do %>
+  <%= tag.ui_collapsible_trigger(class: look(:sidebar, :toggle)) do %>
+    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :lg, aria: { label: t(".toggle"), expanded: @open.to_s, controls: "admin-sidebar" }) do %>
       <%= render Ui::IconComponent.new(name: "bars", size: :lg) %>
     <% end %>
-  </ui-collapsible-trigger>
-  <%= tag.ui_collapsible_panel(id: "admin-sidebar", class: "fixed top-16 bottom-0 left-0 z-raised hidden w-64 group-data-open/sidebar:flex lg:static lg:flex lg:h-screen lg:shrink-0") do %>
+  <% end %>
+  <%= tag.ui_collapsible_panel(id: "admin-sidebar", class: look(:sidebar, :panel)) do %>
     <%= render Ui::CardComponent.new(variant: :flat, tag: :aside, class: "flex min-w-0 flex-1 flex-col") do %>
       <% if header? %>
-        <div class="flex h-16 shrink-0 flex-col">
-          <div class="flex min-h-0 flex-1 items-center px-4 py-3">
+        <div class="<%= look(:sidebar, :header) %>">
+          <div class="<%= look(:sidebar, :header_row) %>">
             <%= header %>
           </div>
           <%= render Ui::SeparatorComponent.new %>
         </div>
       <% end %>
-      <nav class="flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3" aria-label="<%= t(".nav") %>">
+      <nav class="<%= look(:sidebar, :nav) %>" aria-label="<%= t(".nav") %>">
         <%= content %>
       </nav>
       <% if footer? %>
         <%= render Ui::SeparatorComponent.new %>
-        <div class="flex shrink-0 flex-col gap-1 p-3">
+        <div class="<%= look(:sidebar, :footer) %>">
           <%= footer %>
         </div>
       <% end %>

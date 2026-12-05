@@ -12,12 +12,12 @@ module Ui
   #   (`proposal_form_component`) and the indie space form (`indie_spaces/index`)
   class EmbedComponentPreview < ViewComponent::Preview
     # A stream at 16:9, or a form at its starting height.
-    # @param kind select {{ Ui::EmbedComponent::KINDS.keys }}
+    # @param kind select {{ %i[video form] }}
     def default(kind: :video)
       render(Ui::EmbedComponent.new(src: "about:blank", title: "Twitch tgdf", kind: kind.to_sym, height: 539))
     end
 
-    # The stream in the admin theme, which takes the admin's surface shape.
+    # The stream in the admin theme, which a shared atom renders in as well.
     # @display theme admin
     def admin
       render(Ui::EmbedComponent.new(src: "about:blank", title: "Twitch tgdf"))

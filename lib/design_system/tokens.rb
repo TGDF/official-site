@@ -1,0 +1,55 @@
+# frozen_string_literal: true
+
+module DesignSystem
+  # The tokens a stylesheet declares, read the way Tailwind reads `@theme`: a variable in a
+  # namespace (`--spacing-part`) makes the utilities of that namespace (`p-part`, `gap-part`), and
+  # an `@utility` rule makes its own name.
+  class Tokens
+    NAMESPACES = %w[color text font-weight font spacing container radius shadow z-index opacity border-width ring-width ease].freeze
+    SIDE = "(?:-[xytrblse]|-[tb][lr]|-s[se]|-e[se])?"
+
+    # Which namespaces a utility prefix reads. A prefix may read several: `text-*` is a colour or a type token.
+    UTILITIES = [
+      [ /\A(?:bg|text|border#{SIDE}|ring|outline|fill|stroke|placeholder|divide|decoration|caret|accent)-(.+)\z/, %w[color] ],
+      [ /\Atext-(.+)\z/, %w[text] ],
+      [ /\Afont-(.+)\z/, %w[font-weight font] ],
+      [ /\A(?:[pm][xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end|w|h|size|min-[wh]|max-h|(?:min-|max-)?(?:inline|block)|basis|translate-[xy])-(.+)\z/,
+        %w[spacing] ],
+      [ /\Amax-w-(.+)\z/, %w[container spacing] ],
+      [ /\Arounded#{SIDE}-(.+)\z/, %w[radius] ],
+      [ /\Ashadow-(.+)\z/, %w[shadow] ],
+      [ /\Az-(.+)\z/, %w[z-index] ],
+      [ /\Aopacity-(.+)\z/, %w[opacity] ],
+      [ /\Aborder#{SIDE}-(.+)\z/, %w[border-width] ],
+      [ /\Aring-(.+)\z/, %w[ring-width] ],
+      [ /\Aease-(.+)\z/, %w[ease] ]
+    ].freeze
+
+    def self.parse(css)
+      names = NAMESPACES.to_h do |namespace|
+        declared = css.scan(/^\s*--#{namespace}-([a-z0-9-]+?):/).flatten.reject { it.include?("--") }
+        # `--font-weight-strong` is not the font `weight-strong`.
+        declared = declared.reject { |name| NAMESPACES.any? { "#{namespace}-#{name}".start_with?("#{it}-") && it.length > namespace.length } }
+        [ namespace, declared.to_set ]
+      end
+      new(names, css.scan(/^@utility ([a-z0-9-]+) /).flatten.to_set)
+    end
+
+    attr_reader :names
+
+    def initialize(names, utilities)
+      @names = names
+      @utilities = utilities
+    end
+
+    # Whether a bare utility (no variant, no `!`, no leading `-`) is made from a token.
+    def utility?(bare)
+      return true if @utilities.include?(bare)
+
+      UTILITIES.any? do |pattern, namespaces|
+        value = pattern.match(bare)&.[](1)
+        value && namespaces.any? { @names.fetch(it).include?(value) }
+      end
+    end
+  end
+end

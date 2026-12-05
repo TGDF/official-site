@@ -2,11 +2,11 @@
 <% when :inline %>
   <p>若要回報違反本守則之情事，請來信 <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", variant:)) { "coc-help@tgdf.tw" } %>。</p>
 <% when :emphasis %>
-  <%= render Ui::HeadingComponent.new(level: 3) do %>
+  <%= render Ui::HeadingComponent.new(level: 3, role: :subtitle) do %>
     <%= render(Ui::LinkComponent.new(href: "#", variant:)) { "台北市電腦商業同業公會" } %>
   <% end %>
 <% else %>
-  <%= render(Ui::LinkComponent.new(href: "#", variant:, class: "inline-flex items-baseline gap-2")) do %>
-    <%= render Ui::IconComponent.new(name: "users", size: :none) %>團隊網站
+  <%= render(Ui::LinkComponent.new(href: "#", variant:, class: "inline-flex")) do %>
+    <span class="<%= look(:row, gap: :related, align: :baseline) %>"><%= render Ui::IconComponent.new(name: "users", size: :inline) %>團隊網站</span>
   <% end %>
 <% end %>

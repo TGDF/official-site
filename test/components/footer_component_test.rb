@@ -10,9 +10,14 @@ class FooterComponentTest < ViewComponent::TestCase
     assert_text "台北遊戲開發者論壇"
   end
 
-  test "takes its placement from the caller" do
-    render_inline(FooterComponent.new(class: "mt-12"))
+  test "places itself below the page with the shell's footer margin" do
+    render_inline(FooterComponent.new)
 
-    assert_selector "footer.mt-12.text-center"
+    assert_equal look(:text, tone: :subtle, align: :center, class: look(:shell, :footer)).split.sort, page.find("footer")[:class].split.sort
   end
+
+  private
+
+  # The classes the registry gives a look, as the component asks for them.
+  def look(...) = ApplicationController.helpers.look(...)
 end

@@ -7,7 +7,8 @@ module Ui
     test "mutes text at its container's role by default" do
       render_inline(TextComponent.new) { "Producer" }
 
-      assert_equal "text-muted-foreground", page.find("span", text: "Producer")[:class]
+      assert_equal look(:text), page.find("span", text: "Producer")[:class]
+      assert_selector "span.text-muted-foreground"
     end
 
     test "takes a tone, a role and a tag" do
@@ -16,26 +17,31 @@ module Ui
       assert_selector "p.text-primary.text-body"
     end
 
-    test "sets the weight on foreground text" do
-      render_inline(TextComponent.new(tone: :default, role: :label, weight: :semibold)) { "TGDF" }
+    test "sets the weight on text in the page's own colour" do
+      render_inline(TextComponent.new(tone: :inherit, role: :label, weight: :strong)) { "TGDF" }
 
-      assert_selector "span.text-label.font-semibold:not([class*=foreground])"
+      assert_selector "span.text-label.font-strong:not([class*=foreground])"
     end
 
-    test "changes only its own classes with each axis" do
-      { tone: TextComponent::TONES, role: TextComponent::ROLES, weight: TextComponent::WEIGHTS }.each do |axis, values|
-        values.keys.each_cons(2) do |first, second|
-          assert_equal text_classes(axis => first) - values[first].to_s.split,
-                       text_classes(axis => second) - values[second].to_s.split, "#{axis} changed another axis"
-        end
-      end
+    test "labels a field at the label role and hints at the caption role" do
+      render_inline(TextComponent.new(tag: :label, role: :label, tone: :inherit, for: "room_name")) { "Name" }
+
+      assert_selector "label[for=room_name].text-label:not([class*=foreground])", text: "Name"
+
+      render_inline(TextComponent.new(tag: :p, role: :caption)) { "Leave blank to keep" }
+
+      assert_selector "p.text-caption.text-muted-foreground", text: "Leave blank to keep"
+    end
+
+    test "aligns and flows the text, with the caller's layout" do
+      render_inline(TextComponent.new(align: :right, flow: :truncate, class: "block")) { "10:00" }
+
+      assert_selector "span.text-right.truncate.block"
     end
 
     private
 
-    def text_classes(**axis)
-      text = TextComponent.new(**{ tone: :primary, role: :caption, weight: :semibold }.merge(axis))
-      render_inline(text) { "Text" }.at_css("span")[:class].to_s.split
-    end
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
   end
 end

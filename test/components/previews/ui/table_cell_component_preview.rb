@@ -11,8 +11,8 @@ module Ui
   class TableCellComponentPreview < ViewComponent::Preview
     # A room's name and a date in each variant; in a narrow table the date wraps unless wrap is none.
     # @display max_width 360px
-    # @param variant select {{ Ui::TableCellComponent::VARIANTS.keys }}
-    # @param wrap select {{ Ui::TableCellComponent::WRAPS.keys }}
+    # @param variant select {{ %i[default emphasis muted] }}
+    # @param wrap select {{ %i[normal none] }}
     def default(variant: :default, wrap: :normal)
       render_with_template(locals: { variant: variant.to_sym, wrap: wrap.to_sym })
     end

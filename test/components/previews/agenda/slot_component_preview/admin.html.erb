@@ -1,4 +1,4 @@
-<div class="grid grid-cols-3 items-start gap-4">
+<div class="<%= look(:grid, gap: :part, class: "grid-cols-3 items-start") %>">
   <%= render Agenda::SlotComponent.new(slot: short, compact_below:) %>
   <%= render Agenda::SlotComponent.new(slot: long, compact_below:) %>
   <%= render Agenda::SlotComponent.new(slot: empty, compact_below:) %>

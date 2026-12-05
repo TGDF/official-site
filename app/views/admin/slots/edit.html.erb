@@ -1,5 +1,5 @@
 <%= admin_form_panel(t('admin.shared.edit_title', model: Slot.model_name.human), destroy: admin_slot_path(@slot)) do %>
-  <div class="space-y-6">
+  <div class="<%= look(:stack, gap: :cluster) %>">
     <%= admin_locale_navtab %>
     <%= render 'form', slot: @slot %>
   </div>

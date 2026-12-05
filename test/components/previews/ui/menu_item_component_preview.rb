@@ -10,7 +10,7 @@ module Ui
   # - Used in: app/components/ui/menu_component.html.erb
   class MenuItemComponentPreview < ViewComponent::Preview
     # An item that is not the current page: a site (`default`), or the footer link to every site under a site (`link`).
-    # @param variant select {{ Ui::MenuItemComponent::VARIANTS.keys }}
+    # @param variant select {{ %i[default link] }}
     def default(variant: :default)
       render_with_template(locals: { variant: variant.to_sym })
     end

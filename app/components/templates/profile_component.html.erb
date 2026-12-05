@@ -1,0 +1,13 @@
+<%= tag.section(**@html, class: look(:profile)) do %>
+  <div class="<%= look(:profile, :row) %>">
+    <div class="<%= look(:profile, :media) %>"><%= media %></div>
+    <div class="<%= look(:profile, :main) %>">
+      <%= render(Ui::HeadingComponent.new(level: 1, role: :title, class: look(:profile, :name))) { @name } %>
+      <%= render(Ui::TextComponent.new(tone: :primary)) { @title } if @title.present? %>
+      <%= render Ui::ProseComponent.new(width: :readable, class: look(:profile, :description)) do %>
+        <%= content %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+<%= sessions %>

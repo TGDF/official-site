@@ -1,11 +1,11 @@
 <%= tag.ui_alert_dialog("default-open": @open || nil, data: { controller: "confirm-dialog", action: "payloadchange->confirm-dialog#fill" }) do %>
-  <%= render Ui::CardComponent.new(variant: :scrim, tag: "ui-alert-dialog-backdrop", hidden: true, class: "fixed inset-0 size-full") %>
-  <%= render Ui::CardComponent.new(variant: :modal, padding: :md, tag: "ui-alert-dialog-content", hidden: true, class: "fixed inset-0 m-auto h-fit w-full max-w-md") do %>
-    <div class="flex flex-col gap-6">
+  <%= tag.ui_alert_dialog_backdrop(hidden: true, class: look(:dialog, :backdrop)) %>
+  <%= tag.ui_alert_dialog_content(hidden: true, class: look(:dialog, :panel, width: :narrow)) do %>
+    <div class="<%= look(:dialog, :body) %>">
       <ui-alert-dialog-title>
-        <%= render(Ui::TextComponent.new(role: :body, tone: :default, data: { confirm_dialog_target: "message" })) { content } %>
+        <%= render(Ui::TextComponent.new(role: :body, tone: :inherit, data: { confirm_dialog_target: "message" })) { content } %>
       </ui-alert-dialog-title>
-      <div class="flex justify-end gap-2">
+      <div class="<%= look(:row, gap: :related, justify: :end) %>">
         <ui-alert-dialog-close value="cancel">
           <%= render(Ui::ButtonComponent.new(variant: :outline)) { @cancel } %>
         </ui-alert-dialog-close>

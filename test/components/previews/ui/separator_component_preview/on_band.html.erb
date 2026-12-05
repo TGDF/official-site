@@ -1,4 +1,6 @@
-<%= render Ui::BandComponent.new(padding: :md, class: "px-4") do %>
-  <%= render(Ui::HeadingComponent.new(level: 2, class: "my-4")) { "廖元瑜 的議程" } %>
-  <%= render Ui::SeparatorComponent.new(variant: :inverse, class: "mb-6") %>
+<%= render Ui::BandComponent.new(padding: :part) do %>
+  <div class="<%= look(:container) %> <%= look(:stack, gap: :part) %>">
+    <%= render(Ui::HeadingComponent.new(level: 2, role: :headline)) { "廖元瑜 的議程" } %>
+    <%= render Ui::SeparatorComponent.new(variant: :inherit) %>
+  </div>
 <% end %>

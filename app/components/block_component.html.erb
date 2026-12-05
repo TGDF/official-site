@@ -1,4 +1,4 @@
-<section class="container mx-auto px-4 <%= type_class %>">
+<%= tag.section(class: look(:container), **test_id("#{component_type}-block")) do %>
   <% if twitch_live? %>
     <%= render Ui::EmbedComponent.new(src: player_url, title: "Twitch #{channel}", id: dom_id(@block, :twitch_embed)) %>
   <% else %>
@@ -6,4 +6,4 @@
       <%= @block.content %>
     <% end %>
   <% end %>
-</section>
+<% end %>

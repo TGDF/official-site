@@ -1,12 +1,12 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name, centered: false) do |card| %>
   <% if @plan.content.present? %>
-    <%= render Ui::ProseComponent.new(tone: :inverse, class: "grow") do %>
+    <%= render Ui::ProseComponent.new(class: "grow") do %>
       <%= @plan.content %>
     <% end %>
   <% end %>
   <% if button_label.present? %>
     <% card.with_action do %>
-      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: button_target, target: '_blank')) { button_label } %>
+      <%= render(Ui::ButtonComponent.new(size: :xl, shape: :pill, href: button_target, target: '_blank')) { button_label } %>
     <% end %>
   <% end %>
 <% end %>

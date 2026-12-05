@@ -19,6 +19,14 @@ module Ui
       assert_selector "nav[aria-label='導覽路徑'] li [aria-current=page]", text: "講者"
     end
 
+    test "separates the steps with a slash hidden from assistive technology" do
+      render_trail("/speakers")
+
+      assert_equal look(:breadcrumb, :separator), classes(page.find("li span[aria-hidden]", text: "/"))
+      assert_selector "li", count: 2
+      assert_no_selector "li:last-child [aria-hidden]"
+    end
+
     test "stays hidden on the home page" do
       render_trail("/")
 
@@ -26,6 +34,9 @@ module Ui
     end
 
     private
+
+    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
+    def classes(node) = node[:class].split.sort
 
     def render_trail(url)
       trail = [ Crumb.new("首頁", "/", false), Crumb.new("講者", "/speakers", true) ]

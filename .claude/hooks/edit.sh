@@ -17,6 +17,9 @@ case "$file" in
   *.rb | *.rake)
     bin/rubocop -A --force-exclusion "$file" >&2 || exit 2
     ;;
+  *.erb)
+    pnpm exec herb-lint --no-github "$file" >&2 || exit 2
+    ;;
 esac
 
 case "$file" in

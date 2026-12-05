@@ -22,7 +22,7 @@
       <%= render 'admin/shared/header' %>
 
       <!-- Page content -->
-      <main class="flex-1 p-6 overflow-auto overscroll-contain">
+      <main class="<%= look(:shell, :admin_main) %>">
         <%= yield %>
       </main>
     </div>

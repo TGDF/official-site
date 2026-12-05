@@ -4,6 +4,8 @@
 # an excerpt and a link to read more, stacked below large screens and side by side from them. Beside
 # an article it shows a small square thumbnail, the title and its date.
 class NewsItemComponent < ViewComponent::Base
+  include LooksHelper
+
   with_collection_parameter :news
 
   delegate :created_at, to: :@news

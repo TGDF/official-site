@@ -7,6 +7,8 @@ module Ui
   # The arrow keys follow a tab's link as they select it, and the tabs controller puts focus back on
   # the tabs in the page that arrives.
   class TabsComponent < ViewComponent::Base
+    include LooksHelper
+
     renders_many :tabs, lambda { |href:, selected: false, &block|
       @value = href if selected
       tag.ui_tabs_tab(value: href) { render(Ui::TabComponent.new(href:, selected:), &block) }

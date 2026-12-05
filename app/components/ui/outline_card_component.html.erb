@@ -1,9 +1,9 @@
-<%= render Ui::CardComponent.new(variant: :outline_inverse, tag: :article, **@html) do %>
-  <div class="<%= body_class %>">
-    <%= render(Ui::HeadingComponent.new(level: @level, role: :title, class: part_class)) { @title } %>
+<%= render Ui::CardComponent.new(variant: :outline_strong, padding: :region, tag: :article, **@html) do %>
+  <div class="<%= look(:outline_card, :body, centered: @centered) %>">
+    <%= render(Ui::HeadingComponent.new(level: @level, role: :headline, **title_axes)) { @title } %>
     <%= content %>
     <% if action? %>
-      <%= tag.div(action, class: class_names("mt-auto", part_class)) %>
+      <%= tag.div(action, class: look(:outline_card, :action, centered: @centered)) %>
     <% end %>
   </div>
 <% end %>

@@ -1,7 +1,7 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name) do |card| %>
-  <div class="flex grow flex-col gap-6">
+  <div class="<%= look(:stack, gap: :cluster, class: "grow") %>">
     <div>
-      <%= render(Ui::TextComponent.new(tone: :default, weight: :semibold, tag: :p)) { "NTD $#{current_price}" } %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong, tag: :p)) { "NTD $#{current_price}" } %>
       <p><%= t("ticket.description.#{@plan}") %></p>
     </div>
     <ul class="grow">
@@ -11,12 +11,12 @@
       <% end %>
     </ul>
     <% if @site.ticket_early_bird_due_to.present? %>
-      <%= render(Ui::TextComponent.new(tone: :default, role: :caption, tag: :p)) do %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, role: :caption, tag: :p)) do %>
         <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
       <% end %>
     <% end %>
   </div>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
+    <%= render(Ui::ButtonComponent.new(size: :xl, shape: :pill, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
   <% end %>
 <% end %>

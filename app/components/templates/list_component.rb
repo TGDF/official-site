@@ -5,6 +5,8 @@ module Templates
   # records in a Table on a card. Given an empty state, the page shows it in place of the table,
   # so a page passes one only when it has no records.
   class ListComponent < ViewComponent::Base
+    include LooksHelper
+
     renders_many :actions, Ui::ButtonComponent
     renders_one :table, Ui::TableComponent
     renders_one :empty_state, Ui::EmptyStateComponent

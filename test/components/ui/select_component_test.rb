@@ -14,7 +14,17 @@ module Ui
     test "opens from a trigger with the attribute's id, drawn like an input" do
       render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: %w[ZH EN]))
 
-      assert_empty InputComponent::BASE.split - page.find("ui-select-trigger > button#agenda_language[type=button]")[:class].split
+      trigger = page.find("ui-select-trigger > button#agenda_language[type=button]")[:class].split
+
+      assert_empty registry.look(:input, kind: :line).split - trigger
+    end
+
+    test "draws its popup as a floating card and each choice as a menu item" do
+      render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: %w[ZH EN]))
+
+      assert_equal registry.look(:select, :content), page.find("ui-select-content", visible: :all)[:class]
+      assert_empty registry.look(:card, variant: :floating).split - page.find("ui-select-content", visible: :all)[:class].split
+      assert_empty registry.look(:menu_item).split - page.first("ui-select-item", visible: :all)[:class].split
     end
 
     test "lists a collection of records after its blank choice" do
@@ -46,5 +56,9 @@ module Ui
 
       assert_selector "input[type=hidden][name='session[room_ids][]'][value=''] + ui-select[multiple][default-value='1,2']", visible: :all
     end
+
+    private
+
+    def registry = DesignSystem.registry
   end
 end

@@ -9,7 +9,7 @@ module Templates
   # - Used in: every admin new and edit page, app/views/admin/options and the sign-in pages in app/views/admin_users
   class FormComponentPreview < ViewComponent::Preview
     # An admin edit page of a translated record, with its locale switch.
-    # @param layout select {{ Templates::FormComponent::LAYOUTS.keys }}
+    # @param layout select {{ DesignSystem.registry.values(:form_page, :layout) }}
     def default(layout: :page)
       render_with_template(locals: { layout: layout.to_sym })
     end

@@ -4,47 +4,38 @@ require "test_helper"
 
 module Ui
   class HeadingComponentTest < ViewComponent::TestCase
-    test "renders the level at its role" do
-      render_inline(HeadingComponent.new(level: 2, role: :display, class: "my-4")) { "Need Help?" }
+    test "renders the level at the role it is given, with the caller's layout" do
+      render_inline(HeadingComponent.new(level: 2, role: :display, class: "w-full")) { "Need Help?" }
 
-      assert_selector "h2.text-display.my-4", text: "Need Help?"
+      assert_equal look(:heading, role: :display, class: "w-full"), page.find("h2", text: "Need Help?")[:class]
+      assert_selector "h2.text-display.w-full"
     end
 
-    test "titles the page at level 1 and a section below it" do
-      render_inline(HeadingComponent.new(level: 1)) { "News" }
-
-      assert_selector "h1.text-headline"
-
-      render_inline(HeadingComponent.new(level: 3)) { "Game" }
-
-      assert_selector "h3.text-title"
+    test "needs a role" do
+      assert_raises(ArgumentError) { HeadingComponent.new(level: 1) }
     end
 
-    test "takes the primary tone" do
-      render_inline(HeadingComponent.new(level: 3, tone: :primary)) { "Game" }
+    test "takes the primary tone, an alignment and a flow" do
+      render_inline(HeadingComponent.new(level: 3, role: :slot_title, tone: :primary, align: :center, flow: :truncate)) { "Game" }
 
-      assert_selector "h3.text-primary"
+      assert_selector "h3.text-slot-title.text-primary.text-center.truncate"
     end
 
     test "keeps a visually hidden heading in the outline" do
-      render_inline(HeadingComponent.new(level: 1, visibility: :visually_hidden)) { "Agenda" }
+      render_inline(HeadingComponent.new(level: 1, role: :headline, visibility: :visually_hidden)) { "Agenda" }
 
       assert_selector "h1.sr-only", text: "Agenda", visible: :all
     end
 
-    test "changes only its own classes with each axis" do
-      { role: HeadingComponent::ROLES, tone: HeadingComponent::TONES, visibility: HeadingComponent::VISIBILITIES }.each do |axis, values|
-        values.keys.each_cons(2) do |first, second|
-          assert_equal heading_classes(axis => first) - values[first].to_s.split,
-                       heading_classes(axis => second) - values[second].to_s.split, "#{axis} changed another axis"
-        end
+    test "takes only layout from the caller" do
+      assert_raises(DesignSystem::Registry::Error) do
+        render_inline(HeadingComponent.new(level: 2, role: :title, class: "my-8")) { "Title" }
       end
     end
 
     private
 
-    def heading_classes(**)
-      render_inline(HeadingComponent.new(level: 2, **)) { "Title" }.at_css("h2")[:class].to_s.split
-    end
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
   end
 end

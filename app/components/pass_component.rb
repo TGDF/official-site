@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class PassComponent < ViewComponent::Base
+  include LooksHelper
+
   with_collection_parameter :plan
 
   def initialize(plan:, site:)

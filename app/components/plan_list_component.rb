@@ -3,6 +3,8 @@
 # PlanList: the offers of one kind on the primary band, under a section title: the given plans, the
 # streaming tracks while the site streams, or the ticket passes.
 class PlanListComponent < ViewComponent::Base
+  include LooksHelper
+
   def initialize(site:, **html)
     super()
     @site = site

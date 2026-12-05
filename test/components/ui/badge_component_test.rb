@@ -7,15 +7,21 @@ module Ui
     test "labels with the variant's colours" do
       render_inline(BadgeComponent.new(variant: :info)) { "zh-TW" }
 
-      assert_selector "span.bg-info.text-info-foreground", text: "zh-TW"
+      assert_equal look(:badge, variant: :info), page.find("span", text: "zh-TW")[:class]
+      assert_selector "span.bg-info.text-info-foreground"
     end
 
-    test "every variant is a pill at the label role that flows in the text" do
-      BadgeComponent::VARIANTS.each_key do |variant|
+    test "every variant flows in the text at the caption role and never breaks" do
+      %i[primary info].each do |variant|
         render_inline(BadgeComponent.new(variant:)) { "Tag" }
 
-        assert_selector "span.inline.rounded-full.px-1.text-label"
+        assert_selector "span.inline.rounded-surface.text-caption.whitespace-nowrap"
       end
     end
+
+    private
+
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
   end
 end

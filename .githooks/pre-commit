@@ -5,3 +5,5 @@ set -e
 git diff --cached --check
 git diff --cached --name-only --diff-filter=ACMR -z |
   xargs -0 -r bin/rubocop --force-exclusion --only-recognized-file-types
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.erb' |
+  xargs -0 -r pnpm exec herb-lint --no-github

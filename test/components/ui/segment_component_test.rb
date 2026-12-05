@@ -15,5 +15,11 @@ module Ui
 
       assert_selector "ui-segmented-control-item[data-checked].data-checked\\:bg-background", text: "30 分"
     end
+
+    test "draws the registry's segment item" do
+      render_inline(SegmentComponent.new(value: "15")) { "15 分" }
+
+      assert_equal DesignSystem.registry.look(:segment, :item), page.find("ui-segmented-control-item")[:class]
+    end
   end
 end

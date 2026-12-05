@@ -3,13 +3,8 @@
 <% set_meta_tags og: { image: { _: polymorphic_url(@news.thumbnail_url(:medium)), width: 770, height: 420 }, type: 'article' } %>
 <% breadcrumb :news, @news %>
 <%= render Templates::ArticleComponent.new do |page| %>
-  <% page.with_related do %>
-    <%= render(Ui::HeadingComponent.new(level: 2)) { t('.latest_news') } %>
-    <% if @latest.present? %>
-      <div class="flex flex-col gap-4 pb-2">
-        <%= render NewsItemComponent.with_collection(@latest, layout: :side) %>
-      </div>
-    <% end %>
+  <% page.with_related(title: t('.latest_news')) do %>
+    <%= render NewsItemComponent.with_collection(@latest, layout: :side) %>
   <% end %>
   <%= render NewsArticleComponent.new(news: @news, id: "news") %>
 <% end %>

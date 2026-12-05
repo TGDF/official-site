@@ -7,7 +7,7 @@ module Ui
     test "labels a section" do
       render_inline(SidebarSectionComponent.new(label: "General")) { "items" }
 
-      assert_selector "div.text-caption.text-muted-foreground", text: "General"
+      assert_equal look(:sidebar, :section_label), classes(page.find("div", text: "General", exact_text: true))
     end
 
     test "frames the header, navigation and footer behind a toggle" do
@@ -18,6 +18,7 @@ module Ui
       end
 
       assert_selector "ui-collapsible-trigger button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]"
+      assert_equal look(:sidebar, :toggle), classes(page.find("ui-collapsible-trigger"))
       assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-card + hr[aria-orientation=vertical]"
       assert_selector "aside > div > div + hr", visible: :all
       assert_selector "aside > div", text: "Site"
@@ -37,5 +38,10 @@ module Ui
 
       assert_selector "ui-collapsible[default-open][data-open] button[aria-expanded=true]"
     end
+
+    private
+
+    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
+    def classes(node) = node[:class].split.sort
   end
 end

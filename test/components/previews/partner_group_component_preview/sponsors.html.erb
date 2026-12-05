@@ -1,1 +1,1 @@
-<section class="container px-4 mx-auto my-8 flex flex-col gap-8 empty:hidden"><%= render PartnerGroupComponent.with_collection(levels) %></section>
+<section class="<%= look(:stack, gap: :region, class: look(:container, class: "empty:hidden")) %>"><%= render PartnerGroupComponent.with_collection(levels) %></section>

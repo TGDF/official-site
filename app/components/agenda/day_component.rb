@@ -7,6 +7,8 @@ module Agenda
   # Below lg the grid becomes a list in start order, each slot naming its rooms. Only
   # slots that show something appear.
   class DayComponent < ViewComponent::Base
+    include LooksHelper
+
     with_collection_parameter :day
 
     def initialize(day:, rooms:, **html)

@@ -1,13 +1,13 @@
 <% description t('.description') %>
 <% breadcrumb :agenda %>
 <%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
-  <% page.with_section(width: :full) do %>
-    <% if current_site.cfp_on_agenda_mode? %>
+  <% if current_site.cfp_on_agenda_mode? %>
+    <% page.with_section(width: :full) do %>
       <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
-    <% else %>
-      <section id="agenda">
-        <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, class: "my-8") %>
-      </section>
+    <% end %>
+  <% else %>
+    <% page.with_section(tag: :section, id: "agenda", width: :full, rhythm: :days) do %>
+      <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms) %>
     <% end %>
   <% end %>
 <% end %>

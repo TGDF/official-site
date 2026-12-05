@@ -7,7 +7,7 @@ module Ui
     test "labels a field and styles its control" do
       render_form(Room.new) { |f| f.field(:name, hint: "Shown on the agenda") { f.text_field :name } }
 
-      assert_selector "ui-field.flex-col.gap-2 > ui-field-label > label[for=room_name]"
+      assert_selector "ui-field.flex-col.gap-related > ui-field-label > label[for=room_name]"
       assert_selector "ui-field-label + input#room_name.border-input"
       assert_selector "ui-field-description > p", text: "Shown on the agenda"
     end
@@ -49,7 +49,7 @@ module Ui
     test "puts a checkbox before its label, one gap apart" do
       render_form(MenuItem.new) { |f| f.check_box_field :visible }
 
-      assert_selector "ui-field div.flex.gap-2 > ui-checkbox#menu_item_visible + ui-field-label > label[for=menu_item_visible]"
+      assert_selector "ui-field div.flex.gap-related > ui-checkbox#menu_item_visible + ui-field-label > label[for=menu_item_visible]"
     end
 
     test "lists a labelled checkbox per record in a group sending the checked ones as an array" do

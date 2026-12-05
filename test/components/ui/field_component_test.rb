@@ -7,7 +7,7 @@ module Ui
     test "stacks the label, the control and the hint one gap apart in a ui-sdk field" do
       render_inline(FieldComponent.new(label: label, hint: "Shown on the agenda")) { "Control" }
 
-      assert_selector "ui-field.flex.flex-col.gap-2 > ui-field-label[as-child] > label", text: "Name"
+      assert_selector "ui-field.flex.flex-col.gap-related > ui-field-label[as-child] > label", text: "Name"
       assert_selector "ui-field > ui-field-description[as-child] > p", text: "Shown on the agenda"
     end
 
@@ -28,7 +28,7 @@ module Ui
     test "puts the control before its label on one row in the check layout" do
       render_inline(FieldComponent.new(label: label, layout: :check)) { ActionController::Base.helpers.tag.span("Box") }
 
-      assert_selector "ui-field > div.flex.items-center.gap-2 > span + ui-field-label > label"
+      assert_selector "ui-field > div.flex.items-center.gap-related > span + ui-field-label > label"
     end
 
     private

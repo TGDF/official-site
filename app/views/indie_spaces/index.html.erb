@@ -4,14 +4,18 @@
   <% page.with_section(width: :full) do %>
     <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
   <% end %>
-  <% page.with_section do %>
-    <% if current_site.indie_space_apply_mode? %>
-      <%= render Ui::EmbedComponent.new(src: current_site.indie_space_form_url, title: t('.form_title'), kind: :form, height: 539, id: "JotFormIFrame", class: "my-4") %>
-    <% else %>
-      <%= render Ui::ProseComponent.new(tag: :article, class: "my-4") do %>
+  <% if current_site.indie_space_apply_mode? %>
+    <% page.with_section(rhythm: :showcase) do %>
+      <%= render Ui::EmbedComponent.new(src: current_site.indie_space_form_url, title: t('.form_title'), kind: :form, height: 539, id: "JotFormIFrame") %>
+    <% end %>
+  <% else %>
+    <% page.with_section(rhythm: :showcase) do %>
+      <%= render Ui::ProseComponent.new(tag: :article) do %>
         <%= current_site.indie_space_description %>
       <% end %>
-      <%= render "shared/games", games: @games, id: "indie-space" %>
+    <% end %>
+    <% page.with_section(tag: :section, id: "indie-space", rhythm: :showcase) do %>
+      <%= render "shared/games", games: @games %>
     <% end %>
   <% end %>
 <% end %>

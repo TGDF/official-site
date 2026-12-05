@@ -1,0 +1,66 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+# The stylesheet holds tokens only (docs/design-system.md#tokens): a look is written once, in the
+# registry, so CSS gives the tokens their values and nothing else.
+class DesignSystem::StylesheetTest < ActiveSupport::TestCase
+  STATEMENTS = /\A@(?:import|plugin|source|custom-variant)\s/
+  SCOPES = /\A(?:@theme inline|:root|\[data-theme(?:="[a-z]+")?\]|\[data-tone="[a-z]+"\])\z/
+  UTILITIES = %w[duration-base prose-theme].freeze
+  # Markup the app does not render: rich text arrives wrapped in .trix-content.
+  CONTENT = [ ".prose > .trix-content > :first-child", ".prose > .trix-content > :last-child" ].freeze
+
+  test "theme.css declares tokens and their scopes only" do
+    offenses = rules(Rails.root.join("app/assets/stylesheets/theme.css").read).filter_map do |selector, body|
+      next if selector.match?(STATEMENTS) || CONTENT.include?(selector) || selector == "@layer base"
+      next if selector.match?(SCOPES) && declarations(body).all? { it.start_with?("--") }
+      next if selector.start_with?("@media (prefers-reduced-motion") && rules(body).all? { |inner, decls| inner == ":root" && declarations(decls).all? { it.start_with?("--") } }
+      next if UTILITIES.include?(selector[/\A@utility (\S+)\z/, 1])
+
+      selector
+    end
+
+    assert_empty offenses
+  end
+
+  private
+
+  # Top-level rules as [selector, body]; a statement ending in `;` has no body.
+  def rules(css)
+    css = css.gsub(%r{(?<=\A|\s)/\*.*?\*/}m, "") # not the globs inside `@source` paths
+    found = []
+    depth = 0
+    start = 0
+    head = nil
+    quote = nil
+    css.each_char.with_index do |char, index|
+      if quote
+        quote = nil if char == quote
+        next
+      end
+
+      case char
+      when '"', "'" then quote = char
+      when "{"
+        head = css[start...index].strip if depth.zero?
+        start = index + 1 if depth.zero?
+        depth += 1
+      when "}"
+        depth -= 1
+        if depth.zero?
+          found << [ head, css[start...index] ]
+          start = index + 1
+        end
+      when ";"
+        if depth.zero?
+          found << [ css[start...index].strip, "" ]
+          start = index + 1
+        end
+      end
+    end
+    found
+  end
+
+  def declarations(body) = body.split(";").map(&:strip).reject(&:empty?)
+end

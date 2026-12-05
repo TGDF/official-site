@@ -1,8 +1,8 @@
-<div class="flex flex-col gap-6">
-  <div class="flex flex-wrap items-end justify-between gap-4">
+<div class="<%= look(:stack, gap: :cluster) %>">
+  <div class="<%= look(:row, gap: :part, wrap: true, justify: :between, class: "items-end") %>">
     <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
     <% if actions? %>
-      <div class="flex flex-wrap gap-2">
+      <div class="<%= look(:row, gap: :related, wrap: true) %>">
         <% actions.each do |action| %>
           <%= action %>
         <% end %>

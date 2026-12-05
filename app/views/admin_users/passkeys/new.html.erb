@@ -1,7 +1,7 @@
 <%= render Templates::FormComponent.new(title: t('.title'), description: t('.hint'), layout: :centered) do %>
   <%= passkey_creation_form_for(resource_name, builder: Ui::FormBuilder, data: { turbo: false }) do |f| %>
     <%# The fields sit inside devise-webauthn's webauthn-create element, so they are spaced here. %>
-    <div class="flex flex-col gap-6">
+    <div class="<%= look(:stack, gap: :cluster) %>">
       <%= f.body do %>
         <%= f.field(:name, label: WebauthnCredential.human_attribute_name(:name)) { f.text_field :name, required: true, placeholder: 'MacBook' } %>
       <% end %>

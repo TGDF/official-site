@@ -11,12 +11,12 @@
       <% group.with_item(href: "#", icon: "list") { "列表" } %>
       <% group.with_item(href: "#", icon: "plus") { "新增" } %>
     <% end %>
-    <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear", size: :sm) %>
+    <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear") %>
   <% end %>
   <% sidebar.with_footer do %>
-    <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: "flex h-8 items-center gap-2 px-3") do %>
+    <%= tag.div(class: look(:sidebar, :footer_item)) do %>
       <%= render Ui::IconComponent.new(name: "info-circle") %>
-      <span>Version dev</span>
+      <%= render(Ui::TextComponent.new(role: :caption)) { "Version dev" } %>
     <% end %>
   <% end %>
 <% end %>

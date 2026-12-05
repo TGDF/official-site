@@ -18,7 +18,7 @@ module Ui
     include PreviewImages
 
     # A speaker avatar at the 270px variant; full width stretches it across its frame, as banners do.
-    # @param width select {{ Ui::ImageComponent::WIDTHS.keys }}
+    # @param width select {{ %i[variant full] }}
     def default(width: :variant)
       render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym))
     end

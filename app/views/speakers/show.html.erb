@@ -2,47 +2,31 @@
 <% description truncate(@speaker.description&.to_plain_text, length: 150) %>
 <% set_meta_tags og: { image: { _: polymorphic_url(@speaker.avatar_url(:v1_large)), width: 370, height: 370 }, type: 'profile' } %>
 <% breadcrumb :speaker, @speaker %>
-<%= render Templates::LandingComponent.new do |page| %>
-  <% page.with_section do %>
-    <section id="speaker" class="my-8 flex flex-col lg:flex-row lg:gap-8">
-      <div class="lg:w-1/4">
-        <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1_large, width: :full) %>
-      </div>
-      <div class="flex-1">
-        <%= render(Ui::HeadingComponent.new(level: 1, class: "my-2")) { @speaker.name } %>
-        <%= render(Ui::TextComponent.new(tone: :primary)) { @speaker.title } %>
-        <%= render Ui::ProseComponent.new(width: :readable, class: "my-4") do %>
-          <%= @speaker.description %>
-        <% end %>
-      </div>
-    </section>
+<%= render Templates::ProfileComponent.new(name: @speaker.name, title: @speaker.title, id: "speaker") do |page| %>
+  <% page.with_media do %>
+    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1_large, width: :full) %>
   <% end %>
-  <% page.with_section(width: :full) do %>
-    <%= render Ui::BandComponent.new(tag: :section, id: "sessions", padding: :md, class: "my-16") do %>
-      <div class="container mx-auto flex flex-col gap-4 px-4">
-        <%= render(Ui::HeadingComponent.new(level: 2, class: "mt-4")) { t('.sessions_by', speaker: @speaker.name) } %>
-        <%= render Ui::SeparatorComponent.new(variant: :inverse, class: "mb-2") %>
-        <% @speaker.sessions.each do |speaker_session| %>
-          <% slot = speaker_session.slot %>
-          <%= render Agenda::SlotComponent.new(slot: slot || Slot.new(session: speaker_session), period: slot ? "#{slot.day.label} - #{slot.period}" : 'TBA') do %>
-            <% if speaker_session.language.present? || speaker_session.translated? %>
-              <%= render Ui::TextComponent.new(role: :body, tone: :default, tag: :p) do %>
-                <% if speaker_session.language.present? %>
-                  <span><%= t('.language') %></span>
-                  <span><%= t(".lang.#{speaker_session.language.downcase}") %></span>
-                <% end %>
-                <% if speaker_session.translated? %>
-                  <% to = t(".lang.#{speaker_session.translated_language.downcase}") %>
-                  <span><%= speaker_session.translated_type.present? ? t(".#{speaker_session.translated_type}", to:) : "to #{to}" %></span>
-                <% end %>
-              <% end %>
+  <% page.with_sessions(title: t('.sessions_by', speaker: @speaker.name), id: "sessions") do %>
+    <% @speaker.sessions.each do |speaker_session| %>
+      <% slot = speaker_session.slot %>
+      <%= render Agenda::SlotComponent.new(slot: slot || Slot.new(session: speaker_session), period: slot ? "#{slot.day.label} - #{slot.period}" : 'TBA', context: :profile) do %>
+        <% if speaker_session.language.present? || speaker_session.translated? %>
+          <%= render Ui::TextComponent.new(role: :body, tone: :inherit, tag: :p) do %>
+            <% if speaker_session.language.present? %>
+              <span><%= t('.language') %></span>
+              <span><%= t(".lang.#{speaker_session.language.downcase}") %></span>
             <% end %>
-            <%= render Ui::ProseComponent.new(class: "mt-2") do %>
-              <%= speaker_session.description %>
+            <% if speaker_session.translated? %>
+              <% to = t(".lang.#{speaker_session.translated_language.downcase}") %>
+              <span><%= speaker_session.translated_type.present? ? t(".#{speaker_session.translated_type}", to:) : "to #{to}" %></span>
             <% end %>
           <% end %>
         <% end %>
-      </div>
+        <%= render Ui::ProseComponent.new do %>
+          <%= speaker_session.description %>
+        <% end %>
+      <% end %>
     <% end %>
   <% end %>
+  <%= @speaker.description %>
 <% end %>

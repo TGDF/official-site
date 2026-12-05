@@ -32,10 +32,12 @@ module Ui
       assert_no_selector "input[type=hidden]", visible: :all
     end
 
-    test "draws the checked box in the primary colour with the shared focus ring" do
+    test "draws the registry's checkbox, checked in the primary colour with the shared focus ring" do
       render_inline(CheckboxComponent.new(object_name: :menu_item, method: :visible))
 
-      assert_empty "data-checked:bg-primary #{States::FOCUS} #{States::INVALID}".split - page.find("ui-checkbox")[:class].split
+      assert_equal DesignSystem.registry.look(:checkbox), page.find("ui-checkbox")[:class]
+      assert_selector "ui-checkbox.data-checked\\:bg-primary.focus-visible\\:ring-ring.aria-invalid\\:border-destructive"
+      assert_equal DesignSystem.registry.look(:checkbox, :indicator), page.find("ui-checkbox-indicator", visible: :all)[:class]
     end
   end
 end

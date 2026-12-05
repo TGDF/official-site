@@ -1,14 +1,12 @@
-<%= content_tag @tag, **@html, class: frame_class do %>
-  <% if body? %>
-    <div class="<%= body_class %>">
-      <% if @title %>
-        <div>
-          <h2 class="text-title text-foreground"><%= @title %></h2>
-          <% if @description %>
-            <p class="text-body text-muted-foreground"><%= @description %></p>
-          <% end %>
-        </div>
-      <% end %>
+<%= content_tag @tag, **@html.except(:class), class: frame_class do %>
+  <% if @title.present? %>
+    <div class="<%= look(:card, :body) %>">
+      <div>
+        <h2 class="<%= look(:card, :title) %>"><%= @title %></h2>
+        <% if @description %>
+          <p class="<%= look(:card, :description) %>"><%= @description %></p>
+        <% end %>
+      </div>
       <div><%= content %></div>
     </div>
   <% else %>

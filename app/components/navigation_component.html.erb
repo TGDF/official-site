@@ -1,6 +1,6 @@
 <%= render Ui::TopbarComponent.new(variant: :plain, position: :sticky) do %>
   <nav id="main-menu">
-    <%= tag.ui_collapsible(class: "group/menu flex flex-wrap items-center justify-between gap-x-4 px-4 py-2", "default-open": open? || nil,
+    <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
       <%= render Ui::LinkComponent.new(href: root_path, variant: :image) do %>
         <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
@@ -14,13 +14,13 @@
             <li><%= item %></li>
           <% end %>
         </ul>
-        <ul class="ml-auto flex flex-col gap-2 xl:flex-row">
+        <ul class="<%= look(:stack, gap: :related, class: "ml-auto xl:flex-row") %>">
           <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale)) %></li>
           <% secondary_items.map(&:to_s).compact_blank.each do |button| %>
             <li><%= button %></li>
           <% end %>
           <% calls_to_action.each do |key, url| %>
-            <li><%= render(Ui::ButtonComponent.new(href: url, target: "_blank")) { t(".#{key}") } %></li>
+            <li><%= render Ui::NavItemComponent.new(name: t(".#{key}"), path: url, target: "_blank", variant: :action) %></li>
           <% end %>
         </ul>
       <% end %>

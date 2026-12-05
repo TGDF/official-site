@@ -1,29 +1,29 @@
 <% if list? %>
   <% cache [I18n.locale, @heading_level, @news] do %>
-  <article class="flex flex-col gap-4 lg:flex-row lg:gap-6">
-    <%= render NewsThumbnailComponent.new(news: @news, class: "lg:w-1/3") %>
-    <div class="flex min-w-0 flex-1 flex-col gap-4 break-words">
-      <%= render(Ui::HeadingComponent.new(level: @heading_level, tone: :primary)) do %>
+  <article class="<%= look(:news_item, :list) %>">
+    <%= render NewsThumbnailComponent.new(news: @news, class: look(:news_item, :thumbnail)) %>
+    <div class="<%= look(:news_item, :list_body) %>">
+      <%= render(Ui::HeadingComponent.new(level: @heading_level, role: :headline, tone: :primary)) do %>
         <%= render(Ui::LinkComponent.new(href: url_for(@news), variant: :emphasis)) { @news.title } %>
       <% end %>
-      <%= render Ui::SeparatorComponent.new %>
+      <%= render Ui::SeparatorComponent.new(variant: :inherit) %>
       <%= render(Ui::ProseComponent.new) { excerpt } %>
       <p>
-        <%= render(Ui::ButtonComponent.new(href: url_for(@news))) { t('.read_more') } %>
+        <%= render(Ui::ButtonComponent.new(size: :inline, shape: :square, href: url_for(@news))) { t('.read_more') } %>
       </p>
     </div>
   </article>
   <% end %>
 <% else %>
-  <article class="flex gap-2">
+  <article class="<%= look(:news_item, :aside) %>">
     <%= render NewsThumbnailComponent.new(news: @news, size: :small_square, class: "shrink-0") %>
-    <div class="flex min-w-0 flex-1 flex-col gap-1 break-words">
-      <%= render(Ui::HeadingComponent.new(level: @heading_level, tone: :primary)) do %>
+    <div class="<%= look(:news_item, :aside_body) %>">
+      <%= render(Ui::HeadingComponent.new(level: @heading_level, role: :teaser_title, tone: :primary)) do %>
         <%= render(Ui::LinkComponent.new(href: url_for(@news), variant: :emphasis)) { @news.title } %>
       <% end %>
-      <div class="flex items-center gap-2">
-        <%= render Ui::IconComponent.new(name: "calendar", size: :sm, tone: :muted) %>
-        <%= render(Ui::TextComponent.new(role: :caption, tag: :time, datetime: created_at.iso8601)) { l created_at, format: :short } %>
+      <div class="<%= look(:row, gap: :related, align: :baseline) %>">
+        <%= render Ui::IconComponent.new(name: "calendar", size: :inline) %>
+        <%= render(Ui::TextComponent.new(tone: :inherit, tag: :time, datetime: created_at.iso8601)) { l created_at, format: :short } %>
       </div>
     </div>
   </article>

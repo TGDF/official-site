@@ -1,5 +1,5 @@
-<div class="container px-4 mx-auto">
-  <div class="grid gap-4 lg:grid-cols-5">
+<div class="<%= look(:container) %>">
+  <div class="<%= look(:grid, gap: :part, class: "lg:grid-cols-5") %>">
     <%= render SpeakerItemComponent.with_collection(speakers) %>
   </div>
 </div>

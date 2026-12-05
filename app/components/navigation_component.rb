@@ -5,16 +5,16 @@
 # item set never crowds the row in either language; from xl the menu-breakpoint glue keeps them open
 # as one row. `open` renders them expanded, as the toggle shows them.
 class NavigationComponent < ViewComponent::Base
+  include LooksHelper
+
   # The breakpoint from which the menus show as a row, matching the `xl:` classes.
   ROW_MEDIA = "(min-width: 80rem)"
 
   renders_many :primary_items, "Ui::NavItemComponent"
-  # A call to action from the site's secondary menu, as a primary Button; a hidden or incomplete
+  # A call to action from the site's secondary menu, as an action NavItem; a hidden or incomplete
   # item renders nothing.
   renders_many :secondary_items, lambda { |name:, path:, visible: true, target: nil|
-    next "" unless visible && name.present? && path.present?
-
-    Ui::ButtonComponent.new(href: path, target:).with_content(name)
+    Ui::NavItemComponent.new(name:, path:, visible:, target:, variant: :action)
   }
 
   attr_reader :current_site, :current_locale
@@ -38,7 +38,7 @@ class NavigationComponent < ViewComponent::Base
     (current_locale || :"zh-TW") == :"zh-TW" ? :en : :"zh-TW"
   end
 
-  # The links out of the site in its header, each a primary Button: watching or pre-registering
+  # The links out of the site in its header, each an action NavItem: watching or pre-registering
   # while it streams, buying a ticket otherwise, and the survey once it opens.
   def calls_to_action
     links = current_site.streaming_enabled? ? streaming_links : { buy_ticket: current_site.ticket_buy_link }

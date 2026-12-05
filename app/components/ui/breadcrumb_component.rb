@@ -5,6 +5,8 @@ module Ui
   # between crumbs on a narrow screen, and a long crumb such as a news title breaks inside itself.
   # A slash, hidden from assistive technology, follows every crumb but the last.
   class BreadcrumbComponent < ViewComponent::Base
+    include LooksHelper
+
     delegate_missing_to :@breadcrumbs
 
     def initialize(breadcrumbs:)
@@ -26,7 +28,7 @@ module Ui
     end
 
     def separator
-      render(Ui::TextComponent.new(class: "ml-2 inline-block", aria: { hidden: true })) { "/" }
+      tag.span("/", class: look(:breadcrumb, :separator), aria: { hidden: true })
     end
   end
 end

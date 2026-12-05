@@ -2,28 +2,11 @@
 
 module Ui
   # A button or a link that looks like one. With `method:` it submits through `button_to`.
-  # Its look is three independent axes: colour by meaning (`variant:`), height and padding
-  # (`size:`) and corners (`shape:`).
+  # Its look is the registry's `button` (config/design_system.json), three independent axes:
+  # colour by meaning (`variant:`), box and type (`size:`) and corners (`shape:`). On the primary
+  # band the inverse tone scope turns the primary button white, so it needs no variant of its own.
   class ButtonComponent < ViewComponent::Base
-    BASE = "inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer " \
-           "transition-colors duration-base ease-base #{States::FOCUS} #{States::DISABLED}".freeze
-    VARIANTS = {
-      primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
-      outline: "border border-input text-muted-foreground #{States::HOVER}",
-      ghost: "text-muted-foreground #{States::HOVER}",
-      destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
-      ghost_destructive: "text-destructive hover:bg-destructive-muted",
-      # On a filled surface, such as the primary band, the button fills with that surface's foreground.
-      inverse: "bg-primary-foreground text-primary"
-    }.freeze
-    SIZES = {
-      sm: "h-8 px-3 text-label",
-      md: "h-9 px-4 text-label",
-      lg: "h-10 px-4 text-label",
-      # The prominent call to action reads at body size, as the front's did.
-      xl: "h-12 px-8 text-body font-medium"
-    }.freeze
-    SHAPES = { control: "rounded-control", full: "rounded-full" }.freeze
+    include LooksHelper
 
     def initialize(variant: :primary, size: :md, shape: :control, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
       super()
@@ -40,7 +23,7 @@ module Ui
 
     def call
       if @href && @method
-        helpers.button_to(@href, method: @method, form_class: "inline-block", **attributes(data: confirm_data)) { label }
+        helpers.button_to(@href, method: @method, form_class: look(:button, :form), **attributes(data: confirm_data)) { label }
       elsif @href
         link_to(@href, **attributes) { label }
       else
@@ -57,7 +40,7 @@ module Ui
     end
 
     def attributes(data: {})
-      @html.merge(class: class_names(BASE, VARIANTS.fetch(@variant), SIZES.fetch(@size), SHAPES.fetch(@shape), @html[:class]),
+      @html.merge(class: look(:button, variant: @variant, size: @size, shape: @shape, class: @html[:class]),
                   data: data.merge(@html.fetch(:data, {})))
     end
 

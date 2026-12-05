@@ -6,7 +6,7 @@ class BlockComponentTest < ViewComponent::TestCase
   test "renders a text block" do
     render_block build_block("text", "Hello World")
 
-    assert_selector ".text-block"
+    assert_selector "section[data-testid=text-block]"
   end
 
   test "shows the text block content" do

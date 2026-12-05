@@ -6,8 +6,7 @@ module Ui
   # image is shown at, a table's preview included, is a variant in ImageVariants.
   # `width: :full` is for full-bleed images such as banners, which span their container.
   class ImageComponent < ViewComponent::Base
-    BASE = "block h-auto"
-    WIDTHS = { variant: "max-w-full", full: "w-full" }.freeze
+    include LooksHelper
 
     def initialize(record:, field:, variant:, alt: "", width: :variant, **html)
       super()
@@ -21,7 +20,7 @@ module Ui
 
     def call
       image_tag(@record.public_send(:"#{@field}_url", @variant), alt: @alt, **dimensions, **@html,
-                                                                  class: class_names(BASE, WIDTHS.fetch(@width), @html[:class]))
+                                                                  class: look(:image, width: @width, class: @html[:class]))
     end
 
     private

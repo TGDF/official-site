@@ -3,19 +3,17 @@
 module Ui
   # Actions or links from a button: the ui-sdk Menu, which opens its panel in the top layer and
   # moves through its items with the arrow keys, typeahead and Escape. The trigger is a ghost
-  # Button, the panel a floating Card, each entry a MenuItem. A header labels the items, such as
-  # the signed-in account, and a rule sets the footer items apart from those above them.
+  # Button, the panel a floating card, each entry a MenuItem. A header labels the items, such as
+  # the signed-in account, and a rule sets the footer items apart from those above them; the
+  # registry's `menu` places the three. `width:` says whether the trigger is as wide as its content
+  # (fit) or fills the frame it sits in (full).
   class MenuComponent < ViewComponent::Base
+    include LooksHelper
+
     # Which edge of the trigger the panel lines up with.
     ALIGNS = {
       start: "start",
       end: "end"
-    }.freeze
-
-    # Whether the trigger is as wide as its content or fills the frame it sits in.
-    WIDTHS = {
-      fit: "inline-block",
-      full: "block w-full"
     }.freeze
 
     renders_one :trigger
@@ -29,12 +27,6 @@ module Ui
       @align = align
       @width = width
       @open = open
-    end
-
-    private
-
-    def trigger_class
-      class_names("w-full" => @width == :full)
     end
   end
 end

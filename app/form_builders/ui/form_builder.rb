@@ -10,9 +10,10 @@ module Ui
       end
     end
 
-    def label(method, text = nil, options = {})
+    # A field's label is text at the label role, in the page's own colour.
+    def label(method, text = nil, options = {}, &)
       text, options = nil, text if text.is_a?(Hash)
-      @template.render(Ui::LabelComponent.new(object_name: @object_name, method:, text:, **objectify_options(options)))
+      super(method, text, options.merge(class: @template.look(:text, role: :label, tone: :inherit, class: options[:class])), &)
     end
 
     def select(method, choices = nil, options = {}, html_options = {})
@@ -43,7 +44,7 @@ module Ui
 
       @template.tag.ui_checkbox_group(@template.safe_join(boxes), name: field_name(method, multiple: true),
                                                                   "default-value": checked.join(",").presence,
-                                                                  class: "flex flex-col gap-2")
+                                                                  class: @template.look(:stack, gap: :related))
     end
 
     def file_field(method, options = {})

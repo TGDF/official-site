@@ -19,51 +19,53 @@ module Ui
     test "submits a method through a form that asks to confirm" do
       render_inline(ButtonComponent.new(href: "/rooms/1", method: :delete, confirm: "Sure?")) { "Delete" }
 
-      assert_selector "form.inline-block[action='/rooms/1'] input[name=_method][value=delete]", visible: :all
+      assert_selector "form[action='/rooms/1'] input[name=_method][value=delete]", visible: :all
+      assert_equal look(:button, :form), page.find("form")[:class]
       assert_selector "form button[data-turbo-confirm='Sure?']", text: "Delete"
     end
 
-    test "renders its icon through the icon element" do
+    test "renders its icon before its label" do
       render_inline(ButtonComponent.new(icon: "edit", href: "/rooms/1/edit")) { "Edit" }
 
-      assert_selector "a i.fa-edit.size-4[aria-hidden=true]", visible: :all
+      assert_selector "a i.fa-edit[aria-hidden=true]", visible: :all
       assert_selector "a span", text: "Edit"
     end
 
-    test "sizes itself to a control height instead of taking the width of its parent" do
-      assert_equal %w[h-8 h-9 h-10 h-12], ButtonComponent::SIZES.values.map { it.split.first }
-      render_inline(ButtonComponent.new(variant: :ghost, href: "/rooms/1/edit")) { "Edit" }
+    test "draws the registry's button for its axes" do
+      render_inline(ButtonComponent.new(variant: :ghost, size: :sm, shape: :pill, href: "/")) { "Go" }
 
-      assert_selector "a.inline-flex.text-label"
+      assert_equal look(:button, variant: :ghost, size: :sm, shape: :pill), page.find("a")[:class]
     end
 
-    test "every look takes keyboard focus" do
-      ButtonComponent::VARIANTS.each_key do |variant|
-        render_inline(ButtonComponent.new(variant:, href: "/")) { "Go" }
+    test "defaults to a primary md control" do
+      render_inline(ButtonComponent.new) { "Go" }
 
-        assert_selector "a.focus-visible\\:ring-2"
-      end
+      assert_selector "button.bg-primary.h-control-md.rounded-control.text-label"
     end
 
-    test "changing one axis leaves the other axes' classes alone" do
-      axes = { variant: ButtonComponent::VARIANTS, size: ButtonComponent::SIZES, shape: ButtonComponent::SHAPES }
-      axes.each do |axis, values|
-        one, other = values.keys.first(2)
+    test "the front's read more and call to action take the surrounding type" do
+      render_inline(ButtonComponent.new(size: :inline, shape: :square, href: "/")) { "Read more" }
 
-        assert_equal classes_for(axis => one) - classes_of(values[one]), classes_for(axis => other) - classes_of(values[other]),
-                     "#{axis} changed more than its own classes"
-      end
+      assert_selector "a.inline.rounded-square:not(.text-label)"
+
+      render_inline(ButtonComponent.new(size: :xl, shape: :pill, href: "/")) { "Buy" }
+
+      assert_selector "a.inline-block.rounded-pill:not(.text-label)"
+    end
+
+    test "takes layout from its caller and refuses a look" do
+      render_inline(ButtonComponent.new(size: :lg, class: "w-full")) { "Sign in" }
+
+      assert_selector "button.w-full.h-control-lg"
+      assert_raises(DesignSystem::Registry::Error) { render_inline(ButtonComponent.new(class: "text-primary")) { "Go" } }
+    end
+
+    test "refuses an undeclared value" do
+      assert_raises(DesignSystem::Look::Error) { render_inline(ButtonComponent.new(variant: :inverse)) { "Go" } }
     end
 
     private
 
-    def classes_for(**axes)
-      render_inline(ButtonComponent.new(**axes)) { "Go" }
-      classes_of(page.find("button")[:class])
-    end
-
-    def classes_of(string)
-      string.to_s.split.sort
-    end
+    def look(...) = DesignSystem.registry.look(...)
   end
 end

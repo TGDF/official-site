@@ -3,10 +3,10 @@
 module Ui
   # A column's header; its label never wraps, so a narrow table scrolls instead.
   class TableHeaderCellComponent < ViewComponent::Base
-    BASE = "whitespace-nowrap px-4 py-3 text-left text-label text-muted-foreground"
+    include LooksHelper
 
     def call
-      tag.th(content, class: BASE)
+      tag.th(content, class: look(:table_header_cell))
     end
   end
 end

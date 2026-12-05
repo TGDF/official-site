@@ -4,7 +4,7 @@ module Ui
   # @display theme front
   # One entry of a navigation, marked aria-current when it leads to the current page and drawn
   # with the selected role; each theme gives that role its own value. Shown in its real roots:
-  # the site header (`lg`) and the admin sidebar (`sm`, with an icon).
+  # the site header (text entries) and the admin sidebar (entries with an icon).
   #
   # - Level: Atom
   # - Kind: Navigation
@@ -26,9 +26,8 @@ module Ui
 
     # Sidebar entries with their icons, the second the current page.
     # @display theme admin
-    # @param size select {{ Ui::NavItemComponent::SIZES.keys }}
-    def sidebar(size: :sm)
-      render_with_template(locals: { size: size.to_sym })
+    def sidebar
+      render_with_template
     end
   end
 end

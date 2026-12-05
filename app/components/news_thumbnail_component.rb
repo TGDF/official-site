@@ -3,6 +3,8 @@
 # A news thumbnail filling the frame the caller sizes, with the publish date on its corner. A small
 # square is drawn at its variant's size and carries no date.
 class NewsThumbnailComponent < ViewComponent::Base
+  include LooksHelper
+
   delegate_missing_to :@news
 
   def initialize(news:, size: :medium, **html)
@@ -21,6 +23,6 @@ class NewsThumbnailComponent < ViewComponent::Base
   end
 
   def frame_attributes
-    @html.merge(class: class_names("relative", @html[:class]))
+    @html.merge(class: look(:news_thumbnail, class: @html[:class]))
   end
 end

@@ -1,11 +1,11 @@
-<%= tag.div(class: root_class, role: "alert", aria: { live: @style[:live] }) do %>
-  <div class="flex min-w-0 flex-col gap-2">
-    <div class="flex min-w-0 items-center gap-2">
-      <%= render Ui::IconComponent.new(name: @style[:icon], size: :lg, tone: @variant) %>
-      <span class="min-w-0 break-words text-body font-medium <%= @style[:text] %>"><%= @message %></span>
+<%= tag.div(class: part(:root), role: "alert", aria: { live: @status[:live] }) do %>
+  <div class="<%= part(:column) %>">
+    <div class="<%= part(:row) %>">
+      <%= render Ui::IconComponent.new(name: @status[:icon], size: :lg, tone: @variant) %>
+      <span class="<%= part(:message) %>"><%= @message %></span>
     </div>
     <% if content? %>
-      <div class="text-body <%= @style[:text] %>"><%= content %></div>
+      <div class="<%= part(:content) %>"><%= content %></div>
     <% end %>
   </div>
 <% end %>

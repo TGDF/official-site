@@ -2,20 +2,20 @@
 
 module Ui
   # A Font Awesome 4 icon, hidden from assistive technology; the text beside it names it. A size
-  # draws the glyph at the height of its square box (sm 14px, md 16px, lg 20px); `none` keeps the
+  # draws the glyph at the height of its square box (sm 14px, md 16px, lg 20px); `inline` keeps the
   # surrounding font size.
   #
   # - Level: Atom
   # - Kind: Text
   # - Used in: admin sidebar items and groups (`md`), button icons (`md`), alerts (`lg`, status tones),
-  #   the admin sidebar toggle (`lg`), the admin header and site switcher carets (`none`, `muted`),
-  #   front game links, news dates and speaker session times (`none`), and the navigation toggle (`none`)
+  #   the admin sidebar toggle (`lg`), the admin header and site switcher carets (`inline`, `muted`),
+  #   front game links, news dates and speaker session times (`inline`), and the navigation toggle (`inline`)
   class IconComponentPreview < ViewComponent::Preview
     # An admin icon beside a label, at each size and tone.
     # @display theme admin
     # @param name text
-    # @param size select {{ Ui::IconComponent::SIZES.keys }}
-    # @param tone select {{ Ui::IconComponent::TONES.keys }}
+    # @param size select {{ %i[inline sm md lg] }}
+    # @param tone select {{ %i[inherit muted subtle destructive success warning info] }}
     def default(name: "edit", size: :md, tone: :inherit)
       render_with_template(locals: { name:, size: size.to_sym, tone: tone.to_sym })
     end

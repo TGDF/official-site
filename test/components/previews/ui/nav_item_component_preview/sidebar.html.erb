@@ -2,6 +2,6 @@
   <% sidebar.with_header do %>
     <%= render Ui::AvatarComponent.new %>
   <% end %>
-  <%= render Ui::NavItemComponent.new(name: "總覽", path: "/admin", icon: "tachometer", current: false, size:) %>
-  <%= render Ui::NavItemComponent.new(name: "選項", path: "/admin/options", icon: "gear", current: true, size:) %>
+  <%= render Ui::NavItemComponent.new(name: "總覽", path: "/admin", icon: "tachometer", current: false) %>
+  <%= render Ui::NavItemComponent.new(name: "選項", path: "/admin/options", icon: "gear", current: true) %>
 <% end %>

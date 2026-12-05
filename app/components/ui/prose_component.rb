@@ -1,23 +1,20 @@
 # frozen_string_literal: true
 
 module Ui
-  # Rich text set with the typography plugin.
+  # Rich text set with the typography plugin; long words and URLs break inside the frame instead of
+  # widening the page. Its colours follow the theme, and on the band its inverse scope.
   class ProseComponent < ViewComponent::Base
-    # Long words and URLs break inside the frame instead of widening the page.
-    BASE = "prose break-words"
-    WIDTHS = { readable: nil, full: "max-w-none" }.freeze
-    TONES = { default: "prose-theme", inverse: "prose-inverse" }.freeze
+    include LooksHelper
 
-    def initialize(width: :full, tone: :default, tag: :div, **html)
+    def initialize(width: :full, tag: :div, **html)
       super()
       @width = width
-      @tone = tone
       @tag = tag
       @html = html
     end
 
     def call
-      content_tag(@tag, content, **@html, class: class_names(BASE, WIDTHS.fetch(@width), TONES.fetch(@tone), @html[:class]))
+      content_tag(@tag, content, **@html, class: look(:prose, width: @width, class: @html[:class]))
     end
   end
 end

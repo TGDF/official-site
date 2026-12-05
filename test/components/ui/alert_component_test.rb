@@ -7,31 +7,35 @@ module Ui
     test "announces an alert flash at once" do
       render_inline(AlertComponent.for_flash("alert", "Failed"))
 
-      assert_selector "[role=alert][aria-live=assertive].bg-destructive-muted", text: "Failed"
+      assert_selector "[role=alert][aria-live=assertive]", text: "Failed"
+      assert_equal look(:alert, variant: :destructive), classes(page.find("[role=alert]"))
     end
 
     test "announces other flashes politely" do
       render_inline(AlertComponent.for_flash("unknown", "Note"))
 
-      assert_selector "[role=alert][aria-live=polite].bg-info-muted", text: "Note"
+      assert_selector "[role=alert][aria-live=polite]", text: "Note"
+      assert_equal look(:alert, variant: :info), classes(page.find("[role=alert]"))
     end
 
-    test "frames every status alike, without an accent stripe" do
-      render_inline(AlertComponent.for_flash("alert", "Failed"))
+    test "shows the status's icon beside its message" do
+      render_inline(AlertComponent.for_flash("warning", "Check"))
 
-      assert_selector "[role=alert].border.border-border.rounded-surface:not([class*=border-l])"
+      assert_selector "[role=alert] i.fa-exclamation-triangle + span", text: "Check"
+      assert_equal look(:alert, :message, variant: :warning), classes(page.find("span", text: "Check"))
     end
 
     test "floats over the page" do
       render_inline(AlertComponent.for_flash("notice", "Saved", mode: :floating))
 
-      assert_selector ".fixed.inset-x-4.z-overlay.shadow-floating[role=alert]", text: "Saved"
+      assert_equal look(:alert, variant: :success, mode: :floating), classes(page.find("[role=alert]", text: "Saved"))
     end
 
     test "lists what it reports under the message and stays until it is fixed" do
       render_inline(AlertComponent.new(variant: :destructive, message: "2 errors")) { "<ul><li>Name is blank</li></ul>".html_safe }
 
-      assert_selector "[role=alert].bg-destructive-muted li", text: "Name is blank"
+      assert_selector "[role=alert] li", text: "Name is blank"
+      assert_equal look(:alert, :content, variant: :destructive), classes(page.find("div:has(> ul)"))
       assert_no_selector "button"
     end
 
@@ -39,33 +43,13 @@ module Ui
       record = Room.new.tap(&:validate)
       render_inline(FormErrorsComponent.new(record))
 
-      assert_selector "[role=alert].bg-destructive-muted span", text: record.errors.count.to_s
+      assert_selector "[role=alert][aria-live=assertive] span", text: record.errors.count.to_s
       assert_selector "[role=alert] li", text: record.errors.full_messages.first
-    end
-
-    test "changes only the placement with the mode" do
-      inline = alert_classes(mode: :inline)
-      floating = alert_classes(mode: :floating)
-
-      assert_equal inline, floating - AlertComponent::MODES[:floating].split
-      assert_equal alert_messages(mode: :inline), alert_messages(mode: :floating)
-    end
-
-    test "changes only the status colours with the variant" do
-      info = alert_classes(variant: :info)
-      success = alert_classes(variant: :success)
-
-      assert_equal info - AlertComponent::VARIANTS[:info][:frame].split, success - AlertComponent::VARIANTS[:success][:frame].split
     end
 
     private
 
-    def alert_classes(**)
-      render_inline(AlertComponent.new(message: "Saved", **)).at_css("[role=alert]")[:class].split
-    end
-
-    def alert_messages(**)
-      render_inline(AlertComponent.new(message: "Saved", **)).at_css("span")[:class]
-    end
+    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
+    def classes(node) = node[:class].split.sort
   end
 end

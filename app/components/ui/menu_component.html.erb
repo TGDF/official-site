@@ -1,15 +1,14 @@
-<%= tag.ui_menu(class: WIDTHS.fetch(@width), "default-open": @open || nil) do %>
+<%= tag.ui_menu(class: @width == :full ? "block w-full" : "inline-block", "default-open": @open || nil) do %>
   <ui-menu-trigger class="block">
-    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, class: trigger_class, aria: { label: @label }) do %>
+    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, class: ("w-full" if @width == :full), aria: { label: @label }) do %>
       <%= trigger %>
     <% end %>
   </ui-menu-trigger>
-  <%= render Ui::CardComponent.new(variant: :floating, tag: "ui-menu-content", align: ALIGNS.fetch(@align), "side-offset": 8,
-                                   class: "min-w-56 py-1") do %>
+  <%= tag.ui_menu_content(align: ALIGNS.fetch(@align), "side-offset": 8, class: look(:menu, :panel)) do %>
     <% if header? %>
       <ui-menu-group>
         <ui-menu-group-label>
-          <%= render(Ui::TextComponent.new(role: :caption, class: "block max-w-64 truncate px-3 py-2")) { header.to_s } %>
+          <%= tag.span(header.to_s, class: look(:menu, :header)) %>
         </ui-menu-group-label>
         <%= safe_join(items) %>
       </ui-menu-group>
@@ -18,7 +17,7 @@
     <% end %>
     <% if footer_items? %>
       <% if header? || items? %>
-        <%= render Ui::SeparatorComponent.new(class: "my-1") %>
+        <%= tag.hr(class: look(:menu, :separator)) %>
       <% end %>
       <%= safe_join(footer_items) %>
     <% end %>

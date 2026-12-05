@@ -1,3 +1,4 @@
-<%= tag.section(id:, class: "my-4 grid gap-4 lg:grid-cols-3") do %>
+<%# locals: (games:) %>
+<div class="<%= look(:grid, gap: :part, class: "lg:grid-cols-3") %>">
   <%= render GameComponent.with_collection(games) %>
-<% end %>
+</div>

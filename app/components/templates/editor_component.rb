@@ -5,6 +5,8 @@ module Templates
   # the toolbar acting on the view and the editing organism, given as content. Given an empty state,
   # the page shows it in place of the card, so a page passes one only when there is nothing to edit.
   class EditorComponent < ViewComponent::Base
+    include LooksHelper
+
     renders_one :toolbar, Ui::ToolbarComponent
     renders_one :empty_state, Ui::EmptyStateComponent
 

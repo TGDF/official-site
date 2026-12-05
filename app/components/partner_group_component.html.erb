@@ -1,6 +1,6 @@
-<section class="flex flex-col gap-4">
-  <%= render Ui::BandComponent.new(padding: :sm) do %>
-    <%= render(Ui::HeadingComponent.new(level: 2)) { name } %>
+<section class="<%= look(:stack, gap: :part) %>">
+  <%= render Ui::BandComponent.new(padding: :heading) do %>
+    <%= render(Ui::HeadingComponent.new(level: 2, role: :none)) { name } %>
   <% end %>
   <%= render PartnerItemComponent.with_collection(items) %>
 </section>

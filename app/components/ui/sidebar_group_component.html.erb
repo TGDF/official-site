@@ -1,14 +1,14 @@
-<%= tag.ui_collapsible(class: "group/nav-group flex flex-col gap-1", "default-open": open? || nil, data: { open: open? || nil }) do %>
+<%= tag.ui_collapsible(class: look(:stack, gap: :tight, class: "group/disclosure"), "default-open": open? || nil, data: { open: open? || nil }) do %>
   <ui-collapsible-trigger class="block">
     <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, class: "w-full", aria: { expanded: open?.to_s, controls: @id }) do %>
-      <span class="flex flex-1 items-center gap-2">
+      <span class="<%= look(:row, gap: :related, align: :center, class: "flex-1") %>">
         <%= render Ui::IconComponent.new(name: @icon) %>
         <span><%= @label %></span>
       </span>
-      <%= render Ui::IconComponent.new(name: "caret-down", class: "transition-transform duration-base ease-base group-data-open/nav-group:rotate-180") %>
+      <%= render Ui::IconComponent.new(name: "caret-down", turn: :on_open) %>
     <% end %>
   </ui-collapsible-trigger>
-  <%= tag.ui_collapsible_panel(id: @id, class: "hidden flex-col gap-1 pl-6 group-data-open/nav-group:flex") do %>
+  <%= tag.ui_collapsible_panel(id: @id, class: look(:sidebar, :group_items)) do %>
     <%= safe_join(items) %>
   <% end %>
 <% end %>

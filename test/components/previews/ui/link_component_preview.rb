@@ -19,7 +19,7 @@ module Ui
     # The front's links: a game card label, a partner's name that changes colour on hover, or a link
     # inside a sentence.
     # @display theme front
-    # @param variant select {{ Ui::LinkComponent::VARIANTS.keys }}
+    # @param variant select {{ %i[underline emphasis inline image] }}
     def front(variant: :inline)
       render_with_template(locals: { variant: variant.to_sym })
     end

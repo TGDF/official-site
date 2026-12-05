@@ -1,6 +1,6 @@
 <%= render Ui::SectionComponent.new(title: t(".#{section_name}"), level: 2, id: "ticket", **@html) do %>
-  <%= render Ui::BandComponent.new(padding: :lg) do %>
-    <div class="container mx-auto grid gap-8 px-4 lg:grid-cols-3">
+  <%= render Ui::BandComponent.new(padding: :section) do %>
+    <div class="<%= look(:grid, gap: :region, class: look(:container, class: "lg:grid-cols-3")) %>">
       <% if content? %>
         <%= content %>
       <% else %>

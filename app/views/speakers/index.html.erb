@@ -4,7 +4,7 @@
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_section do %>
     <%= render Ui::SectionComponent.new(title: t('.speakers'), level: 1, id: "speakers") do %>
-      <div class="grid gap-4 lg:grid-cols-5">
+      <div class="<%= look(:grid, gap: :part, class: "lg:grid-cols-5") %>">
         <%= render SpeakerItemComponent.with_collection(@speakers) %>
       </div>
     <% end %>

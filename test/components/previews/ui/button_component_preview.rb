@@ -15,10 +15,10 @@ module Ui
   class ButtonComponentPreview < ViewComponent::Preview
     # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at lg
     # spanning the sign-in form, and destructive for the alert dialog's confirm.
-    # Inverse is drawn for the front's primary band; see the call to action scenario.
-    # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
-    # @param size select {{ Ui::ButtonComponent::SIZES.keys }}
-    # @param shape select {{ Ui::ButtonComponent::SHAPES.keys }}
+    # On the front's primary band the primary button turns white; see the call to action scenario.
+    # @param variant select {{ %i[primary outline ghost destructive ghost_destructive] }}
+    # @param size select {{ %i[sm md lg xl inline] }}
+    # @param shape select {{ %i[control pill square] }}
     # @param text text
     def default(variant: :primary, size: :md, shape: :control, text: "儲存")
       render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { text }
@@ -26,9 +26,9 @@ module Ui
 
     # The same axes in the front theme, where the primary colour and the page differ.
     # @display theme front
-    # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
-    # @param size select {{ Ui::ButtonComponent::SIZES.keys }}
-    # @param shape select {{ Ui::ButtonComponent::SHAPES.keys }}
+    # @param variant select {{ %i[primary outline ghost destructive ghost_destructive] }}
+    # @param size select {{ %i[sm md lg xl inline] }}
+    # @param shape select {{ %i[control pill square] }}
     def front(variant: :primary, size: :md, shape: :control)
       render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { "閱讀更多" }
     end
@@ -55,14 +55,14 @@ module Ui
       render(Ui::ButtonComponent.new(type: "submit", size: :lg, class: "w-full")) { "登入" }
     end
 
-    # The read more link under a news summary.
+    # The read more link under a news summary: inline at body size, square.
     # @display theme front
     def read_more
       render_with_template
     end
 
     # The front's call to action at the foot of a ticket, plan or streaming card on the primary
-    # band: inverse, xl and full.
+    # band: primary, which the band's inverse scope turns white, xl and pill.
     # @display theme front
     def call_to_action
       render_with_template

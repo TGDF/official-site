@@ -13,21 +13,21 @@ class NightMarketTest < ApplicationSystemTestCase
   test "lists the games" do
     visit_night_market
 
-    assert_xpath "//h2[contains(@class, 'indie-game__name') and contains(., '遠古神話')]"
-    assert_xpath "//h2[contains(@class, 'indie-game__name') and contains(., '九日')]"
+    assert_css "h2[data-testid=game-name]", text: "遠古神話"
+    assert_css "h2[data-testid=game-name]", text: "九日"
   end
 
   test "shows each team with a link to its website when it has one" do
     visit_night_market
 
-    assert_xpath "//div[contains(@class, 'indie-game__team')]/a[contains(@href, 'https://basaltic.tw') and contains(., '玄武工作室')]"
-    assert_xpath "//div[contains(@class, 'indie-game__team') and contains(., '赤燭')]"
+    assert_css "[data-testid=game-team] > a[href='https://basaltic.tw']", text: "玄武工作室"
+    assert_css "[data-testid=game-team]", text: "赤燭"
   end
 
   test "shows a video button" do
     visit_night_market
 
-    assert_xpath "//div[contains(@class, 'indie-game__video')]/a[contains(@href, 'https://www.youtube.com/watch?v=QBYZAZlH9cw')]"
+    assert_css "[data-testid=game-video] > a[href='https://www.youtube.com/watch?v=QBYZAZlH9cw']"
   end
 
   test "shows a slide" do
@@ -43,7 +43,7 @@ class NightMarketTest < ApplicationSystemTestCase
 
     visit_night_market
 
-    assert_css ".text-block", text: "Hello World"
+    assert_css "[data-testid=text-block]", text: "Hello World"
   end
 
   test "shows a twitch embed" do
@@ -59,7 +59,7 @@ class NightMarketTest < ApplicationSystemTestCase
     Block.create!(content: "Hello World", language: "en", component_type: "text", page: "night_market")
     within_main_menu { click_on "Nightmarket Festival" }
 
-    assert_css ".text-block", text: "Hello World"
+    assert_css "[data-testid=text-block]", text: "Hello World"
   end
 
   private

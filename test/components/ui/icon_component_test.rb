@@ -13,25 +13,31 @@ module Ui
     test "draws the glyph at its box's height, centred" do
       render_inline(IconComponent.new(name: "edit", size: :lg))
 
-      assert_selector "i.size-5.glyph-5\\!.text-center", visible: :all
+      assert_selector "i.size-icon-lg.text-icon-lg\\!.text-center", visible: :all
     end
 
     test "sits in the medium box by default" do
       render_inline(IconComponent.new(name: "edit"))
 
-      assert_selector "i.size-4.glyph-4\\!", visible: :all
+      assert_equal "#{look(:icon)} fa-edit", page.find("i", visible: :all)[:class]
+      assert_selector "i.size-icon-md.text-icon-md\\!", visible: :all
     end
 
-    test "keeps the surrounding font size without a size" do
-      render_inline(IconComponent.new(name: "clock-o", size: :none))
+    test "keeps the surrounding font size inline" do
+      render_inline(IconComponent.new(name: "clock-o", size: :inline))
 
       assert_equal "fa fa-clock-o", page.find("i", visible: :all)[:class]
     end
 
-    test "takes the muted tone" do
-      render_inline(IconComponent.new(name: "caret-down", tone: :muted))
+    test "takes a tone, a turn and the caller's layout" do
+      render_inline(IconComponent.new(name: "caret-down", tone: :muted, turn: :on_open, class: "ml-auto shrink-0"))
 
-      assert_selector "i.fa-caret-down.text-muted-foreground", visible: :all
+      assert_selector "i.fa-caret-down.text-muted-foreground.group-data-open\\/disclosure\\:rotate-180.ml-auto.shrink-0", visible: :all
     end
+
+    private
+
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
   end
 end

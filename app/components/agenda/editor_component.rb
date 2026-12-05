@@ -11,13 +11,15 @@ module Agenda
   # and a refused one opens its form with the reason. A room's pencil and a slot's link open their
   # forms in that dialog.
   class EditorComponent < ViewComponent::Base
+    include LooksHelper
+
     STEP = 5
     OPENS = 9 * 60
     CLOSES = 18 * 60
     SCALES = [ 5, 10, 15, 30 ].freeze
     DEFAULT_SCALE = 15
     FRAME = "agenda_dialog"
-    # A row is 0.75rem per STEP, so a slot under an hour is too short for its speakers, language and
+    # A row is `--spacing-agenda-row` per STEP, so a slot under an hour is too short for its speakers, language and
     # tags and shows only its time and heading.
     COMPACT_BELOW = 60
 
@@ -41,8 +43,8 @@ module Agenda
     def row(minute) = ((minute - first_minute) / STEP) + 2
 
     def grid_style
-      "grid-template-columns: 4rem repeat(#{@rooms.size}, minmax(8rem, 1fr)) auto; " \
-        "grid-template-rows: auto repeat(#{(last_minute - first_minute) / STEP}, 0.75rem)"
+      "grid-template-columns: var(--spacing-agenda-hour) repeat(#{@rooms.size}, minmax(var(--spacing-agenda-room-min), 1fr)) auto; " \
+        "grid-template-rows: auto repeat(#{(last_minute - first_minute) / STEP}, var(--spacing-agenda-row))"
     end
 
     def lane_style(column) = "grid-row: 2 / -1; grid-column: #{column}"
@@ -66,10 +68,8 @@ module Agenda
     # An unscheduled session, carried to a slot; in its slot, a session is the slot's heading. Picked
     # up from the keyboard it shows as selected.
     def session_item(session)
-      render(Ui::CardComponent.new(variant: :raised, padding: :none, tag: "agenda-session", id: dom_id(session), value: session.id,
-                                   class: "block px-2 py-1 #{Ui::States::HOVER} #{Ui::States::SELECTED} #{Ui::States::CARRIED} " \
-                                          "#{Ui::States::FOCUS}")) do
-        render(Ui::TextComponent.new(tone: :default, role: :caption)) { session.subject }
+      tag.agenda_session(id: dom_id(session), value: session.id, class: look(:agenda_editor, :session)) do
+        render(Ui::TextComponent.new(tone: :inherit, role: :caption)) { session.subject }
       end
     end
 
@@ -79,8 +79,8 @@ module Agenda
       render(Agenda::SlotComponent.new(slot:, compact_below: COMPACT_BELOW, tag: "agenda-slot",
                                        link: { href: edit_admin_slot_path(slot), draggable: false, data: { turbo_frame: FRAME } },
                                        id: dom_id(slot), value: slot.id, session: slot.session_id, **slot_place(slot), style: area(slot),
-                                       data: { update_url: admin_slot_path(slot) },
-                                       class: "relative col-(--column) row-(--row) m-px overflow-hidden #{Ui::States::RESIZED} #{Ui::States::MOVED}"), &)
+                                       data: { update_url: admin_slot_path(slot) }, interactions: [ :resizable ],
+                                       class: look(:agenda_editor, :slot)), &)
     end
 
     # The form the controller fills in and sends for each change; it carries the method and the

@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
-  # A full-width strip in the primary colour. Controls on it ring in its foreground colour, and a
-  # rule on it draws in that colour too (SeparatorComponent's :inverse). The padding names how
-  # much the strip holds: a heading, a short section, or a whole block of the page.
+  # A full-width strip in the brand colour. It is an inverse tone scope (`data-tone="inverse"`), so
+  # every atom on it keeps its default look in the band's colours: text, rules, outlines and focus
+  # rings draw in the band's foreground, and a primary button turns to it. The padding names how
+  # much the strip holds: a heading, a part, or a whole section of the page.
   class BandComponent < ViewComponent::Base
-    BASE = "bg-primary text-primary-foreground break-words focus-inverse"
-    PADDINGS = { none: nil, sm: "px-4 py-2", md: "py-4", lg: "py-16" }.freeze
+    include LooksHelper
 
     def initialize(tag: :div, padding: :none, **html)
       super()
@@ -16,7 +16,8 @@ module Ui
     end
 
     def call
-      content_tag(@tag, content, **@html, class: class_names(BASE, PADDINGS.fetch(@padding), @html[:class]))
+      content_tag(@tag, content, **@html.except(:class, :data), data: { **@html.fetch(:data, {}), tone: "inverse" },
+                                 class: look(:band, padding: @padding, class: @html[:class]))
     end
   end
 end

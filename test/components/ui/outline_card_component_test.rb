@@ -4,10 +4,10 @@ require "test_helper"
 
 module Ui
   class OutlineCardComponentTest < ViewComponent::TestCase
-    test "frames the card in the band's foreground with a one-pixel edge" do
-      render_inline(OutlineCardComponent.new(title: "Pass", level: 3, class: "mx-4")) { "Body" }
+    test "frames the card with a strong outline, padded, and keeps the caller's layout" do
+      render_inline(OutlineCardComponent.new(title: "Pass", level: 3, class: "w-full")) { "Body" }
 
-      assert_selector "article.border.border-primary-foreground.mx-4:not(.border-2)"
+      assert_equal (look(:card, variant: :outline_strong, padding: :region) + [ "w-full" ]).sort, classes(page.find("article"))
     end
 
     test "centres the title, body and action" do
@@ -16,22 +16,16 @@ module Ui
         "Body"
       end
 
-      assert_selector "article > div.text-center h3.text-title", text: "Pass"
-      assert_selector "article > div > div", text: "Buy"
+      assert_equal look(:outline_card, :body, centered: true), classes(page.find("article > div"))
+      assert_selector "article > div > h3.text-headline", text: "Pass"
+      assert_equal look(:outline_card, :action, centered: true), classes(page.find("article > div > div", text: "Buy"))
     end
 
     test "centres only the title and action of a left-aligned card" do
       render_inline(OutlineCardComponent.new(title: "Plan", level: 3, centered: false)) { |card| card.with_action { "Go" } }
 
-      assert_no_selector "article > div.text-center"
-      assert_selector "h3.text-center"
-      assert_selector "div.text-center", text: "Go"
-    end
-
-    test "spaces its parts with the frame's gap" do
-      render_inline(OutlineCardComponent.new(title: "Pass", level: 3)) { "Body" }
-
-      assert_selector "article > div.flex-col.gap-6 > h3:not([class*=mb-])"
+      assert_equal look(:outline_card, :body, centered: false), classes(page.find("article > div"))
+      assert_equal look(:outline_card, :action, centered: false), classes(page.find("article > div > div", text: "Go"))
     end
 
     test "leaves out the action foot without an action" do
@@ -39,5 +33,10 @@ module Ui
 
       assert_no_selector "article > div > div"
     end
+
+    private
+
+    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
+    def classes(node) = node[:class].split.sort
   end
 end

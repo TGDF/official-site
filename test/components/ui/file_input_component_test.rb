@@ -4,10 +4,12 @@ require "test_helper"
 
 module Ui
   class FileInputComponentTest < ViewComponent::TestCase
-    test "renders the ui-sdk file input named for the attribute, opened by a bordered button" do
+    test "renders the ui-sdk file input named for the attribute, opened by an md outline button" do
       render_inline(FileInputComponent.new(object_name: :speaker, method: :avatar))
 
-      assert_selector "ui-file-input[name='speaker[avatar]'] ui-file-input-trigger > button#speaker_avatar[type=button].border.border-input"
+      trigger = page.find("ui-file-input[name='speaker[avatar]'] ui-file-input-trigger > button#speaker_avatar[type=button]")
+
+      assert_empty DesignSystem.registry.look(:button, variant: :outline, size: :md).split - trigger[:class].split
     end
 
     test "lists the chosen file's name after the button" do

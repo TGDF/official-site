@@ -1,8 +1,8 @@
-<%= tag.div(class: Templates::FormComponent::LAYOUTS.fetch(@layout)) do %>
+<%= tag.div(class: look(:form_page, layout: @layout)) do %>
   <% if centered? %>
-    <%= render Ui::CardComponent.new(padding: :lg) do %>
-      <div class="flex flex-col gap-6">
-        <div class="text-center"><%= header %></div>
+    <%= render Ui::CardComponent.new(padding: :region) do %>
+      <div class="<%= look(:stack, gap: :cluster) %>">
+        <div class="<%= look(:text, tone: :inherit, align: :center) %>"><%= header %></div>
         <%= content %>
       </div>
     <% end %>

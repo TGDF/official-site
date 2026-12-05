@@ -1,12 +1,12 @@
 <%= tag.ui_dialog("default-open": true, data: { controller: "dialog", action: "openchangecomplete->dialog#discard" }) do %>
-  <%= render Ui::CardComponent.new(variant: :scrim, tag: "ui-dialog-backdrop", hidden: true, class: "fixed inset-0 size-full") %>
-  <%= render Ui::CardComponent.new(variant: :modal, padding: :md, tag: "ui-dialog-content", hidden: true, class: "fixed inset-0 m-auto h-fit w-full max-w-lg") do %>
-    <div class="flex flex-col gap-6">
-      <div class="flex items-start justify-between gap-4">
+  <%= tag.ui_dialog_backdrop(hidden: true, class: look(:dialog, :backdrop)) %>
+  <%= tag.ui_dialog_content(hidden: true, class: look(:dialog, :panel)) do %>
+    <div class="<%= look(:dialog, :body) %>">
+      <div class="<%= look(:row, gap: :part, align: :start, justify: :between) %>">
         <ui-dialog-title>
-          <%= render(Ui::HeadingComponent.new(level: 2)) { @title } %>
+          <%= render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title } %>
         </ui-dialog-title>
-        <div class="flex items-center gap-1">
+        <div class="<%= look(:row, gap: :tight, align: :center) %>">
           <% actions.each do |action| %>
             <%= action %>
           <% end %>

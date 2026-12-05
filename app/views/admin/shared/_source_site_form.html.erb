@@ -1,4 +1,4 @@
-<%= form_with url:, method: :get, local: true, class: 'space-y-6' do |f| %>
+<%= form_with url:, method: :get, local: true, class: look(:stack, gap: :cluster) do |f| %>
   <%= f.body do %>
     <%= f.field(:source_site_id, label: t('admin.shared.source_site')) { f.collection_select :source_site_id, source_sites, :id, :name, selected: source_site&.id } %>
   <% end %>

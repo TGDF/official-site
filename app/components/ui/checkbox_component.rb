@@ -6,13 +6,10 @@ module Ui
   # still sends it and a checked one sends its value after it, which wins. `data-checked` is written
   # on the server too, so the box shows its state before the script upgrades it. Inside a
   # `group:` it leaves its name and default to the ui-sdk Checkbox Group around it.
+  # Its parts are the registry's `checkbox` slots; a mixed parent of a group shows a dash
+  # instead of the check.
   class CheckboxComponent < ViewComponent::Base
-    BASE = "inline-flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-control border border-input " \
-           "bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary " \
-           "data-indeterminate:border-primary data-indeterminate:bg-primary " \
-           "#{States::FOCUS} #{States::DISABLED} #{States::INVALID}".freeze
-    # A mixed parent of a group shows a dash instead of the check.
-    INDICATOR = "group hidden data-checked:inline-flex data-indeterminate:inline-flex"
+    include LooksHelper
 
     def initialize(object_name:, method:, checked_value: "1", unchecked_value: "0", group: false, **options)
       super()
@@ -32,9 +29,9 @@ module Ui
 
     def checkbox
       tag.ui_checkbox(**attributes) do
-        tag.ui_checkbox_indicator(class: INDICATOR, data: { checked: checked? || nil }) do
-          tag.span(render(Ui::IconComponent.new(name: "check", size: :sm)), class: "contents group-data-indeterminate:hidden") +
-            tag.span(render(Ui::IconComponent.new(name: "minus", size: :sm)), class: "hidden group-data-indeterminate:contents")
+        tag.ui_checkbox_indicator(class: look(:checkbox, :indicator), data: { checked: checked? || nil }) do
+          tag.span(render(Ui::IconComponent.new(name: "check", size: :sm)), class: look(:checkbox, :check)) +
+            tag.span(render(Ui::IconComponent.new(name: "minus", size: :sm)), class: look(:checkbox, :minus))
         end
       end
     end
@@ -43,7 +40,7 @@ module Ui
       own = @group ? {} : { name:, "default-checked": checked? || nil }
       html = @options.except(:checked, :multiple, :include_hidden, :object)
       html.merge(own, id: html.fetch(:id) { field_id(@object_name, @method) }, value: @checked_value,
-                      class: class_names(BASE, html[:class]), data: { checked: checked? || nil, **html.fetch(:data, {}) })
+                      class: look(:checkbox, class: html[:class]), data: { checked: checked? || nil, **html.fetch(:data, {}) })
     end
 
     def hidden_unchecked_value

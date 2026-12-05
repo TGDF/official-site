@@ -1,5 +1,5 @@
 <% list = safe_join(tabs) %>
-<%= tag.ui_tabs(value: @value, class: "flex flex-col gap-6", data: { controller: "tabs", action: "valuechange->tabs#follow" }) do %>
+<%= tag.ui_tabs(value: @value, class: look(:stack, gap: :cluster), data: { controller: "tabs", action: "valuechange->tabs#follow" }) do %>
   <div>
     <%= tag.ui_tabs_list(list, class: "flex overflow-x-auto", aria: { label: @label }) %>
     <%= render Ui::SeparatorComponent.new %>

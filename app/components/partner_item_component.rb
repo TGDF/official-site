@@ -4,6 +4,8 @@
 # linking to the partner and its description; as a logo it shows the logo alone, linking to the
 # partner, at the size the home page's grid of logos takes.
 class PartnerItemComponent < ViewComponent::Base
+  include LooksHelper
+
   with_collection_parameter :item
 
   delegate_missing_to :@item

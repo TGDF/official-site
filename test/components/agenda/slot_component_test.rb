@@ -23,6 +23,22 @@ module Agenda
       assert_selector "article p.lg\\:hidden", text: "R1"
     end
 
+    test "draws a detailed slot as a square muted card and a compact one as a rounded, closer one" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息")))
+
+      assert_equal look(:card, variant: :muted, shape: :square, padding: :part, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+
+      render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))
+
+      assert_equal look(:card, variant: :muted, shape: :surface, padding: :compact, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+    end
+
+    test "draws what its interactions let the person do" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息"), interactions: [ :resizable ]))
+
+      assert_includes classes(page.find("article")), "data-resizing:absolute"
+    end
+
     test "shows a break's title without a link" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息")))
 
@@ -77,7 +93,19 @@ module Agenda
       assert_text "description"
     end
 
+    test "reads at the page's text size in a speaker's profile" do
+      render_inline(SlotComponent.new(slot: Slot.new(session: @talk), period: "TBA", context: :profile))
+
+      assert_empty look(:heading, role: :subtitle).split - classes(page.find("article h3"))
+      assert_empty look(:text, role: :body).split - classes(page.find("article p", text: "TBA"))
+    end
+
     private
+
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
+
+    def classes(element) = element[:class].split.sort
 
     def place(starts_at, ends_at, **attributes)
       Slot.create!(day: days(:day_one), starts_at:, ends_at:, room_ids: [ @room.id ], **attributes)

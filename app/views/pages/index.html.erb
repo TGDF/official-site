@@ -8,25 +8,25 @@
     <% page.with_section(width: :full) do %>
       <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
     <% end %>
-    <% page.with_section(width: :full) do %>
+    <% page.with_section(width: :full, rhythm: :section) do %>
       <%= render 'pages/index/about' %>
     <% end %>
-    <% page.with_section(width: :full) do %>
+    <% page.with_section(width: :full, rhythm: :section) do %>
       <% if @plans.any? %>
-        <%= render PlanListComponent.new(site: current_site, class: "my-16") do %>
+        <%= render PlanListComponent.new(site: current_site) do %>
           <%= render PlanComponent.with_collection(@plans) %>
         <% end %>
       <% else %>
-        <%= render PlanListComponent.new(site: current_site, class: "my-16") %>
+        <%= render PlanListComponent.new(site: current_site) %>
       <% end %>
     <% end %>
     <% if @news.exists? %>
-      <% page.with_section do %>
+      <% page.with_section(width: :inset, rhythm: :section) do %>
         <%= render 'pages/index/news', news: @news %>
       <% end %>
     <% end %>
     <% if Sponsor.exists? %>
-      <% page.with_section do %>
+      <% page.with_section(width: :inset, rhythm: :section) do %>
         <%= render 'pages/index/partner', sponsors: @sponsors %>
       <% end %>
     <% end %>

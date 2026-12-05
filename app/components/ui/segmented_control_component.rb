@@ -2,11 +2,13 @@
 
 module Ui
   # A row of options of which one is checked, for a setting that changes the view: the ui-sdk
-  # Segmented Control on a muted track, each option a Segment. It moves between options with the
+  # Segmented Control on the registry's muted `segment` track, each option a Segment. It moves between options with the
   # arrow keys behind a single tab stop, reports a change as `valuechange` with the new `value`,
   # and submits under `name` through ElementInternals. The server writes only where the value starts,
   # so a morph of a refreshed page never marks a second option checked beside the one picked since.
   class SegmentedControlComponent < ViewComponent::Base
+    include LooksHelper
+
     renders_many :items, lambda { |value:, checked: false|
       @value = value if checked
       Ui::SegmentComponent.new(value:)
@@ -21,11 +23,8 @@ module Ui
 
     def call
       segments = items # sets the checked value
-      render Ui::CardComponent.new(**@html, variant: :muted, shape: :surface, tag: "ui-segmented-control", name: @name,
-                                            "default-value": @value, aria: { label: @label },
-                                            class: class_names("inline-flex h-9 items-center gap-1 p-1", @html[:class])) do
-        safe_join(segments)
-      end
+      tag.ui_segmented_control(safe_join(segments), **@html, name: @name, "default-value": @value, aria: { label: @label },
+                                                    class: look(:segment, class: @html[:class]))
     end
   end
 end

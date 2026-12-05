@@ -4,23 +4,21 @@
     <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
   <% end %>
 <% else %>
-  <%= render Ui::CardComponent.new(variant: :outline, tag: :article) do %>
-    <div class="flex flex-col gap-4 p-6 lg:flex-row">
-      <div class="flex lg:w-1/4">
-        <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
-          <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
+  <%= render Ui::CardComponent.new(variant: :outline, padding: :cluster, tag: :article, class: look(:partner_item, :body)) do %>
+    <div class="<%= look(:partner_item, :media) %>">
+      <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
+        <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
+      <% end %>
+    </div>
+    <div class="<%= look(:partner_item, :details) %>">
+      <%= render Ui::HeadingComponent.new(level: 3, role: :subtitle) do %>
+        <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
+      <% end %>
+      <% if description.present? %>
+        <%= render Ui::ProseComponent.new do %>
+          <%= description %>
         <% end %>
-      </div>
-      <div class="flex min-w-0 flex-1 flex-col gap-2 break-words">
-        <%= render Ui::HeadingComponent.new(level: 3) do %>
-          <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
-        <% end %>
-        <% if description.present? %>
-          <%= render Ui::ProseComponent.new do %>
-            <%= description %>
-          <% end %>
-        <% end %>
-      </div>
+      <% end %>
     </div>
   <% end %>
 <% end %>

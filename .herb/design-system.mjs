@@ -1,13 +1,19 @@
-// Shared matching for the design system rules (docs/design-system.md).
+// Shared matching for the design system rules (docs/design-system.md). The layout list comes from
+// config/design_system.json, the file lib/design_system/classifier.rb reads for Ruby.
+import { readFileSync } from "node:fs"
 import { getAttributes, getAttributeName } from "@herb-tools/linter"
 
-const HUES = "slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose"
-const COLOR_UTILITIES = "bg|text|border(?:-[xytrbl])?|ring|ring-offset|fill|stroke|from|via|to|divide|outline|placeholder|shadow|decoration|accent|caret"
-export const PALETTE_CLASS = new RegExp(`^(?:[\\w-]+:)*-?(?:${COLOR_UTILITIES})-(?:white|black|(?:${HUES})-\\d{2,3})(?:/\\d+)?$`)
-export const ARBITRARY_CLASS = /\[[^\]]*\]/
+const config = JSON.parse(readFileSync(new URL("../config/design_system.json", import.meta.url), "utf8"))
+const LAYOUT = config.classes.layout.map((pattern) => new RegExp(`^(?:${pattern})$`))
+const VARIANTS = /^(?:[^:\s]+:)*/
+
+export const isLayout = (name) => {
+  const bare = name.replace(VARIANTS, "").replace(/^!|!$/g, "")
+  return LAYOUT.some((pattern) => pattern.test(bare))
+}
 
 // Class lists written in the template: the literal parts of a class attribute, and string
-// literals passed as `class:` to a helper in ERB output.
+// literals passed as `class:` to a helper in ERB output, without their interpolations.
 export function eachClassList(node, visit) {
   if (node.type === "AST_HTML_OPEN_TAG_NODE") {
     for (const attribute of getAttributes(node)) {
@@ -17,7 +23,7 @@ export function eachClassList(node, visit) {
     }
   } else {
     const source = node.content?.value || ""
-    for (const match of source.matchAll(/class:\s*(["'])(.*?)\1/g)) visit(match[2], node.location)
+    for (const match of source.matchAll(/class:\s*(["'])(.*?)\1/g)) visit(match[2].replace(/#\{[^}]*\}/g, " "), node.location)
   }
 }
 

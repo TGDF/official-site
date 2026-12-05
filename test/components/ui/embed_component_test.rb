@@ -7,7 +7,7 @@ module Ui
     test "frames a video at 16:9 across its container, full screen allowed" do
       render_inline(EmbedComponent.new(src: "https://player.example/1", title: "Stream", id: "stream"))
 
-      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen]:not([scrolling]).aspect-video.w-full.rounded-surface:not([style])"
+      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen]:not([scrolling]).aspect-video.w-full:not([style])"
     end
 
     test "frames a form as tall as the height its page reports" do
@@ -20,10 +20,13 @@ module Ui
       video = embed_classes(kind: :video)
       form = embed_classes(kind: :form)
 
-      assert_equal video - EmbedComponent::KINDS[:video].split, form - EmbedComponent::KINDS[:form].split
+      assert_equal video - look(:embed, kind: :video).split, form - look(:embed, kind: :form).split
     end
 
     private
+
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...)
 
     def embed_classes(**)
       render_inline(EmbedComponent.new(src: "/", title: "Embed", **)).at_css("iframe")[:class].split

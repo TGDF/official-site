@@ -4,8 +4,7 @@
 # website and the video label to its video; a game without one shows the label as muted text.
 class GameComponent < ViewComponent::Base
   include ViewComponent::Translatable
-
-  LABEL = "inline-flex items-baseline gap-2"
+  include LooksHelper
 
   delegate :name, :description, :website, :video, to: :@game
 
@@ -25,9 +24,9 @@ class GameComponent < ViewComponent::Base
   end
 
   def link_with_icon(link, label, icon_name)
-    return render(Ui::TextComponent.new(class: LABEL)) { label_with_icon(label, icon_name) } if link.blank?
+    return render(Ui::TextComponent.new(class: look(:game, :label))) { label_with_icon(label, icon_name) } if link.blank?
 
-    render(Ui::LinkComponent.new(href: link, target: "_blank", rel: "noopener", class: LABEL)) do
+    render(Ui::LinkComponent.new(href: link, target: "_blank", rel: "noopener", class: look(:game, :label))) do
       label_with_icon(label, icon_name)
     end
   end
@@ -35,6 +34,6 @@ class GameComponent < ViewComponent::Base
   private
 
   def label_with_icon(label, icon_name)
-    render(Ui::IconComponent.new(name: icon_name, size: :none)) + label
+    render(Ui::IconComponent.new(name: icon_name, size: :inline)) + label
   end
 end

@@ -12,7 +12,7 @@ module Agenda
     test "shows the day from 09:00 to 18:00 in five-minute rows" do
       render_editor
 
-      assert_includes grid_style, "repeat(108, 0.75rem)"
+      assert_includes grid_style, "repeat(108, var(--spacing-agenda-row))"
       assert_equal (9..17).map { |hour| format("%02d:00", hour) }, page.all("div", text: /\A\d\d:00\z/).map(&:text)
     end
 
@@ -22,7 +22,7 @@ module Agenda
 
       render_editor
 
-      assert_includes grid_style, "repeat(144, 0.75rem)"
+      assert_includes grid_style, "repeat(144, var(--spacing-agenda-row))"
       assert_selector "div", text: "08:00"
       assert_selector "div", text: "19:00"
     end
@@ -111,6 +111,19 @@ module Agenda
       element.assert_selector "a[href]", count: 1
     end
 
+    test "draws each part by what the person may do with it" do
+      Session.create!(subject: "待排", description: "待排")
+      place("10:00", "11:00", @rooms[0], title: "午休")
+
+      render_editor
+
+      assert_equal look(:agenda_editor, :tray), classes(page.find("agenda-tray"))
+      assert_equal look(:agenda_editor, :session), classes(page.find("agenda-session", text: "待排"))
+      assert_equal look(:agenda_editor, :room), classes(page.find("agenda-room", text: "R1"))
+      assert_equal look(:agenda_editor, :hint), classes(page.find("agenda-hint", visible: :all))
+      assert_includes classes(page.find("agenda-slot", text: "午休")), "data-resizing:absolute"
+    end
+
     test "shows only the time and heading of a slot under an hour" do
       talk = sessions(:keynote)
       SessionSpeaker.create!(session: talk, speaker: speakers(:speaker))
@@ -135,5 +148,10 @@ module Agenda
     end
 
     def grid_style = page.find("div.grid")[:style]
+
+    # The classes the registry gives a look, as the component asks for them.
+    def look(...) = ApplicationController.helpers.look(...).split.sort
+
+    def classes(element) = element[:class].split.sort
   end
 end
