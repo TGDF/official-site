@@ -1,6 +1,16 @@
 <% period = capture do %>
   <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) { @period } %>
 <% end %>
+<% placed = capture do %>
+  <% if @rooms && detailed? %>
+    <%= tag.div(class: look(:agenda_slot, :place)) do %>
+      <%= render(Ui::BadgeComponent.new(variant: :secondary, class: "lg:hidden")) { @rooms } %>
+      <%= period %>
+    <% end %>
+  <% else %>
+    <%= period %>
+  <% end %>
+<% end %>
 <% heading = capture do %>
   <% unless empty? %>
     <%= render Ui::HeadingComponent.new(level: 3, role: :slot_title, tone: speakers.any? ? :inherit : :primary, flow: compact? ? :truncate : :normal, class: ("min-w-0" if compact?)) do %>
@@ -18,10 +28,7 @@
   <% elsif compact? %>
     <%= tag.div(class: line) { period + heading } %>
   <% else %>
-    <%= period %>
-    <% if @rooms && detailed? %>
-      <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: "lg:hidden")) { @rooms } %>
-    <% end %>
+    <%= placed %>
     <%= heading %>
   <% end %>
   <% if detailed? %>

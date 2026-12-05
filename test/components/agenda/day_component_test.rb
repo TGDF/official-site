@@ -44,7 +44,27 @@ module Agenda
       render_day
 
       assert_equal %w[先 後], page.all("article h3").map { _1.text.strip }
-      assert_selector "article p.lg\\:hidden", text: "R1, R2"
+      assert_equal [ "R1, R2", "R2" ], page.all("article .lg\\:hidden").map { _1.text.strip }
+    end
+
+    test "names no room for a slot over every room of the day" do
+      place("09:00", "10:00", *@rooms, title: "報到")
+
+      render_day
+
+      assert_no_selector "article .lg\\:hidden"
+    end
+
+    test "heads each start time once, before its slots, below lg" do
+      place("09:00", "10:00", *@rooms, title: "報到")
+      place("10:00", "11:00", @rooms[0], title: "短講")
+      place("10:00", "10:30", @rooms[1], title: "閃電")
+      place("10:30", "11:00", @rooms[1], title: "接續")
+
+      render_day
+
+      sequence = page.all("time.lg\\:hidden, article h3", visible: :all).map { _1.text(:all).strip }
+      assert_equal %w[09:00 報到 10:00 短講 閃電 10:30 接續], sequence
     end
 
     test "hides a slot holding neither a session nor a title from visitors" do

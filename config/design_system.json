@@ -183,6 +183,7 @@
       "variants": {
         "variant": {
           "primary": "bg-primary text-primary-foreground",
+          "secondary": "bg-secondary text-secondary-foreground",
           "info": "bg-info text-info-foreground"
         }
       },
@@ -821,7 +822,16 @@
           },
           "hidden lg:block"
         ],
-        "time": "hidden lg:block py-part pr-part"
+        "time": "hidden lg:block py-part pr-part",
+        "section": "flex flex-col gap-related lg:contents",
+        "start": [
+          {
+            "ref": "text",
+            "role": "label",
+            "weight": "emphasis"
+          },
+          "sticky top-site-header z-raised bg-background px-gutter py-related lg:hidden"
+        ]
       }
     },
     "agenda_slot": {
@@ -842,7 +852,8 @@
           },
           "flex min-w-0 items-baseline gap-related"
         ],
-        "lines": "flex flex-col gap-tight"
+        "lines": "flex flex-col gap-tight",
+        "place": "flex flex-wrap items-center justify-center gap-related"
       }
     },
     "news_thumbnail": {
@@ -934,7 +945,8 @@
     },
     "navigation": {
       "slots": {
-        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-part px-gutter py-related"
+        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-part px-gutter py-related",
+        "logo": "flex h-site-logo items-center"
       }
     },
     "section": {

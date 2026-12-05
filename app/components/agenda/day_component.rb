@@ -4,8 +4,9 @@ module Agenda
   # One day of the agenda as a grid: a column per room in order, a row between each
   # pair of consecutive start or end times, and each slot spanning its time and its
   # rooms. Placement comes from the data, so it is an inline style rather than a class.
-  # Below lg the grid becomes a list in start order, each slot naming its rooms. Only
-  # slots that show something appear.
+  # Below lg the grid becomes a list in start order, in a section per start time whose
+  # heading stays below the site header while the section scrolls by; each slot names its rooms unless
+  # it holds every room. Only slots that show something appear.
   class DayComponent < ViewComponent::Base
     include LooksHelper
 
@@ -33,7 +34,11 @@ module Agenda
       "grid-row: #{row(slot.starts_at)} / #{row(slot.ends_at)}; grid-column: #{span.min + 2} / #{span.max + 3}"
     end
 
-    def room_names(slot) = @rooms.select { |room| slot.room_ids.include?(room.id) }.map(&:name).join(", ")
+    # A slot over every room of the day names none: it is the whole venue's.
+    def room_names(slot)
+      rooms = @rooms.select { |room| slot.room_ids.include?(room.id) }
+      rooms.map(&:name).join(", ") if rooms.size < @rooms.size
+    end
 
     def row(time) = boundaries.index(time) + 2
 

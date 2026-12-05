@@ -3,7 +3,9 @@
     <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
       <%= render Ui::LinkComponent.new(href: root_path, variant: :image) do %>
-        <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
+        <%= tag.span(class: look(:navigation, :logo)) do %>
+          <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
+        <% end %>
       <% end %>
       <ui-collapsible-trigger class="xl:hidden">
         <%= render Ui::ButtonComponent.new(variant: :outline, size: :sm, icon: "bars", aria: { label: t(".menu"), expanded: open?.to_s, controls: "main-menu-items" }) %>

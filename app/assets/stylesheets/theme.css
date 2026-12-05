@@ -132,6 +132,9 @@
   --spacing-cell-min: 6rem;
   --spacing-embed-min: 18.75rem;
   --spacing-topbar: 4rem;
+  /* The front header holds the site logo, as tall as its variant (ImageVariants::SITE_LOGO). */
+  --spacing-site-logo: 3.75rem;
+  --spacing-site-header: calc(var(--spacing-site-logo) + 2 * var(--spacing-related));
   --spacing-panel-narrow: 14rem;
   --spacing-panel: 16rem;
   --spacing-media: 25%;

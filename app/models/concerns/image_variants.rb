@@ -33,6 +33,7 @@ module ImageVariants
     small: { resize_to_fill: [ 160, 71 ] }
   }.freeze
 
+  # The front header keeps its logo this tall (--spacing-site-logo), so change both together.
   SITE_LOGO = {
     default: { resize_to_fit: [ 400, 60 ] }
   }.freeze

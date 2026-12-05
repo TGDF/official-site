@@ -12,8 +12,13 @@
     <% boundaries.each_cons(2) do |from, _to| %>
       <%= render(Ui::TextComponent.new(role: :caption, tag: :div, class: look(:agenda_day, :time), style: "grid-row: #{row(from)}; grid-column: 1")) { clock(from) } %>
     <% end %>
-    <% slots.each do |slot| %>
-      <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), style: placement(slot)) %>
+    <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
+      <%= tag.div(class: look(:agenda_day, :section)) do %>
+        <%= tag.time(clock(starting.first.starts_at), datetime: clock(starting.first.starts_at), class: look(:agenda_day, :start)) %>
+        <% starting.each do |slot| %>
+          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), style: placement(slot)) %>
+        <% end %>
+      <% end %>
     <% end %>
   <% end %>
 <% end %>

@@ -20,7 +20,7 @@ module Agenda
       assert_link speakers(:speaker).name
       assert_text "ZH → EN"
       assert_text "遊戲設計"
-      assert_selector "article p.lg\\:hidden", text: "R1"
+      assert_selector "article span.lg\\:hidden", text: "R1"
     end
 
     test "draws a detailed slot as a square muted card and a compact one as a rounded, closer one" do
