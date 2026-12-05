@@ -146,7 +146,7 @@ Spacing tokens name a distance by what it separates, never by its size.
 | `section` | 64px | Sections of a front page |
 | `gutter`, `showcase` | Per theme | The page's edge; a front showcase |
 
-A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. It is added only when that part needs it.
+A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. It is added only when that part needs it. `--spacing-site-header` is the front header's height, its logo's plus padding, so a part can stick below the header.
 
 ### Token Names
 
@@ -492,7 +492,7 @@ A domain molecule draws one record, the same way on both sites.
 
 | Molecule | Use |
 |---|---|
-| `Agenda::Slot` | A slot in the agenda: time, title, speakers, language badge, tags |
+| `Agenda::Slot` | A slot in the agenda: time, room badge, title, speakers, language badge, tags |
 | `SessionItem` | A speaker's session: time, title, language and translation, description |
 | `NewsItem` | A news entry, in a list or beside an article |
 | `NewsThumbnail` | A news picture with its date |
@@ -514,7 +514,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Section` | — | A titled section of a front page |
 | `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
-| `Agenda::Day` | — | One day of the agenda as a grid |
+| `Agenda::Day` | — | One day of the agenda: a grid, or below lg a list under start times |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
 | `Slider` | Carousel | The slides at the top of a page |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
