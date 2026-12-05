@@ -59,14 +59,14 @@ module Agenda
 
       render_editor
 
-      assert_selector "agenda-slot.border-l-4", text: "午休"
-      assert_selector "agenda-slot.border-dashed", text: "11:00 - 12:00"
+      assert_selector "agenda-slot.bg-card:not(.border-dashed)", text: "午休"
+      assert_selector "agenda-slot.border-dashed:not(.bg-card)", text: "11:00 - 12:00"
     end
 
     test "gives every room a name to reorder and a lane to draw and drop on" do
       render_editor
 
-      assert_equal %w[R1 R2], page.all("agenda-room").map(&:text)
+      assert_equal %w[R1 R2], page.all("agenda-room").map { _1.text.strip }
       assert_equal @rooms.map { "lane:#{_1.id}" }, page.all("agenda-lane", visible: :all).map { _1["data-list"] }
     end
 
@@ -81,6 +81,19 @@ module Agenda
       assert_no_selector "agenda-hold[data-list='slot:#{held.id}']"
       assert_selector "agenda-hold[data-list='slot:#{empty.id}']", visible: :all
       assert_no_selector "agenda-session[value='#{keynote.id}']"
+    end
+
+    test "draws a session the same unscheduled and in its slot" do
+      Session.create!(subject: "閉幕", description: "閉幕", slot: place("11:00", "12:00", @rooms[0]))
+
+      render_editor
+
+      look = ->(card) { card[:class].split & Ui::CardComponent::VARIANTS[:raised].split }
+      unscheduled = page.find("agenda-tray agenda-session")
+      scheduled = page.find("agenda-slot div.bg-card", text: "閉幕")
+      assert_equal look.(unscheduled), look.(scheduled)
+      assert_equal Ui::CardComponent::VARIANTS[:raised].split.sort, look.(scheduled).sort
+      assert_equal [ "text-xs" ], [ unscheduled, scheduled ].map { _1.find("span")[:class] }.uniq
     end
 
     private

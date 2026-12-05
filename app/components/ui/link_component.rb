@@ -1,13 +1,15 @@
 # frozen_string_literal: true
 
 module Ui
-  # A text link in the primary colour. A variant says how it shows itself as a link.
+  # A link in the primary colour. A variant says how it shows itself as a link.
   class LinkComponent < ViewComponent::Base
     BASE = "text-primary #{States::FOCUS}".freeze
     VARIANTS = {
       underline: "hover:underline",
       emphasis: "hover:text-link-hover",
-      inline: "underline hover:text-link-hover"
+      inline: "underline hover:text-link-hover",
+      # A link around an image, its focus ring rounded to the image's corners.
+      image: "inline-block rounded"
     }.freeze
 
     def initialize(href:, variant: :underline, **html)

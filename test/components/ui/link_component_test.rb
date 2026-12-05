@@ -4,6 +4,12 @@ require "test_helper"
 
 module Ui
   class LinkComponentTest < ViewComponent::TestCase
+    test "rounds its focus ring to the image it wraps" do
+      render_inline(LinkComponent.new(href: "/", variant: :image)) { "Logo" }
+
+      assert_selector "a.inline-block.rounded", text: "Logo"
+    end
+
     test "underlines on hover by default" do
       render_inline(LinkComponent.new(href: "/news/1")) { "Read" }
 

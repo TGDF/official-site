@@ -1,4 +1,4 @@
-<%= tag.article(**@html, class: class_names("bg-muted px-4 py-4 space-y-1 text-center", @html[:class])) do %>
+<%= render Ui::CardComponent.new(variant: :muted, tag: :article, **@html, class: class_names("px-4 py-4 space-y-1 text-center", @html[:class])) do %>
   <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { @slot.period } %>
   <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: "lg:hidden")) { @rooms } %>
   <%= render Ui::HeadingComponent.new(level: 3, size: "base", tone: @session&.speakers&.any? ? :default : :primary) do %>

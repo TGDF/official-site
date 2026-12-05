@@ -64,14 +64,15 @@ Variants such as `primary-hover` and `destructive-muted-foreground` live in `the
 
 A state changes a part through the role made for it, never through a role that means something else.
 
-| State | Draws with |
-|---|---|
-| Hover | `accent`, or a role's `-hover` value on a filled part |
-| Current, selected | `selected` (`Ui::States::CURRENT`) |
-| Focus | `ring` (`Ui::States::FOCUS`) |
-| Disabled | Lowered opacity (`Ui::States::DISABLED`) |
-| Dragged | The source fades; its preview is a `popover` surface |
-| Drop target | `accent` with a `primary` edge |
+| State | Draws with | `Ui::States` |
+|---|---|---|
+| Hover | `accent`, or a role's `-hover` value on a filled part | `HOVER` |
+| Current, selected | `selected` | `CURRENT`, `SELECTED` |
+| Focus | `ring` | `FOCUS` |
+| Disabled | Lowered opacity | `DISABLED` |
+| Carried | The source fades; its copy is a `popover` surface | `CARRIED` |
+| Moved, resized | The item lifts with a shadow | `MOVED` |
+| Drop target | `accent` with a `primary` edge | `DROP_TARGET` |
 
 ### Themes
 
@@ -152,6 +153,11 @@ A frame spaces its children with `gap` and renders an optional part only when it
 | `DISABLED` | Unavailable | `disabled` |
 | `INVALID` | Failed validation | `aria-invalid`, from `field_error_proc` |
 | `CURRENT` | The current page or item | `aria-current` |
+| `HOVER` | Under the pointer | `:hover` |
+| `SELECTED` | Picked up or chosen in a list | `aria-selected` |
+| `CARRIED` | Carried to another list | `data-dragging`, `data-drag-preview` |
+| `MOVED` | Following the pointer itself | `data-dragging`, `data-resizing` |
+| `DROP_TARGET` | Where a drop would land | `data-active` |
 
 A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
@@ -182,11 +188,11 @@ A Component has a root and named parts, as a ui-sdk component does ([parts and c
 | Forms | `ImageField` (remove), `SegmentedControl` (items) |
 | Dialogs | `AlertDialog` (message, cancel, confirm), `Dialog` (title, actions, close, content) |
 
-General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `Agenda::SlotComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it. A script that computes one sets a custom property, such as `--row`, which a class like `row-(--row)` reads.
+General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `Agenda::SlotComponent`, lives in `app/components/` and draws itself from `Ui::` Elements, so every look has one owner. Like a Layout, it arranges and spaces them. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it. A script that computes one sets a custom property, such as `--row`, which a class like `row-(--row)` reads.
 
 ## Layouts
 
-A Layout places Components on a page and holds no design decisions of its own.
+A Layout places Components on a page and holds no design decisions of its own. The same holds for a component outside `Ui::`.
 
 | A Layout may | A Layout leaves to Components |
 |---|---|
@@ -194,7 +200,7 @@ A Layout places Components on a page and holds no design decisions of its own.
 | Space: `p-*`, `m-*`, `space-y-*`, `w-*` | Type style |
 | Show one-off content | Markup repeated on two or more pages |
 
-Markup repeated on two or more pages becomes a Component. The Herb rule `design-system-layout-style` keeps type, colour, border, radius, shadow and `prose` classes out of `app/views`.
+Markup repeated on two or more pages becomes a Component. The Herb rule `design-system-layout-style` and RuboCop `DesignSystem/ElementLook` keep type, colour, border, radius, shadow and `prose` classes out of `app/views` and the components outside `Ui::`. Removing a tag's default border, `border-0`, adds no look.
 
 ## Behaviour
 
@@ -309,8 +315,8 @@ Lookbook runs at `/lookbook` in development.
 | Colour from semantic tokens | Herb rule `design-system-palette-color` |
 | No arbitrary values | Herb rule `design-system-arbitrary-value` |
 | Roles only inside their Element | Herb rule `design-system-hand-rolled-role` |
-| Views leave styling to components | Herb rule `design-system-layout-style` |
-| The same rules in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
+| Only `Ui::` Elements style parts | Herb rule `design-system-layout-style`, RuboCop `DesignSystem/ElementLook` |
+| Tokens and scale in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
 | Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Markup, ERB and accessibility | Herb's default rules |
 

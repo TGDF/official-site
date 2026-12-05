@@ -3,11 +3,12 @@
 module Ui
   # @display theme admin
   #
-  # A status message across the page, such as a flash.
+  # A status message across the page, such as a flash or a form's errors.
   #
   # - Level: Element
   # - Kind: Status
-  # - Used in: `app/views/admin/shared/_flash_messages.html.erb`, `app/views/layouts/admin_login.html.erb`
+  # - Used in: `app/views/admin/shared/_flash_messages.html.erb`, `app/views/layouts/admin_login.html.erb`,
+  #   `app/components/ui/form_errors_component.html.erb`
   class AlertComponentPreview < ViewComponent::Preview
     # A dismissible alert in the page, as the admin's flash messages; floating, it overlays the page.
     # @param variant select {{ Ui::AlertComponent::VARIANTS.keys }}

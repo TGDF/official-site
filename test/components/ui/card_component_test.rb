@@ -31,6 +31,18 @@ module Ui
       assert_no_selector "article > div"
     end
 
+    test "sets a filled part apart by its surface, with no edge or corners" do
+      render_inline(CardComponent.new(variant: :secondary, tag: :div)) { "Main Hall" }
+
+      assert_selector "div.bg-secondary.text-secondary-foreground:not([class*=border]):not([class*=rounded])", text: "Main Hall"
+    end
+
+    test "dashes the edge of a place still empty" do
+      render_inline(CardComponent.new(variant: :dashed, tag: "agenda-slot")) { "11:00" }
+
+      assert_selector "agenda-slot.border.border-dashed.rounded-md", text: "11:00"
+    end
+
     test "pads a raised card more widely" do
       render_inline(CardComponent.new(padding: :lg)) { "Sign in" }
 

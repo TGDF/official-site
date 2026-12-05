@@ -9,5 +9,17 @@ module Ui
 
       assert_selector "hr.my-4"
     end
+
+    test "rules across in the text colour by default" do
+      render_inline(SeparatorComponent.new)
+
+      assert_selector "hr:not([class]):not([aria-orientation])"
+    end
+
+    test "rules down in the border colour and says so" do
+      render_inline(SeparatorComponent.new(variant: :dashed, orientation: :vertical))
+
+      assert_selector "hr.border-dashed.border-border.border-l[aria-orientation=vertical]"
+    end
   end
 end

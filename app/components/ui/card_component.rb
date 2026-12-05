@@ -1,25 +1,34 @@
 # frozen_string_literal: true
 
 module Ui
-  # A framed panel. The raised card holds an admin form or list under an optional title;
-  # the outline cards frame a front-site record such as a game or a speaker.
+  # A framed panel. The raised card holds an admin form or list under an optional title, or an item
+  # on the agenda; the outline cards frame a front-site record such as a game or a speaker; a dashed
+  # card is a place still empty; a filled card sets a part apart by its surface alone.
   #
   # The frame never clips: content wider than the card breaks its words or scrolls inside its own part, such as a table.
   class CardComponent < ViewComponent::Base
-    BASE = "border break-words"
+    BASE = "break-words"
     VARIANTS = {
-      raised: "border-border bg-card shadow-xs",
-      outline: "border-border",
-      outline_subtle: "border-border-subtle"
+      raised: "border border-border bg-card shadow-xs",
+      outline: "border border-border",
+      outline_subtle: "border border-border-subtle",
+      dashed: "border border-dashed border-border",
+      muted: "bg-muted",
+      secondary: "bg-secondary text-secondary-foreground",
+      inverse: "bg-background text-primary"
     }.freeze
-    SHAPES = { md: "rounded-md", sm: "rounded" }.freeze
+    SHAPES = { md: "rounded-md", sm: "rounded", square: nil }.freeze
     PADDINGS = { none: nil, md: "p-6", lg: "p-8" }.freeze
     # The shape and padding each variant takes when the caller names none: an admin panel is padded,
-    # a front record pads itself.
+    # a front record and a filled part pad themselves.
     DEFAULTS = {
       raised: { shape: :md, padding: :md },
       outline: { shape: :sm, padding: :none },
-      outline_subtle: { shape: :sm, padding: :none }
+      outline_subtle: { shape: :sm, padding: :none },
+      dashed: { shape: :md, padding: :none },
+      muted: { shape: :square, padding: :none },
+      secondary: { shape: :square, padding: :none },
+      inverse: { shape: :square, padding: :none }
     }.freeze
 
     def initialize(title: nil, description: nil, variant: :raised, shape: nil, padding: nil, tag: :div, **html)

@@ -35,7 +35,7 @@ module Admin
 
       assert_css "agenda-room:first-of-type", text: "R2"
       assert_equal %w[R2 R1], Room.where(id: [ @first.id, @second.id ]).map(&:name)
-      assert_equal "R2", focused("textContent")
+      assert_equal "R2", focused("textContent").strip
     end
 
     test "moves a focused slot a step later and a room across with the arrows" do

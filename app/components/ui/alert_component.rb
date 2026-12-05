@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 module Ui
-  # A status message across the page, such as a flash. Alerts and notices announce themselves.
-  # The variant names the status (its colours, icon and urgency); the mode only places the frame.
+  # A status message across the page, such as a flash or a form's errors. Alerts and notices announce
+  # themselves. The variant names the status (its colours, icon and urgency); the mode only places the
+  # frame. Content given to it, such as a list of errors, follows the message.
   class AlertComponent < ViewComponent::Base
     BASE = "flex items-center justify-between gap-3 border-l-4 p-4"
     # An inline alert spans the page under the topbar; a floating one overlays the top of the screen, inset from its edges.
@@ -26,14 +27,16 @@ module Ui
       new(variant: FLASH_VARIANTS.fetch(type.to_s, :info), message:, **)
     end
 
-    # A floating alert cannot be dismissed; an inline one may dismiss itself after a while.
-    def initialize(message:, variant: :info, mode: :inline, auto_dismiss: false)
+    # A floating alert cannot be dismissed; an inline one may dismiss itself after a while, unless it
+    # stays until what it reports is fixed.
+    def initialize(message:, variant: :info, mode: :inline, auto_dismiss: false, dismissible: true)
       super()
       @message = message
       @variant = variant
       @style = VARIANTS.fetch(variant)
       @mode = mode
       @auto_dismiss = auto_dismiss
+      @dismissible = dismissible
     end
 
     def root_class
@@ -42,6 +45,10 @@ module Ui
 
     def floating?
       @mode == :floating
+    end
+
+    def dismissible?
+      @dismissible && !floating?
     end
 
     def dismiss_class

@@ -22,6 +22,12 @@ module Ui
       assert_selector "span.text-lg.font-semibold:not([class*=foreground])"
     end
 
+    test "takes the smallest size and a medium weight" do
+      render_inline(TextComponent.new(tone: :default, size: :xs, weight: :medium)) { "10:00" }
+
+      assert_selector "span.text-xs.font-medium", text: "10:00"
+    end
+
     test "changes only its own classes with each axis" do
       { tone: TextComponent::TONES, size: TextComponent::SIZES, weight: TextComponent::WEIGHTS }.each do |axis, values|
         values.keys.each_cons(2) do |first, second|

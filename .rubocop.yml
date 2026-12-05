@@ -15,6 +15,7 @@ AllCops:
 
 require:
   - ./lib/rubocop/cop/design_system/utility_class
+  - ./lib/rubocop/cop/design_system/element_look
 
 DesignSystem/UtilityClass:
   Enabled: true
@@ -22,3 +23,11 @@ DesignSystem/UtilityClass:
     - app/components/**/*.rb
     - app/helpers/**/*.rb
     - app/form_builders/**/*.rb
+
+DesignSystem/ElementLook:
+  Enabled: true
+  Include:
+    - app/components/**/*.rb
+    - app/helpers/**/*.rb
+  Exclude:
+    - app/components/ui/**/*.rb

@@ -27,3 +27,6 @@ linter:
     design-system-layout-style:
       include:
         - "app/views/**/*"
+        - "app/components/**/*"
+      exclude:
+        - "app/components/ui/**/*"

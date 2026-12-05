@@ -1,7 +1,7 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name) do |card| %>
   <div class="flex grow flex-col gap-6">
     <div>
-      <p class="font-semibold">NTD $<%= current_price %></p>
+      <%= render(Ui::TextComponent.new(tone: :default, weight: :semibold, tag: :p)) { "NTD $#{current_price}" } %>
       <p><%= t("ticket.description.#{@plan}") %></p>
     </div>
     <ul class="grow">
@@ -11,9 +11,9 @@
       <% end %>
     </ul>
     <% if @site.ticket_early_bird_due_to.present? %>
-      <p class="text-sm">
+      <%= render(Ui::TextComponent.new(tone: :default, size: :sm, tag: :p)) do %>
         <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
-      </p>
+      <% end %>
     <% end %>
   </div>
   <% card.with_action do %>

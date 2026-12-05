@@ -5,7 +5,7 @@ module Ui
   # Without a link it is a line of information, such as the running version.
   class SidebarItemComponent < ViewComponent::Base
     BASE = "flex items-center gap-2.5 px-2.5 py-1.5 text-muted-foreground"
-    LINK = "rounded-md hover:bg-accent hover:text-accent-foreground #{States::FOCUS} #{States::CURRENT}".freeze
+    LINK = "rounded-md #{States::HOVER} #{States::FOCUS} #{States::CURRENT}".freeze
 
     def initialize(icon:, href: nil, current: false)
       super()

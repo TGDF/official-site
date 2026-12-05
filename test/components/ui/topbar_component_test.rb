@@ -9,5 +9,11 @@ module Ui
 
       assert_selector "header.justify-end.border-b.bg-card", text: "Menu"
     end
+
+    test "takes the page's surface and the caller's placement as a plain bar" do
+      render_inline(TopbarComponent.new(variant: :plain, class: "sticky top-0")) { "Menu" }
+
+      assert_selector "header.bg-background.sticky:not(.border-b)", text: "Menu"
+    end
   end
 end

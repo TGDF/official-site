@@ -31,6 +31,21 @@ module Ui
       assert_no_selector "[data-controller]"
     end
 
+    test "lists what it reports under the message and stays until it is fixed" do
+      render_inline(AlertComponent.new(variant: :destructive, message: "2 errors", dismissible: false)) { "<ul><li>Name is blank</li></ul>".html_safe }
+
+      assert_selector "[role=alert].border-l-4.border-destructive:not([data-controller]) li", text: "Name is blank"
+      assert_no_selector "button"
+    end
+
+    test "renders a form's errors as a destructive alert" do
+      record = Room.new.tap(&:validate)
+      render_inline(FormErrorsComponent.new(record))
+
+      assert_selector "[role=alert].border-destructive span", text: record.errors.count.to_s
+      assert_selector "[role=alert] li", text: record.errors.full_messages.first
+    end
+
     test "changes only the placement with the mode" do
       inline = alert_classes(mode: :inline)
       floating = alert_classes(mode: :floating)

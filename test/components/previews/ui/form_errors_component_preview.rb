@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Ui
-  # Lists a record's validation errors at the top of its admin form, in the destructive
-  # colours an alert uses; a valid record renders nothing.
+  # Lists a record's validation errors at the top of its admin form, as a destructive alert that
+  # stays until they are fixed; a valid record renders nothing.
   #
   # - Level: Element
   # - Kind: Status

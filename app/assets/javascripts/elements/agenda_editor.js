@@ -169,7 +169,7 @@ const agenda = definePrimitive({
         const place = () => {
           placeSessions(el, part.api.transfer.lists(part.store.get()))
           placeRooms(el, part.api.reorder.order(part.store.get()))
-          describe(el, part)
+          writeHint(el, part)
         }
         const stop = part.store.subscribe(place)
         place()
@@ -415,9 +415,9 @@ function placeRooms(el, order) {
   order.forEach((room, index) => el.querySelector(`agenda-room[value="${room}"]`)?.closest("[data-room-column]")?.style.setProperty("--column", index + 2))
 }
 
-// Writes the time a new slot would take into the hint.
-function describe(el, part) {
-  const hint = el.querySelector("agenda-hint")
+// Writes the time a new slot would take into the hint's text.
+function writeHint(el, part) {
+  const hint = el.querySelector("agenda-hint > *")
   const { resizing, hovered } = part.store.get()
   const place = resizing?.key === NEW ? part.api.grid.placementOf(resizing.box) : hovered && part.api.grid.hovered(hovered)
   const text = place && (resizing ? `${clock(place.startsAt)} – ${clock(place.endsAt)}` : clock(place.startsAt))

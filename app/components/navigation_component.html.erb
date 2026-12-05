@@ -1,9 +1,11 @@
-<header class="sticky top-0 z-50 bg-background">
+<%= render Ui::TopbarComponent.new(variant: :plain, class: "sticky top-0 z-50") do %>
   <nav id="main-menu" class="flex flex-wrap items-center justify-between gap-x-4 px-4 py-2" data-controller="navbar">
-    <%= link_to root_path, class: LOGO_LINK do %>
+    <%= render Ui::LinkComponent.new(href: root_path, variant: :image) do %>
       <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
     <% end %>
-    <button class="<%= TOGGLE %>" type="button" aria-label="<%= t('.menu') %>" aria-expanded="<%= open? %>" aria-controls="main-menu-items" data-navbar-target="button" data-action="navbar#toggle"><%= render Ui::IconComponent.new(name: "bars", size: :none) %></button>
+    <%= render Ui::ButtonComponent.new(variant: :outline, size: :sm, icon: "bars", class: "xl:hidden",
+                                       aria: { label: t(".menu"), expanded: open?, controls: "main-menu-items" },
+                                       data: { navbar_target: "button", action: "navbar#toggle" }) %>
     <div id="main-menu-items" data-navbar-target="collapse" class="<%= class_names({ "hidden" => !open? }, "grow basis-full xl:flex xl:basis-auto xl:items-center") %>">
       <ul class="flex flex-col xl:flex-row">
         <% primary_items.each do |item| %>
@@ -33,4 +35,4 @@
       </ul>
     </div>
   </nav>
-</header>
+<% end %>

@@ -17,18 +17,14 @@ module Agenda
     SCALES = [ 5, 10, 15, 30 ].freeze
     DEFAULT_SCALE = 15
     FRAME = "agenda_dialog"
+    # How a part moves under the pointer; how it looks while it moves comes from `Ui::States`.
     # A room's name follows the pointer while it is dragged; the others make room around it.
-    DRAGGED = "touch-none data-dragging:relative data-dragging:z-10 data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing data-dragging:shadow-md"
+    REORDERING = "cursor-grab touch-none data-dragging:relative data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing"
     # A dragged slot leaves the grid's rows and columns and takes the box the drag gives it.
-    RESIZING = "touch-none data-resizing:absolute data-resizing:z-10 data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) " \
-               "data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing data-resizing:shadow-lg"
-    # An unscheduled session. Picked up from the keyboard it shows as selected; dragged, its place
-    # shows dashed while a copy follows the pointer.
-    SESSION = "block cursor-grab touch-none select-none rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground hover:shadow-md " \
-              "aria-selected:bg-selected aria-selected:text-selected-foreground data-dragging:border-dashed data-dragging:opacity-50 " \
-              "data-drag-preview:bg-popover data-drag-preview:shadow-lg"
-    # A scheduled session shows inside its slot and moves with it.
-    SLOT_SESSION = "mt-1 rounded-md border border-border bg-muted px-2 py-1 font-medium text-foreground"
+    RESIZING = "touch-none data-resizing:absolute data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) " \
+               "data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing"
+    # A carried session: picked up from the keyboard it shows as selected; dragged, a copy follows the pointer.
+    CARRYING = "block cursor-grab touch-none select-none #{Ui::States::HOVER} #{Ui::States::SELECTED} #{Ui::States::CARRIED} #{Ui::States::FOCUS}".freeze
 
     def initialize(day:, rooms:, slots:, unscheduled:)
       super()
@@ -72,7 +68,14 @@ module Agenda
       "--row: #{row(minutes(slot.starts_at))} / #{row(minutes(slot.ends_at))}; --column: #{lanes.first + 2} / #{lanes.last + 3}"
     end
 
-    def session_item(session) = tag.agenda_session(session.subject, id: dom_id(session), value: session.id, class: "#{SESSION} #{Ui::States::FOCUS}")
+    # A session looks the same unscheduled or in its slot; only an unscheduled one is carried.
+    def session_card(session, tag: :div, **html)
+      render(Ui::CardComponent.new(variant: :raised, padding: :none, tag:, **html, class: class_names("px-2 py-1", html[:class]))) do
+        render(Ui::TextComponent.new(tone: :default, size: :xs)) { session.subject }
+      end
+    end
+
+    def session_item(session) = session_card(session, tag: "agenda-session", id: dom_id(session), value: session.id, class: CARRYING)
 
     # The form the controller fills in and sends for each change; it carries the method and the
     # authenticity token, and answers into the dialog's frame.
