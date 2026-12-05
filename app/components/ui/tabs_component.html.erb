@@ -1,0 +1,6 @@
+<%= tag.div(class: "flex flex-col gap-6", data: { controller: "tabs" }) do %>
+  <%= tag.div(class: "flex overflow-x-auto border-b border-border", role: "tablist", aria: { label: @label }) do %>
+    <%= safe_join(tabs) %>
+  <% end %>
+  <%= tag.div(content, id: panel_id, role: "tabpanel", aria: { labelledby: selected_tab_id }) %>
+<% end %>

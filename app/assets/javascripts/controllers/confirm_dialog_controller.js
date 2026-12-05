@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 import { Turbo } from "@hotwired/turbo-rails"
+import { clickedBackdrop } from "../backdrop"
 
 // Asks through the alert dialog instead of the browser's confirm for every data-turbo-confirm.
 // The confirm button takes the label of the button that was pressed, and Turbo submits only when
@@ -32,9 +33,6 @@ export default class extends Controller {
   }
 
   dismissOnBackdrop(event) {
-    const panel = this.element.getBoundingClientRect()
-    const inside = event.clientX >= panel.left && event.clientX <= panel.right &&
-      event.clientY >= panel.top && event.clientY <= panel.bottom
-    if (event.target === this.element && !inside) this.element.close()
+    if (clickedBackdrop(event, this.element)) this.element.close()
   }
 }

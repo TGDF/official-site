@@ -10,6 +10,8 @@ import FlashMessageController from "../assets/javascripts/controllers/flash_mess
 import DropdownController from "../assets/javascripts/controllers/dropdown_controller"
 import ConfirmDialogController from "../assets/javascripts/controllers/confirm_dialog_controller"
 import RoomRangeController from "../assets/javascripts/controllers/room_range_controller"
+import DialogController from "../assets/javascripts/controllers/dialog_controller"
+import TabsController from "../assets/javascripts/controllers/tabs_controller"
 
 // Initialize Stimulus
 const application = Application.start()
@@ -18,6 +20,8 @@ application.register("flash-message", FlashMessageController)
 application.register("dropdown", DropdownController)
 application.register("confirm-dialog", ConfirmDialogController)
 application.register("room-range", RoomRangeController)
+application.register("dialog", DialogController)
+application.register("tabs", TabsController)
 
 // Lexxy, the Action Text editor; its toolbar keeps to what CKEditor offered
 import * as Lexxy from "@37signals/lexxy"
