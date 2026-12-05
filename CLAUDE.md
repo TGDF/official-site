@@ -120,7 +120,7 @@ The admin and the front site are built from one design system (`docs/design-syst
 
 | Topic | Rule |
 |---|---|
-| Markup | No palette colours or arbitrary values, and only `Ui::` Elements style parts; Herb and RuboCop check it in `bin/ci` |
+| Markup | No palette colours or arbitrary values, and only atoms style parts (`docs/design-system.md`); Herb and RuboCop check it in `bin/ci` |
 | Icons | Font Awesome 4.x through `Ui::IconComponent` ([icons](https://fontawesome.com/v4/icons/)) |
 | Stimulus | Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/` |
 | Primitives | ui-sdk custom elements in `app/assets/javascripts/elements/`, imported by `admin.js` (`docs/design-system.md`) |
