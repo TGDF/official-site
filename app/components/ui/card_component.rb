@@ -3,7 +3,7 @@
 module Ui
   # A framed panel. The raised card holds an admin form or list under an optional title, or an item
   # on the agenda; the outline cards frame a front-site record such as a game or a speaker; a dashed
-  # card is a place still empty; a filled card sets a part apart by its surface alone.
+  # card frames a place that gathers items, and an empty card is a place still waiting for one; a filled card sets a part apart by its surface alone.
   #
   # The frame never clips: content wider than the card breaks its words or scrolls inside its own part, such as a table.
   class CardComponent < ViewComponent::Base
@@ -13,6 +13,7 @@ module Ui
       outline: "border border-border",
       outline_subtle: "border border-border-subtle",
       dashed: "border border-dashed border-border",
+      empty: "border border-dashed border-input bg-muted",
       muted: "bg-muted",
       secondary: "bg-secondary text-secondary-foreground",
       inverse: "bg-background text-primary"
@@ -26,6 +27,7 @@ module Ui
       outline: { shape: :sm, padding: :none },
       outline_subtle: { shape: :sm, padding: :none },
       dashed: { shape: :md, padding: :none },
+      empty: { shape: :md, padding: :none },
       muted: { shape: :square, padding: :none },
       secondary: { shape: :square, padding: :none },
       inverse: { shape: :square, padding: :none }

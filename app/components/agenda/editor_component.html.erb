@@ -55,15 +55,13 @@
         <% end %>
 
         <% @slots.each do |slot| %>
-          <%= render Ui::CardComponent.new(variant: slot.heading ? :raised : :dashed, padding: :none, tag: "agenda-slot",
+          <%= render Ui::CardComponent.new(variant: slot.heading ? :raised : :empty, padding: :none, tag: "agenda-slot",
                                            id: dom_id(slot), value: slot.id, session: slot.session_id, **slot_place(slot), style: area(slot), data: { update_url: admin_slot_path(slot) },
                                            class: "group relative col-(--column) row-(--row) m-px flex flex-col gap-1 overflow-hidden px-2 py-1 #{RESIZING} #{Ui::States::MOVED}") do %>
             <%= link_to edit_admin_slot_path(slot), draggable: false, data: { turbo_frame: FRAME }, class: "flex flex-col gap-1 #{Ui::States::FOCUS}" do %>
               <%= render(Ui::TextComponent.new(size: :xs)) { slot.period } %>
-              <% if slot.session %>
-                <%= session_card(slot.session) %>
-              <% elsif slot.title.present? %>
-                <%= render(Ui::TextComponent.new(tone: :default, size: :xs, weight: :medium)) { slot.title } %>
+              <% if slot.heading %>
+                <%= render(Ui::TextComponent.new(tone: :default, size: :xs, weight: :medium)) { slot.heading } %>
               <% end %>
             <% end %>
             <% unless slot.session %>

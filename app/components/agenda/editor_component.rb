@@ -68,14 +68,13 @@ module Agenda
       "--row: #{row(minutes(slot.starts_at))} / #{row(minutes(slot.ends_at))}; --column: #{lanes.first + 2} / #{lanes.last + 3}"
     end
 
-    # A session looks the same unscheduled or in its slot; only an unscheduled one is carried.
-    def session_card(session, tag: :div, **html)
-      render(Ui::CardComponent.new(variant: :raised, padding: :none, tag:, **html, class: class_names("px-2 py-1", html[:class]))) do
+    # An unscheduled session, carried to a slot; in its slot, a session is the slot's heading.
+    def session_item(session)
+      render(Ui::CardComponent.new(variant: :raised, padding: :none, tag: "agenda-session", id: dom_id(session), value: session.id,
+                                   class: "px-2 py-1 #{CARRYING}")) do
         render(Ui::TextComponent.new(tone: :default, size: :xs)) { session.subject }
       end
     end
-
-    def session_item(session) = session_card(session, tag: "agenda-session", id: dom_id(session), value: session.id, class: CARRYING)
 
     # The form the controller fills in and sends for each change; it carries the method and the
     # authenticity token, and answers into the dialog's frame.

@@ -37,10 +37,12 @@ module Ui
       assert_selector "div.bg-secondary.text-secondary-foreground:not([class*=border]):not([class*=rounded])", text: "Main Hall"
     end
 
-    test "dashes the edge of a place still empty" do
-      render_inline(CardComponent.new(variant: :dashed, tag: "agenda-slot")) { "11:00" }
+    test "fills a place still empty and dashes its edge, apart from a dashed frame" do
+      render_inline(CardComponent.new(variant: :empty, tag: "agenda-slot")) { "11:00" }
+      assert_selector "agenda-slot.border-dashed.border-input.bg-muted.rounded-md", text: "11:00"
 
-      assert_selector "agenda-slot.border.border-dashed.rounded-md", text: "11:00"
+      render_inline(CardComponent.new(variant: :dashed, tag: "agenda-tray")) { "待排議程" }
+      assert_selector "agenda-tray.border-dashed.border-border:not([class*=bg-])"
     end
 
     test "pads a raised card more widely" do
