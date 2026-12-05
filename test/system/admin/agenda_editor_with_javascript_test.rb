@@ -67,7 +67,7 @@ module Admin
     test "keeps a room's name readable while the pointer is over it" do
       visit admin_agenda_path
 
-      header = find("a", text: "R1")
+      header = find("agenda-room", text: "R1")
       header.hover
 
       color, background = page.evaluate_script(<<~JS, header)
@@ -76,17 +76,17 @@ module Admin
       assert_not_equal color, background
     end
 
-    test "marks the time a click would start at, and the range a drag covers" do
+    test "marks the time a click would start at, and the range a drag covers until Escape" do
       visit admin_agenda_path
 
-      lane = find("[data-agenda-editor-target=lane][data-room-id='#{@first.id}']", visible: :all)
+      lane = find("agenda-lane[value='#{@first.id}']", visible: :all)
       page.driver.browser.action.move_to(lane.native, 0, offset(lane, "10:20")).perform
-      assert_css "[data-agenda-editor-target=cursor]", text: "10:15"
+      assert_css "agenda-hint:not([data-drawing])", text: "10:15"
 
       page.driver.browser.action.click_and_hold.move_to(lane.native, 0, offset(lane, "10:50")).perform
-      assert_css "[data-agenda-editor-target=selection]", text: "10:15 – 11:00"
-      assert_no_css "[data-agenda-editor-target=cursor]"
-      page.driver.browser.action.release.perform
+      assert_css "agenda-hint[data-drawing]", text: "10:15 – 11:00"
+      page.driver.browser.action.send_keys(:escape).release.perform
+      assert_no_css "dialog[open]"
     end
 
     test "keeps the time scale picked and draws its lines" do
@@ -146,19 +146,19 @@ module Admin
         fill_in "名稱", with: "R3"
         click_on "新增場地"
       end
-      assert_css "a", text: "R3"
+      assert_css "agenda-room", text: "R3"
 
-      click_on "R3"
+      find("a[aria-label='編輯R3']").click
       within_dialog("編輯場地") do
         fill_in "名稱", with: "會議室"
         click_on "更新場地"
       end
-      assert_css "a", text: "會議室"
+      assert_css "agenda-room", text: "會議室"
 
-      click_on "會議室"
+      find("a[aria-label='編輯會議室']").click
       within_dialog("編輯場地") { click_on "刪除" }
       within("dialog[role=alertdialog][open]") { click_on "刪除" }
-      assert_no_css "a", text: "會議室"
+      assert_no_css "agenda-room", text: "會議室"
       assert_not Room.exists?(name: "會議室")
     end
 
@@ -173,7 +173,7 @@ module Admin
     # Presses on one room's lane at a time and lets go over another's.
     def drag(from:, to:)
       start, finish = [ from, to ].map do |room, time|
-        lane = find("[data-agenda-editor-target=lane][data-room-id='#{room.id}']", visible: :all)
+        lane = find("agenda-lane[value='#{room.id}']", visible: :all)
         [ lane.native, 0, offset(lane, time) ]
       end
       page.driver.browser.action.move_to(*start).click_and_hold.move_to(*finish).release.perform

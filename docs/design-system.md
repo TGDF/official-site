@@ -209,6 +209,21 @@ A Stimulus controller adds behaviour to one Element or Component. It attaches to
 | `app/javascript/application.js` | `app/javascript/controllers/` |
 | `app/javascript/admin.js` | `app/assets/javascripts/controllers/` |
 
+### Primitive Elements
+
+A behaviour with its own state and keys, such as dragging, reordering or resizing, is a [ui-sdk primitive](https://ui-sdk.dev/docs/core) defined as custom elements in `app/assets/javascripts/elements/`. The server renders its root and parts as tags, and each upgraded part writes its `role`, `tabindex` and state attributes, with `data-slot="<primitive>-<part>"`.
+
+```erb
+<%= tag.agenda_editor(data: { controller: "agenda-editor", action: "slotchange->agenda-editor#moveSlot" }) do %>
+```
+
+| Concern | Owner |
+|---|---|
+| State, keys, pointer, drag preview | The primitive |
+| Saving a change | The Stimulus controller on the root, from the primitive's events |
+| Parts through a morph | `turbo_parts.js` keeps their attributes and gives focus back to a moved part |
+| Matching a moved part | A `dom_id` on each part that renders a record |
+
 ### Dialogs
 
 The admin opens two kinds of dialog, each from its own controller.
@@ -224,17 +239,17 @@ Day, room and slot forms render only inside a `Dialog`, through `admin_form_pane
 
 ### Drag Writes
 
-The agenda editor saves each drag at once. Each drag finds one target under the pointer, and both the drawing and the drop follow it. A drop with no target changes nothing. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token.
+The agenda editor saves each drag, or each change made from the keyboard, at once. Each drag finds one target under the pointer, and both the drawing and the drop follow it. A drop with no target changes nothing. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token.
 
-| Drag | Sends |
-|---|---|
-| Over the rooms | The new slot's form, filled in |
-| A slot, or its edge | The slot's time and rooms |
-| A session onto a slot or the rooms | The session into the slot, or a new slot's form |
-| A slot onto the unscheduled sessions | The slot without its session |
-| A room's name | The room's new column |
+| Change | Drag or keys | Sends |
+|---|---|---|
+| Draw a slot | Over the rooms | The new slot's form, filled in |
+| Move or resize a slot | The slot or its edge; arrows, Shift and arrows | The slot's time and rooms |
+| Place a session | Onto an empty slot or the rooms; Space, Left or Right, Space | The session into the slot, or a new slot's form |
+| Unschedule a session | From its slot to the unscheduled ones | The slot without its session |
+| Reorder rooms | A room's name; Space, Left or Right, Space | The room's new column |
 
-A dragged slot, session or room fades, and a ghost with its name follows the pointer. The ghost fades where a drop would change nothing. A save refreshes the editor. A refused change opens its form with the reason.
+A session in a slot goes only back to the unscheduled ones, since a slot holds one session. A carried session or room leaves a dashed place, and a `popover` copy follows the pointer. Escape puts it back. A save refreshes the editor. A refused change opens its form with the reason.
 
 ## Forms
 

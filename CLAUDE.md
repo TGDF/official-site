@@ -123,6 +123,7 @@ The admin and the front site are built from one design system (`docs/design-syst
 | Markup | No palette colours or arbitrary values, and views leave styling to components; Herb and RuboCop check it in `bin/ci` |
 | Icons | Font Awesome 4.x through `Ui::IconComponent` ([icons](https://fontawesome.com/v4/icons/)) |
 | Stimulus | Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/` |
+| Primitives | ui-sdk custom elements in `app/assets/javascripts/elements/`, imported by `admin.js` (`docs/design-system.md`) |
 | Sidebar | `admin_sidebar_treeview` expands the menu of an active item |
 | Access | Only super admins reach administrators, sites and Flipper (`require_super_admin!`) |
 | Accounts | Deactivated, never deleted; `rake 'admin:promote[EMAIL]'` makes a super admin |

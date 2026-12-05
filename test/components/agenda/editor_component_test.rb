@@ -33,7 +33,7 @@ module Agenda
       render_editor
 
       # 10:10 is 14 rows after 09:00, under the header row; 10:55 ends 9 rows later.
-      assert_selector "a[style='grid-row: 16 / 25; grid-column: 2 / 4']", text: "短講"
+      assert_selector "agenda-slot[style='--row: 16 / 25; --column: 2 / 4'][lane='0'][span='2'][starts-at='610'][ends-at='655']", text: "短講"
     end
 
     test "opens a room's form and a slot's form in the editor's dialog" do
@@ -41,8 +41,8 @@ module Agenda
 
       render_editor
 
-      assert_selector "a[href='/admin/rooms/#{@rooms[0].id}/edit'][data-turbo-frame=agenda_dialog]", text: "R1"
-      assert_selector "a[href='/admin/slots/#{slot.id}/edit'][data-turbo-frame=agenda_dialog]", text: "午休"
+      assert_selector "a[href='/admin/rooms/#{@rooms[0].id}/edit'][data-turbo-frame=agenda_dialog][aria-label='編輯R1']"
+      assert_selector "agenda-slot a[href='/admin/slots/#{slot.id}/edit'][data-turbo-frame=agenda_dialog]", text: "午休"
       assert_selector "a[href='/admin/rooms/new'][data-turbo-frame=agenda_dialog][aria-label='新增場地']"
     end
 
@@ -59,14 +59,25 @@ module Agenda
 
       render_editor
 
-      assert_selector "a.border-l-4", text: "午休"
-      assert_selector "a.border-dashed", text: "11:00 - 12:00"
+      assert_selector "agenda-slot.border-l-4", text: "午休"
+      assert_selector "agenda-slot.border-dashed", text: "11:00 - 12:00"
     end
 
-    test "gives every room a lane a drag selects over" do
+    test "gives every room a name to reorder and a lane to draw and drop on" do
       render_editor
 
-      assert_equal @rooms.map { _1.id.to_s }, page.all("[data-agenda-editor-target=lane]", visible: :all).map { _1["data-room-id"] }
+      assert_equal %w[R1 R2], page.all("agenda-room").map(&:text)
+      assert_equal @rooms.map { "lane:#{_1.id}" }, page.all("agenda-lane", visible: :all).map { _1["data-list"] }
+    end
+
+    test "puts a slot's session in its hold and the others with the unscheduled ones" do
+      keynote = sessions(:keynote)
+      slot = place("10:00", "11:00", @rooms[0], session_id: keynote.id)
+
+      render_editor
+
+      assert_selector "agenda-hold[data-list='slot:#{slot.id}'] agenda-session[value='#{keynote.id}']", text: keynote.subject
+      assert_no_selector "agenda-tray agenda-session[value='#{keynote.id}']"
     end
 
     private

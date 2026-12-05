@@ -84,9 +84,9 @@ module Admin
 
       get admin_agenda_path
 
-      assert_select "section[aria-label=待排議程]" do
-        assert_select "[data-session-id='#{sessions(:keynote).id}']", text: "開幕演講"
-        assert_select "[data-session-id]", count: 1
+      assert_select "agenda-tray[aria-label=待排議程]" do
+        assert_select "agenda-session[value='#{sessions(:keynote).id}']", text: "開幕演講"
+        assert_select "agenda-session", count: 1
       end
     end
 

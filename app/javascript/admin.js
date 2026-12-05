@@ -2,6 +2,8 @@
  * Admin Portal
  */
 import { Turbo } from "@hotwired/turbo-rails"
+import "../assets/javascripts/turbo_parts"
+import "../assets/javascripts/elements/agenda_editor"
 
 // Stimulus
 import { Application } from "@hotwired/stimulus"

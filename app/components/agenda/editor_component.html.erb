@@ -1,43 +1,41 @@
-<%= tag.div(class: "flex flex-col gap-4",
-            data: { controller: "agenda-editor",
-                    agenda_editor_first_minute_value: first_minute, agenda_editor_step_value: STEP, agenda_editor_day_value: @day.id,
-                    agenda_editor_new_slot_url_value: new_admin_slot_path, agenda_editor_frame_value: FRAME }) do %>
+<%= tag.agenda_editor(class: "flex flex-col gap-4", scale: DEFAULT_SCALE, "first-minute": first_minute, "last-minute": last_minute, step: STEP,
+                      data: { controller: "agenda-editor",
+                              action: "sessionmove->agenda-editor#placeSession slotchange->agenda-editor#moveSlot slotdraw->agenda-editor#drawSlot roommove->agenda-editor#moveRoom",
+                              agenda_editor_day_value: @day.id, agenda_editor_new_slot_url_value: new_admin_slot_path, agenda_editor_frame_value: FRAME }) do %>
   <%= render Ui::SegmentedControlComponent.new(label: t(".scale"), name: "scale", class: "self-start", data: { action: "change->agenda-editor#rescale" }) do |control| %>
     <% SCALES.each do |scale| %>
       <% control.with_item(value: scale, checked: scale == DEFAULT_SCALE) { t(".minutes", count: scale) } %>
     <% end %>
   <% end %>
   <%= writer %>
-  <%= tag.div(hidden: true, class: "pointer-events-none fixed top-(--drag-y) left-(--drag-x) z-50 max-w-56 truncate rounded-md border border-primary bg-card px-2 py-1 text-xs text-foreground shadow-lg data-refused:opacity-50",
-              data: { agenda_editor_target: "ghost" }) %>
   <div class="flex items-start gap-4">
-    <%= tag.section(aria: { label: t(".unscheduled") }, data: { agenda_editor_target: "tray" },
-                    class: "group sticky top-4 flex max-h-screen w-56 shrink-0 flex-col gap-2 overflow-y-auto rounded-md border border-dashed border-border p-2 " \
-                           "data-active:border-primary data-active:bg-selected") do %>
+    <%= tag.agenda_tray(aria: { label: t(".unscheduled") }, data: { list: "tray" },
+                        class: "group sticky top-4 flex max-h-screen w-56 shrink-0 flex-col gap-2 overflow-y-auto rounded-md border border-dashed border-border p-2 " \
+                               "data-active:border-primary data-active:bg-accent") do %>
       <h3 class="text-sm font-medium text-foreground"><%= t(".unscheduled") %></h3>
-      <p class="hidden text-xs font-medium text-selected-foreground group-data-active:block"><%= t(".release_to_unschedule") %></p>
+      <p class="hidden text-xs font-medium text-accent-foreground group-data-active:block"><%= t(".release_to_unschedule") %></p>
       <% @unscheduled.each do |session| %>
-        <%= tag.div(session.subject, data: { session_id: session.id, action: "pointerdown->agenda-editor#carry" },
-                    class: "cursor-grab select-none rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground hover:shadow-md #{DRAGGED}") %>
+        <%= session_item(session) %>
       <% end %>
       <% if @unscheduled.none? %>
         <p class="text-xs text-muted-foreground"><%= t(".all_scheduled") %></p>
       <% end %>
     <% end %>
     <div class="min-w-0 flex-1 overflow-x-auto">
-      <%= tag.div(class: "grid select-none", style: grid_style) do %>
-        <% @rooms.each.with_index(2) do |room, column| %>
-          <%= link_to edit_admin_room_path(room), style: "grid-row: 1; grid-column: #{column}",
-                      data: { turbo_frame: FRAME, agenda_editor_target: "room", position_url: admin_room_position_path(room),
-                              action: "pointerdown->agenda-editor#lift click->agenda-editor#follow" },
-                      class: "mx-px mb-2 flex items-center justify-center gap-2 rounded-md bg-muted px-2 py-2 text-sm font-medium text-foreground " \
-                             "hover:bg-selected hover:text-selected-foreground #{DRAGGED} #{Ui::States::FOCUS}" do %>
-            <span class="truncate"><%= room.name %></span>
-            <%= render Ui::IconComponent.new(name: "pencil", tone: :subtle) %>
+      <%= tag.div(class: "relative grid select-none", style: grid_style, data: { grid: true }) do %>
+        <agenda-rooms aria-label="<%= t(".rooms") %>">
+          <% @rooms.each.with_index(2) do |room, column| %>
+            <%= tag.div(class: "col-(--column) row-start-1 mx-px mb-2 flex items-center gap-1", style: "--column: #{column}", data: { room_column: true }) do %>
+              <%= tag.agenda_room(room.name, value: room.id, data: { position_url: admin_room_position_path(room) },
+                                  class: "min-w-0 flex-1 cursor-grab truncate rounded-md bg-muted px-2 py-2 text-center text-sm font-medium text-foreground hover:bg-accent " \
+                                         "hover:text-accent-foreground aria-selected:bg-selected aria-selected:text-selected-foreground #{DRAGGED} #{Ui::States::FOCUS}") %>
+              <%= render Ui::ButtonComponent.new(href: edit_admin_room_path(room), variant: :ghost, size: :sm, icon: "pencil",
+                                                 aria: { label: t(".edit_room", name: room.name) }, data: { turbo_frame: FRAME }) %>
+            <% end %>
           <% end %>
-        <% end %>
+        </agenda-rooms>
         <%= link_to new_admin_room_path, data: { turbo_frame: FRAME }, aria: { label: t(".new_room") }, style: "grid-row: 1; grid-column: #{@rooms.size + 2}",
-                    class: "mx-px mb-2 flex items-center rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-selected hover:text-selected-foreground #{Ui::States::FOCUS}" do %>
+                    class: "mx-px mb-2 flex items-center rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground #{Ui::States::FOCUS}" do %>
           <%= render Ui::IconComponent.new(name: "plus") %>
         <% end %>
 
@@ -49,25 +47,27 @@
                       hidden: mark % DEFAULT_SCALE != 0, style: line_style(mark), data: { agenda_editor_target: "line", minute: mark }) %>
         <% end %>
         <% @rooms.each.with_index(2) do |room, column| %>
-          <%= tag.div(class: "cursor-crosshair border-l border-border", style: lane_style(column),
-                      data: { agenda_editor_target: "lane", room_id: room.id,
-                              action: "pointerdown->agenda-editor#select pointermove->agenda-editor#point pointerleave->agenda-editor#unpoint" }) %>
+          <%= tag.agenda_lane(value: room.id, aria: { label: room.name }, data: { list: "lane:#{room.id}" }, style: lane_style(column),
+                              class: "flex cursor-crosshair flex-col border-l border-border") %>
         <% end %>
-        <%= tag.div(hidden: true, class: "pointer-events-none col-(--column) row-(--row) m-px rounded-md bg-selected px-2 py-1 text-xs text-selected-foreground",
-                    data: { agenda_editor_target: "cursor" }) %>
-        <%= tag.div(hidden: true, class: "pointer-events-none col-(--column) row-(--row) m-px rounded-md border-2 border-primary bg-selected px-2 py-1 text-xs font-medium text-selected-foreground",
-                    data: { agenda_editor_target: "selection" }) %>
+        <%= tag.agenda_hint(hidden: true,
+                            class: "pointer-events-none col-(--column) row-(--row) m-px rounded-md bg-accent px-2 py-1 text-xs text-accent-foreground " \
+                                   "data-drawing:border-2 data-drawing:border-dashed data-drawing:border-primary data-drawing:font-medium") %>
 
         <% @slots.each do |slot| %>
-          <%= link_to edit_admin_slot_path(slot), style: placement(slot),
-                      data: { turbo_frame: FRAME, action: "pointerdown->agenda-editor#grab click->agenda-editor#follow", **slot_data(slot) },
-                      class: class_names("group relative m-px flex flex-col overflow-hidden rounded-md px-2 py-1 text-xs hover:shadow-md #{DRAGGED} #{Ui::States::FOCUS}",
-                                         slot.heading ? "border-l-4 border-primary bg-selected text-selected-foreground" : "border border-dashed border-primary bg-card text-muted-foreground") do %>
-            <span><%= slot.period %></span>
-            <span class="font-medium"><%= slot.heading %></span>
-            <span data-edge="start" class="<%= EDGE %> inset-y-2 left-1 w-1.5 cursor-ew-resize"></span>
-            <span data-edge="end" class="<%= EDGE %> inset-y-2 right-1 w-1.5 cursor-ew-resize"></span>
-            <span data-edge="bottom" class="<%= EDGE %> inset-x-2 bottom-1 h-1.5 cursor-ns-resize"></span>
+          <%= tag.agenda_slot(id: dom_id(slot), value: slot.id, **slot_place(slot), style: area(slot), data: { update_url: admin_slot_path(slot) },
+                              class: class_names("group relative col-(--column) row-(--row) m-px flex flex-col gap-1 overflow-hidden rounded-md px-2 py-1 text-xs hover:shadow-md #{RESIZING}",
+                                                 slot.heading ? "border-l-4 border-primary bg-card text-foreground" : "border border-dashed border-primary bg-card text-muted-foreground")) do %>
+            <%= link_to edit_admin_slot_path(slot), data: { turbo_frame: FRAME }, class: "flex flex-col rounded-sm #{Ui::States::FOCUS}" do %>
+              <span><%= slot.period %></span>
+              <% if slot.title.present? && slot.session.nil? %><span class="font-medium"><%= slot.title %></span><% end %>
+            <% end %>
+            <%= tag.agenda_hold(value: slot.id, aria: { label: slot.period }, data: { list: "slot:#{slot.id}" }, class: "min-h-4 flex-1") do %>
+              <%= session_item(slot.session) if slot.session %>
+            <% end %>
+            <%= tag.agenda_edge(value: "#{slot.id}:w", class: "absolute inset-y-0 left-0 w-1.5") %>
+            <%= tag.agenda_edge(value: "#{slot.id}:e", class: "absolute inset-y-0 right-0 w-1.5") %>
+            <%= tag.agenda_edge(value: "#{slot.id}:s", class: "absolute inset-x-0 bottom-0 h-1.5") %>
           <% end %>
         <% end %>
       <% end %>

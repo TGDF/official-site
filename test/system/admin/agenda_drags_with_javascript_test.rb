@@ -23,9 +23,9 @@ module Admin
       slot = place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
       visit admin_agenda_path
 
-      drag(at(@first, "10:30"), at(@second, "13:30"))
+      drag(at(@first, "10:40"), at(@second, "13:40"))
 
-      assert_css "a[data-update-url]", text: "13:00 - 14:00"
+      assert_css "agenda-slot", text: "13:00 - 14:00"
       slot = Slot.find(slot.id)
       assert_equal [ "13:00", "14:00" ], [ slot.starts_at, slot.ends_at ].map { |time| time.strftime("%H:%M") }
       assert_equal [ @second.id ], slot.room_ids
@@ -35,15 +35,11 @@ module Admin
     test "moves a slot a step without opening its form when the drag ends on it" do
       slot = place("10:00", "11:00", @first, title: "報到")
       visit admin_agenda_path
-      execute_script(<<~JS)
-        window.followedClicks = 0
-        document.addEventListener("click", (event) => { if (!event.defaultPrevented) window.followedClicks++ })
-      JS
 
       drag(at(@first, "10:30"), at(@first, "10:50"))
 
-      assert_css "a[data-update-url]", text: "10:15 - 11:15"
-      assert_equal 0, evaluate_script("window.followedClicks")
+      assert_css "agenda-slot", text: "10:15 - 11:15"
+      assert_no_css "dialog[open]"
       assert_equal "10:15", Slot.find(slot.id).starts_at.strftime("%H:%M")
     end
 
@@ -58,35 +54,25 @@ module Admin
       assert_equal "10:00", slot.reload.starts_at.strftime("%H:%M")
     end
 
-    test "leaves a slot where it is when it is dropped off the rooms" do
+    test "puts a slot back where it was with Escape" do
       slot = place("10:00", "11:00", @first, title: "報到")
       visit admin_agenda_path
 
-      drag(at(@first, "10:30"), find("main a", text: "新增時段"))
+      hold(at(@first, "10:30"), at(@second, "13:30"))
+      page.driver.browser.action.send_keys(:escape).release.perform
 
-      assert_css "a[data-update-url]:not([data-moving])", text: "10:00 - 11:00"
+      assert_css "agenda-slot:not([data-resizing])", text: "10:00 - 11:00"
       assert_no_css "dialog[open]"
       assert_equal [ "10:00", [ @first.id ] ], Slot.find(slot.id).then { [ _1.starts_at.strftime("%H:%M"), _1.room_ids ] }
-    end
-
-    test "moves a slot pressed on its border rather than resizing it" do
-      slot = place("10:00", "11:00", @second, session_id: sessions(:keynote).id)
-      visit admin_agenda_path
-      link = find("a[data-update-url]")
-
-      drag([ link, 1 - (link.native.size.width / 2), 0 ], at(@first, "10:30"))
-
-      assert_css "a[data-update-url][data-lane='0'][data-span='1']"
-      assert_equal [ @first.id ], Slot.find(slot.id).room_ids
     end
 
     test "moves a slot's end with its bottom edge, snapped to the scale" do
       slot = place("10:00", "11:00", @first, title: "報到")
       visit admin_agenda_path
 
-      drag(edge("bottom"), at(@first, "11:40"))
+      drag(edge("s"), at(@first, "11:40"))
 
-      assert_css "a[data-update-url]", text: "10:00 - 11:45"
+      assert_css "agenda-slot", text: "10:00 - 11:45"
       assert_equal "11:45", slot.reload.ends_at.strftime("%H:%M")
     end
 
@@ -94,9 +80,9 @@ module Admin
       slot = place("10:00", "11:00", @first, title: "開幕")
       visit admin_agenda_path
 
-      drag(edge("end"), at(@second, "10:30"))
+      drag(edge("e"), at(@second, "10:30"))
 
-      assert_css "a[data-update-url][data-span='2']"
+      assert_css "agenda-slot[span='2']"
       assert_equal [ @first.id, @second.id ], Slot.find(slot.id).room_ids.sort
     end
 
@@ -104,9 +90,9 @@ module Admin
       slot = place("10:00", "11:00", @second, title: "開幕")
       visit admin_agenda_path
 
-      drag(edge("start"), at(@first, "10:30"))
+      drag(edge("w"), at(@first, "10:30"))
 
-      assert_css "a[data-update-url][data-lane='0'][data-span='2']"
+      assert_css "agenda-slot[lane='0'][span='2']"
       assert_equal [ @first.id, @second.id ], Slot.find(slot.id).room_ids.sort
     end
 
@@ -114,11 +100,11 @@ module Admin
       slot = place("10:00", "11:00", @first)
       visit admin_agenda_path
 
-      drag(tray_session, at(@first, "10:30"))
+      drag(tray_session, at(@first, "10:40"))
 
-      assert_css "a[data-update-url]", text: "開幕演講"
+      assert_css "agenda-hold agenda-session", text: "開幕演講"
       assert_equal sessions(:keynote), slot.reload.session
-      assert_no_css "section[aria-label=待排議程] [data-session-id]"
+      assert_no_css "agenda-tray agenda-session"
     end
 
     test "opens a new slot's form for a session dropped on an empty place" do
@@ -138,47 +124,33 @@ module Admin
       slot = place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
       visit admin_agenda_path
 
-      drag(at(@first, "10:30"), find("section[aria-label=待排議程]"))
+      drag(find("agenda-slot agenda-session"), find("agenda-tray"))
 
-      assert_css "section[aria-label=待排議程] [data-session-id='#{sessions(:keynote).id}']"
+      assert_css "agenda-tray agenda-session[value='#{sessions(:keynote).id}']"
       assert_nil slot.reload.session
       assert Slot.exists?(slot.id)
     end
 
-    test "keeps a slot holding no session when it is dropped on the unscheduled sessions" do
-      slot = place("10:00", "11:00", @first, title: "午休")
-      visit admin_agenda_path
-
-      drag(at(@first, "10:30"), find("section[aria-label=待排議程]"))
-
-      assert_css "a[data-update-url]:not([data-moving])", text: "10:00 - 11:00"
-      assert_equal [ "10:00", "午休" ], Slot.find(slot.id).then { [ _1.starts_at.strftime("%H:%M"), _1.title ] }
-    end
-
-    test "shows what is dragged beside the pointer and where its session would go" do
+    test "shows a copy of a carried session beside the pointer and where it would go" do
       place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
       visit admin_agenda_path
-      tray = find("section[aria-label=待排議程]")
-      pointer = tray.native.rect.then { |rect| [ rect.x + (rect.width / 2), rect.y + (rect.height / 2) ] }
 
-      hold(at(@first, "10:30"), tray)
+      hold(find("agenda-slot agenda-session"), find("agenda-tray"))
 
-      assert_css "[data-agenda-editor-target=ghost]", text: "開幕演講"
-      assert_css "section[aria-label=待排議程] p", text: "放開以移出議程"
-      ghost = find("[data-agenda-editor-target=ghost]").native.rect
-      assert_equal pointer.map { |at| at.floor + 12 }, [ ghost.x, ghost.y ].map(&:floor)
+      assert_css "[data-drag-preview]", text: "開幕演講"
+      assert_css "agenda-tray[data-active] agenda-session[data-dragging]", text: "開幕演講"
+      assert_css "agenda-tray p", text: "放開以移出議程"
+      page.driver.browser.action.release.perform
     end
 
-    test "fades what is dragged where a drop would change nothing, and drops it there unchanged" do
-      place("10:00", "11:00", @first, title: "報到")
+    test "leaves a session where it was when it is dropped outside every list" do
       visit admin_agenda_path
 
-      hold(at(@first, "10:30"), find("main a", text: "新增時段"))
+      drag(tray_session, find("main a", text: "新增時段"))
 
-      assert_css "[data-agenda-editor-target=ghost][data-refused]", text: "報到"
-      page.driver.browser.action.release.perform
-      assert_no_css "[data-agenda-editor-target=ghost]"
-      assert_css "a[data-update-url]:not([data-moving])", text: "10:00 - 11:00"
+      assert_css "agenda-tray agenda-session:not([data-dragging])", text: "開幕演講"
+      assert_no_css "dialog[open]"
+      assert_nil sessions(:keynote).reload.slot
     end
 
     test "moves a room to the column its name is dropped on" do
@@ -186,7 +158,7 @@ module Admin
 
       drag(header("R2"), header("R1"))
 
-      assert_css "a[data-position-url]:first-of-type", text: "R2"
+      assert_css "agenda-room:first-of-type", text: "R2"
       assert_equal %w[R2 R1 Main\ Hall], Room.all.map(&:name)
     end
 
@@ -208,17 +180,17 @@ module Admin
 
     # A point as WebDriver moves to it: an element, and an offset from its centre.
     def at(room, time)
-      lane = find("[data-agenda-editor-target=lane][data-room-id='#{room.id}']", visible: :all)
+      lane = find("agenda-lane[value='#{room.id}']", visible: :all)
       hour, minute = time.split(":").map(&:to_i)
       row = ((hour * 60) + minute - (9 * 60)) / 5
       [ lane, 0, (row * ROW) + (ROW / 2) - (lane.native.size.height / 2) ]
     end
 
-    def edge(name) = find("a[data-update-url] [data-edge=#{name}]", visible: :all)
+    def edge(handle) = find("agenda-edge[value$=':#{handle}']", visible: :all)
 
-    def tray_session = find("section[aria-label=待排議程] [data-session-id='#{sessions(:keynote).id}']")
+    def tray_session = find("agenda-tray agenda-session[value='#{sessions(:keynote).id}']")
 
-    def header(name) = find("a[data-position-url]", text: name)
+    def header(name) = find("agenda-room", text: name)
 
     # Presses at one point and lets go at another, passing through a point on the way so a drag
     # that waits for the pointer to travel sees it move.
