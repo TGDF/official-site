@@ -12,9 +12,12 @@ const SESSION_MINUTES = 30
 // something. A drag over the rooms opens a new slot's form; a drag of a slot moves it, or resizes it
 // from an edge; a session dragged from the unscheduled ones goes into an empty slot or a new slot's
 // form, and a slot dragged onto them gives its session back; a room's name dragged sideways moves
-// the room. Changes go through the writer form, and the server still checks each one.
+// the room. While a slot, a session or a room is dragged, the ghost follows the pointer with its
+// name. Each drag finds one target under the pointer, which both the drawing and the drop follow;
+// a drop with none changes nothing. Changes go through the writer form, and the server still checks
+// each one.
 export default class extends Controller {
-  static targets = ["line", "lane", "cursor", "selection", "slot", "room", "tray", "writer"]
+  static targets = ["line", "lane", "cursor", "selection", "slot", "room", "tray", "writer", "ghost"]
   static values = { firstMinute: Number, step: Number, day: Number, newSlotUrl: String, frame: String }
 
   connect() {
@@ -43,7 +46,7 @@ export default class extends Controller {
     })
   }
 
-  // A drag of a slot: its body moves it, an edge resizes it, and the unscheduled ones take its session.
+  // A drag of a slot: its body moves it, and the unscheduled ones take its session; an edge resizes it.
   grab(event) {
     if (!this.pressed(event)) return
 
@@ -52,25 +55,17 @@ export default class extends Controller {
     const from = this.placementOf(slot)
     const anchor = this.pointAt(event, from.lane)
     let point = anchor
-    this.track(event, {
-      distance: DRAG_DISTANCE,
-      move: (moved) => {
-        slot.toggleAttribute("data-moving", true)
+    this.drag(event, {
+      ghost: !edge,
+      resolve: (moved) => {
         point = this.pointAt(moved, point.lane)
-        const returning = !edge && slot.dataset.sessionId && this.over(this.trayTarget, moved)
-        this.trayTarget.toggleAttribute("data-active", Boolean(returning))
-        returning ? this.hide() : this.show(this.reshape(from, edge, anchor, point))
+        if (!edge && this.over(this.trayTarget, moved)) return slot.dataset.sessionId ? { unschedule: true } : null
+        if (!this.overGrid(moved)) return null
+        return { placement: this.reshape(from, edge, anchor, point) }
       },
-      drop: (moved) => {
-        if (!edge && slot.dataset.sessionId && this.over(this.trayTarget, moved)) {
-          this.write(slot.dataset.updateUrl, [...this.slotFields(from), ["slot[session_id]", ""]])
-        } else {
-          this.write(slot.dataset.updateUrl, this.slotFields(this.reshape(from, edge, anchor, point)))
-        }
-      },
-      end: () => {
-        slot.removeAttribute("data-moving")
-        this.trayTarget.removeAttribute("data-active")
+      drop: (target) => {
+        const fields = target.unschedule ? [...this.slotFields(from), ["slot[session_id]", ""]] : this.slotFields(target.placement)
+        this.write(slot.dataset.updateUrl, fields)
       }
     })
   }
@@ -80,25 +75,20 @@ export default class extends Controller {
     if (!this.pressed(event)) return
 
     const session = event.currentTarget.dataset.sessionId
-    const target = (moved) => {
-      const slot = this.slotTargets.find((slot) => !slot.dataset.sessionId && this.over(slot, moved))
-      if (slot) return { slot, placement: this.placementOf(slot) }
-      if (!this.laneTargets.some((lane) => this.over(lane, moved))) return null
+    this.drag(event, {
+      ghost: true,
+      resolve: (moved) => {
+        const slot = this.slotTargets.find((slot) => !slot.dataset.sessionId && this.over(slot, moved))
+        if (slot) return { slot, placement: this.placementOf(slot) }
+        if (!this.overGrid(moved)) return null
 
-      const { lane, minute } = this.pointAt(moved, 0)
-      const startsAt = Math.floor(minute / this.scale) * this.scale
-      return { placement: { lane, span: 1, startsAt, endsAt: Math.min(startsAt + SESSION_MINUTES, this.lastMinute) } }
-    }
-    this.track(event, {
-      distance: DRAG_DISTANCE,
-      move: (moved) => {
-        const found = target(moved)
-        found ? this.show(found.placement) : this.hide()
+        const { lane, minute } = this.pointAt(moved, 0)
+        const startsAt = Math.floor(minute / this.scale) * this.scale
+        return { placement: { lane, span: 1, startsAt, endsAt: Math.min(startsAt + SESSION_MINUTES, this.lastMinute) } }
       },
-      drop: (moved) => {
-        const found = target(moved)
-        if (found?.slot) this.write(found.slot.dataset.updateUrl, [...this.slotFields(found.placement), ["slot[session_id]", session]])
-        else if (found) Turbo.visit(this.newSlotUrl(found.placement, session), { frame: this.frameValue })
+      drop: ({ slot, placement }) => {
+        if (slot) this.write(slot.dataset.updateUrl, [...this.slotFields(placement), ["slot[session_id]", session]])
+        else Turbo.visit(this.newSlotUrl(placement, session), { frame: this.frameValue })
       }
     })
   }
@@ -109,17 +99,50 @@ export default class extends Controller {
 
     const room = event.currentTarget
     const from = this.roomTargets.indexOf(room)
-    let lane = from
+    this.drag(event, {
+      ghost: true,
+      resolve: (moved) => {
+        const lane = this.laneTargets.findIndex((lane) => this.across(lane, moved))
+        return lane === -1 || lane === from ? null : { lane, placement: { lane, span: 1, startsAt: this.firstMinuteValue, endsAt: this.lastMinute }, label: "" }
+      },
+      drop: ({ lane }) => this.write(room.dataset.positionUrl, [["position", lane]])
+    })
+  }
+
+  // Drags a slot, a session or a room once the pointer travels. The target under the pointer, or
+  // none, decides what is drawn and what a drop sends; the source fades and, with a ghost, its name
+  // follows the pointer.
+  drag(event, { ghost, resolve, drop }) {
+    const source = event.currentTarget
+    let target = null
     this.track(event, {
       distance: DRAG_DISTANCE,
       move: (moved) => {
-        lane = this.pointAt(moved, lane).lane
-        this.show({ lane, span: 1, startsAt: this.firstMinuteValue, endsAt: this.lastMinute }, "")
+        target = resolve(moved)
+        source.toggleAttribute("data-moving", true)
+        source.style.cursor = target ? "grabbing" : "not-allowed"
+        this.trayTarget.toggleAttribute("data-active", Boolean(target?.unschedule))
+        if (target?.placement) this.show(target.placement, target.label)
+        else this.hide()
+        if (ghost) this.float(source, moved, target)
       },
-      drop: () => {
-        if (lane !== from) this.write(room.dataset.positionUrl, [["position", lane]])
+      drop: () => { if (target) drop(target) },
+      end: () => {
+        source.removeAttribute("data-moving")
+        source.style.cursor = ""
+        this.trayTarget.removeAttribute("data-active")
+        this.ghostTarget.hidden = true
       }
     })
+  }
+
+  float(source, event, target) {
+    const ghost = this.ghostTarget
+    ghost.textContent = source.textContent.replace(/\s+/g, " ").trim()
+    ghost.style.left = `${event.clientX + 12}px`
+    ghost.style.top = `${event.clientY + 12}px`
+    ghost.toggleAttribute("data-refused", !target)
+    ghost.hidden = false
   }
 
   // Lets a click on a slot or a room open its form, unless it ended a drag.
@@ -200,6 +223,16 @@ export default class extends Controller {
     const row = Math.floor((event.clientY - box.top) / (box.height / this.lineTargets.length))
     const minute = this.firstMinuteValue + Math.min(Math.max(row, 0), this.lineTargets.length - 1) * this.stepValue
     return { lane: over === -1 ? lane : over, minute }
+  }
+
+  overGrid(event) {
+    return this.laneTargets.some((lane) => this.over(lane, event))
+  }
+
+  // Whether the pointer is within an element's columns, at any height.
+  across(element, event) {
+    const box = element.getBoundingClientRect()
+    return event.clientX >= box.left && event.clientX < box.right
   }
 
   over(element, event) {

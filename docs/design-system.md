@@ -203,7 +203,7 @@ Day, room and slot forms render only inside a `Dialog`, through `admin_form_pane
 
 ### Drag Writes
 
-The agenda editor saves each drag at once. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token.
+The agenda editor saves each drag at once. Each drag finds one target under the pointer, and both the drawing and the drop follow it. A drop with no target changes nothing. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token.
 
 | Drag | Sends |
 |---|---|
@@ -213,7 +213,7 @@ The agenda editor saves each drag at once. Its controller fills one hidden write
 | A slot onto the unscheduled sessions | The slot without its session |
 | A room's name | The room's new column |
 
-A save refreshes the editor. A refused change opens its form with the reason.
+A dragged slot, session or room fades, and a ghost with its name follows the pointer. The ghost fades where a drop would change nothing. A save refreshes the editor. A refused change opens its form with the reason.
 
 ## Forms
 

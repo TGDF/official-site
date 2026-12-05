@@ -3,10 +3,12 @@ zh-TW:
   new_room: 新增場地
   scale: 時間刻度
   unscheduled: 待排議程
+  release_to_unschedule: 放開以移出議程，時段會留著
   all_scheduled: 議程都已排入，把時段拖到這裡可以移出它的議程
 en:
   minutes: "%{count} min"
   new_room: Add room
   scale: Time scale
   unscheduled: Unscheduled sessions
+  release_to_unschedule: Release to take the session out; the slot stays
   all_scheduled: Every session is scheduled; drag a slot here to take its session out
