@@ -74,6 +74,7 @@
     <% end %>
 
     <%= admin_sidebar_treeview :agenda, icon: 'file-text' do |group| %>
+      <% group.with_item(href: admin_agenda_path, icon: 'calendar-o') { t('.agenda_editor') } %>
       <% group.with_item(href: admin_sessions_path, icon: 'list') { t('.list') } %>
       <% group.with_item(href: new_admin_session_path, icon: 'plus') { t('.new') } %>
       <% group.with_item(href: admin_rooms_path, icon: 'columns') { t('.rooms') } %>

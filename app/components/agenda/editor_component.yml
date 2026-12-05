@@ -1,0 +1,8 @@
+zh-TW:
+  minutes: "%{count} 分"
+  new_room: 新增場地
+  scale: 時間刻度
+en:
+  minutes: "%{count} min"
+  new_room: Add room
+  scale: Time scale

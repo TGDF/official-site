@@ -1,0 +1,159 @@
+# frozen_string_literal: true
+
+require "javascript_system_test_case"
+
+module Admin
+  # The agenda editor: days as tabs, rooms as columns, and every form in a dialog over the grid.
+  class AgendaEditorWithJavaScriptTest < JavaScriptSystemTestCase
+    # A five-minute row is 0.75rem, 12px at the browser's default font size.
+    ROW = 12
+
+    setup do
+      sign_in_as_admin
+      # The browser keeps the time scale a test picked; each test starts from the default.
+      execute_script("localStorage.clear()")
+      page.current_window.resize_to(1400, 1800)
+      @day = days(:day_one)
+      @first, @second = [ 1, 2 ].map { |order| Room.create!(name: "R#{order}", order:) }
+    end
+
+    teardown { Capybara.app_host = "http://#{TEST_SITE_DOMAIN}" }
+
+    test "edits a slot in a dialog and shows the change on the grid" do
+      slot = Slot.create!(day: @day, starts_at: "10:00", ends_at: "11:00", room_ids: [ @first.id ], title: "午休")
+      visit admin_agenda_path
+
+      click_on "午休"
+      within_dialog("編輯時段") { fill_in "標題", with: "午餐" }
+      within_dialog("編輯時段") { click_on "更新時段" }
+
+      assert_no_css "dialog[open]"
+      assert_css "a", text: "午餐"
+      assert_equal "午餐", slot.reload.title
+      assert_current_path admin_agenda_path
+    end
+
+    test "closes a dialog on cancel and opens it again on the next click" do
+      Slot.create!(day: @day, starts_at: "10:00", ends_at: "11:00", room_ids: [ @first.id ], title: "午休")
+      visit admin_agenda_path
+
+      click_on "午休"
+      within_dialog("編輯時段") { click_on "取消" }
+      assert_no_css "dialog[open]"
+      assert_current_path admin_agenda_path
+
+      click_on "午休"
+      assert_css "dialog[open]", text: "編輯時段"
+    end
+
+    test "turns a drag over two rooms into a new slot snapped to the scale" do
+      visit admin_agenda_path
+
+      drag from: [ @first, "10:05" ], to: [ @second, "10:35" ]
+      within_dialog("新增時段") do
+        assert_match(/\A10:00/, find_field("開始時間").value)
+        assert_match(/\A10:45/, find_field("結束時間").value)
+        assert_checked_field "R1"
+        assert_checked_field "R2"
+        fill_in "標題", with: "開幕"
+        click_on "新增時段"
+      end
+
+      assert_no_css "dialog[open]"
+      assert_css "a", text: "開幕"
+      assert_equal [ @first.id, @second.id ], Slot.last.room_ids.sort
+    end
+
+    test "keeps the time scale picked and draws its lines" do
+      visit admin_agenda_path
+      assert_equal 36, visible_lines
+
+      choose "5 分", allow_label_click: true
+      assert_equal 108, visible_lines
+
+      visit admin_agenda_path
+      assert_checked_field "5 分", visible: :all
+      assert_equal 108, visible_lines
+    end
+
+    test "moves between days with the arrow keys" do
+      second = Day.create!(label: "Day 2", date: @day.date + 1)
+      visit admin_agenda_path
+
+      find("[role=tab][aria-selected=true]").send_keys(:right)
+
+      assert_current_path admin_agenda_path(day: second.id)
+      assert_equal "Day 2", page.evaluate_script("document.activeElement.textContent").split(" · ").first
+    end
+
+    test "adds, renames and deletes a day without leaving the editor" do
+      visit admin_agenda_path
+
+      within("main") { click_on "新增日期" }
+      within_dialog("新增日期") do
+        fill_in "顯示名稱", with: "Day 2"
+        fill_in "日期", with: @day.date + 1
+        click_on "新增日期"
+      end
+      assert_css "[role=tab]", text: "Day 2"
+
+      click_on "Day 2"
+      click_on "編輯此日"
+      within_dialog("編輯日期") do
+        fill_in "顯示名稱", with: "第二天"
+        click_on "更新日期"
+      end
+      assert_css "[role=tab][aria-selected=true]", text: "第二天"
+
+      click_on "編輯此日"
+      within_dialog("編輯日期") { click_on "刪除" }
+      within("dialog[role=alertdialog][open]") { click_on "刪除" }
+      assert_no_css "[role=tab]", text: "第二天"
+      assert_equal [ "Day 1" ], Day.pluck(:label)
+    end
+
+    test "adds, renames and deletes a room without leaving the editor" do
+      visit admin_agenda_path
+
+      find("main a[aria-label='新增場地']").click
+      within_dialog("新增場地") do
+        fill_in "名稱", with: "R3"
+        click_on "新增場地"
+      end
+      assert_css "a", text: "R3"
+
+      click_on "R3"
+      within_dialog("編輯場地") do
+        fill_in "名稱", with: "會議室"
+        click_on "更新場地"
+      end
+      assert_css "a", text: "會議室"
+
+      click_on "會議室"
+      within_dialog("編輯場地") { click_on "刪除" }
+      within("dialog[role=alertdialog][open]") { click_on "刪除" }
+      assert_no_css "a", text: "會議室"
+      assert_not Room.exists?(name: "會議室")
+    end
+
+    private
+
+    def within_dialog(title, &)
+      within(find("dialog[open]", text: title), &)
+    end
+
+    def visible_lines = all("[data-agenda-editor-target=line]").size
+
+    # Presses on one room's lane at a time and lets go over another's, offsets taken from the
+    # lane's centre as WebDriver measures them.
+    def drag(from:, to:)
+      start, finish = [ from, to ].map do |room, time|
+        lane = find("[data-agenda-editor-target=lane][data-room-id='#{room.id}']", visible: :all)
+        hour, minute = time.split(":").map(&:to_i)
+        row = ((hour * 60) + minute - (9 * 60)) / 5
+        [ lane.native, 0, (row * ROW) + (ROW / 2) - (lane.native.size.height / 2) ]
+      end
+      page.driver.browser.action.move_to(*start).click_and_hold.move_to(*finish).release.perform
+    end
+  end
+end

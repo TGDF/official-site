@@ -12,6 +12,7 @@ import ConfirmDialogController from "../assets/javascripts/controllers/confirm_d
 import RoomRangeController from "../assets/javascripts/controllers/room_range_controller"
 import DialogController from "../assets/javascripts/controllers/dialog_controller"
 import TabsController from "../assets/javascripts/controllers/tabs_controller"
+import AgendaEditorController from "../assets/javascripts/controllers/agenda_editor_controller"
 
 // Initialize Stimulus
 const application = Application.start()
@@ -22,6 +23,7 @@ application.register("confirm-dialog", ConfirmDialogController)
 application.register("room-range", RoomRangeController)
 application.register("dialog", DialogController)
 application.register("tabs", TabsController)
+application.register("agenda-editor", AgendaEditorController)
 
 // Lexxy, the Action Text editor; its toolbar keeps to what CKEditor offered
 import * as Lexxy from "@37signals/lexxy"

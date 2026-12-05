@@ -9,8 +9,9 @@ module Admin
       @days = Day.includes(slots: [ :day, :rooms, { session: %i[speakers tags] } ])
     end
 
+    # The agenda editor fills in the day, time and rooms a drag selected.
     def new
-      @slot = Slot.new
+      @slot = Slot.new(params.fetch(:slot, {}).permit(:day_id, :starts_at, :ends_at, room_ids: []))
     end
 
     def edit; end
@@ -18,7 +19,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @slot = Slot.new(slot_params)
-        return redirect_to(admin_slots_path) if @slot.save
+        return close_dialog_or_redirect_to(admin_slots_path) if @slot.save
 
         render :new, status: :unprocessable_content
       end
@@ -26,7 +27,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_slots_path) if @slot.update(slot_params)
+        return close_dialog_or_redirect_to(admin_slots_path) if @slot.update(slot_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -34,7 +35,7 @@ module Admin
 
     def destroy
       @slot.destroy
-      redirect_to admin_slots_path
+      close_dialog_or_redirect_to admin_slots_path
     end
 
     private
