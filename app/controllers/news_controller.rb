@@ -2,7 +2,7 @@
 
 class NewsController < ApplicationController
   def index
-    @news = News.published.latest.with_attached_thumbnail
+    @news = News.published.latest.with_attached_thumbnail.with_rich_text_translations
   end
 
   def show

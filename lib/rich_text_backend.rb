@@ -7,6 +7,7 @@ require "mobility/backends/active_record/key_value"
 # locale accessors. See docs/rich-text.md.
 #
 #   translates :content, backend: RichTextBackend
+#   News.with_rich_text_translations # preloads every locale's rows for a list
 class RichTextBackend < Mobility::Backends::ActiveRecord::KeyValue
   def self.configure(options)
     options[:class_name] ||= "ActionText::RichText"
@@ -15,6 +16,13 @@ class RichTextBackend < Mobility::Backends::ActiveRecord::KeyValue
     options[:value_column] ||= :body
     options[:belongs_to] ||= :record
     super
+  end
+
+  # A list reads each record's rich text, so the model gets a scope loading every record's rows at
+  # once, as Action Text's +with_rich_text_<name>+ does for +has_rich_text+.
+  setup do |_attributes, _options, backend_class|
+    association = backend_class.association_name
+    scope :with_rich_text_translations, -> { includes(association) }
   end
 
   # The default also clears Mobility's own translation tables, which this app does not

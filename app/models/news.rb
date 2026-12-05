@@ -24,7 +24,7 @@ class News < ApplicationRecord
 
   scope :latest, -> { order(created_at: :desc) }
   # The published news an article page lists beside itself.
-  scope :recent, -> { published.latest.with_attached_thumbnail.limit(Settings.news.latest.size) }
+  scope :recent, -> { published.latest.with_attached_thumbnail.with_rich_text_translations.limit(Settings.news.latest.size) }
 
   default_scope -> { where.not(status: :deleted) }
 end

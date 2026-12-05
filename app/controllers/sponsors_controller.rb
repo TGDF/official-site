@@ -2,6 +2,6 @@
 
 class SponsorsController < ApplicationController
   def index
-    @sponsor_levels = SponsorLevel.includes(sponsors: { logo_attachment: :blob })
+    @sponsor_levels = SponsorLevel.includes(sponsors: [ { logo_attachment: :blob }, :rich_text_translations ])
   end
 end

@@ -107,6 +107,16 @@ class RichTextBackendTest < ActiveSupport::TestCase
     end
   end
 
+  test "loads a list's rich texts in one query" do
+    with_note_model do
+      3.times { |index| create_note("zh-TW": "<p>第 #{index} 則</p>") }
+
+      assert_queries_match(/action_text_rich_texts/, count: 1) do
+        @model.with_rich_text_translations.each { it.content.to_plain_text }
+      end
+    end
+  end
+
   private
 
   def with_note_model

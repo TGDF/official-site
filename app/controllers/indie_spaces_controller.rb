@@ -5,7 +5,7 @@ class IndieSpacesController < ApplicationController
 
   def index
     @sliders = Slider.localized.indie_spaces.with_attached_image
-    @games = IndieSpace::Game.with_attached_thumbnail
+    @games = IndieSpace::Game.with_attached_thumbnail.with_rich_text_translations
   end
 
   private
