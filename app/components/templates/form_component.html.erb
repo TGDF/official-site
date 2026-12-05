@@ -4,6 +4,9 @@
       <div class="<%= look(:stack, gap: :cluster) %>">
         <div class="<%= look(:text, tone: :inherit, align: :center) %>"><%= header %></div>
         <%= content %>
+        <% if secondary_action? %>
+          <div class="flex justify-center"><%= secondary_action %></div>
+        <% end %>
       </div>
     <% end %>
   <% else %>

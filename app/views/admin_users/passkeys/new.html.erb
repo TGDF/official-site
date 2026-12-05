@@ -1,4 +1,4 @@
-<%= render Templates::FormComponent.new(title: t('.title'), description: t('.hint'), layout: :centered) do %>
+<%= render Templates::FormComponent.new(title: t('.title'), description: t('.hint'), layout: :centered) do |page| %>
   <%= passkey_creation_form_for(resource_name, builder: Ui::FormBuilder, data: { turbo: false }) do |f| %>
     <%# The fields sit inside devise-webauthn's webauthn-create element, so they are spaced here. %>
     <div class="<%= look(:stack, gap: :cluster) %>">
@@ -9,11 +9,9 @@
     </div>
   <% end %>
 
-  <div class="flex justify-center">
-    <% if resource.passkeys.exists? %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, href: admin_passkeys_path)) { t('admin.shared.cancel') } %>
-    <% else %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, href: destroy_admin_user_session_path, method: :delete)) { t('admin.shared.header.sign_out') } %>
-    <% end %>
-  </div>
+  <% if resource.passkeys.exists? %>
+    <% page.with_secondary_action { render(Ui::ButtonComponent.new(variant: :ghost, href: admin_passkeys_path)) { t('admin.shared.cancel') } } %>
+  <% else %>
+    <% page.with_secondary_action { render(Ui::ButtonComponent.new(variant: :ghost, href: destroy_admin_user_session_path, method: :delete)) { t('admin.shared.header.sign_out') } } %>
+  <% end %>
 <% end %>

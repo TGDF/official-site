@@ -22,5 +22,14 @@ module Templates
       assert_selector "h1 + p.text-caption", text: "使用通行金鑰"
       assert_selector ".rounded-surface", text: "Form"
     end
+
+    test "centres a secondary action under the form" do
+      render_inline(FormComponent.new(title: "TGDF", layout: :centered)) do |page|
+        page.with_secondary_action { "取消" }
+        "Form"
+      end
+
+      assert_selector ".rounded-surface div.justify-center", text: "取消"
+    end
   end
 end
