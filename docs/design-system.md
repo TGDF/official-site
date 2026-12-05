@@ -1,6 +1,6 @@
 # Design System
 
-The front site and the admin share one design system: one set of rules, one token vocabulary and one set of components. No component belongs to a site. Where the sites must differ, a theme gives a different value, or a marked variant gives a different structure.
+The front site and the admin share one design system: one token vocabulary, one registry of looks and one set of components. No component belongs to a site. Where the sites must differ, a theme gives a different value.
 
 | Site part | Shells | Theme |
 |---|---|---|
@@ -14,336 +14,358 @@ Every part sits on two axes. The behaviour axis follows [ui-sdk](https://ui-sdk.
 | Axis | Asks | Decides |
 |---|---|---|
 | Behaviour | What does the person do with it? | Who drives it: native element, ui-sdk part, Stimulus |
-| Visual | What is it made of? | Its level, and whether it may own a look |
+| Visual | What is it made of? | Its level, and whether it may name a look |
 
 The two axes meet in one part. A ui-sdk part, such as a button, is drawn by one atom. A ui-sdk component made of parts, such as a dialog, is drawn by a molecule or an organism with the same parts.
 
 ## Visual Levels
 
-A page is built from the top down, and each level uses only the levels below it.
+Each level is built only from the levels below it. A Tailwind utility is the lowest level, and only the atoms name looks; everything above them is composition.
 
 ```
-┌──────────┐ fills ┌──────────┐ places ┌──────────┐ composes ┌──────────┐ composes ┌──────────┐ reads ┌───────┐
-│ Page (a) │──────▶│ Template │───────▶│ Organism │─────────▶│ Molecule │─────────▶│ Atom     │──────▶│ Token │
-└──────────┘       └──────────┘        └──────────┘          └──────────┘          └──────────┘       └───────┘
+┌──────────────┐
+│ View (a)     │
+└──────┬───────┘
+       │ fills
+┌──────▼───────┐
+│ Template     │
+└──────┬───────┘
+       │ places
+┌──────▼───────┐
+│ Composite (b)│
+└──────┬───────┘
+       │ composes
+┌──────▼───────┐
+│ Atom         │
+└──────┬───────┘
+       │ names
+┌──────▼───────┐
+│ Look (c)     │
+└──────┬───────┘
+       │ writes
+┌──────▼───────┐
+│ Token (d)    │
+└──────┬───────┘
+       │ makes
+┌──────▼───────┐
+│ Utility      │
+└──────────────┘
 ```
 
 - (a) A view in `app/views`, inside a shell from `app/views/layouts`.
+- (b) A molecule or an organism.
+- (c) A named entry of the registry, `config/design_system.json`.
+- (d) A variable named in `app/assets/stylesheets/theme.css`.
 
-| Level | Holds | Owns a look |
+ViewComponent spans the atom, the composites and the template; only views and layouts sit outside it.
+
+### Level Rules
+
+Each level writes one kind of thing, so every look has one owner.
+
+| Level | Holds | Writes |
 |---|---|---|
-| Token | A named design value | It is the value |
-| Atom | One part with its states | Yes, the only level that does |
-| Molecule | Atoms forming one unit, such as a field or an agenda slot | No |
-| Organism | A section of molecules, such as an agenda day or a sidebar | No |
-| Template | A kind of page, such as a list or a form | No |
-| Page | One page, filling a template with data | No |
+| Token | A named design value | A CSS variable |
+| Atom | One part with its states | Its look, by name from the registry |
+| Molecule | Atoms forming one unit, such as a field | Layout and placement entries |
+| Organism | A section of molecules, such as a sidebar | Layout and placement entries |
+| Template | A kind of page, with its rhythm | Layout and placement entries |
+| View | One page, filling a template with data | Layout classes only |
 
 ### Placement
 
-A level is recorded in the catalogue, not in a folder name.
+A level is recorded in the catalogue and in its preview's notes, not in a folder name.
 
 | Part | Location | Name |
 |---|---|---|
 | Atom, molecule, organism for any record | `app/components/ui/` | `Ui::<Name>Component` |
-| Molecule or organism for one domain | `app/components/<domain>/` | `Agenda::SlotComponent` |
+| Molecule or organism for one domain | `app/components/<domain>/`, `app/components/` | `Agenda::SlotComponent` |
 | Template | `app/components/templates/` | `Templates::<Kind>Component` |
 | Shell | `app/views/layouts/` | `admin`, `application` |
-| Page | `app/views/` | `admin/news/index` |
+| View | `app/views/` | `admin/news/index` |
 
 ## Tokens
 
-A token names a design decision by its role. Every look value an atom uses reads a CSS variable, so a theme, and later a site's key visual, changes values without touching markup.
+A token names a design value, and `theme.css` holds only tokens: `@theme inline` variables and the scopes that set them, as shadcn/ui does ([theming](https://ui.shadcn.com/docs/theming)). Tailwind turns each token into utilities, such as `bg-card` or `gap-part`.
 
 ```
-┌─────────────┐ defaults ┌─────────────────┐ defaults ┌─────────────┐ maps ┌──────────────┐ reads ┌──────┐
-│ Palette (a) │◀─────────│ Theme token (b) │◀─────────│ Part token  │◀─────│ @theme (c)   │◀──────│ Atom │
-└─────────────┘          └─────────────────┘          └─────────────┘      └──────────────┘       └──────┘
+┌─────────────┐ picked by ┌────────────────┐ read by ┌───────────┐ makes ┌─────────────┐
+│ Palette (a) │──────────▶│ Theme slot (b) │────────▶│ Token     │──────▶│ Utility     │
+└─────────────┘           └────────────────┘         └───────────┘       └─────────────┘
 ```
 
 - (a) Tailwind's colours and scales.
-- (b) `--theme-*`, set per `data-theme`, which a site may override.
-- (c) `@theme inline` in `theme.css`, which turns a variable into a utility such as `bg-card`.
+- (b) `--theme-*`, set per `data-theme`. A fixed token, such as `--spacing-part`, has one value and no slot.
 
-Each foundation below is a finite set of roles, and each role is one utility reading one variable. A value outside these sets is not part of the design, so markup never names a palette colour (`bg-blue-600`) or an arbitrary value (`w-[20px]`).
+`@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base` and two utilities.
 
-### Part Tokens
+### Token Groups
 
-A part token gives one part a value of its own, which a theme or a site can change without changing other parts. It defaults to a theme token, so it adds a name without adding a decision.
+Each group is a Tailwind namespace, so its tokens make that namespace's utilities.
 
-```css
-@theme inline {
-  --color-slot: var(--slot-surface);
-}
-
-:root { --slot-surface: var(--theme-card); }
-```
-
-An atom then draws with `bg-slot`. A part token is added when a theme or a site needs to change that part alone. Until then, the part uses the foundations.
-
-## Foundations
-
-The foundations are every kind of look decision, following the foundations of [Carbon](https://carbondesignsystem.com/elements/spacing/overview/), [Material 3](https://m3.material.io/styles) and [shadcn/ui](https://ui.shadcn.com/docs/theming). Atomic Design places them below atoms, as values an atom applies ([Design Tokens + Atomic Design](https://bradfrost.com/blog/post/design-tokens-atomic-design-%E2%9D%A4%EF%B8%8F/)).
-
-| Foundation | Roles | Utility |
+| Group | Namespace | Example |
 |---|---|---|
-| Colour | 17 roles, their pairs and derived states | `bg-card`, `hover:bg-primary-hover` |
-| Type | 6 roles | `text-body` |
-| Spacing | 8 steps | `p-4`, `gap-2` |
-| Shape | 4 roles | `rounded-control` |
-| Elevation | 4 levels | `shadow-raised` |
-| Border | 2 widths, 2 styles | `border`, `border-dashed` |
-| Size | 4 control sizes, 3 icon sizes | `h-9`, `size-4` |
-| Layer | 3 layers | `z-raised` |
-| Motion | 1 duration, 1 easing | `duration-base` |
-| Breakpoint | Tailwind's 5 | `lg:` |
+| Colour | `--color-*` | `bg-primary`, `text-muted-foreground` |
+| Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-title`, `font-strong` |
+| Spacing | `--spacing-*` | `gap-related`, `px-gutter`, `h-control-md` |
+| Width | `--container-*` | `max-w-dialog` |
+| Shape | `--radius-*`, `--border-width-*` | `rounded-surface`, `border-hairline` |
+| Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
+| State | `--opacity-*`, `--ring-width-*` | `opacity-inactive`, `ring-focus` |
+| Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
 
-A theme sets every role's value in `theme.css`, so the two sites differ by value only.
+Tailwind has no namespace for durations, so `duration-base` is an `@utility` reading `--motion-duration`, which is `0ms` under `prefers-reduced-motion`. `prose-theme` is the other utility: it points the typography plugin's colours at the theme slots.
 
 ### Colour Roles
 
-Each role has one use, following [shadcn/ui theming](https://ui.shadcn.com/docs/theming): a surface role and its `-foreground` pair. Two roles may share a value in a theme; markup still picks the role by its use.
+Each colour role has one use, with a `-foreground` pair for the text on it, following [shadcn/ui theming](https://ui.shadcn.com/docs/theming).
 
 | Role | Use |
 |---|---|
 | `background`, `foreground` | The page and its text |
-| `card` | A surface resting on the page |
-| `popover` | A surface floating above the page |
-| `primary` | The main action, and the mark of an item in use |
-| `secondary` | A filled surface of lower emphasis |
-| `muted` | A quiet surface; `muted-foreground` for secondary text |
-| `accent` | An interactive item under the pointer or carried |
+| `card`, `popover` | A surface resting on the page, or floating above it |
+| `primary`, `band` | The main action; the full-width brand strip |
+| `secondary`, `muted`, `accent` | A filled, a quiet, and a hovered surface |
 | `selected` | The current or selected item |
 | `border`, `input`, `ring` | Edges, form fields and focus |
 | `destructive`, `success`, `warning`, `info` | Status, with `-muted` for its quiet surface |
 | `scrim` | The shade behind a dialog |
 
-A state colour, such as `primary-hover`, is a token derived from its role, never a colour picked on its own. The mix is a variable, so a theme tunes every state at once. Markup never adds an opacity modifier such as `/90`.
+A state colour is a role of its own: `primary-hover`, `link-hover`, `destructive-hover`, `nav-item-hover`, `subtle-foreground` and `border-subtle`. Each theme picks its value from the palette, and markup never adds an opacity modifier such as `/90`.
 
-```css
-@theme inline {
-  --color-primary-hover: color-mix(in oklab, var(--theme-primary) var(--state-hover), var(--theme-foreground));
-  --color-scrim: color-mix(in oklab, var(--theme-foreground) var(--state-scrim), transparent);
-}
+### Spacing Steps
+
+Spacing tokens name a distance by what it separates, never by its size.
+
+| Token | Size | Separates |
+|---|---|---|
+| `hairline` | 1px | A one-pixel edge |
+| `tight`, `related` | 4px, 8px | Lines inside a part; an icon and its text |
+| `snug`, `part` | 12px, 16px | Inside a control; parts of a molecule |
+| `cluster`, `region` | 24px, 32px | Molecules; regions of a page |
+| `section` | 64px | Sections of a front page |
+| `gutter`, `showcase` | Per theme | The page's edge; a front showcase |
+
+A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. It is added only when that part needs it.
+
+### Token Names
+
+A token name must not make Tailwind reread a layout class. `--spacing-block` would turn `inline-block` from a display into an inline size. The registry refuses to load while a layout class it holds is also a token utility.
+
+```text
+config/design_system.json:
+button.slots.form: a token also makes `inline-block`; rename the token
 ```
 
-### Type Roles
-
-Type is named by use, as Material 3 and Carbon name it, never by size. One utility sets the size, line height and weight together. Each role points at a step of Tailwind's rem scale, and a theme picks the step.
-
-| Role | Use |
-|---|---|
-| `display` | The one statement opening a front page |
-| `headline` | A page's title |
-| `title` | A section's or a card's title |
-| `body` | Running text and table cells |
-| `label` | Controls, navigation and form labels |
-| `caption` | Times, counts and secondary details |
-
-`font-medium` and `font-semibold` emphasise a word inside a role; no other weight is used.
-
-```css
-@theme inline {
-  --text-caption: var(--type-caption);
-  --text-caption--line-height: var(--type-caption-leading);
-  --text-caption--font-weight: var(--type-caption-weight);
-}
-
-[data-theme="front"] { --type-caption: var(--text-sm); --type-caption-leading: var(--text-sm--line-height); }
-```
-
-### Spacing
-
-Spacing uses eight steps of Tailwind's scale, each a multiple of `--spacing`. A theme changes density by changing `--spacing`. `0`, `auto` and the hairline `px` are not steps and stay allowed.
-
-| Step | Size | Use |
-|---|---|---|
-| `1` | 4px | Inside a compact part, such as a badge |
-| `2` | 8px | Between an icon and its text; between a label and its control |
-| `3` | 12px | Inside a small control, sideways |
-| `4` | 16px | Inside a control, sideways; between parts of a molecule |
-| `6` | 24px | Between molecules; inside a card |
-| `8` | 32px | Between sections of a page |
-| `12` | 48px | Around a front section |
-| `16` | 64px | Around a front band |
-
-### Shape
-
-A shape role names the kind of part it rounds, as Material 3 assigns a corner size to each component family.
-
-| Role | Rounds |
-|---|---|
-| `rounded-none` | A full-width band or bar |
-| `rounded-control` | Buttons, inputs, menu and navigation items |
-| `rounded-surface` | Cards, dialogs, menus and slots |
-| `rounded-full` | Badges, avatars and pill controls |
-
-### Elevation
-
-An elevation level says how far a surface sits above the page; its shadow is a variable, so a theme may flatten it.
-
-| Level | Utility | Lifts |
-|---|---|---|
-| Flat | none | The page and bands |
-| Raised | `shadow-raised` | A card resting on the page |
-| Floating | `shadow-floating` | A menu, a popover, a moved or carried part |
-| Modal | `shadow-modal` | A dialog |
-
-### Border
-
-A border is one pixel wide; a two-pixel border marks the item in use, such as the current tab. A solid border frames a part, and a dashed border marks a place still empty or a drop zone. A border draws in `border`, `input` or a status role; on a filled surface, such as the primary band, it draws in that surface's `-foreground`.
-
-| Width | Style | Draws |
-|---|---|---|
-| `border` | Solid | A frame or a rule |
-| `border` | `border-dashed` | An empty place, a drop zone |
-| `border-2` | Solid | The mark of the item in use |
-
-### Size
-
-A control's height and an icon's box come from a fixed set of sizes, so controls side by side line up.
-
-| Size | Control height | Icon box |
-|---|---|---|
-| `sm` | `h-8` | `size-3.5` |
-| `md` | `h-9` | `size-4` |
-| `lg` | `h-10` | `size-5` |
-| `xl` | `h-12` | `size-5` |
-
-A font icon's glyph fills its box through `glyph-*`, such as `size-4 glyph-4`. An image's box comes from its variant, and a content width from Tailwind's `max-w-*` containers.
+Pick a name no layout class ends in, such as `cluster` instead of `block`.
 
 ### Surfaces
 
-A panel is a surface role and an elevation level, drawn by the `Card` atom. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
+A panel is a surface role at an elevation, drawn by the `Card` atom's `variant:`. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
 
-| Panel | Surface | Elevation |
+| Panel | Variant | Surface, elevation |
 |---|---|---|
-| Card on the page | `card` | Raised |
-| Menu, popover, drag copy | `popover` | Floating |
-| Dialog | `popover` | Modal |
-| Dialog backdrop | `scrim` | Flat |
-| Sidebar | `card` | Flat |
-| Tab or segment track | `muted` | Flat |
+| Card on the page | `raised` | `card`, `shadow-raised` |
+| Menu, popover, carried copy | `floating` | `popover`, `shadow-floating` |
+| Dialog | `modal` | `popover`, `shadow-modal` |
+| Dialog backdrop | `scrim` | `scrim`, flat |
+| Sidebar | `flat` | `card`, flat |
+| Tab or segment track, agenda slot | `muted` | `muted`, flat |
 
-### Layers and Motion
+`outline`, `outline_strong`, `outline_subtle`, `dashed`, `secondary` and `highlight` frame a record, a part on the band, a gathering place or a mark on an image.
 
-Parts stack in three layers above the page, and every change animates with one duration and one easing. Motion stops under `prefers-reduced-motion`.
+### Size
 
-| Role | Utility | Use |
+A control's height and an icon's box come from fixed size tokens, so controls side by side line up.
+
+| Size | Control height | Icon box and glyph |
 |---|---|---|
-| Raised layer | `z-raised` | A moved part above its neighbours |
-| Sticky layer | `z-sticky` | The sticky header |
-| Overlay layer | `z-overlay` | Menus, popovers and dialogs |
-| Duration | `duration-base` | Every transition |
-| Easing | `ease-base` | Every transition |
+| `sm` | `h-control-sm`, 2rem | `size-icon-sm text-icon-sm` |
+| `md` | `h-control-md`, 2.25rem | `size-icon-md text-icon-md` |
+| `lg` | `h-control-lg`, 2.5rem | `size-icon-lg text-icon-lg` |
 
-Tailwind has no theme namespace for layers or durations, so `z-raised` and `duration-base` are `@utility` rules in `theme.css`, reading `--layer-*` and `--motion-duration`. `opacity-50` draws a disabled or carried part; no other opacity is used.
-
-### Interaction States
-
-A state changes a part through the role made for it, never through a role that means something else.
-
-| State | Draws with | `Ui::States` |
-|---|---|---|
-| Hover | `accent`, or a filled role's derived `-hover` token | `HOVER` |
-| Current, selected | `selected` | `CURRENT`, `SELECTED` |
-| Focus | `ring` | `FOCUS` |
-| Disabled | `opacity-50` | `DISABLED` |
-| Carried | The source fades; its copy is a `popover` surface | `CARRIED` |
-| Moved, resized | `shadow-floating` and `z-raised` | `MOVED` |
-| Drop target | `accent` with a `primary` edge | `DROP_TARGET` |
+An image's box comes from its variant in `ImageVariants`, so every size an image is shown at has a name there. A content width comes from a `--container-*` token or the page's `container`.
 
 ## Themes
 
-A theme sets the value of every theme token for one site. Both themes define the same names, so any part renders in either.
+A theme sets every `--theme-*` slot for one site. Both themes set the same names, so any part renders in either, and the sites differ by value only.
 
 ```css
-[data-theme="front"] { --theme-primary: var(--color-red-500); }
-[data-theme="admin"] { --theme-primary: var(--color-blue-600); }
+[data-theme="front"] { --theme-brand: var(--color-red-500); }
+[data-theme="admin"] { --theme-brand: var(--color-blue-600); }
 ```
 
-Each shell sets `data-theme` on `<body>`. `@theme inline` resolves the variable where a utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). A theme may also override a scale variable, such as `--radius-md`, or a part token.
+Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
 
-### Site Divergence
+### Tone Scope
 
-The sites differ in one of two ways, and each has one place.
+`[data-tone="inverse"]` trades the brand and its foreground inside one region, so every atom there keeps its default look in the region's colours.
 
-| Difference | Example | Place |
+| Slot | Inside the scope |
+|---|---|
+| `primary`, `primary-hover` | The brand's foreground |
+| `primary-foreground` | The brand |
+| `foreground`, `muted-foreground`, `border`, `ring` | The brand's foreground |
+| `muted` | The brand's hover colour |
+
+The `Band` atom sets the scope, so a primary button on the band turns white and rich text follows through `prose-theme`. A part used by only one site, such as the sidebar, stays neutral and takes its look from the theme.
+
+## Looks
+
+A look is the classes of one part, named in the registry `config/design_system.json`. Nothing else writes a look: a component asks for it by name, and the registry builds it from tokens.
+
+```
+┌───────────┐ asks ┌────────────┐ loads ┌──────────────┐
+│ look(...) │─────▶│ Engine (b) │──────▶│ Registry (a) │
+└───────────┘      └─────┬──────┘       └──────────────┘
+                         │ reads
+                   ┌─────▼──────┐
+                   │ theme.css  │
+                   └────────────┘
+```
+
+- (a) `config/design_system.json`: `classes`, `fragments` and `looks`.
+- (b) `lib/design_system/`, Rails-free, so RuboCop loads it too.
+
+| Section | Holds |
+|---|---|
+| `classes` | What a caller may write: `layout` patterns, look `keywords`, `vendor` classes |
+| `fragments` | Shared state classes, expanded by `@name` |
+| `looks` | Every named entry: atoms, composites, templates, shells |
+
+### Registry Entries
+
+An entry has a root slot and named slots. Each axis adds classes to the root, or to each slot it names.
+
+```json
+"button": {
+  "base": "items-center gap-button-gap @focus @disabled",
+  "slots": { "form": "inline-block" },
+  "variants": { "size": { "sm": "inline-flex h-control-sm px-snug text-label" } },
+  "defaults": { "size": "md", "shape": { "by": "variant", "surface": ["raised"], "else": "square" } },
+  "multiple": ["interactions"],
+  "required": ["role"],
+  "compound": [{ "when": { "size": "xl" }, "class": "..." }]
+}
+```
+
+A part may be a string, or a list mixing strings and references such as `{ "ref": "card", "variant": "floating" }`. A slot then reuses another entry and adds to it. A default may be keyed by another axis, as the card's shape follows its variant.
+
+### Entry Kinds
+
+An atom's entry holds its look: colour, type, shape and state. Every entry above it is placement: layout classes, spacing tokens and references to atom entries by name.
+
+| Kind | Entries | Asked by |
 |---|---|---|
-| Value | Colour, radius, shadow, font | The theme's variables in `theme.css` |
-| Structure | A part shows or arranges differently | A `front:` or `admin:` variant inside an atom |
+| Atom look | `button`, `card`, `text`, `heading` | The atom |
+| Arrangement | `stack`, `row`, `grid`, `container` | Any level above atoms |
+| Composite placement | `sidebar`, `dialog`, `agenda_editor` | Its composite |
+| Page placement | `landing`, `article`, `profile`, `form_page` | Its template |
+| Shell placement | `shell` | A layout |
 
-The `front` and `admin` variants are `@custom-variant`s on `data-theme`. Only atoms use them, and each use is listed in this section with its reason; none exists yet.
+A breakpoint never comes as an argument. A named entry carries its own responsive classes, such as `article`'s `lg:flex-row`. Translations such as `-translate-y-1/2` are written only in the registry.
 
-A part used by only one site, such as the sidebar, stays neutral: it takes its look from the theme like any other part.
+### State Fragments
+
+A fragment draws one state from an attribute, so every part shows it the same way. An entry expands it with `@name`.
+
+| Fragment | State | Set by |
+|---|---|---|
+| `focus`, `disabled`, `invalid` | Keyboard focus; unavailable; failed validation | `:focus-visible`, `disabled`, `aria-invalid` |
+| `hover`, `quiet` | Under the pointer | `:hover` |
+| `highlighted`, `selected` | Under keys in a list; chosen | `data-highlighted`, `aria-selected` |
+| `current` | The current page or item | `aria-current` |
+| `carried`, `moved` | Carried to another list; following the pointer | `data-dragging`, `data-drag-preview`, `data-resizing` |
+| `reordered`, `resized` | Moved along its row; sized by the drag | `--drag-x`, `--resize-*` |
+| `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
+
+The card's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+
+### Look Helper
+
+`LooksHelper#look` asks the registry for an entry's slot at the chosen axes. A caller adds its own classes through `class:`, and those may only be layout.
+
+```erb
+<div class="<%= look(:stack, gap: :cluster) %>">
+<%= tag.div(class: look(:card, variant: :muted, padding: :part, class: "hidden lg:block")) %>
+```
+
+| Argument | Takes |
+|---|---|
+| `name`, `slot` | An entry, and one of its slots; `:root` by default |
+| `**axes` | One value per axis, a list for a `multiple` axis |
+| `class:` | Layout classes, or a value `look(...)` returned |
+
+`look` returns `DesignSystem::Classes`. A caller may pass that value on unchanged as another look's `class:`. A placement drawn from the registry is not a look written by hand. An unknown entry, slot, axis or value raises.
+
+### Class Kinds
+
+`DesignSystem::Classifier` sorts every class by what may write it. Variants such as `lg:` and `hover:` are stripped first.
+
+| Kind | Example | Written in |
+|---|---|---|
+| Layout | `flex`, `hidden`, `col-(--column)`, `m-auto` | Anywhere |
+| Token | `bg-card`, `gap-part`, `rounded-control` | The registry |
+| Look keyword | `truncate`, `border-dashed`, `-translate-y-1/2` | The registry |
+| Vendor | `fa`, `fa-*`, `prose` | The registry |
+| Raw | `bg-blue-600`, `w-[20px]`, `p-4` | Nowhere |
+
+Layout arranges without a value: display, position, flex and grid, sizing keywords, interactivity and accessibility. A margin other than `m-auto` or `m-0` is placement, so it comes from an entry.
+
+### Registry Loading
+
+The registry loads once per code reload. It validates every string in every entry before a page renders.
+
+1. Read the tokens from `theme.css` and the entries from `config/design_system.json`.
+2. Refuse any class that is neither a token, a look keyword, a vendor class nor layout.
+3. Refuse any layout class a token also makes.
+4. Build every slot of every entry, refusing unknown axes and values.
+
+`config/initializers/design_system.rb` resets the registry in `to_prepare`. `config/application.rb` adds both files to `watchable_files`, so an edit reloads like code. In development and test the registry is strict: a non-layout `class:` raises. Elsewhere it passes, so a page never fails over a class.
 
 ## Atoms
 
-An atom renders one part: a button, a badge, an input. It owns that part's look in every state, and it is neutral to the site.
+An atom renders one part: a button, a badge, an input. It owns that part's look in every state, by naming its registry entry, and it is neutral to the site.
 
 | Rule | Reason |
 |---|---|
 | Takes no slots; a frame atom may render an `Icon` or a `Heading` | Its parts are fixed |
-| Draws only with tokens: no site name, no hard-coded value | A theme changes it |
+| Asks its own entry for every look | A theme or the registry changes it |
 | Styles states from attributes: `aria-*`, `data-*`, `disabled` | State and look never disagree |
 | Names every control: visible label or `aria-label` | Assistive technology can announce it |
 
-States use Tailwind's attribute variants, such as `aria-selected:` and `data-open:`. A state Tailwind has no variant for gets a `@custom-variant` in `theme.css`.
+States use Tailwind's attribute variants, such as `aria-selected:` and `data-open:`. A state Tailwind has no variant for gets a `@custom-variant` in `theme.css`, as `aria-current` does.
 
 ### Variant Axes
 
-Each argument that picks a look is one axis, backed by a constant named after it. Classes every value shares sit in `BASE`.
+Each argument that picks a look is one axis of the atom's entry, and the atom passes it to `look` unchanged.
 
 ```ruby
-BASE = "items-center justify-center gap-1 #{States::FOCUS} #{States::DISABLED}"
-VARIANTS = { primary: "bg-primary text-primary-foreground", outline: "border border-input" }.freeze
-SIZES = { sm: "inline-flex h-8 px-3 text-sm", md: "inline-flex h-9 px-4 text-sm" }.freeze
+look(:button, variant: @variant, size: @size, shape: @shape, class: @html[:class])
 ```
 
-An axis sets only its own properties, so switching one axis never moves another. A variant names a difference of meaning within one theme, such as `primary` and `outline`. It never names a site; a site's look is a theme value. A state is an attribute, never a variant.
+An axis sets only its own properties, so switching one axis never moves another. A variant names a difference of meaning within one theme, such as `primary` and `outline`. It never names a site, since a site's look is a theme value. A state is an attribute, never a variant.
 
-### Size and Spacing
+### Atom Box
 
 A part's box comes from its content or its arguments, so it looks the same in any container.
 
 | Part | Owns | Leaves to its parent |
 |---|---|---|
-| Atom | Display, size, inner padding | Its outer margin |
+| Atom | Display, size, inner padding | Where it sits |
 | Frame atom | Gap between children, its padding, overflow | Where it sits |
 | Image | Width and height of its variant | Scaling down in a narrow container |
 
-A frame atom, such as a card, wraps the content it is given and spaces it with `gap`. A caller places a part with a margin passed in `class:`.
+A frame atom, such as a card, wraps the content it is given and spaces it with `gap`. A caller places a part through `class:`, with layout or with a placement entry it asked the registry for.
 
-### States
+## Composites
 
-`Ui::States` holds the classes each state draws, so every control shows it the same way. It belongs to the atoms, so the look checks pass it as they pass an atom.
-
-| Constant | State | Set by |
-|---|---|---|
-| `FOCUS` | Keyboard focus | `:focus-visible` |
-| `DISABLED` | Unavailable | `disabled` |
-| `INVALID` | Failed validation | `aria-invalid`, from `field_error_proc` |
-| `CURRENT` | The current page or item | `aria-current` |
-| `HOVER` | Under the pointer | `:hover` |
-| `HIGHLIGHTED` | Under the pointer or keys in a ui-sdk list or menu | `data-highlighted` |
-| `SELECTED` | Picked up or chosen in a list | `aria-selected` |
-| `CARRIED` | Grabbed and carried to another list | `data-dragging`, `data-drag-preview` |
-| `MOVED` | Following the pointer itself | `data-dragging`, `data-resizing` |
-| `REORDERED` | Grabbed and moved along its row | `data-dragging`, `--drag-x` |
-| `RESIZED` | Taking the box the drag gives it | `data-resizing`, `--resize-*` |
-| `DROP_TARGET` | Where a drop would land | `data-active` |
-| `EMPTY` | A place with nothing in it yet | `data-empty` |
-
-A collapsed region is `hidden` or `inert`, so the keyboard skips it.
-
-## Molecules and Organisms
-
-A molecule forms one unit from atoms, and an organism forms a section from molecules. Neither owns a look: both arrange and space the parts below them.
+A molecule forms one unit from atoms, and an organism forms a section from molecules. Neither names a look: both arrange the parts below them with layout classes and placement entries.
 
 | Rule | Reason |
 |---|---|
 | Takes parts through slots, not HTML arguments | Rails escapes slot content ([ViewComponent](https://viewcomponent.org/best_practices.html)) |
-| Arranges and spaces only: `flex`, `grid`, `gap-*`, `p-*` | Every look has one owner, the atom |
+| Arranges through `stack`, `row`, `grid` or its own entry | Every look has one owner, the atom |
 | A molecule is shared by both sites | One concept is drawn one way |
 | An organism may differ per site, built from the same molecules | Sections differ in structure, not in their units |
 | Takes options from uses that exist | A speculative option is never used |
@@ -359,93 +381,109 @@ A function differs by composition. An organism adds behaviour and controls aroun
 └───────────┘
 ```
 
-- (a) The front's table of one day; the editor is the admin's grid of one day.
+- (a) The front's grid of one day; the editor is the admin's grid of one day.
 - (b) One slot: its time, title, speakers, language and tags.
 
-A molecule has a root and named parts, as a ui-sdk component does ([parts and composition](https://ui-sdk.dev/docs/react/parts-and-composition)). A position computed from data, such as a slot's rows and columns, goes in an inline `style`, since no class can name it. A script that computes one sets a custom property, such as `--row`, which a class like `row-(--row)` reads.
+### Computed Positions
 
-## Templates and Pages
+A molecule has a root and named parts, as a ui-sdk component does ([parts and composition](https://ui-sdk.dev/docs/react/parts-and-composition)). A position computed from data, such as a slot's rows and columns, has no class that can name it.
 
-A template is a kind of page, shared by both sites; a page fills one with data. A shell wraps every page of one site with its theme, navigation and assets.
+| Position from | Carried by | Read by |
+|---|---|---|
+| Server data | An inline `style` | The browser |
+| A script | A custom property, such as `--column` | A layout class, such as `col-(--column)` |
+
+## Templates
+
+A template is a kind of page and owns the page's rhythm: the space between its sections and around its content. A view fills one with data, and a shell wraps every view of one site with its theme, navigation and assets.
 
 ```
 ┌──────────────┐  wraps  ┌──────────────┐  fills  ┌──────────────┐
-│ Shell        │────────▶│ Template     │◀────────│ Page         │
+│ Shell        │────────▶│ Template     │◀────────│ View         │
 └──────────────┘         └──────────────┘         └──────────────┘
 ```
 
 | Level | Built as | May hold |
 |---|---|---|
-| Shell | ERB layout | Theme, organisms around every page |
-| Template | ViewComponent with slots | Organisms arranged: `flex`, `grid`, `gap-*`, `p-*` |
-| Page | ERB view | Data put into a template's slots, one-off content |
+| Shell | ERB layout | Theme, organisms around every page, its `shell` entry |
+| Template | ViewComponent with slots | Organisms, placed by its own entry |
+| View | ERB view | Data in a template's slots, layout classes, arrangement entries |
 
-A page arranges nothing of its own beyond one-off content. Markup repeated on two or more pages belongs to a template, an organism or a molecule.
+A view writes no margin and no look. Markup repeated on two or more views belongs to a template, an organism or a molecule.
+
+### Landing Sections
+
+`Templates::LandingComponent` holds the front pages as sections one after another. Each section takes a `width:` that places it and a `rhythm:` that spaces it, so a view writes no margin.
+
+| `width:` | Places the section |
+|---|---|
+| `contained` | In the page's container, inside the gutter |
+| `inset` | Inset by the gutter, with the container inside |
+| `full` | Across the full width, such as a band or a slider |
+
+| `rhythm:` | Spaces it by |
+|---|---|
+| `none` | Nothing |
+| `page`, `section` | `region` or `section` above and below |
+| `showcase`, `blocks` | The theme's `showcase` step |
+| `days` | Each child at the agenda's top and region |
+
+An empty section takes its margin away with it.
 
 ## Catalogue
 
 The catalogue is the finite set of parts: one row each, with its behaviour and its use. A new need first looks for its row here; a part not listed is added to the catalogue before it is built. Lookbook shows each row's preview.
 
-| Level | Rows | Owns a look |
+| Level | Rows | Names a look |
 |---|---|---|
-| Atom | 28 | Yes |
+| Atom | 26 | Yes |
 | Molecule | 14 general, 10 domain | No |
 | Organism | 15 | No |
-| Template | 5 | No |
+| Template | 6 | No |
 
-### Atoms
+### Atom Catalogue
 
-Each atom is one part a person sees or uses, so it is the only place a look is written.
+Each atom is one part a person sees or uses, so it is the only component that names a look.
 
 | Atom | ui-sdk part | Use |
 |---|---|---|
 | `Heading` | — | Names a page or a section at a type role |
-| `Text` | — | A run of text at a type role and tone |
+| `Text` | — | Text at a type role and tone, a label or a hint |
 | `Prose` | — | Rich text from the editor |
 | `Link` | Native `<a>` | Goes to another page |
 | `Badge` | — | A short label on a record |
 | `Icon` | — | A glyph beside the text naming it |
 | `Image` | — | An attached picture at its variant's size |
-| `Embed` | — | A video or a stream from another site |
+| `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person or the site |
 | `Separator` | Separator | Divides content |
 | `Button` | Button | Runs an action, or a link drawn as one |
-| `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date, a time or a password |
-| `Select` | Select | Chooses from a popup list |
-| `Checkbox` | Checkbox | Turns one option on or off |
-| `FileInput` | File Input | Chooses a file |
-| `Label` | Label | Names a control |
-| `Hint` | Field description | Describes a control |
-| `Card` | — | A surface resting on the page |
-| `Band` | — | A full-width strip in the primary colour |
-| `Topbar` | — | The bar across the top of a page |
+| `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
+| `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
+| `Card`, `Band`, `Topbar` | — | A surface, the brand strip, the top bar |
 | `Alert` | — | Announces a status |
-| `NavItem` | Navigation link | One entry of a navigation, marked current |
-| `Tab` | Tabs tab | One view of a page, marked current |
-| `MenuItem` | Menu item | One action or link in a menu |
-| `Segment` | Segmented Control item | One option of a segmented control |
-| `TableRow`, `TableCell`, `TableHeaderCell` | — | One row, value or column of a table |
 
-### Molecules
+`NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
+
+### Molecule Catalogue
 
 Each molecule is one unit both sites use, so one concept is drawn one way.
 
 | Molecule | ui-sdk component | Use |
 |---|---|---|
-| `Field` | Field | A control with its label, hint and error |
-| `ImageField` | Field, File Input | An upload with its current image and removal |
+| `Field`, `ImageField` | Field, File Input | A control with its label, hint and error; an upload |
 | `FormErrors` | — | A record's errors above its form |
 | `PageHeader` | — | A page's title and description |
 | `OutlineCard` | — | A titled card with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view |
 | `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a button |
-| `NavGroup` | Collapsible | Navigation entries that expand |
+| `SidebarGroup` | Collapsible | Navigation entries that expand |
 | `Breadcrumb` | — | The trail from the home page |
 | `RowActions` | — | The actions on one table row |
 | `Toolbar` | Toolbar | Controls acting on one view, one tab stop |
 | `Toast` | Toast | A notice that leaves by itself |
-| `EmptyState` | — | What a list shows with nothing in it, and how to add |
+| `EmptyState` | — | A list with nothing in it, and how to add |
 
 ### Domain Molecules
 
@@ -462,38 +500,37 @@ A domain molecule draws one record, the same way on both sites.
 | `Pass`, `Plan`, `StreamingTrack` | An offer in an `OutlineCard` |
 | `Block` | Rich text or a stream player |
 
-### Organisms
+### Organism Catalogue
 
 Each organism is one section of a page, built from the molecules above.
 
 | Organism | ui-sdk component | Use |
 |---|---|---|
 | `Navigation` | Collapsible | The front site's header |
-| `Sidebar` | — | The admin's navigation |
+| `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s |
 | `Footer` | — | The front site's foot |
 | `Section` | — | A titled section of a front page |
-| `Table` | — | Records in rows |
-| `Form` | — | Errors, fields and actions of one record |
-| `Dialog` | Dialog | A focused task over the page |
-| `AlertDialog` | Alert Dialog | Confirms an action |
-| `Agenda::Day` | — | One day of the agenda as a table |
+| `Table`, `Form` | — | Records in rows; a record's errors, fields and actions |
+| `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
+| `Agenda::Day` | — | One day of the agenda as a grid |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
 | `Slider` | Carousel | The slides at the top of a page |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |
 | `ProposalForm` | — | The call for proposals |
 
-### Templates
+### Template Catalogue
 
 Each template is one kind of page, shared by both sites.
 
-| Template | Holds | Pages |
+| Template | Holds | Views |
 |---|---|---|
 | `List` | `PageHeader`, a `Table` in a `Card` | Admin indexes |
 | `Form` | `PageHeader`, a `Form` in a `Card` | Admin new and edit, sign-in |
 | `Editor` | `PageHeader`, one editing organism | The agenda editor |
 | `Article` | An article beside related entries | A news article |
-| `Landing` | `Section`s one after another | Front pages |
+| `Profile` | A person, then their sessions on the band | A speaker |
+| `Landing` | Sections one after another | Other front pages |
 
 ## Behaviour
 
@@ -505,7 +542,7 @@ The behaviour axis decides who drives a part, in this order.
 | ui-sdk part | Keys, focus, ARIA and state attributes for the person's task | Button, Dialog, Menu, Tabs |
 | Stimulus controller | Glue: from a part's events to its properties or to the server | `agenda-editor` |
 
-A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/references/build-interface.md) uses that component, with the native element inside it where ui-sdk wraps one. Checkbox, Select, File Input and Segmented Control have no native element and join the form once upgraded. A page with them needs JavaScript, as every admin page does. A task it does not list, such as dragging slots across rooms, gets a primitive of our own built from ui-sdk's behaviours. A link or plain content needs no part. A `role` such as `menu`, `dialog` or `tablist` comes only from a ui-sdk part.
+A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/references/build-interface.md) uses that component, with the native element inside it where ui-sdk wraps one. Checkbox, Select, File Input and Segmented Control join the form once upgraded, so a page with them needs JavaScript, as every admin page does. A task it does not list, such as dragging slots across rooms, gets a primitive of our own. A link or plain content needs no part. A widget `role` such as `menu`, `dialog` or `tablist` comes only from a ui-sdk part.
 
 ### Glue Controllers
 
@@ -527,9 +564,9 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | `app/javascript/application.js` | `app/javascript/controllers/` |
 | `app/javascript/admin.js` | `app/assets/javascripts/controllers/` |
 
-### Primitive Elements
+### Elements
 
-Our own primitives are custom elements in `app/assets/javascripts/elements/`. The server renders a root and its parts as tags, and each upgraded part writes its `role`, `tabindex` and state attributes, with `data-slot="<primitive>-<part>"`.
+Our own primitives are custom elements in `app/assets/javascripts/elements/`, built from ui-sdk's behaviours. The server renders a root and its parts as tags, and each upgraded part writes its `role`, `tabindex` and state attributes, with `data-slot="<primitive>-<part>"`.
 
 ```erb
 <%= tag.agenda_editor(data: { controller: "agenda-editor", action: "slotchange->agenda-editor#moveSlot" }) do %>
@@ -567,7 +604,18 @@ The agenda editor saves each drag, or each change made from the keyboard, at onc
 | Unschedule a session | Its slot onto the unscheduled ones | The slot without its session, in place |
 | Reorder rooms | A room's name; Space, Left or Right, Space | The room's new column |
 
-A scheduled session is part of its slot, and only an unscheduled one is carried, into an empty slot or onto the rooms. An empty slot dropped on the unscheduled ones changes nothing. A carried session or room leaves a dashed place, and a `popover` copy follows the pointer. Escape puts it back. A save refreshes the editor. A refused change opens its form with the reason.
+### Carried Parts
+
+A scheduled session is part of its slot, and only an unscheduled one is carried, into an empty slot or onto the rooms.
+
+| Moment | Shows |
+|---|---|
+| Carrying | A dashed place, and a `popover` copy following the pointer |
+| Escape | The part back in its place |
+| A save | The editor refreshed |
+| A refused change | Its form, with the reason |
+
+An empty slot dropped on the unscheduled ones changes nothing.
 
 ## Forms
 
@@ -593,18 +641,32 @@ A scheduled session is part of its slot, and only an unscheduled one is carried,
 
 Admin controllers set it as the default builder. A form outside them passes `builder: Ui::FormBuilder` ([ViewComponent known issues](https://viewcomponent.org/known_issues.html)).
 
+## Test Hooks
+
+A test finds an element through `data-testid`, never through a look class. `test_id` renders the attribute only in the test environment, so production markup carries none.
+
+```erb
+<%= tag.div(class: look(:game, :team), **test_id("game-team")) do %>
+```
+
+| Side | Uses |
+|---|---|
+| Markup | `**test_id("name")` from `LooksHelper` |
+| Capybara | `Capybara.test_id = "data-testid"`, in `test/support/capybara.rb` |
+| Component test | `assert_selector "[data-testid=name]"` |
+
 ## Previews
 
 Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. Previews build unsaved records, so they show the same page in development and in tests.
 
 | Part of a preview | Shows in Lookbook |
 |---|---|
-| Comment above the class and each scenario | Notes: what it is for and where it is used |
-| `@param` for each variant axis | Params that switch every value |
+| Comment above the class and each scenario | Notes: its level and where it is used |
+| `@param` for each axis | Params that switch every value |
 | `@display theme`, `@display max_width` | The theme and the width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 
-A scenario shows combinations the app uses, and opens a state through the component's own argument. A shared part has a scenario in each theme.
+A `@param` may list an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`. A scenario shows combinations the app uses, and opens a state through the component's own argument. A shared part has a scenario in each theme.
 
 ### Files
 
@@ -618,19 +680,28 @@ Lookbook runs at `/lookbook` in development.
 
 ## Checks
 
-`bin/ci` checks the rules that markup can break.
+`bin/ci` checks the rules that markup can break. The Herb rule and the cop read the same layout patterns and tokens as the registry.
 
 | Rule | Check |
 |---|---|
+| A hand-written class is layout | Herb rule `design-system-layout-only`, RuboCop `DesignSystem/LayoutOnly` |
+| Every registry class is a token, keyword, vendor class or layout | Registry loading, `DesignSystem::RegistryTest` |
+| No token rewrites a layout class | Registry loading, `DesignSystem::RegistryTest` |
+| `theme.css` holds tokens only | `DesignSystem::StylesheetTest` |
+| Widget roles only from ui-sdk parts | Herb rule `design-system-hand-rolled-role` |
+| Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Every preview renders, with Notes and Params | `Ui::PreviewsTest` |
 | One `h1` per page, no skipped level | `PageOutlineTest` |
-| Colour from semantic tokens | Herb rule `design-system-palette-color` |
-| No arbitrary values | Herb rule `design-system-arbitrary-value` |
-| Roles only from ui-sdk parts | Herb rule `design-system-hand-rolled-role` |
-| Only atoms style parts | Herb rule `design-system-layout-style`, RuboCop `DesignSystem/ElementLook` |
-| Every look is a foundation role | Herb rule `design-system-foundation-role`, RuboCop `DesignSystem/FoundationRole` |
-| Tokens and scale in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
-| Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Markup, ERB and accessibility | Herb's default rules |
 
-The Herb rules and the cops read the roles from `theme.css`, and the atom list and the fixed scales from `config/design_system.json`. The catalogue, the theme and the checks thus name the same set. Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). ESLint checks the scripts with `eslint.config.mjs`. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
+### Check Scope
+
+Each check runs where the classes it reads are written, and again before code leaves the machine.
+
+| Check | Reads | Runs on |
+|---|---|---|
+| `design-system-layout-only` | `app/views`, `app/components`, previews | Edit hook, pre-commit, `bin/ci` |
+| `DesignSystem/LayoutOnly` | `class:` pairs, `class_names`, `token_list` in `app/**/*.rb`, previews | Edit hook, pre-commit, `bin/ci` |
+| Strict registry | Every `look(..., class:)` rendered | Development and test |
+
+`.herb/design-system.mjs` reads the layout list from the registry for Herb, as `lib/design_system/classifier.rb` does for Ruby. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.

@@ -120,7 +120,7 @@ The admin and the front site are built from one design system (`docs/design-syst
 
 | Topic | Rule |
 |---|---|
-| Markup | No palette colours or arbitrary values, and only atoms style parts (`docs/design-system.md`); Herb and RuboCop check it in `bin/ci` |
+| Markup | A hand-written class is layout only; looks are named in `config/design_system.json` and reached through `look(...)` (`docs/design-system.md`); Herb and RuboCop check it in `bin/ci` |
 | Icons | Font Awesome 4.x through `Ui::IconComponent` ([icons](https://fontawesome.com/v4/icons/)) |
 | Stimulus | Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/` |
 | Primitives | ui-sdk custom elements in `app/assets/javascripts/elements/`, imported by `admin.js` (`docs/design-system.md`) |
@@ -134,7 +134,8 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 
 | Item | Where |
 |---|---|
-| Configuration | `app/assets/stylesheets/theme.css` (colour tokens per `data-theme`) |
+| Tokens | `app/assets/stylesheets/theme.css` (tokens only, theme slots per `data-theme`) |
+| Looks | `config/design_system.json`, which Tailwind scans as a source |
 | Build | `pnpm build:css`, or `pnpm build:css --watch` |
 
 ### Key Files
