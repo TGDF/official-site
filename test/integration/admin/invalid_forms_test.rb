@@ -4,16 +4,19 @@ require "test_helper"
 
 module Admin
   class InvalidFormsTest < ActionDispatch::IntegrationTest
+    # Days and rooms are edited only in the agenda editor's dialog.
+    AGENDA_DIALOG = { "Turbo-Frame" => "agenda_dialog" }.freeze
+
     setup { sign_in admin_users(:admin) }
 
     test "refuses to create a day without a label" do
-      post admin_days_path, params: { day: { label: "" } }
+      post admin_days_path, params: { day: { label: "" } }, headers: AGENDA_DIALOG
 
       assert_rejected Day, :label
     end
 
     test "refuses to blank the label of a day" do
-      patch admin_day_path(days(:day_one)), params: { day: { label: "" } }
+      patch admin_day_path(days(:day_one)), params: { day: { label: "" } }, headers: AGENDA_DIALOG
 
       assert_rejected Day, :label
     end
@@ -85,21 +88,15 @@ module Admin
     end
 
     test "refuses to create a room without a name" do
-      post admin_rooms_path, params: { room: { name: "" } }
+      post admin_rooms_path, params: { room: { name: "" } }, headers: AGENDA_DIALOG
 
       assert_rejected Room, :name
     end
 
     test "refuses to blank the name of a room" do
-      patch admin_room_path(rooms(:main_hall)), params: { room: { name: "" } }
+      patch admin_room_path(rooms(:main_hall)), params: { room: { name: "" } }, headers: AGENDA_DIALOG
 
       assert_rejected Room, :name
-    end
-
-    test "refuses a room whose order another room of the year holds" do
-      post admin_rooms_path, params: { room: { name: "Side Hall", order: rooms(:main_hall).order } }
-
-      assert_rejected Room, :order, :taken, value: rooms(:main_hall).order
     end
 
     test "refuses to create a sponsor level without a name" do

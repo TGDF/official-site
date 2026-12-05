@@ -2,11 +2,9 @@
 
 module Admin
   class DaysController < Admin::BaseController
-    before_action :find_day, except: %i[index new create]
+    before_action :find_day, except: %i[new create]
+    before_action(only: %i[new edit]) { open_in_agenda_editor(@day&.id) }
 
-    def index
-      @days = Day.all
-    end
 
     def new
       @day = Day.new
@@ -16,20 +14,20 @@ module Admin
 
     def create
       @day = Day.new(day_params)
-      return close_dialog_or_redirect_to(admin_days_path) if @day.save
+      return close_dialog_or_redirect_to(admin_agenda_path) if @day.save
 
       render :new, status: :unprocessable_content
     end
 
     def update
-      return close_dialog_or_redirect_to(admin_days_path) if @day.update(day_params)
+      return close_dialog_or_redirect_to(admin_agenda_path) if @day.update(day_params)
 
       render :edit, status: :unprocessable_content
     end
 
     def destroy
       @day.destroy
-      close_dialog_or_redirect_to admin_days_path
+      close_dialog_or_redirect_to admin_agenda_path
     end
 
     private

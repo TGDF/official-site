@@ -17,7 +17,7 @@ module Agenda
       slot(day, "09:30", "10:20", 1..2, title: "開幕演講")
       slot(day, "09:30", "10:00", 3..3, title: "短講")
       slot(day, "10:30", "11:15", 2..2)
-      render(EditorComponent.new(day:, rooms:, slots: day.slots))
+      render(EditorComponent.new(day:, rooms:, slots: day.slots, unscheduled: Session.where(slot_id: nil)))
     end
 
     private

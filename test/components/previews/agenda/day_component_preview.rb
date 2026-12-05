@@ -7,7 +7,7 @@ module Agenda
   #
   # - Level: Element
   # - Kind: Domain
-  # - Used in: app/views/agendas/show.html.erb, app/views/admin/slots/index.html.erb
+  # - Used in: app/views/agendas/show.html.erb
   class DayComponentPreview < ViewComponent::Preview
     # A day with a break over every room, a keynote over two rooms beside a short talk, and a
     # talk of its own length.
@@ -19,14 +19,6 @@ module Agenda
       slot(day, "10:00", "11:00", 3..3, subject: "從概念設計到虛幻引擎，在前期階段探索遊戲視覺的可能性")
       slot(day, "10:30", "11:00", 1..2, title: "休息")
       render(DayComponent.new(day:, rooms:))
-    end
-
-    # The admin agenda: every slot links to its form, and a slot kept for later shows its day and time.
-    def editable
-      day = Day.new(label: "In-Person Day 1", date: Date.new(2026, 7, 15))
-      slot(day, "09:00", "09:30", 1..3, title: "報到")
-      slot(day, "09:30", "10:30", 1..1)
-      render(DayComponent.new(day:, rooms:, editable: true))
     end
 
     private

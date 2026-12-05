@@ -55,14 +55,6 @@ module Agenda
       assert_no_selector "article"
     end
 
-    test "shows every slot as a link to its form when editable" do
-      slot = place("10:00", "11:00", @rooms[0])
-
-      render_day(editable: true)
-
-      assert_link "Day 1 - 10:00 ~ 11:00", href: "/admin/slots/#{slot.id}/edit"
-    end
-
     test "links a session to its first speaker, with its speakers, language and tags" do
       talk = sessions(:keynote)
       talk.update!(language: "ZH", translated_language: "EN")

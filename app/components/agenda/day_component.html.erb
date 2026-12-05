@@ -11,7 +11,7 @@
       <%= tag.div(clock(from), class: "hidden lg:block py-4 pr-4 text-sm text-muted-foreground", style: "grid-row: #{row(from)}; grid-column: 1") %>
     <% end %>
     <% slots.each do |slot| %>
-      <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), editable: @editable, style: placement(slot)) %>
+      <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), style: placement(slot)) %>
     <% end %>
   <% end %>
 <% end %>

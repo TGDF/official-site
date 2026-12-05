@@ -2,21 +2,13 @@
 
 module Admin
   module PageHelper
-    # A form page's panel: a card on its own page, or a dialog when a turbo-frame loads the page,
-    # as the agenda editor does, so the form opens over the editor. Given the record's path as
-    # `destroy:`, the panel offers to delete it beside its title, outside the form, so a save never
-    # carries the delete's method.
+    # A form's dialog inside the turbo-frame that loaded it, so the form opens over the agenda
+    # editor. Given the record's path as `destroy:`, the dialog offers to delete it beside its
+    # title, outside the form, so a save never carries the delete's method.
     def admin_form_panel(title, destroy: nil, &)
-      delete = destroy && admin_destroy_button(destroy)
-      unless turbo_frame_request?
-        return render(Ui::CardComponent.new(title:)) do
-          tag.div(class: "space-y-6") { safe_join([ (tag.div(delete, class: "flex justify-end") if delete), capture(&) ].compact) }
-        end
-      end
-
       turbo_frame_tag(turbo_frame_request_id) do
         render(Ui::DialogComponent.new(title:, close: t("admin.shared.close"))) do |dialog|
-          dialog.with_action { delete } if delete
+          dialog.with_action { admin_destroy_button(destroy) } if destroy
           capture(&)
         end
       end

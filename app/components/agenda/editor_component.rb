@@ -5,8 +5,11 @@ module Agenda
   # minutes, so a slot's height follows its length and a time is a place on the grid. The day shows
   # from 09:00 to 18:00, widened to the whole hours its slots reach.
   #
-  # A room's name and a slot open their forms in the editor's dialog; the agenda-editor controller
-  # draws the time scale's lines and turns a drag over the rooms into a new slot's form.
+  # A room's name and a slot open their forms in the editor's dialog. The agenda-editor controller
+  # draws the time scale's lines and turns drags into changes: over the rooms into a new slot's form,
+  # a slot to move or resize it, a session from the unscheduled ones into a slot, and a room's name
+  # to reorder the rooms. Each change is sent through the writer form into the dialog's frame, so a
+  # save redraws the editor and a refused one opens its form with the reason.
   class EditorComponent < ViewComponent::Base
     STEP = 5
     OPENS = 9 * 60
@@ -15,11 +18,12 @@ module Agenda
     DEFAULT_SCALE = 15
     FRAME = "agenda_dialog"
 
-    def initialize(day:, rooms:, slots:)
+    def initialize(day:, rooms:, slots:, unscheduled:)
       super()
       @day = day
       @rooms = rooms
       @slots = slots
+      @unscheduled = unscheduled
     end
 
     # The first and last minute of the day shown, on whole hours.
@@ -45,9 +49,20 @@ module Agenda
     def hour_style(minute) = "grid-row: #{row(minute)} / span #{60 / STEP}; grid-column: 1"
 
     def placement(slot)
-      columns = slot.room_ids.filter_map { |id| @rooms.index { |room| room.id == id } }
+      lanes = lanes(slot)
       "grid-row: #{row(minutes(slot.starts_at))} / #{row(minutes(slot.ends_at))}; " \
-        "grid-column: #{columns.min + 2} / #{columns.max + 3}"
+        "grid-column: #{lanes.first + 2} / #{lanes.last + 3}"
+    end
+
+    # The form the controller fills in and sends for each change; it carries the method and the
+    # authenticity token, and answers into the dialog's frame.
+    def writer = form_tag("", method: :patch, hidden: true, data: { agenda_editor_target: "writer", turbo_frame: FRAME }) { "" }
+
+    # What the controller needs to move or resize a slot: its time and the lanes it spans.
+    def slot_data(slot)
+      lanes = lanes(slot)
+      { agenda_editor_target: "slot", update_url: admin_slot_path(slot), session_id: slot.session_id,
+        starts_at: minutes(slot.starts_at), ends_at: minutes(slot.ends_at), lane: lanes.first, span: lanes.count }
     end
 
     def clock(minute) = format("%<hour>02d:%<minute>02d", hour: minute / 60, minute: minute % 60)
@@ -55,5 +70,8 @@ module Agenda
     private
 
     def minutes(time) = (time.hour * 60) + time.min
+
+    # The lanes, counted from zero, of the rooms a slot occupies.
+    def lanes(slot) = slot.room_ids.filter_map { |id| @rooms.index { |room| room.id == id } }.minmax.then { |first, last| first..last }
   end
 end

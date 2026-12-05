@@ -42,81 +42,6 @@ module Admin
       assert_no_css "tr td", text: "Programming"
     end
 
-    test "lists the agenda rooms" do
-      create_rooms
-
-      visit_admin "場地", group: "議程"
-
-      assert_css "tr td", text: "Room 1"
-      assert_css "tr td", text: "Room 2"
-    end
-
-    test "creates an agenda room" do
-      visit_admin "新增場地", group: "議程"
-      fill_in_form :room, name: "Room 3", order: "3"
-      submit_with "新增場地"
-
-      assert_css "tr td", text: "Room 3"
-    end
-
-    test "edits an agenda room" do
-      create_rooms
-
-      visit_admin "場地", group: "議程"
-      edit_row "Room 1", :room, name: "Room 3", order: "3", submit: "更新場地"
-
-      assert_css "tr td", text: "Room 3"
-    end
-
-    test "deletes an agenda room" do
-      create_rooms
-
-      visit_admin "場地", group: "議程"
-      click_on_row "Room 1", "刪除"
-
-      assert_no_css "tr td", text: "Room 1"
-    end
-
-    test "lists the agenda days" do
-      create_days
-
-      visit_admin "日期", group: "議程"
-
-      assert_css "tr td", text: "Day1"
-      assert_css "tr td", text: "Day2"
-      assert_css "tr td", text: "2024-07-10"
-      assert_css "tr td", text: "2024-07-11"
-    end
-
-    test "creates an agenda day" do
-      visit_admin "新增日期", group: "議程"
-      fill_in_form :day, label: "Day1", date: "2024-07-10"
-      submit_with "新增日期"
-
-      assert_css "tr td", text: "Day1"
-      assert_css "tr td", text: "2024-07-10"
-    end
-
-    test "edits an agenda day" do
-      create_days
-
-      visit_admin "日期", group: "議程"
-      edit_row "Day1", :day, label: "Day3", date: "2024-07-12", submit: "更新日期"
-
-      assert_css "tr td", text: "Day3"
-      assert_css "tr td", text: "2024-07-12"
-    end
-
-    test "deletes an agenda day" do
-      create_days
-
-      visit_admin "日期", group: "議程"
-      click_on_row "Day1", "刪除"
-
-      assert_no_css "tr td", text: "Day1"
-      assert_no_css "tr td", text: "2024-07-10"
-    end
-
     test "lists the agenda items" do
       create_agenda
 
@@ -135,20 +60,6 @@ module Admin
     end
 
     private
-
-    def create_rooms
-      Room.create!(name: "Room 1", order: 1)
-      Room.create!(name: "Room 2", order: 2)
-    end
-
-    def create_day1
-      Day.create!(label: "Day1", date: "2024-07-10")
-    end
-
-    def create_days
-      create_day1
-      Day.create!(label: "Day2", date: "2024-07-11")
-    end
 
     def create_agenda
       Session.create!(subject: "The Game and AI in 2024", description: "Discuss the game and AI in 2024")

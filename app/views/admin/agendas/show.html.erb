@@ -16,7 +16,7 @@
             <% tabs.with_tab(href: admin_agenda_path(day: day.id), selected: day == @day) { "#{day.label} · #{l(day.date, format: :short)}" } %>
           <% end %>
           <% if @rooms.any? %>
-            <%= render Agenda::EditorComponent.new(day: @day, rooms: @rooms, slots: @slots) %>
+            <%= render Agenda::EditorComponent.new(day: @day, rooms: @rooms, slots: @slots, unscheduled: @unscheduled) %>
           <% else %>
             <div class="flex flex-col items-center gap-4 py-8">
               <%= render(Ui::TextComponent.new(tag: :p)) { t('.no_rooms') } %>

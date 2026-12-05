@@ -8,7 +8,7 @@ module Ui
   # - Level: Element
   # - Kind: Frames
   # - Used in: app/components/game_component.html.erb, app/components/partner_item_component.html.erb,
-  #   app/components/speaker_list_item_component.html.erb, app/views/admin/rooms/index.html.erb, and 54 more
+  #   app/components/speaker_list_item_component.html.erb, app/views/admin/agendas/show.html.erb, and 54 more
   class CardComponentPreview < ViewComponent::Preview
     # A raised card under a title and its description, as an admin index page shows it. The sign-in
     # page pads its card more widely.

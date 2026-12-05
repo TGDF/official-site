@@ -72,10 +72,55 @@ module Admin
       end
     end
 
-    test "puts a new room after the last one" do
-      get new_admin_room_path, headers: FRAME
+    test "fills a new slot's form with the session dragged in" do
+      get new_admin_slot_path(slot: { day_id: @first.id, starts_at: "10:00", ends_at: "10:30", room_ids: [ @room.id ],
+                                      session_id: sessions(:keynote).id }), headers: FRAME
 
-      assert_select "input[name='room[order]'][value='100']"
+      assert_select "select[name='slot[session_id]'] option[selected][value='#{sessions(:keynote).id}']"
+    end
+
+    test "lists only the sessions no slot holds beside the grid" do
+      Session.create!(subject: "已排入", description: "已排入的議程", slot: Slot.create!(day: @first, starts_at: "10:00", ends_at: "11:00", room_ids: [ @room.id ]))
+
+      get admin_agenda_path
+
+      assert_select "section[aria-label=待排議程]" do
+        assert_select "[data-session-id='#{sessions(:keynote).id}']", text: "開幕演講"
+        assert_select "[data-session-id]", count: 1
+      end
+    end
+
+    test "moves a room to another column and redraws the editor" do
+      side = Room.create!(name: "Side Hall", order: 1)
+
+      patch admin_room_position_path(@room), params: { position: 0 }, headers: FRAME
+
+      assert_refreshes_editor
+      assert_equal [ @room, side ], Room.all.to_a
+    end
+
+    test "opens the room's form with the reason when a move would split a slot" do
+      side = Room.create!(name: "Side Hall", order: 1)
+      third = Room.create!(name: "Third Hall", order: 2)
+      Slot.create!(day: @first, starts_at: "10:00", ends_at: "11:00", room_ids: [ side.id, third.id ], title: "開幕")
+
+      patch admin_room_position_path(@room), params: { position: 1 }, headers: FRAME
+
+      assert_response :unprocessable_content
+      assert_select "turbo-frame#agenda_dialog dialog", text: /會拆開跨場地的時段：開幕/
+      assert_equal [ side, third, @room ], Room.all.to_a
+    end
+
+    test "puts a new room after the last one, whatever order the form sends" do
+      post admin_rooms_path, params: { room: { name: "Side Hall", order: 0 } }, headers: FRAME
+
+      assert_equal 100, Room.find_by!(name: "Side Hall").order
+    end
+
+    test "keeps a room's column when its form sends an order" do
+      patch admin_room_path(@room), params: { room: { name: "Main Hall", order: 1 } }, headers: FRAME
+
+      assert_equal 99, @room.reload.order
     end
 
     test "reloads the editor once a slot saves from its dialog" do
@@ -117,10 +162,10 @@ module Admin
       assert Room.exists?(@room.id)
     end
 
-    test "still returns to the list from a form on its own page" do
+    test "returns to the editor from a save sent outside it" do
       patch admin_day_path(@first), params: { day: { label: "第一天" } }
 
-      assert_redirected_to admin_days_path
+      assert_redirected_to admin_agenda_path
     end
 
     private

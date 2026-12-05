@@ -70,9 +70,11 @@ Rails.application.routes.draw do
     resource :speaker_copy, only: %i[new create]
     resources :sessions, except: :show
     resource :agenda, only: :show
-    resources :slots, except: :show
-    resources :rooms, except: :show
-    resources :days, except: :show
+    resources :slots, except: %i[show index]
+    resources :rooms, except: %i[show index] do
+      resource :position, only: :update, module: :rooms
+    end
+    resources :days, except: %i[show index]
     resources :tags, except: :show
 
     resource :indie_space, only: %i[edit update]

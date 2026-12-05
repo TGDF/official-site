@@ -157,6 +157,8 @@ zh-TW:
           attributes:
             slots:
               occupied: 仍佔用這個場地：%{slots}，請先移開
+            order:
+              splits_slots: 會拆開跨場地的時段：%{slots}，請先調整這些時段
         slot:
           attributes:
             ends_at:
@@ -256,7 +258,6 @@ zh-TW:
         blocks: 區塊
         copy: 從其他年份複製
         dashboard: 總覽
-        days: 日期
         general: 一般
         indie_space: 獨立遊戲空間
         levels: 夥伴等級
@@ -272,10 +273,8 @@ zh-TW:
         night_market: 遊戲夜市
         options: 設定
         plans: 方案
-        rooms: 場地
         sites: 網站
         slider: 輪播
-        slots: 議程表
         speaker: 講者
         sponsor: 合作夥伴
         system: 系統
@@ -291,8 +290,6 @@ zh-TW:
         rooms_hint: 勾選頭尾兩間會自動補滿中間的場地，時段只能佔用相鄰的場地
         session_hint: 只列出還沒排入的議程
         title_hint: 沒有議程時顯示，例如「午休」；兩者都空白時前台不顯示
-      index:
-        description: 每一格是一個時段，點選後編輯它的時間、場地和內容
     users:
       deactivate:
         self: 不能停用自己的帳號

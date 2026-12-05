@@ -30,6 +30,12 @@ module Admin
       redirect_to(url, **)
     end
 
+    # Day, room and slot forms open only in the agenda editor's dialog; one asked for on its own
+    # shows the editor at the day it belongs to.
+    def open_in_agenda_editor(day_id = nil)
+      redirect_to admin_agenda_path(day: day_id) unless turbo_frame_request?
+    end
+
     def navbar_sites
       @navbar_sites ||= Site.recent.limit(5)
     end

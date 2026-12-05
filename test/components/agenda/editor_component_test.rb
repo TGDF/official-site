@@ -77,7 +77,7 @@ module Agenda
 
     def render_editor
       with_request_url("/admin/agenda") do
-        render_inline(EditorComponent.new(day: @day, rooms: Room.where(id: @rooms), slots: @day.slots.in_schedule))
+        render_inline(EditorComponent.new(day: @day, rooms: Room.where(id: @rooms), slots: @day.slots.in_schedule, unscheduled: Session.where(slot_id: nil)))
       end
     end
 

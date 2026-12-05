@@ -197,9 +197,23 @@ The admin opens two kinds of dialog, each from its own controller.
 | `AlertDialog` | `confirm-dialog`, for a `confirm:` button | Cancel, confirm, Escape, outside click |
 | `Dialog` | `dialog`, as its frame shows it | Close, cancel, Escape, outside click, a save |
 
-The admin layout holds one `AlertDialog`. Its controller sets `Turbo.config.forms.confirm`, so every `confirm:` button asks through it instead of the browser's dialog. The confirm button takes the pressed button's label.
+The admin layout holds one `AlertDialog`. Its controller sets `Turbo.config.forms.confirm`, so every `confirm:` button asks through it instead of the browser's dialog. The confirm button takes the pressed button's accessible name.
 
-A form page loaded into a turbo-frame renders inside a `Dialog` through `admin_form_panel`, so the agenda editor edits days, rooms and slots over its grid. A save answers with a page refresh, which takes the dialog away. An edit panel puts its delete button beside the title, outside the form.
+Day, room and slot forms render only inside a `Dialog`, through `admin_form_panel`, in the agenda editor's turbo-frame. Asked for on their own, they redirect to the editor at their day. A save answers with a page refresh, which takes the dialog away. An edit dialog puts its delete button beside the title, outside the form.
+
+### Drag Writes
+
+The agenda editor saves each drag at once. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token.
+
+| Drag | Sends |
+|---|---|
+| Over the rooms | The new slot's form, filled in |
+| A slot, or its edge | The slot's time and rooms |
+| A session onto a slot or the rooms | The session into the slot, or a new slot's form |
+| A slot onto the unscheduled sessions | The slot without its session |
+| A room's name | The room's new column |
+
+A save refreshes the editor. A refused change opens its form with the reason.
 
 ## Forms
 

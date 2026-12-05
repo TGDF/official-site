@@ -2,16 +2,13 @@
 
 module Admin
   class SlotsController < Admin::BaseController
-    before_action :find_slot, except: %i[index new create]
+    before_action :find_slot, except: %i[new create]
+    before_action(only: %i[new edit]) { open_in_agenda_editor(@slot&.day_id || params.dig(:slot, :day_id)) }
 
-    def index
-      @rooms = Room.all
-      @days = Day.includes(slots: [ :day, :rooms, { session: %i[speakers tags] } ])
-    end
 
-    # The agenda editor fills in the day, time and rooms a drag selected.
+    # The agenda editor fills in the day, time and rooms a drag selected, and the session dragged in.
     def new
-      @slot = Slot.new(params.fetch(:slot, {}).permit(:day_id, :starts_at, :ends_at, room_ids: []))
+      @slot = Slot.new(params.fetch(:slot, {}).permit(:day_id, :starts_at, :ends_at, :session_id, room_ids: []))
     end
 
     def edit; end
@@ -19,7 +16,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @slot = Slot.new(slot_params)
-        return close_dialog_or_redirect_to(admin_slots_path) if @slot.save
+        return close_dialog_or_redirect_to(admin_agenda_path) if @slot.save
 
         render :new, status: :unprocessable_content
       end
@@ -27,7 +24,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return close_dialog_or_redirect_to(admin_slots_path) if @slot.update(slot_params)
+        return close_dialog_or_redirect_to(admin_agenda_path) if @slot.update(slot_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -35,7 +32,7 @@ module Admin
 
     def destroy
       @slot.destroy
-      close_dialog_or_redirect_to admin_slots_path
+      close_dialog_or_redirect_to admin_agenda_path
     end
 
     private

@@ -4,23 +4,20 @@ module Agenda
   # One day of the agenda as a grid: a column per room in order, a row between each
   # pair of consecutive start or end times, and each slot spanning its time and its
   # rooms. Placement comes from the data, so it is an inline style rather than a class.
-  # Below lg the grid becomes a list in start order, each slot naming its rooms.
-  #
-  # Visitors see only slots that show something; editable shows every slot, linked to
-  # its form.
+  # Below lg the grid becomes a list in start order, each slot naming its rooms. Only
+  # slots that show something appear.
   class DayComponent < ViewComponent::Base
     with_collection_parameter :day
 
-    def initialize(day:, rooms:, editable: false, **html)
+    def initialize(day:, rooms:, **html)
       super()
       @day = day
       @rooms = rooms
-      @editable = editable
       @html = html
     end
 
     def slots
-      @slots ||= @day.slots.select { |slot| @editable || slot.heading }
+      @slots ||= @day.slots.select(&:heading)
                      .sort_by { |slot| [ slot.starts_at, columns(slot).min || 0 ] }
     end
 
