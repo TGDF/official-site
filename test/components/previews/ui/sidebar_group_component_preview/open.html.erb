@@ -6,10 +6,5 @@
     <% group.with_item(href: "#", icon: "list", current: true) { "列表" } %>
     <% group.with_item(href: "#", icon: "plus") { "新增" } %>
   <% end %>
-  <% sidebar.with_footer do %>
-    <%= tag.div(class: look(:sidebar, :footer_item)) do %>
-      <%= render Ui::IconComponent.new(name: "info-circle") %>
-      <%= render(Ui::TextComponent.new(role: :caption)) { "Version dev" } %>
-    <% end %>
-  <% end %>
+  <% sidebar.with_footer(icon: "info-circle") { "Version dev" } %>
 <% end %>

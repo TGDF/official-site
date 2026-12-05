@@ -13,10 +13,5 @@
     <% end %>
     <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear") %>
   <% end %>
-  <% sidebar.with_footer do %>
-    <%= tag.div(class: look(:sidebar, :footer_item)) do %>
-      <%= render Ui::IconComponent.new(name: "info-circle") %>
-      <%= render(Ui::TextComponent.new(role: :caption)) { "Version dev" } %>
-    <% end %>
-  <% end %>
+  <% sidebar.with_footer(icon: "info-circle") { "Version dev" } %>
 <% end %>

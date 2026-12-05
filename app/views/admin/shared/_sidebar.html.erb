@@ -93,10 +93,5 @@
   <% end %>
 <% end %>
 
-<% sidebar.with_footer do %>
-  <%= render Ui::TextComponent.new(tag: :div, role: :caption, class: look(:sidebar, :footer_item)) do %>
-    <%= render Ui::IconComponent.new(name: "info-circle") %>
-    <span>Version <%= ENV['REVISION'] || 'dev' %></span>
-  <% end %>
-<% end %>
+<% sidebar.with_footer(icon: "info-circle") { "Version #{ENV['REVISION'] || 'dev'}" } %>
 <% end %>

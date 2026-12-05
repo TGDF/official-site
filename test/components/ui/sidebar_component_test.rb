@@ -13,7 +13,7 @@ module Ui
     test "frames the header, navigation and footer behind a toggle" do
       render_inline(SidebarComponent.new) do |sidebar|
         sidebar.with_header { "Site" }
-        sidebar.with_footer { "Version" }
+        sidebar.with_footer(icon: "info-circle") { "Version" }
         "Nav"
       end
 
@@ -23,7 +23,7 @@ module Ui
       assert_selector "aside > div > div + hr", visible: :all
       assert_selector "aside > div", text: "Site"
       assert_selector "aside > nav[aria-label='側邊選單']", text: "Nav"
-      assert_selector "aside > hr + div", text: "Version"
+      assert_selector "aside > hr + div > div.text-caption > i.fa-info-circle + span", text: "Version"
     end
 
     test "leaves out the header and footer it is not given" do
