@@ -3,9 +3,9 @@
 require "javascript_system_test_case"
 
 module Admin
-  # Every change a drag makes in the agenda editor can be made from the keyboard: Space picks a
-  # session or a room up and puts it down, Left and Right carry a session to the next list that takes
-  # it, and a focused slot moves or resizes by arrows. Focus stays on what was moved after the saved editor replaces the old one.
+  # The agenda editor's changes from the keyboard: Space picks an unscheduled session or a room up
+  # and puts it down, Left and Right carry a session to the next list that takes it, and a focused
+  # slot moves or resizes by arrows. Focus stays on what was moved after the saved editor replaces the old one.
   class AgendaKeyboardWithJavaScriptTest < JavaScriptSystemTestCase
     setup do
       sign_in_as_admin
@@ -24,19 +24,8 @@ module Admin
       session = find("agenda-tray agenda-session[value='#{keynote.id}']")
       session.send_keys(:space, :right, :space)
 
-      assert_css "agenda-hold agenda-session", text: keynote.subject
+      assert_css "agenda-slot[session='#{keynote.id}']", text: keynote.subject
       assert_equal keynote, slot.reload.session
-      assert_equal keynote.id.to_s, focused("value")
-    end
-
-    test "gives a slot's session back to the unscheduled ones from the keyboard" do
-      slot = place("10:00", "11:00", @first, session_id: keynote.id)
-      visit admin_agenda_path
-
-      find("agenda-hold agenda-session").send_keys(:space, :left, :space)
-
-      assert_css "agenda-tray agenda-session[value='#{keynote.id}']"
-      assert_nil slot.reload.session
     end
 
     test "moves a room a column with Space, an arrow and Space" do

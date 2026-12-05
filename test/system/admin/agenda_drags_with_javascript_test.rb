@@ -32,6 +32,19 @@ module Admin
       assert_equal sessions(:keynote), slot.session
     end
 
+    test "moves a slot held by its session, with the session" do
+      slot = place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
+      visit admin_agenda_path
+
+      lane = find("agenda-lane[value='#{@first.id}']", visible: :all).native.size.width
+      page.driver.browser.action.move_to(find("agenda-slot span", text: "開幕演講").native)
+          .click_and_hold.move_by(0, 8).move_by(lane, (36 * ROW) - 8).release.perform
+
+      assert_css "agenda-slot[lane='1']", text: "13:00 - 14:00"
+      slot = Slot.find(slot.id)
+      assert_equal [ "13:00", [ @second.id ], sessions(:keynote) ], [ slot.starts_at.strftime("%H:%M"), slot.room_ids, slot.session ]
+    end
+
     test "moves a slot a step without opening its form when the drag ends on it" do
       slot = place("10:00", "11:00", @first, title: "報到")
       visit admin_agenda_path
@@ -102,7 +115,7 @@ module Admin
 
       drag(tray_session, at(@first, "10:40"))
 
-      assert_css "agenda-hold agenda-session", text: "開幕演講"
+      assert_css "agenda-slot[session='#{sessions(:keynote).id}']", text: "開幕演講"
       assert_equal sessions(:keynote), slot.reload.session
       assert_no_css "agenda-tray agenda-session"
     end
@@ -120,26 +133,41 @@ module Admin
       end
     end
 
-    test "gives a slot's session back to the unscheduled ones and keeps the slot" do
+    test "gives a slot's session back to the unscheduled ones when the slot is dropped on them" do
       slot = place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
       visit admin_agenda_path
 
-      drag(find("agenda-slot agenda-session"), find("agenda-tray"))
+      hold(find("agenda-slot", text: "開幕演講"), find("agenda-tray"))
+      assert_css "agenda-tray[data-active] p", text: "放開以移出議程"
+      page.driver.browser.action.release.perform
 
       assert_css "agenda-tray agenda-session[value='#{sessions(:keynote).id}']"
-      assert_nil slot.reload.session
-      assert Slot.exists?(slot.id)
+      slot = Slot.find(slot.id)
+      assert_nil slot.session
+      assert_equal [ "10:00", [ @first.id ] ], [ slot.starts_at.strftime("%H:%M"), slot.room_ids ]
     end
 
-    test "shows a copy of a carried session beside the pointer and where it would go" do
-      place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
+    test "changes nothing when an empty slot is dropped on the unscheduled ones" do
+      slot = place("10:00", "11:00", @first, title: "報到")
       visit admin_agenda_path
 
-      hold(find("agenda-slot agenda-session"), find("agenda-tray"))
+      hold(find("agenda-slot", text: "報到"), find("agenda-tray"))
+      assert_no_css "agenda-tray[data-active]"
+      page.driver.browser.action.release.perform
+
+      assert_css "agenda-slot:not([data-resizing])", text: "10:00 - 11:00"
+      assert_no_css "dialog[open]"
+      assert_equal "10:00", Slot.find(slot.id).starts_at.strftime("%H:%M")
+    end
+
+    test "shows a copy of a carried session beside the pointer and leaves its place dashed" do
+      place("10:00", "11:00", @first)
+      visit admin_agenda_path
+
+      hold(tray_session, at(@first, "10:30"))
 
       assert_css "[data-drag-preview]", text: "開幕演講"
-      assert_css "agenda-tray[data-active] agenda-session[data-dragging]", text: "開幕演講"
-      assert_css "agenda-tray p", text: "放開以移出議程"
+      assert_css "agenda-session[data-dragging]", text: "開幕演講"
       page.driver.browser.action.release.perform
     end
 

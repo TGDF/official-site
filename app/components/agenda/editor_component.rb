@@ -22,11 +22,13 @@ module Agenda
     # A dragged slot leaves the grid's rows and columns and takes the box the drag gives it.
     RESIZING = "touch-none data-resizing:absolute data-resizing:z-10 data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) " \
                "data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing data-resizing:shadow-lg"
-    # A session, unscheduled or in its slot. Picked up from the keyboard it shows as selected; dragged,
-    # its place shows dashed while a copy follows the pointer.
+    # An unscheduled session. Picked up from the keyboard it shows as selected; dragged, its place
+    # shows dashed while a copy follows the pointer.
     SESSION = "block cursor-grab touch-none select-none rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground hover:shadow-md " \
               "aria-selected:bg-selected aria-selected:text-selected-foreground data-dragging:border-dashed data-dragging:opacity-50 " \
               "data-drag-preview:bg-popover data-drag-preview:shadow-lg"
+    # A scheduled session shows inside its slot and moves with it.
+    SLOT_SESSION = "mt-1 rounded-md border border-border bg-muted px-2 py-1 font-medium text-foreground"
 
     def initialize(day:, rooms:, slots:, unscheduled:)
       super()

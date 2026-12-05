@@ -22,8 +22,8 @@ const agenda = definePrimitive({
     scale: "number", firstMinute: "number", lastMinute: "number", step: "number",
     onSessionMove: "callback", onSlotChange: "callback", onSlotDraw: "callback", onRoomMove: "callback"
   },
-  live: ["resizing", "hovered"],
-  state: () => ({ lists: {}, carrying: null, rooms: [], reordering: null, resizing: null, hovered: null }),
+  live: ["resizing", "hovered", "unscheduling"],
+  state: () => ({ lists: {}, carrying: null, rooms: [], reordering: null, resizing: null, hovered: null, unscheduling: false }),
   api: (context) => {
     const { store } = context
     const grid = new Grid(context)
@@ -36,6 +36,16 @@ const agenda = definePrimitive({
     const bindLane = (el, list) => {
       lanes.set(list, { el, release: api.transfer.bindList(el, list) })
       return () => { lanes.get(list)?.release(); lanes.delete(list) }
+    }
+
+    // The slot the last drag held, and whether its drop went to the unscheduled ones instead.
+    let released = null
+    let keep = false
+    const sessionOf = (slot) => grid.element?.querySelector(`[data-slot=agenda-slot][value="${slot}"]`)?.getAttribute("session")
+    const overTray = (event) => {
+      const tray = grid.element?.closest("agenda-editor")?.querySelector("agenda-tray")?.getBoundingClientRect()
+      return !!tray && event instanceof PointerEvent &&
+        event.clientX >= tray.left && event.clientX <= tray.right && event.clientY >= tray.top && event.clientY <= tray.bottom
     }
 
     const api = {
@@ -53,12 +63,6 @@ const agenda = definePrimitive({
         draft: "carrying",
         // Left and Right pass the unscheduled ones, then each slot in time order, then the rooms.
         order: () => Object.keys(store.get().lists).sort((a, b) => a.startsWith("lane:") - b.startsWith("lane:")),
-        accepts: (session, list) => {
-          const { lists } = store.get()
-          const from = Object.keys(lists).find((name) => lists[name].includes(session))
-          if (list === from || list === "tray") return true
-          return from === "tray" && (list.startsWith("lane:") || lists[list].length === 0)
-        },
         label: (session) => grid.element?.querySelector(`[data-slot=agenda-session][value="${session}"]`)?.textContent.trim(),
         listLabel: (list) => grid.element?.querySelector(`[data-list="${list}"]`)?.getAttribute("aria-label"),
         set: (_lists, { key, from, to, event }) => {
@@ -93,8 +97,26 @@ const agenda = definePrimitive({
         bounds: () => grid.bounds(),
         snap: (box, { key, handle }) => grid.snap(box, key === NEW ? "draw" : handle, unit()),
         label: (slot) => grid.element?.querySelector(`[data-slot=agenda-slot][value="${slot}"]`)?.textContent.replace(/\s+/g, " ").trim(),
-        onDraftChange: (draft) => { if (draft) dragged = true },
+        // A slot moved over the unscheduled ones gives its session back there, and an empty one
+        // changes nothing; either way the slot stays where it was.
+        onDraftChange: (draft, { event }) => {
+          if (draft) {
+            dragged = true
+            released = draft.key
+            store.set({ unscheduling: draft.handle === "move" && !!sessionOf(draft.key) && overTray(event) })
+            return
+          }
+          const { unscheduling } = store.get()
+          store.set({ unscheduling: false })
+          if (event?.type !== "pointerup" || !overTray(event)) return
+          keep = true
+          if (unscheduling) context.options().onSessionMove?.("tray", { session: sessionOf(released), from: `slot:${released}` })
+        },
         set: (boxes) => {
+          if (keep) {
+            keep = false
+            return false
+          }
           const drawn = boxes[NEW]
           if (drawn) {
             context.options().onSlotDraw?.(grid.placementOf(drawn), {})
@@ -155,14 +177,14 @@ const agenda = definePrimitive({
       }
     }),
 
-    // The unscheduled sessions, and where a session dragged out of its slot goes.
+    // The unscheduled sessions, and where a slot dragged over them gives back its session.
     tray: slot({
       attrs: () => ({ role: "listbox" }),
-      live: live((state, { api }) => ({ "data-active": unscheduling(state, api) ? "" : undefined })),
+      live: live((state) => ({ "data-active": state.unscheduling ? "" : undefined })),
       bind: (el, { api }) => api.transfer.bindList(el, "tray")
     }),
 
-    // A slot's place for its session.
+    // An empty slot's place for a session.
     hold: slot({
       props: { value: "string" },
       attrs: () => ({ role: "listbox" }),
@@ -231,14 +253,8 @@ const agenda = definePrimitive({
         style: api.resize.style(state, key) ?? api.grid.area(props)
       })),
       on: {
-        pointerdown: (event, { el, api, key }) => {
-          if (event.target.closest("[data-slot=agenda-session]")) return
-          api.resize.pointerdown(event, key, "move", el)
-        },
-        keydown: (event, { api, key }) => {
-          if (event.target.closest("[data-slot=agenda-session]")) return
-          api.slotKeydown(event, key)
-        },
+        pointerdown: (event, { el, api, key }) => api.resize.pointerdown(event, key, "move", el),
+        keydown: (event, { api, key }) => api.slotKeydown(event, key),
         click: (event, { api }) => { if (api.dragged()) event.preventDefault() }
       }
     }),
@@ -409,11 +425,6 @@ function describe(el, part) {
 }
 
 // Whether a session is being carried out of its slot onto the unscheduled ones.
-function unscheduling(state, api) {
-  const carried = api.transfer.lists(state).tray ?? []
-  return carried.some((key) => api.transfer.moving(state, key) && !state.lists.tray?.includes(key))
-}
-
 // The key that moved between two orders of the same keys.
 function moved(before, after) {
   return before.find((key) => {

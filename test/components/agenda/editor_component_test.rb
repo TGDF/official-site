@@ -70,14 +70,17 @@ module Agenda
       assert_equal @rooms.map { "lane:#{_1.id}" }, page.all("agenda-lane", visible: :all).map { _1["data-list"] }
     end
 
-    test "puts a slot's session in its hold and the others with the unscheduled ones" do
+    test "shows a slot's session inside it and keeps a place for one only in an empty slot" do
       keynote = sessions(:keynote)
-      slot = place("10:00", "11:00", @rooms[0], session_id: keynote.id)
+      held = place("10:00", "11:00", @rooms[0], session_id: keynote.id)
+      empty = place("11:00", "12:00", @rooms[0])
 
       render_editor
 
-      assert_selector "agenda-hold[data-list='slot:#{slot.id}'] agenda-session[value='#{keynote.id}']", text: keynote.subject
-      assert_no_selector "agenda-tray agenda-session[value='#{keynote.id}']"
+      assert_selector "agenda-slot[value='#{held.id}'][session='#{keynote.id}']", text: keynote.subject
+      assert_no_selector "agenda-hold[data-list='slot:#{held.id}']"
+      assert_selector "agenda-hold[data-list='slot:#{empty.id}']", visible: :all
+      assert_no_selector "agenda-session[value='#{keynote.id}']"
     end
 
     private

@@ -244,12 +244,12 @@ The agenda editor saves each drag, or each change made from the keyboard, at onc
 | Change | Drag or keys | Sends |
 |---|---|---|
 | Draw a slot | Over the rooms | The new slot's form, filled in |
-| Move or resize a slot | The slot or its edge; arrows, Shift and arrows | The slot's time and rooms |
+| Move or resize a slot | The slot, with its session, or its edge; arrows, Shift and arrows | The slot's time and rooms |
 | Place a session | Onto an empty slot or the rooms; Space, Left or Right, Space | The session into the slot, or a new slot's form |
-| Unschedule a session | From its slot to the unscheduled ones | The slot without its session |
+| Unschedule a session | Its slot onto the unscheduled ones | The slot without its session, in place |
 | Reorder rooms | A room's name; Space, Left or Right, Space | The room's new column |
 
-A session in a slot goes only back to the unscheduled ones, since a slot holds one session. A carried session or room leaves a dashed place, and a `popover` copy follows the pointer. Escape puts it back. A save refreshes the editor. A refused change opens its form with the reason.
+A scheduled session is part of its slot, and only an unscheduled one is carried, into an empty slot or onto the rooms. An empty slot dropped on the unscheduled ones changes nothing. A carried session or room leaves a dashed place, and a `popover` copy follows the pointer. Escape puts it back. A save refreshes the editor. A refused change opens its form with the reason.
 
 ## Forms
 
