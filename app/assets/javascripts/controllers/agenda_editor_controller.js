@@ -8,7 +8,7 @@ const SCALE_KEY = "agenda-editor-scale"
 // the new slot's form with its day, time and rooms filled in; the server still checks the slot.
 export default class extends Controller {
   static targets = ["line", "lane", "selection"]
-  static values = { first: Number, step: Number, day: Number, newSlotUrl: String, frame: String }
+  static values = { firstMinute: Number, step: Number, day: Number, newSlotUrl: String, frame: String }
 
   connect() {
     const saved = this.element.querySelector(`input[name=scale][value="${localStorage.getItem(SCALE_KEY)}"]`)
@@ -60,8 +60,8 @@ export default class extends Controller {
     return Number(this.element.querySelector("input[name=scale]:checked")?.value) || this.stepValue
   }
 
-  get last() {
-    return this.firstValue + this.lineTargets.length * this.stepValue
+  get lastMinute() {
+    return this.firstMinuteValue + this.lineTargets.length * this.stepValue
   }
 
   // The lane under the pointer, or the last one it was over, and the five-minute row it is on.
@@ -72,7 +72,7 @@ export default class extends Controller {
     })
     const box = this.laneTargets[0].getBoundingClientRect()
     const row = Math.floor((event.clientY - box.top) / (box.height / this.lineTargets.length))
-    const minute = this.firstValue + Math.min(Math.max(row, 0), this.lineTargets.length - 1) * this.stepValue
+    const minute = this.firstMinuteValue + Math.min(Math.max(row, 0), this.lineTargets.length - 1) * this.stepValue
     return { lane: over === -1 ? lane : over, minute }
   }
 
@@ -82,7 +82,7 @@ export default class extends Controller {
     return {
       lanes: this.laneTargets.slice(Math.min(this.anchor.lane, this.point.lane), Math.max(this.anchor.lane, this.point.lane) + 1),
       startsAt: Math.floor(from / this.scale) * this.scale,
-      endsAt: Math.min(Math.ceil((to + this.stepValue) / this.scale) * this.scale, this.last)
+      endsAt: Math.min(Math.ceil((to + this.stepValue) / this.scale) * this.scale, this.lastMinute)
     }
   }
 
@@ -99,7 +99,7 @@ export default class extends Controller {
   }
 
   row(minute) {
-    return (minute - this.firstValue) / this.stepValue + 2
+    return (minute - this.firstMinuteValue) / this.stepValue + 2
   }
 
   newSlotUrl() {

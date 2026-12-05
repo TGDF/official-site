@@ -5,7 +5,7 @@ module Agenda
   # One day of the agenda as the admin edits it: a column per room and a row per five minutes, so a
   # slot's height follows its length. A room's name and a slot open their forms in the editor's dialog.
   #
-  # - Level: Component
+  # - Level: Element
   # - Kind: Domain
   # - Used in: app/views/admin/agendas/show.html.erb
   class EditorComponentPreview < ViewComponent::Preview

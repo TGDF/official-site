@@ -23,19 +23,19 @@ module Agenda
     end
 
     # The first and last minute of the day shown, on whole hours.
-    def first = @first ||= ([ OPENS ] + @slots.map { |slot| minutes(slot.starts_at) }).min / 60 * 60
+    def first_minute = @first_minute ||= ([ OPENS ] + @slots.map { |slot| minutes(slot.starts_at) }).min / 60 * 60
 
-    def last = @last ||= ([ CLOSES ] + @slots.map { |slot| minutes(slot.ends_at) }).max.then { |minute| (minute + 59) / 60 * 60 }
+    def last_minute = @last_minute ||= ([ CLOSES ] + @slots.map { |slot| minutes(slot.ends_at) }).max.then { |minute| (minute + 59) / 60 * 60 }
 
-    def marks = (first...last).step(STEP)
+    def marks = (first_minute...last_minute).step(STEP)
 
-    def hours = (first...last).step(60)
+    def hours = (first_minute...last_minute).step(60)
 
-    def row(minute) = ((minute - first) / STEP) + 2
+    def row(minute) = ((minute - first_minute) / STEP) + 2
 
     def grid_style
       "grid-template-columns: 4rem repeat(#{@rooms.size}, minmax(8rem, 1fr)) auto; " \
-        "grid-template-rows: auto repeat(#{(last - first) / STEP}, 0.75rem)"
+        "grid-template-rows: auto repeat(#{(last_minute - first_minute) / STEP}, 0.75rem)"
     end
 
     def lane_style(column) = "grid-row: 2 / -1; grid-column: #{column}"

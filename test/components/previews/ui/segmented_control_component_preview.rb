@@ -7,7 +7,7 @@ module Ui
   # picks its time scale with one.
   #
   # - Level: Component
-  # - Kind: Form controls
+  # - Kind: Forms
   # - Used in: app/components/agenda/editor_component.html.erb
   class SegmentedControlComponentPreview < ViewComponent::Preview
     # The agenda editor's time scale with 15 minutes checked.
