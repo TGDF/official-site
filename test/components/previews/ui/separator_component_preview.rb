@@ -3,9 +3,10 @@
 module Ui
   # @display theme front
   #
-  # A rule between two parts of a block, across it or down it.
+  # A rule between two parts of a block, across it or down it, in the border colour, or in the
+  # band's foreground colour on the primary band.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Media
   # - Used in: `app/components/news_list_item_component.html.erb`, `app/views/speakers/show.html.erb`,
   #   `app/components/agenda/editor_component.html.erb`

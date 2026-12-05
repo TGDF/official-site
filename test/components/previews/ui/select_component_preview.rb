@@ -4,7 +4,7 @@ module Ui
   # A select for one attribute of an admin form, from choices or from records, in the admin
   # form's card. It is as tall as an input.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.select`, `f.collection_select`), app/views/admin/sessions/_form.html.erb, app/views/admin/slots/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
   # @display theme admin
@@ -27,6 +27,13 @@ module Ui
         in_card(Ui::SelectComponent.new(object_name: :slot, method: :day_id, collection: days,
                                         options: { include_blank: true, object: Slot.new(day_id: 2) }))
       end
+    end
+
+    # The same select in the front theme.
+    # @display theme front
+    def front
+      in_card(Ui::SelectComponent.new(object_name: :session, method: :translated_language,
+                                      choices: [ %w[中文 ZH], %w[英文 EN] ], options: { include_blank: true }))
     end
 
     private

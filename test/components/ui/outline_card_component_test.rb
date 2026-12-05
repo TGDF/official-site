@@ -10,7 +10,7 @@ module Ui
         "Body"
       end
 
-      assert_selector "article.border-primary-foreground.text-center.mx-4 h3.text-3xl", text: "Pass"
+      assert_selector "article.border-primary-foreground.text-center.mx-4 h3.text-title", text: "Pass"
       assert_selector "article > div", text: "Buy"
     end
 

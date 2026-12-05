@@ -10,10 +10,16 @@ module Ui
       assert_selector "img[width='270'][height='270'][alt='Speaker'].max-w-full.h-auto:not(.w-full)"
     end
 
-    test "spans its container when full width" do
-      render_inline(ImageComponent.new(record: speakers(:speaker), field: :avatar, variant: :v1, width: :full, align: :center))
+    test "draws a slider's table preview at its own variant" do
+      render_inline(ImageComponent.new(record: sliders(:home_slide), field: :image, variant: :preview))
 
-      assert_selector "img.w-full.mx-auto"
+      assert_selector "img[width='144'][height='64']"
+    end
+
+    test "spans its container when full width" do
+      render_inline(ImageComponent.new(record: speakers(:speaker), field: :avatar, variant: :v1, width: :full))
+
+      assert_selector "img.w-full:not(.max-w-full)"
     end
 
     test "gives a fitted variant no fixed box" do

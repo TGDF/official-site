@@ -11,14 +11,22 @@ module Ui
       assert_no_selector "[object]"
     end
 
-    test "gives every helper the same box, the text area included" do
-      boxes = %i[text_field date_field text_area].map do |as|
+    test "gives every helper the same box, one line tall except the text area" do
+      boxes = %i[text_field date_field time_field number_field password_field text_area].to_h do |as|
         render_inline(InputComponent.new(object_name: :room, method: :name, as:))
-        page.first("input, textarea")[:class].split
+        [ as, page.first("input, textarea")[:class].split ]
       end
 
-      assert_equal 1, boxes.uniq.size
-      assert_empty InputComponent::BASE.split - boxes.first
+      boxes.each_value { assert_empty InputComponent::BASE.split - it }
+      assert_equal 1, boxes.except(:text_area).values.uniq.size
+      assert_includes boxes[:date_field], "h-9"
+      assert_not_includes boxes[:text_area], "h-9"
+    end
+
+    test "passes a type to the native element" do
+      render_inline(InputComponent.new(object_name: :session, method: :duration, type: "number"))
+
+      assert_selector "input#session_duration[type=number]"
     end
 
     test "marks the control of an invalid attribute without wrapping it" do

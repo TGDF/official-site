@@ -5,7 +5,7 @@ module Ui
   # few characters, so a narrow table scrolls instead of breaking Chinese text one glyph per line;
   # wrap: :none keeps a short machine value, such as a date, on one line.
   class TableCellComponent < ViewComponent::Base
-    BASE = "min-w-24 px-4 py-3 text-sm"
+    BASE = "min-w-24 px-4 py-3 text-body"
     # How prominent the value is.
     VARIANTS = {
       default: nil,

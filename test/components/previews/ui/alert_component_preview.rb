@@ -3,9 +3,10 @@
 module Ui
   # @display theme admin
   #
-  # A status message across the page, such as a flash or a form's errors.
+  # A status message across the page, such as a flash or a form's errors: one frame for every status,
+  # on the status's quiet surface.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Status
   # - Used in: `app/views/admin/shared/_flash_messages.html.erb`, `app/views/layouts/admin_login.html.erb`,
   #   `app/components/ui/form_errors_component.html.erb`
@@ -21,6 +22,13 @@ module Ui
     # A floating alert over the page without a dismiss button, as on the sign-in page.
     def floating
       render(Ui::AlertComponent.new(variant: :destructive, message: "Invalid Email or password.", mode: :floating))
+    end
+
+    # The alert in the front theme, which takes the front's surface and shape values.
+    # @display theme front
+    # @param variant select {{ Ui::AlertComponent::VARIANTS.keys }}
+    def front(variant: :success)
+      render(Ui::AlertComponent.new(variant: variant.to_sym, message: "已送出。", dismissible: false))
     end
   end
 end

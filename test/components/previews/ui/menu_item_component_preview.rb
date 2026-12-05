@@ -5,7 +5,7 @@ module Ui
   # A link or button in a dropdown menu panel; the current entry is marked with aria-current and drawn as selected.
   # Each scenario renders the item in an open site switcher, the sidebar header menu it is used in.
   #
-  # - Level: Part of DropdownMenu
+  # - Level: Atom
   # - Kind: Actions
   # - Used in: app/components/ui/dropdown_menu_component.rb
   class MenuItemComponentPreview < ViewComponent::Preview
@@ -23,6 +23,12 @@ module Ui
     # An item that submits with a method, so it renders as a button in a form, as sign out does in the account menu.
     def with_method
       render_with_template
+    end
+
+    # The current site above one that is not, in the front theme.
+    # @display theme front
+    def front
+      render_with_template(template: "ui/menu_item_component_preview/current")
     end
   end
 end

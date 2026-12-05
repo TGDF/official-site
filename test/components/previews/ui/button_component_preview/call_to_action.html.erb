@@ -2,7 +2,7 @@
   <%= render Ui::OutlineCardComponent.new(level: 3, title: "個人票") do |card| %>
     <p class="mb-6">兩日議程與交流活動</p>
     <% card.with_action do %>
-      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :lg, shape: :pill, href: "#", target: "_blank")) { "立即購票" } %>
+      <%= render(Ui::ButtonComponent.new(variant: :inverse, size: :xl, shape: :full, href: "#", target: "_blank")) { "立即購票" } %>
     <% end %>
   <% end %>
 <% end %>

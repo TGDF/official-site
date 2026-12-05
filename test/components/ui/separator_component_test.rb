@@ -10,10 +10,22 @@ module Ui
       assert_selector "hr.my-4"
     end
 
-    test "rules across in the text colour by default" do
+    test "rules across in the border colour by default" do
       render_inline(SeparatorComponent.new)
 
-      assert_selector "hr:not([class]):not([aria-orientation])"
+      assert_selector "hr.border-border:not([aria-orientation])"
+    end
+
+    test "rules on the primary band in its foreground colour" do
+      render_inline(SeparatorComponent.new(variant: :inverse))
+
+      assert_selector "hr.border-primary-foreground:not(.border-border)"
+    end
+
+    test "draws the old plain rule as a solid one" do
+      render_inline(SeparatorComponent.new(variant: :plain))
+
+      assert_selector "hr.border-border:not(.border-dashed)"
     end
 
     test "rules down in the border colour and says so" do

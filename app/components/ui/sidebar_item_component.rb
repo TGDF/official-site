@@ -1,12 +1,9 @@
 # frozen_string_literal: true
 
 module Ui
-  # A sidebar link with its icon; the link to the current page is marked with aria-current.
+  # Alias for callers not yet moved: a sidebar link is a small NavItem with its icon.
   # Without a link it is a line of information, such as the running version.
   class SidebarItemComponent < ViewComponent::Base
-    BASE = "flex items-center gap-2.5 px-2.5 py-1.5 text-muted-foreground"
-    LINK = "rounded-md #{States::HOVER} #{States::FOCUS} #{States::CURRENT}".freeze
-
     def initialize(icon:, href: nil, current: false)
       super()
       @href = href
@@ -19,15 +16,17 @@ module Ui
     end
 
     def call
-      return tag.div(label, class: BASE) unless @href
+      return information unless @href
 
-      link_to(@href, class: class_names(BASE, LINK), aria: { current: (@current ? "page" : nil) }) { label }
+      render Ui::NavItemComponent.new(name: content, path: @href, icon: @icon, current: @current, size: :sm, list_item: false)
     end
 
     private
 
-    def label
-      safe_join([ render(Ui::IconComponent.new(name: @icon)), tag.span(content, class: "text-sm") ])
+    def information
+      render Ui::TextComponent.new(tag: :div, size: :sm, class: "flex h-8 items-center gap-2 px-3") do
+        safe_join([ render(Ui::IconComponent.new(name: @icon)), tag.span(content) ])
+      end
     end
   end
 end

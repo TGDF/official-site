@@ -3,7 +3,7 @@
 module Ui
   # A text link in the primary colour; the variant says how it shows itself as a link.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Text
   # - Used in: admin table rows (`underline`: news, agendas, sites, menu items, indie space and
   #   night market games), front game card labels (`underline`), names and titles that change colour on

@@ -2,27 +2,26 @@
 
 module Ui
   # An attached image drawn at the size of the variant it serves. Its box comes from the
-  # variant, so no container stretches it; a narrower container scales it down.
+  # variant, so no container stretches it; a narrower container scales it down. Every size an
+  # image is shown at, a table's preview included, is a variant in ImageVariants.
   # `width: :full` is for full-bleed images such as banners, which span their container.
   class ImageComponent < ViewComponent::Base
     BASE = "block h-auto"
     WIDTHS = { variant: "max-w-full", full: "w-full" }.freeze
-    ALIGNS = { start: nil, center: "mx-auto" }.freeze
 
-    def initialize(record:, field:, variant:, alt: "", width: :variant, align: :start, **html)
+    def initialize(record:, field:, variant:, alt: "", width: :variant, **html)
       super()
       @record = record
       @field = field
       @variant = variant
       @alt = alt
       @width = width
-      @align = align
       @html = html
     end
 
     def call
       image_tag(@record.public_send(:"#{@field}_url", @variant), alt: @alt, **dimensions, **@html,
-                                                                  class: class_names(BASE, WIDTHS.fetch(@width), ALIGNS.fetch(@align), @html[:class]))
+                                                                  class: class_names(BASE, WIDTHS.fetch(@width), @html[:class]))
     end
 
     private

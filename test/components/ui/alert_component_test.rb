@@ -23,10 +23,16 @@ module Ui
       assert_selector "button.focus-visible\\:ring-ring"
     end
 
+    test "frames every status alike, without an accent stripe" do
+      render_inline(AlertComponent.for_flash("alert", "Failed"))
+
+      assert_selector "[role=alert].border.border-border.rounded-surface:not([class*=border-l])"
+    end
+
     test "floats without a dismiss button" do
       render_inline(AlertComponent.for_flash("notice", "Saved", mode: :floating))
 
-      assert_selector ".fixed.inset-x-4[role=alert]", text: "Saved"
+      assert_selector ".fixed.inset-x-4.z-overlay.shadow-floating[role=alert]", text: "Saved"
       assert_no_selector "button"
       assert_no_selector "[data-controller]"
     end
@@ -34,7 +40,7 @@ module Ui
     test "lists what it reports under the message and stays until it is fixed" do
       render_inline(AlertComponent.new(variant: :destructive, message: "2 errors", dismissible: false)) { "<ul><li>Name is blank</li></ul>".html_safe }
 
-      assert_selector "[role=alert].border-l-4.border-destructive:not([data-controller]) li", text: "Name is blank"
+      assert_selector "[role=alert].bg-destructive-muted:not([data-controller]) li", text: "Name is blank"
       assert_no_selector "button"
     end
 
@@ -42,7 +48,7 @@ module Ui
       record = Room.new.tap(&:validate)
       render_inline(FormErrorsComponent.new(record))
 
-      assert_selector "[role=alert].border-destructive span", text: record.errors.count.to_s
+      assert_selector "[role=alert].bg-destructive-muted span", text: record.errors.count.to_s
       assert_selector "[role=alert] li", text: record.errors.full_messages.first
     end
 

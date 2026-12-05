@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Ui
+  class EmbedComponentTest < ViewComponent::TestCase
+    test "frames a video at 16:9 across its container, full screen allowed" do
+      render_inline(EmbedComponent.new(src: "https://player.example/1", title: "Stream", id: "stream"))
+
+      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen].aspect-video.w-full.rounded-surface:not([style])"
+    end
+
+    test "frames a form as tall as the height its page reports" do
+      render_inline(EmbedComponent.new(src: "https://form.example/1", title: "Apply", kind: :form, height: 539))
+
+      assert_selector "iframe[title='Apply'][style='--embed-height: 539px'].h-\\(--embed-height\\):not([allowfullscreen]):not(.aspect-video)"
+    end
+
+    test "changes only the box with the kind" do
+      video = embed_classes(kind: :video)
+      form = embed_classes(kind: :form)
+
+      assert_equal video - EmbedComponent::KINDS[:video].split, form - EmbedComponent::KINDS[:form].split
+    end
+
+    private
+
+    def embed_classes(**)
+      render_inline(EmbedComponent.new(src: "/", title: "Embed", **)).at_css("iframe")[:class].split
+    end
+  end
+end

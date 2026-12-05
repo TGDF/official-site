@@ -210,7 +210,7 @@ A control's height and an icon's box come from a fixed set of sizes, so controls
 | `lg` | `h-10` | `size-5` |
 | `xl` | `h-12` | `size-5` |
 
-An image's box comes from its variant, and a content width from Tailwind's `max-w-*` containers.
+A font icon's glyph fills its box through `glyph-*`, such as `size-4 glyph-4`. An image's box comes from its variant, and a content width from Tailwind's `max-w-*` containers.
 
 ### Surfaces
 

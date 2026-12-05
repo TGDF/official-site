@@ -7,7 +7,7 @@ module Ui
     test "puts a centred section heading above the content" do
       render_inline(SectionComponent.new(title: "最新<span class=\"text-primary\">消息</span>", level: 2, id: "news")) { "List" }
 
-      assert_selector "section#news div.text-center h2.text-4xl span.text-primary", text: "消息"
+      assert_selector "section#news div.text-center h2.text-display span.text-primary", text: "消息"
       assert_text "List"
     end
 

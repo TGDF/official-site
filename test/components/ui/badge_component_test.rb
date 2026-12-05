@@ -10,11 +10,11 @@ module Ui
       assert_selector "span.bg-info.text-info-foreground", text: "zh-TW"
     end
 
-    test "every variant shares its shape and flows in the text" do
+    test "every variant is a pill at the label role that flows in the text" do
       BadgeComponent::VARIANTS.each_key do |variant|
         render_inline(BadgeComponent.new(variant:)) { "Tag" }
 
-        assert_selector "span.inline.rounded.px-1.text-sm"
+        assert_selector "span.inline.rounded-full.px-1.text-label"
       end
     end
   end

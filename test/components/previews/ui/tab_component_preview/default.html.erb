@@ -1,0 +1,5 @@
+<nav aria-label="日期">
+  <% [ 1, 2, 3 ].each do |day| %>
+    <%= render(Ui::TabComponent.new(href: "?day=#{day}", selected: day == selected)) { "第 #{day} 天" } %>
+  <% end %>
+</nav>

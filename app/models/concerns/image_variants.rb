@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# The named variants of each image. An image's box on the page comes from its variant, so every
+# size an image is shown at has a name here (docs/design-system.md#size).
 module ImageVariants
   AVATAR = {
     v1: { resize_to_fill: [ 270, 270 ] },
@@ -13,7 +15,9 @@ module ImageVariants
 
   SLIDER = {
     large: { resize_to_fill: [ 1920, 850 ] },
-    thumb: { resize_to_fill: [ 384, 170 ] }
+    thumb: { resize_to_fill: [ 384, 170 ] },
+    # A slider's row in the admin's table.
+    preview: { resize_to_fill: [ 144, 64 ] }
   }.freeze
 
   NEWS_THUMBNAIL = {
@@ -24,7 +28,9 @@ module ImageVariants
   }.freeze
 
   LOGO = {
-    v1: { resize_to_fill: [ 270, 120 ] }
+    v1: { resize_to_fill: [ 270, 120 ] },
+    # A partner's logo among the others on the home page.
+    small: { resize_to_fill: [ 160, 71 ] }
   }.freeze
 
   SITE_LOGO = {

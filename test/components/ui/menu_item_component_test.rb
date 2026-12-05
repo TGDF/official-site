@@ -22,13 +22,13 @@ module Ui
       assert_selector "form[action='/session'] button.focus-visible\\:ring-2", text: "Sign out"
     end
 
-    test "changes only the text colour between variants" do
+    test "changes only the text colour and its hover between variants" do
       default, link = %i[default link].map do |variant|
         render_inline(MenuItemComponent.new(href: "/", current: true, variant:)) { "Item" }
         page.find("a")[:class].split
       end
 
-      assert_equal %w[text-foreground], default - link
+      assert_equal %w[text-foreground hover:text-accent-foreground], default - link
       assert_equal %w[text-primary hover:text-primary-hover], link - default
     end
   end

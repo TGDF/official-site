@@ -26,15 +26,24 @@ module Ui
     test "renders its icon through the icon element" do
       render_inline(ButtonComponent.new(icon: "edit", href: "/rooms/1/edit")) { "Edit" }
 
-      assert_selector "a i.fa-edit.h-4.w-4[aria-hidden=true]", visible: :all
+      assert_selector "a i.fa-edit.size-4[aria-hidden=true]", visible: :all
       assert_selector "a span", text: "Edit"
     end
 
-    test "sizes itself instead of taking the width of its parent" do
-      ButtonComponent::SIZES.each_value { |size| assert_match(/\A(inline|inline-flex|inline-block|flex) /, size) }
+    test "sizes itself to a control height instead of taking the width of its parent" do
+      assert_equal %w[h-8 h-9 h-10 h-12], ButtonComponent::SIZES.values.map { it.split.first }
       render_inline(ButtonComponent.new(variant: :ghost, href: "/rooms/1/edit")) { "Edit" }
 
-      assert_selector "a.inline-flex"
+      assert_selector "a.inline-flex.text-label"
+    end
+
+    test "keeps the old sizes and shapes working as the new ones" do
+      { { size: :inline, shape: :square } => { size: :md, shape: :control },
+        { size: :lg, shape: :pill } => { size: :lg, shape: :full },
+        { shape: :rounded } => { shape: :control } }.each do |old, new|
+        assert_equal classes_for(**new), classes_for(**old)
+      end
+      assert_equal (classes_for(size: :lg) + %w[w-full]).sort, classes_for(size: :block)
     end
 
     test "every look takes keyboard focus" do

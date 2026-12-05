@@ -1,0 +1,5 @@
+<ui-segmented-control aria-label="時間刻度" default-value="<%= checked %>">
+  <% [ 5, 10, 15, 30 ].each do |value| %>
+    <%= render(Ui::SegmentComponent.new(value:, checked: value == checked)) { "#{value} 分" } %>
+  <% end %>
+</ui-segmented-control>

@@ -32,11 +32,9 @@ DesignSystem/ElementLook:
     - app/helpers/**/*.rb
   Exclude:
     # Offenders until the design system refactor reaches them; this list only shrinks.
-    - app/components/ui/brand_mark_component.rb
     - app/components/ui/dialog_component.rb
     - app/components/ui/dropdown_menu_component.rb
     - app/components/ui/form_actions_component.rb
-    - app/components/ui/image_preview_component.rb
     - app/components/ui/menu_header_component.rb
     - app/components/ui/outline_card_component.rb
     - app/components/ui/section_component.rb
@@ -44,7 +42,6 @@ DesignSystem/ElementLook:
     - app/components/ui/segmented_nav_component.rb
     - app/components/ui/sidebar_component.rb
     - app/components/ui/sidebar_group_component.rb
-    - app/components/ui/sidebar_item_component.rb
     - app/components/ui/sidebar_section_component.rb
     - app/components/ui/states.rb
     - app/components/ui/tabs_component.rb
@@ -58,33 +55,12 @@ DesignSystem/FoundationRole:
     - app/form_builders/**/*.rb
   Exclude:
     # Offenders until the design system refactor reaches them; this list only shrinks.
-    - app/components/ui/alert_component.rb
-    - app/components/ui/badge_component.rb
-    - app/components/ui/button_component.rb
-    - app/components/ui/card_component.rb
-    - app/components/ui/checkbox_component.rb
     - app/components/ui/dialog_component.rb
     - app/components/ui/dropdown_menu_component.rb
-    - app/components/ui/file_input_component.rb
-    - app/components/ui/heading_component.rb
-    - app/components/ui/hint_component.rb
-    - app/components/ui/icon_component.rb
-    - app/components/ui/image_preview_component.rb
-    - app/components/ui/input_component.rb
-    - app/components/ui/label_component.rb
-    - app/components/ui/link_component.rb
     - app/components/ui/menu_header_component.rb
-    - app/components/ui/menu_item_component.rb
-    - app/components/ui/nav_item_component.rb
     - app/components/ui/segmented_control_component.rb
     - app/components/ui/segmented_nav_component.rb
-    - app/components/ui/select_component.rb
     - app/components/ui/sidebar_component.rb
     - app/components/ui/sidebar_group_component.rb
-    - app/components/ui/sidebar_item_component.rb
     - app/components/ui/sidebar_section_component.rb
-    - app/components/ui/states.rb
-    - app/components/ui/table_cell_component.rb
-    - app/components/ui/table_header_cell_component.rb
     - app/components/ui/tabs_component.rb
-    - app/components/ui/text_component.rb

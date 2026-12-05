@@ -2,32 +2,42 @@
 
 module Ui
   # A button or a link that looks like one. With `method:` it submits through `button_to`.
-  # Its look is three independent axes: colour (`variant:`), box and type (`size:`) and corners (`shape:`).
+  # Its look is three independent axes: colour by meaning (`variant:`), height and padding
+  # (`size:`) and corners (`shape:`).
   class ButtonComponent < ViewComponent::Base
-    BASE = "items-center justify-center gap-1 cursor-pointer #{States::FOCUS} #{States::DISABLED}".freeze
+    BASE = "inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer " \
+           "transition-colors duration-base ease-base #{States::FOCUS} #{States::DISABLED}".freeze
     VARIANTS = {
       primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
-      outline: "border border-input text-muted-foreground hover:bg-accent",
+      outline: "border border-input text-muted-foreground #{States::HOVER}",
       ghost: "text-muted-foreground #{States::HOVER}",
       destructive: "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
       ghost_destructive: "text-destructive hover:bg-destructive-muted",
+      # On a filled surface, such as the primary band, the button fills with that surface's foreground.
       inverse: "bg-primary-foreground text-primary"
     }.freeze
-    # Fixed-height sizes keep their label on one line; `inline` and `lg` take the surrounding type.
     SIZES = {
-      sm: "inline-flex h-8 whitespace-nowrap px-3 text-sm font-medium",
-      md: "inline-flex h-9 whitespace-nowrap px-4 text-sm font-medium",
-      block: "flex h-10 w-full whitespace-nowrap px-4 text-sm font-medium",
-      inline: "inline px-4 py-2",
-      lg: "inline-block px-8 py-3"
+      sm: "h-8 px-3 text-label",
+      md: "h-9 px-4 text-label",
+      lg: "h-10 px-4 text-label",
+      # The prominent call to action reads at body size, as the front's did.
+      xl: "h-12 px-8 text-body font-medium"
     }.freeze
-    SHAPES = { rounded: "rounded-md", pill: "rounded-full", square: nil }.freeze
+    SHAPES = { control: "rounded-control", full: "rounded-full" }.freeze
 
-    def initialize(variant: :primary, size: :md, shape: :rounded, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
+    # Alias for callers not yet moved.
+    SIZE_ALIASES = { block: :lg, inline: :md }.freeze
+    # Alias for callers not yet moved.
+    SHAPE_ALIASES = { rounded: :control, pill: :full, square: :control }.freeze
+    # Alias for callers not yet moved: `size: :block` also spans its container.
+    BLOCK = "w-full"
+
+    def initialize(variant: :primary, size: :md, shape: :control, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
       super()
       @variant = variant
-      @size = size
-      @shape = shape
+      @block = size == :block
+      @size = SIZE_ALIASES.fetch(size, size)
+      @shape = SHAPE_ALIASES.fetch(shape, shape)
       @href = href
       @method = method
       @confirm = confirm
@@ -55,7 +65,8 @@ module Ui
     end
 
     def attributes(data: {})
-      @html.merge(class: class_names(BASE, VARIANTS.fetch(@variant), SIZES.fetch(@size), SHAPES.fetch(@shape), @html[:class]),
+      @html.merge(class: class_names(BASE, VARIANTS.fetch(@variant), SIZES.fetch(@size), SHAPES.fetch(@shape),
+                                     (BLOCK if @block), @html[:class]),
                   data: data.merge(@html.fetch(:data, {})))
     end
 

@@ -3,9 +3,10 @@
 module Ui
   # @display theme admin
   #
-  # A small preview of an uploaded image, 64px high and as wide as its proportions make it.
+  # A slider's image in the admin's table, in the box of the slider's preview variant: the Image
+  # atom, kept for callers not yet moved to `Ui::ImageComponent`.
   #
-  # - Level: Element
+  # - Level: Atom (alias of Image)
   # - Kind: Media
   # - Used in: `app/views/admin/sliders/_slider.html.erb`
   class ImagePreviewComponentPreview < ViewComponent::Preview

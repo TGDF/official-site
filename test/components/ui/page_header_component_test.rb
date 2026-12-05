@@ -7,7 +7,7 @@ module Ui
     test "titles the page with its description" do
       render_inline(PageHeaderComponent.new(title: "Rooms", description: "Manage every room"))
 
-      assert_selector "h1.text-xl", text: "Rooms"
+      assert_selector "h1.text-headline", text: "Rooms"
       assert_selector "h1 + p.text-muted-foreground", text: "Manage every room"
     end
 

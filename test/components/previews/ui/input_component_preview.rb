@@ -3,7 +3,7 @@
 module Ui
   # A text-like control for one attribute of an admin form, in the admin form's card.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.text_field` and the other input helpers), app/views/admin/rooms/_form.html.erb, app/views/admin/users/_form.html.erb, app/views/admin_users/sessions/new.html.erb and 17 more
   # @display theme admin
@@ -21,6 +21,13 @@ module Ui
     # A control holding the record's current value, as an edit form shows it.
     def with_value
       in_card(Ui::InputComponent.new(object_name: :room, method: :name, object: Room.new(name: "第一會議室")))
+    end
+
+    # The same control in the front theme, where body text is larger.
+    # @display theme front
+    # @param as select [text_field, email_field, password_field, number_field, url_field, date_field, time_field, text_area]
+    def front(as: :text_field)
+      in_card(Ui::InputComponent.new(object_name: :room, method: :name, as: as.to_sym, placeholder: "例如：第一會議室"))
     end
 
     private

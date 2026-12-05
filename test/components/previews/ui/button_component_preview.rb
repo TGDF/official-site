@@ -6,22 +6,31 @@ module Ui
   # A button, or a link that looks like one; with a method it submits a form. Colour, size and
   # shape are separate axes, so changing one leaves the others' classes alone.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Actions
   # - Used in: admin form actions (`f.submit` and each form's cancel), admin table row actions,
   #   the alert dialog's cancel and destructive confirm (`alert_dialog_component`),
   #   the admin sign-in button, `app/components/news_list_item_component.html.erb` (read more), and the
   #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
-    # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at block
-    # and destructive for the alert dialog's confirm.
-    # Inverse is drawn for the front's primary band; see the pill scenario.
+    # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at lg
+    # spanning the sign-in form, and destructive for the alert dialog's confirm.
+    # Inverse is drawn for the front's primary band; see the call to action scenario.
     # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
     # @param size select {{ Ui::ButtonComponent::SIZES.keys }}
     # @param shape select {{ Ui::ButtonComponent::SHAPES.keys }}
     # @param text text
-    def default(variant: :primary, size: :md, shape: :rounded, text: "儲存")
+    def default(variant: :primary, size: :md, shape: :control, text: "儲存")
       render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { text }
+    end
+
+    # The same axes in the front theme, where the primary colour and the page differ.
+    # @display theme front
+    # @param variant select {{ Ui::ButtonComponent::VARIANTS.keys }}
+    # @param size select {{ Ui::ButtonComponent::SIZES.keys }}
+    # @param shape select {{ Ui::ButtonComponent::SHAPES.keys }}
+    def front(variant: :primary, size: :md, shape: :control)
+      render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { "閱讀更多" }
     end
 
     # A form's submit and its cancel link side by side, the same height and weight.
@@ -46,15 +55,16 @@ module Ui
       render(Ui::ButtonComponent.new(type: "submit", size: :block)) { "登入" }
     end
 
-    # The read more link under a news summary: square, in the text's own type.
+    # The read more link under a news summary.
     # @display theme front
     def read_more
       render_with_template
     end
 
-    # The inverse pill at the foot of a ticket, plan or streaming card on the primary band.
+    # The front's call to action at the foot of a ticket, plan or streaming card on the primary
+    # band: inverse, xl and full.
     # @display theme front
-    def pill
+    def call_to_action
       render_with_template
     end
   end

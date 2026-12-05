@@ -1,0 +1,7 @@
+<%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
+  <% sidebar.with_header do %>
+    <%= render Ui::BrandMarkComponent.new %>
+  <% end %>
+  <%= render Ui::NavItemComponent.new(name: "總覽", path: "/admin", icon: "tachometer", current: false, size:, list_item: false) %>
+  <%= render Ui::NavItemComponent.new(name: "選項", path: "/admin/options", icon: "gear", current: true, size:, list_item: false) %>
+<% end %>

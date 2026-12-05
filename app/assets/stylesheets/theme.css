@@ -105,6 +105,12 @@
   z-index: var(--layer-overlay);
 }
 
+/* A font icon's glyph fills its box (docs/design-system.md#size): `size-4 glyph-4`. */
+@utility glyph-* {
+  font-size: calc(var(--spacing) * --value(number));
+  line-height: calc(var(--spacing) * --value(number));
+}
+
 @utility duration-base {
   --tw-duration: var(--motion-duration);
   transition-duration: var(--motion-duration);
@@ -124,8 +130,9 @@
   --theme-muted-foreground: var(--color-gray-500);
   --theme-accent: var(--color-gray-50);
   --theme-accent-foreground: var(--color-black);
-  --theme-selected: var(--color-red-50);
-  --theme-selected-foreground: var(--color-red-600);
+  /* The front marks the current page by its colour alone. */
+  --theme-selected: transparent;
+  --theme-selected-foreground: var(--color-red-500);
   --theme-border: var(--color-gray-300);
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-red-500);

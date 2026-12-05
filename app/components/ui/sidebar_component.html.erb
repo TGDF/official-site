@@ -1,6 +1,6 @@
 <%= tag.button(type: "button", class: TOGGLE, aria: { label: t(".toggle"), expanded: @open == true, controls: "admin-sidebar" },
                data: { open: (@open == true || nil), controller: "disclosure", disclosure_target: "button", action: "click->disclosure#toggle" }) do %>
-  <%= render Ui::IconComponent.new(name: "bars", size: :md) %>
+  <%= render Ui::IconComponent.new(name: "bars", size: :lg) %>
 <% end %>
 <aside id="admin-sidebar" class="fixed top-16 bottom-0 left-0 z-10 hidden w-64 flex-col border-r border-border bg-card peer-aria-expanded:flex lg:top-0 lg:flex">
   <% if header? %>

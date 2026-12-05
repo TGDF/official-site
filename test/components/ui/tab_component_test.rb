@@ -1,0 +1,25 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Ui
+  class TabComponentTest < ViewComponent::TestCase
+    test "links to its view" do
+      render_inline(TabComponent.new(href: "/agenda?day=1")) { "Day 1" }
+
+      assert_selector "a[href='/agenda?day=1']:not([data-selected])", text: "Day 1"
+    end
+
+    test "marks the selected tab with a two-pixel rule" do
+      render_inline(TabComponent.new(href: "/agenda?day=2", selected: true)) { "Day 2" }
+
+      assert_selector "a[data-selected].border-b-2.data-selected\\:border-primary", text: "Day 2"
+    end
+
+    test "keeps the attributes a Tabs gives it" do
+      render_inline(TabComponent.new(href: "/", id: "tab-1", data: { turbo_frame: "panel" })) { "Day 1" }
+
+      assert_selector "a#tab-1[data-turbo-frame=panel]"
+    end
+  end
+end

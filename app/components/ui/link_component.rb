@@ -9,7 +9,7 @@ module Ui
       emphasis: "hover:text-primary-hover",
       inline: "underline hover:text-primary-hover",
       # A link around an image, its focus ring rounded to the image's corners.
-      image: "inline-block rounded"
+      image: "inline-block rounded-control"
     }.freeze
 
     def initialize(href:, variant: :underline, **html)

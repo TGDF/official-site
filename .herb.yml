@@ -38,9 +38,7 @@ linter:
     design-system-foundation-role:
       exclude:
       # Offenders until the design system refactor reaches them; this list only shrinks.
-        - "app/components/ui/alert_component.html.erb"
         - "app/components/ui/alert_dialog_component.html.erb"
-        - "app/components/ui/card_component.html.erb"
         - "app/components/ui/sidebar_component.html.erb"
         - "app/components/ui/sidebar_group_component.html.erb"
         - "app/views/agendas/show.html.erb"
@@ -48,4 +46,3 @@ linter:
         - "app/views/layouts/admin.html.erb"
         - "app/views/night_market/index.html.erb"
         - "test/components/previews/game_component_preview/grid.html.erb"
-        - "test/components/previews/ui/icon_component_preview/default.html.erb"

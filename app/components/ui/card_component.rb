@@ -1,48 +1,57 @@
 # frozen_string_literal: true
 
 module Ui
-  # A framed panel. The raised card holds an admin form or list under an optional title, or an item
-  # on the agenda; the outline cards frame a front-site record such as a game or a speaker; a dashed
-  # card frames a place that gathers items, and an empty card is a place still waiting for one; a filled card sets a part apart by its surface alone.
+  # Every panel: a surface role at an elevation (docs/design-system.md#surfaces). A raised card rests
+  # on the page and may hold a title; a floating panel is a menu, a popover or a carried copy; a modal
+  # panel is a dialog; a flat card is the sidebar; a muted one is a tab or segment track, or an
+  # agenda slot. An outline frames a record, a dashed frame a place that gathers items, and a filled
+  # card sets a part apart by its surface alone. A place with nothing in it yet is `data-empty`,
+  # drawn by States::EMPTY on any card with an edge.
   #
   # The frame never clips: content wider than the card breaks its words or scrolls inside its own part, such as a table.
   class CardComponent < ViewComponent::Base
-    BASE = "break-words"
+    BASE = "break-words #{States::EMPTY}".freeze
     VARIANTS = {
-      raised: "border border-border bg-card shadow-xs",
-      outline: "border border-border",
-      outline_subtle: "border border-border",
-      dashed: "border border-dashed border-border",
-      empty: "border border-dashed border-input bg-muted",
+      raised: "border border-border bg-card shadow-raised",
+      floating: "border border-border bg-popover shadow-floating",
+      modal: "border border-border bg-popover shadow-modal",
+      flat: "bg-card",
       muted: "bg-muted",
+      outline: "border border-border",
+      dashed: "border border-dashed border-border",
       secondary: "bg-secondary text-secondary-foreground",
       inverse: "bg-background text-primary"
     }.freeze
-    SHAPES = { md: "rounded-md", sm: "rounded", square: nil }.freeze
+    # Alias for callers not yet moved.
+    VARIANT_ALIASES = { outline_subtle: :outline, empty: :outline }.freeze
+    SHAPES = { surface: "rounded-surface", none: "rounded-none" }.freeze
+    # Alias for callers not yet moved.
+    SHAPE_ALIASES = { md: :surface, sm: :surface, square: :none }.freeze
     PADDINGS = { none: nil, md: "p-6", lg: "p-8" }.freeze
-    # The shape and padding each variant takes when the caller names none: an admin panel is padded,
-    # a front record and a filled part pad themselves.
+    # The shape and padding each variant takes when the caller names none: a raised card holding a
+    # form or a list is padded; a record, a panel and a filled part pad themselves.
     DEFAULTS = {
-      raised: { shape: :md, padding: :md },
-      outline: { shape: :sm, padding: :none },
-      outline_subtle: { shape: :sm, padding: :none },
-      dashed: { shape: :md, padding: :none },
-      empty: { shape: :md, padding: :none },
-      muted: { shape: :square, padding: :none },
-      secondary: { shape: :square, padding: :none },
-      inverse: { shape: :square, padding: :none }
+      raised: { shape: :surface, padding: :md },
+      floating: { shape: :surface, padding: :none },
+      modal: { shape: :surface, padding: :none },
+      flat: { shape: :none, padding: :none },
+      muted: { shape: :none, padding: :none },
+      outline: { shape: :surface, padding: :none },
+      dashed: { shape: :surface, padding: :none },
+      secondary: { shape: :none, padding: :none },
+      inverse: { shape: :none, padding: :none }
     }.freeze
 
     def initialize(title: nil, description: nil, variant: :raised, shape: nil, padding: nil, tag: :div, **html)
       super()
       @title = title
       @description = description
-      @variant = variant
-      defaults = DEFAULTS.fetch(variant)
-      @shape = shape || defaults[:shape]
+      @variant = VARIANT_ALIASES.fetch(variant, variant)
+      defaults = DEFAULTS.fetch(@variant)
+      @shape = shape ? SHAPE_ALIASES.fetch(shape, shape) : defaults[:shape]
       @padding = padding || defaults[:padding]
       @tag = tag
-      @html = html
+      @html = variant == :empty ? html.merge(data: { **html.fetch(:data, {}), empty: "" }) : html
     end
 
     def frame_class

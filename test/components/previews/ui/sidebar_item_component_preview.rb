@@ -2,10 +2,11 @@
 
 module Ui
   # @display theme admin
-  # A sidebar link with its icon, marked when it leads to the current page; without a link it is a line of information.
+  # Alias of a small NavItem with its icon, kept for the sidebar's callers; without a link it is a
+  # line of information.
   #
-  # - Level: Part of Sidebar
-  # - Kind: Actions
+  # - Level: Alias of NavItem
+  # - Kind: Navigation
   # - Used in: app/components/ui/sidebar_group_component.rb, app/helpers/admin/sidebar_helper.rb, app/views/admin/shared/_sidebar.html.erb
   class SidebarItemComponentPreview < ViewComponent::Preview
     # A link in the navigation, optionally the current page.

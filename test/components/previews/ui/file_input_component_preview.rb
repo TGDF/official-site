@@ -3,7 +3,7 @@
 module Ui
   # A file input for one attachment of an admin form; its button looks like an outline button.
   #
-  # - Level: Element
+  # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.file_field`, `f.image_field`), app/views/admin/sites/_form.html.erb, app/views/admin/speakers/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
   # @display theme admin
@@ -14,6 +14,12 @@ module Ui
     def default(invalid: false)
       component = Ui::FileInputComponent.new(object_name: :speaker, method: :avatar, aria: { invalid: invalid.presence })
       render_with_template(template: "ui/form_component_preview/in_card", locals: { component: })
+    end
+
+    # The same file input in the front theme.
+    # @display theme front
+    def front
+      default
     end
   end
 end

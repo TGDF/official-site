@@ -28,17 +28,36 @@ module Ui
       assert_selector "[target=_blank]"
     end
 
-    test "has a primary background when displayed as a button" do
+    test "renders a primary Button when displayed as a button" do
       render_nav_item(path: "/", variant: :button)
 
-      assert_selector "a.bg-primary.text-primary-foreground"
+      assert_selector "li > a.bg-primary.text-primary-foreground", text: "Home"
     end
 
-    test "changes only its colour between a link and a button" do
-      link = link_classes(variant: :link)
-      button = link_classes(variant: :button)
+    test "changes only its box between sizes" do
+      small = link_classes(size: :sm)
+      large = link_classes(size: :lg)
 
-      assert_equal link - NavItemComponent::VARIANTS[:link].split, button - NavItemComponent::VARIANTS[:button].split
+      assert_equal small - NavItemComponent::SIZES[:sm].split, large - NavItemComponent::SIZES[:lg].split
+    end
+
+    test "is marked current when told so, whatever the request" do
+      render_nav_item(current: true)
+
+      assert_selector "a[aria-current=page].aria-current\\:bg-selected"
+    end
+
+    test "draws its icon before its name" do
+      render_nav_item(icon: "list")
+
+      assert_selector "a > i.fa-list + span", text: "Home"
+    end
+
+    test "stands alone outside a list" do
+      render_nav_item(list_item: false)
+
+      assert_no_selector "li"
+      assert_link "Home"
     end
 
     test "renders nothing when hidden" do
