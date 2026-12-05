@@ -64,6 +64,31 @@ module Admin
       assert_equal [ @first.id, @second.id ], Slot.last.room_ids.sort
     end
 
+    test "keeps a room's name readable while the pointer is over it" do
+      visit admin_agenda_path
+
+      header = find("a", text: "R1")
+      header.hover
+
+      color, background = page.evaluate_script(<<~JS, header)
+        ((style) => [style.color, style.backgroundColor])(getComputedStyle(arguments[0]))
+      JS
+      assert_not_equal color, background
+    end
+
+    test "marks the time a click would start at, and the range a drag covers" do
+      visit admin_agenda_path
+
+      lane = find("[data-agenda-editor-target=lane][data-room-id='#{@first.id}']", visible: :all)
+      page.driver.browser.action.move_to(lane.native, 0, offset(lane, "10:20")).perform
+      assert_css "[data-agenda-editor-target=cursor]", text: "10:15"
+
+      page.driver.browser.action.click_and_hold.move_to(lane.native, 0, offset(lane, "10:50")).perform
+      assert_css "[data-agenda-editor-target=selection]", text: "10:15 – 11:00"
+      assert_no_css "[data-agenda-editor-target=cursor]"
+      page.driver.browser.action.release.perform
+    end
+
     test "keeps the time scale picked and draws its lines" do
       visit admin_agenda_path
       assert_equal 36, visible_lines
@@ -98,6 +123,7 @@ module Admin
       assert_css "[role=tab]", text: "Day 2"
 
       click_on "Day 2"
+      assert_css "[role=tab][aria-selected=true]", text: "Day 2"
       click_on "編輯此日"
       within_dialog("編輯日期") do
         fill_in "顯示名稱", with: "第二天"
@@ -144,16 +170,20 @@ module Admin
 
     def visible_lines = all("[data-agenda-editor-target=line]").size
 
-    # Presses on one room's lane at a time and lets go over another's, offsets taken from the
-    # lane's centre as WebDriver measures them.
+    # Presses on one room's lane at a time and lets go over another's.
     def drag(from:, to:)
       start, finish = [ from, to ].map do |room, time|
         lane = find("[data-agenda-editor-target=lane][data-room-id='#{room.id}']", visible: :all)
-        hour, minute = time.split(":").map(&:to_i)
-        row = ((hour * 60) + minute - (9 * 60)) / 5
-        [ lane.native, 0, (row * ROW) + (ROW / 2) - (lane.native.size.height / 2) ]
+        [ lane.native, 0, offset(lane, time) ]
       end
       page.driver.browser.action.move_to(*start).click_and_hold.move_to(*finish).release.perform
+    end
+
+    # The middle of a time's five-minute row, from the lane's centre as WebDriver measures offsets.
+    def offset(lane, time)
+      hour, minute = time.split(":").map(&:to_i)
+      row = ((hour * 60) + minute - (9 * 60)) / 5
+      (row * ROW) + (ROW / 2) - (lane.native.size.height / 2)
     end
   end
 end

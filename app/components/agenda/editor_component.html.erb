@@ -7,36 +7,43 @@
       <% control.with_item(value: scale, checked: scale == DEFAULT_SCALE) { t(".minutes", count: scale) } %>
     <% end %>
   <% end %>
-  <div class="overflow-x-auto">
+  <div class="overflow-x-auto rounded-md border border-border bg-card p-4">
     <%= tag.div(class: "grid select-none", style: grid_style) do %>
       <% @rooms.each.with_index(2) do |room, column| %>
-        <%= link_to room.name, edit_admin_room_path(room), data: { turbo_frame: FRAME },
-                    class: "bg-secondary px-2 py-2 text-center text-sm font-medium text-secondary-foreground hover:bg-accent #{Ui::States::FOCUS}",
-                    style: "grid-row: 1; grid-column: #{column}" %>
+        <%= link_to edit_admin_room_path(room), data: { turbo_frame: FRAME }, style: "grid-row: 1; grid-column: #{column}",
+                    class: "mx-px mb-2 flex items-center justify-center gap-2 rounded-md bg-muted px-2 py-2 text-sm font-medium text-foreground " \
+                           "hover:bg-selected hover:text-selected-foreground #{Ui::States::FOCUS}" do %>
+          <span class="truncate"><%= room.name %></span>
+          <%= render Ui::IconComponent.new(name: "pencil", tone: :subtle) %>
+        <% end %>
       <% end %>
-      <%= link_to new_admin_room_path, data: { turbo_frame: FRAME }, aria: { label: t(".new_room") },
-                  class: "px-3 py-2 text-sm text-muted-foreground hover:bg-accent #{Ui::States::FOCUS}",
-                  style: "grid-row: 1; grid-column: #{@rooms.size + 2}" do %>
+      <%= link_to new_admin_room_path, data: { turbo_frame: FRAME }, aria: { label: t(".new_room") }, style: "grid-row: 1; grid-column: #{@rooms.size + 2}",
+                  class: "mx-px mb-2 flex items-center rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-selected hover:text-selected-foreground #{Ui::States::FOCUS}" do %>
         <%= render Ui::IconComponent.new(name: "plus") %>
       <% end %>
 
       <% hours.each do |hour| %>
-        <%= tag.div(clock(hour), class: "pr-2 text-xs text-muted-foreground", style: hour_style(hour)) %>
+        <%= tag.div(clock(hour), class: "self-start -translate-y-1/2 pr-3 text-right text-xs text-muted-foreground", style: hour_style(hour)) %>
       <% end %>
       <% marks.each do |mark| %>
-        <%= tag.div(class: class_names("border-t", mark % 60 == 0 ? "border-border" : "border-border-subtle"),
+        <%= tag.div(class: class_names("border-t border-border", "border-dashed" => mark % 60 != 0),
                     hidden: mark % DEFAULT_SCALE != 0, style: line_style(mark), data: { agenda_editor_target: "line", minute: mark }) %>
       <% end %>
       <% @rooms.each.with_index(2) do |room, column| %>
-        <%= tag.div(class: "cursor-crosshair border-l border-border-subtle", style: lane_style(column),
-                    data: { agenda_editor_target: "lane", room_id: room.id, action: "pointerdown->agenda-editor#select" }) %>
+        <%= tag.div(class: "cursor-crosshair border-l border-border", style: lane_style(column),
+                    data: { agenda_editor_target: "lane", room_id: room.id,
+                            action: "pointerdown->agenda-editor#select pointermove->agenda-editor#point pointerleave->agenda-editor#unpoint" }) %>
       <% end %>
-      <%= tag.div(hidden: true, class: "pointer-events-none m-px rounded-md border-2 border-primary bg-accent", data: { agenda_editor_target: "selection" }) %>
+      <%= tag.div(hidden: true, class: "pointer-events-none m-px rounded-md bg-selected px-2 py-1 text-xs text-selected-foreground",
+                  data: { agenda_editor_target: "cursor" }) %>
+      <%= tag.div(hidden: true, class: "pointer-events-none m-px rounded-md border-2 border-primary bg-selected px-2 py-1 text-xs font-medium text-selected-foreground",
+                  data: { agenda_editor_target: "selection" }) %>
 
       <% @slots.each do |slot| %>
         <%= link_to edit_admin_slot_path(slot), data: { turbo_frame: FRAME }, style: placement(slot),
-                    class: "m-px flex flex-col overflow-hidden rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground hover:bg-accent #{Ui::States::FOCUS}" do %>
-          <span class="text-muted-foreground"><%= slot.period %></span>
+                    class: class_names("m-px flex flex-col overflow-hidden rounded-md px-2 py-1 text-xs hover:shadow-md #{Ui::States::FOCUS}",
+                                       slot.heading ? "border-l-4 border-primary bg-selected text-selected-foreground" : "border border-dashed border-primary bg-card text-muted-foreground") do %>
+          <span><%= slot.period %></span>
           <span class="font-medium"><%= slot.heading %></span>
         <% end %>
       <% end %>

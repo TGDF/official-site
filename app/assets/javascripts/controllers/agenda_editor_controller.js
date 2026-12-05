@@ -4,10 +4,11 @@ import { Turbo } from "@hotwired/turbo-rails"
 const SCALE_KEY = "agenda-editor-scale"
 
 // Edits one day of the agenda on its grid of five-minute rows. The time scale, kept per browser,
-// sets which lines show and what a drag snaps to. A drag over the rooms, or a click on one, opens
-// the new slot's form with its day, time and rooms filled in; the server still checks the slot.
+// sets which lines show and what a pointer snaps to: hovering a room marks the time a click would
+// start at, and a drag shows the range it covers. Letting go opens the new slot's form with its day,
+// time and rooms filled in; the server still checks the slot.
 export default class extends Controller {
-  static targets = ["line", "lane", "selection"]
+  static targets = ["line", "lane", "cursor", "selection"]
   static values = { firstMinute: Number, step: Number, day: Number, newSlotUrl: String, frame: String }
 
   connect() {
@@ -25,24 +26,40 @@ export default class extends Controller {
     if (event.button !== 0) return
 
     event.preventDefault()
+    this.unpoint()
     const lane = event.currentTarget
     lane.setPointerCapture(event.pointerId)
     this.anchor = this.pointAt(event, this.laneTargets.indexOf(lane))
-    this.point = this.anchor
+    this.pointer = this.anchor
     this.drawSelection()
     lane.addEventListener("pointermove", this.drag)
     lane.addEventListener("pointerup", this.drop, { once: true })
     lane.addEventListener("pointercancel", this.cancel, { once: true })
   }
 
+  // Marks the scale's step under a mouse, where a click would start a slot; a drag draws its own.
+  point(event) {
+    if (event.pointerType !== "mouse" || this.anchor) return
+
+    const { lane, minute } = this.pointAt(event, this.laneTargets.indexOf(event.currentTarget))
+    const startsAt = Math.floor(minute / this.scale) * this.scale
+    this.place(this.cursorTarget, startsAt, startsAt + this.scale, lane + 2, 1)
+    this.cursorTarget.textContent = clock(startsAt)
+  }
+
+  unpoint() {
+    this.cursorTarget.hidden = true
+  }
+
   drag = (event) => {
-    this.point = this.pointAt(event, this.point.lane)
+    this.pointer = this.pointAt(event, this.pointer.lane)
     this.drawSelection()
   }
 
   drop = (event) => {
+    const url = this.newSlotUrl()
     this.release(event.currentTarget)
-    Turbo.visit(this.newSlotUrl(), { frame: this.frameValue })
+    Turbo.visit(url, { frame: this.frameValue })
   }
 
   cancel = (event) => {
@@ -54,6 +71,7 @@ export default class extends Controller {
     lane.removeEventListener("pointerup", this.drop)
     lane.removeEventListener("pointercancel", this.cancel)
     this.selectionTarget.hidden = true
+    this.anchor = null
   }
 
   get scale() {
@@ -78,9 +96,9 @@ export default class extends Controller {
 
   // The rooms between the two points and their times, widened to the scale.
   get range() {
-    const [from, to] = [this.anchor.minute, this.point.minute].sort((a, b) => a - b)
+    const [from, to] = [this.anchor.minute, this.pointer.minute].sort((a, b) => a - b)
     return {
-      lanes: this.laneTargets.slice(Math.min(this.anchor.lane, this.point.lane), Math.max(this.anchor.lane, this.point.lane) + 1),
+      lanes: this.laneTargets.slice(Math.min(this.anchor.lane, this.pointer.lane), Math.max(this.anchor.lane, this.pointer.lane) + 1),
       startsAt: Math.floor(from / this.scale) * this.scale,
       endsAt: Math.min(Math.ceil((to + this.stepValue) / this.scale) * this.scale, this.lastMinute)
     }
@@ -92,10 +110,14 @@ export default class extends Controller {
 
   drawSelection() {
     const { lanes, startsAt, endsAt } = this.range
-    const column = this.laneTargets.indexOf(lanes[0]) + 2
-    this.selectionTarget.style.gridRow = `${this.row(startsAt)} / ${this.row(endsAt)}`
-    this.selectionTarget.style.gridColumn = `${column} / ${column + lanes.length}`
-    this.selectionTarget.hidden = false
+    this.place(this.selectionTarget, startsAt, endsAt, this.laneTargets.indexOf(lanes[0]) + 2, lanes.length)
+    this.selectionTarget.textContent = `${clock(startsAt)} – ${clock(endsAt)}`
+  }
+
+  place(element, startsAt, endsAt, column, span) {
+    element.style.gridRow = `${this.row(startsAt)} / ${this.row(Math.min(endsAt, this.lastMinute))}`
+    element.style.gridColumn = `${column} / ${column + span}`
+    element.hidden = false
   }
 
   row(minute) {

@@ -193,6 +193,7 @@ zh-TW:
       show:
         edit_day: 編輯此日
         no_days: 還沒有日期，先新增一天再安排時段
+        no_rooms: 這一天還沒有場地，新增場地後就能在格子上拖出時段
     dashboard:
       index:
         dashboard: 總覽

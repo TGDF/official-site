@@ -41,6 +41,16 @@ module Admin
       assert_select "a[href='#{new_admin_day_path}'][data-turbo-frame=agenda_dialog]"
     end
 
+    test "asks for a room before the grid when the day has none" do
+      Room.destroy_all
+
+      get admin_agenda_path
+
+      assert_select "[role=tabpanel] [data-controller=agenda-editor]", count: 0
+      assert_select "[role=tabpanel] p", text: "這一天還沒有場地，新增場地後就能在格子上拖出時段"
+      assert_select "[role=tabpanel] a[href='#{new_admin_room_path}'][data-turbo-frame=agenda_dialog]"
+    end
+
     test "fills a new slot's form with the day, time and rooms a drag selected" do
       get new_admin_slot_path(slot: { day_id: @second.id, starts_at: "10:15", ends_at: "11:00", room_ids: [ @room.id ] }), headers: FRAME
 

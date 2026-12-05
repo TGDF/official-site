@@ -46,6 +46,23 @@ module Agenda
       assert_selector "a[href='/admin/rooms/new'][data-turbo-frame=agenda_dialog][aria-label='新增場地']"
     end
 
+    test "draws whole hours solid and the marks between them dashed" do
+      render_editor
+
+      assert_selector "[data-minute='600']:not(.border-dashed)", visible: :all
+      assert_selector "[data-minute='615'].border-dashed", visible: :all
+    end
+
+    test "tells a slot kept for later apart from one that shows something" do
+      place("10:00", "11:00", @rooms[0], title: "午休")
+      place("11:00", "12:00", @rooms[0])
+
+      render_editor
+
+      assert_selector "a.border-l-4", text: "午休"
+      assert_selector "a.border-dashed", text: "11:00 - 12:00"
+    end
+
     test "gives every room a lane a drag selects over" do
       render_editor
 
