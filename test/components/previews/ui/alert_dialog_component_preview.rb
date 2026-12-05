@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path organisms
   # @display theme admin
   #
   # Confirms an action before it runs, on ui-sdk Alert Dialog. The admin layout holds one, and the

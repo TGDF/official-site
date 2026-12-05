@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # A news entry, laid out for where it is listed. In a list: thumbnail, title, an excerpt of the content
 # and a link to read more, stacked below large screens and side by side from them. Beside an article:
@@ -28,12 +29,6 @@ class NewsItemComponentPreview < ViewComponent::Preview
       [ "https://2025.tgdf.tw/agenda/sessions/game-audio-workshop", 5.days.ago ]
     ].map { |title, created_at| news(title, created_at) }
     render(NewsArticleComponent.new(news: latest.first, latest:, latest_title: "最新消息"))
-  end
-
-  # An entry in a list in the admin theme, where the primary colour and the type differ.
-  # @display theme admin
-  def admin
-    render(NewsItemComponent.new(news: listed_news, heading_level: 2))
   end
 
   private

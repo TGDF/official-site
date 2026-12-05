@@ -69,6 +69,8 @@ Rails.application.configure do
   # Raise error when a before_action's only/except options reference missing actions.
   config.action_controller.raise_on_missing_callback_actions = true
 
+  # A preview without a fixed theme is switched between the two sites' themes from Lookbook's toolbar.
+  config.lookbook.preview_display_options = { theme: %w[front admin] }
 
   # config.generators.apply_rubocop_autocorrect_after_generate!
 end

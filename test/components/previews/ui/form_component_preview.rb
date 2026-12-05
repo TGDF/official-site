@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path organisms
   # The form of one record, as an admin page places it on its card: errors, the body of fields
   # and the actions under a rule, filled through Ui::FormBuilder.
   #

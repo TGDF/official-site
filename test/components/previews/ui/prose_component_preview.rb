@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme front
   #
   # Rich text from the editor, set with the typography plugin.
@@ -19,13 +20,6 @@ module Ui
     # inverse scope sets its colours.
     def on_band
       render_with_template(template: "ui/prose_component_preview/default", locals: { width: :readable, on_band: true })
-    end
-
-    # The same rich text in the admin theme, which a shared atom renders in as well.
-    # @display theme admin
-    # @param width select {{ %i[readable full] }}
-    def admin(width: :full)
-      render_with_template(template: "ui/prose_component_preview/default", locals: { width: width.to_sym, on_band: false })
     end
   end
 end

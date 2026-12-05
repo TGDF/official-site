@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   # The page's flash messages as ui-sdk Toasts in the top corner of the screen: a floating card with the
   # status's icon, the message and a dismiss button. A notice leaves by itself; any other message stays

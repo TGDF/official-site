@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   # NavGroup: a sidebar entry that expands to the pages of one feature on ui-sdk Collapsible; it starts open
   # when one of them is current, and a closed group keeps its items out of the Tab order.

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   #
   # Route tabs on ui-sdk Tabs: each tab links to the same page with another view in the panel below.

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # A file input for one attachment of an admin form: the ui-sdk File Input, opened by a button that
   # looks like an outline button, with the chosen file's name after it.
   #

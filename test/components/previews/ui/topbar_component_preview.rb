@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # The bar across the top of a page: a bar holds the account menu at its end; a plain bar takes the
   # page's surface and holds the front site's navigation. A sticky bar stays at the top.

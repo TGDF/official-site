@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # A streaming track in the streaming section: its title, description and watch now button.
 #
@@ -11,12 +12,6 @@ class StreamingTrackComponentPreview < ViewComponent::Preview
   # @param track select {{ [1, 2, 3] }}
   def default(track: 1)
     render_on_band(track.to_i)
-  end
-
-  # A track on the admin theme's band, where the primary colour and the type differ.
-  # @display theme admin
-  def admin
-    render_on_band(1)
   end
 
   private

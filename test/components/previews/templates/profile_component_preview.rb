@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
+  # @logical_path templates
   # @display theme front
   # A page about one person: the picture beside the name as the h1, the title and the description;
   # then the sessions they give, on the band across the page under their own title.

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # A table header cell naming one column, given to the table through `with_column`; its label
   # never wraps.

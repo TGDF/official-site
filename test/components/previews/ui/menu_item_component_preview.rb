@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # A link or button in a menu; the current entry is marked with aria-current and drawn as selected.
   # Each scenario renders the item in an open site switcher, the sidebar header menu it is used in.

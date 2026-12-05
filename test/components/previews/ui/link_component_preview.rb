@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # A text link in the primary colour; the variant says how it shows itself as a link.
   #
   # - Level: Atom

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # One tab of a Tabs: a link to another view of the same page, its selected state marked by a
   # two-pixel primary rule from data-selected. Shown without the Tabs list and its rule.

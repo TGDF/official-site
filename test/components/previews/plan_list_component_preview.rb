@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path organisms
 # @display theme front
 # The home page's plan section: the ticket types, the streaming tracks, or the site's own plans.
 #

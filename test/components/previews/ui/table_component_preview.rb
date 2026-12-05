@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path organisms
   # @display theme admin
   # A data table listing records in an admin index card, with header cells for its columns and one
   # row per record. A table wider than its card scrolls sideways inside the card.
   #
-  # - Level: Component
+  # - Level: Organism
   # - Kind: Tables
   # - Used in: app/views/admin/blocks/index.html.erb, app/views/admin/tags/index.html.erb, app/views/admin/sessions/index.html.erb and 12 more
   class TableComponentPreview < ViewComponent::Preview

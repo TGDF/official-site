@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # A speaker card on the speakers page: the avatar filling the card's width, then the name linking to
 # the speaker and the speaker's title. Shown in the page's grid, which sets each card's width:
@@ -13,12 +14,6 @@ class SpeakerItemComponentPreview < ViewComponent::Preview
 
   # A row of speakers, with a long title that wraps and a name in two scripts.
   def default
-    render_with_template(template: "speaker_item_component_preview/default", locals: { speakers: })
-  end
-
-  # The same row in the admin theme, where the primary colour and the type differ.
-  # @display theme admin
-  def admin
     render_with_template(template: "speaker_item_component_preview/default", locals: { speakers: })
   end
 

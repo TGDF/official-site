@@ -1,5 +1,9 @@
-<div class="<%= look(:container) %>">
-  <div class="<%= look(:grid, gap: :part, class: "lg:grid-cols-5") %>">
-    <%= render SpeakerItemComponent.with_collection(speakers) %>
-  </div>
-</div>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_section do %>
+    <%= render Ui::SectionComponent.new(title: t("speakers.index.speakers"), level: 1) do %>
+      <div class="<%= look(:grid, gap: :part, class: "lg:grid-cols-5") %>">
+        <%= render SpeakerItemComponent.with_collection(speakers) %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

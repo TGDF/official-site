@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # A partner, laid out for where it is shown. As a card in its level: the logo, the name linking to the
 # partner and the description. As a logo on the home page: the logo alone at 160px, linking to the
@@ -25,12 +26,6 @@ class PartnerItemComponentPreview < ViewComponent::Preview
   def logos
     partners = Array.new(6) { |index| sponsor("Studio #{index + 1}", nil) }
     render_with_template(template: "partner_item_component_preview/logos", locals: { partners: })
-  end
-
-  # A sponsor card in the admin theme, where the primary colour and the type differ.
-  # @display theme admin
-  def admin
-    render_in_group(sponsor("Studio", "<p>A game studio.</p>"))
   end
 
   private

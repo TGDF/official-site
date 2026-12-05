@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   #
   # A row of options of which one is checked, for a setting that changes the view, on ui-sdk Segmented

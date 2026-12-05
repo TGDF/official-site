@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # A table body cell holding one value of a record: emphasis for its id or name, muted for a
   # secondary value such as an author or a language.

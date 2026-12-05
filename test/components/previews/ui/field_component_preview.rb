@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # A form field: the ui-sdk Field around its label, the control, an optional hint and the server's
   # errors, one gap apart. A checkbox's field puts the control before its label on one row.
   #

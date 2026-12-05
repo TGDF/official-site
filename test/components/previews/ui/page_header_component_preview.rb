@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   # The title of an admin page, with an optional description, above its content.
   #
-  # - Level: Element
+  # - Level: Molecule
   # - Kind: Frames
   # - Used in: app/views/admin/dashboard/index.html.erb, app/views/admin/indie_spaces/edit.html.erb,
   #   app/views/admin/options/edit.html.erb, app/views/admin/rooms/edit.html.erb, and 2 more

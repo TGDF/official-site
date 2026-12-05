@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # A Font Awesome 4 icon, hidden from assistive technology; the text beside it names it. A size
   # draws the glyph at the height of its square box (sm 14px, md 16px, lg 20px); `inline` keeps the
   # surrounding font size.

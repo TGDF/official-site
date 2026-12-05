@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # @display theme front
-  #
+  # @logical_path atoms
   # A run of text at a type role and a tone other than the page's own, such as a muted caption, a
   # form field's label or its hint. Without a role it takes its container's.
   #

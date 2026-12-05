@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   # Controls acting on one view, on ui-sdk Toolbar: Tab enters it once and the arrow keys move between
   # its buttons and links. The agenda editor's day and slot actions are to sit in one.

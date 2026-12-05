@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Agenda
+  # @logical_path organisms
   # @display theme admin
   # One day of the agenda as the admin edits it: a column per room and a row per five minutes, so a
   # slot's height follows its length. Each slot is the Agenda::Slot the front shows, opening its form

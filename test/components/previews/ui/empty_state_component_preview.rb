@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   # What a list shows with nothing in it: a sentence saying so and, where the person may add the
   # first entry, the button that adds it. Its card is drawn as an empty place.

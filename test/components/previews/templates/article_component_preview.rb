@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
+  # @logical_path templates
   # @display theme front
   # A page reading one article beside its related entries: side by side on large screens, the
   # related entries below the article on smaller ones.

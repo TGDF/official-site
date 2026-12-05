@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # A participation plan in the home page's plan section: its name, description and sign-up button.
 #
@@ -16,12 +17,6 @@ class PlanComponentPreview < ViewComponent::Preview
   def formatted
     content = "<p>志工分為兩組：</p><ul><li>報到組</li><li>場務組</li></ul><p>詳見<a href='#'>志工說明</a>。</p>"
     render_in_plan_list(Plan.new(name: "志工", content:, button_label: "立即報名", button_target: "#"))
-  end
-
-  # A plan on the admin theme's band, where the primary colour and the type differ.
-  # @display theme admin
-  def admin
-    render_in_plan_list(Plan.new(name: "參與方案", content: "<p>Join as a volunteer.</p>", button_label: "立即報名", button_target: "#"))
   end
 
   private

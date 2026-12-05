@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme front
   # The trail of links from the home page to the current page, shown under the front-site navigation.
   # On a narrow screen the trail wraps between crumbs and a long title breaks inside itself.
   #
-  # - Level: Element
+  # - Level: Molecule
   # - Kind: Frames
   # - Used in: app/views/layouts/application.html.erb
   class BreadcrumbComponentPreview < ViewComponent::Preview
@@ -27,12 +28,6 @@ module Ui
       title = "2026 台北遊戲開發者論壇獨立遊戲空間徵件開跑，即日起至五月底開放報名"
       render(Ui::BreadcrumbComponent.new(breadcrumbs: [ Crumb.new("首頁", "#", false), Crumb.new("最新消息", "#", false),
                                                         Crumb.new(title, "#", true) ]))
-    end
-
-    # One level under the home page in the admin theme, as a shared part shows in each theme.
-    # @display theme admin
-    def admin
-      default
     end
   end
 end

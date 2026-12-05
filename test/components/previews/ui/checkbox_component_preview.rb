@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # A checkbox for one boolean attribute of an admin form: the ui-sdk Checkbox, filled in the
   # primary colour when checked.
   #

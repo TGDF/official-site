@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # @display theme admin
+  # @logical_path atoms
   # Every panel: a surface role at an elevation. A raised card rests on the page and may hold a title;
   # a floating panel is a menu or a popover, a modal one a dialog, a flat one the sidebar and a muted
   # one a track or an agenda slot. Outline and dashed frames edge a record or a place gathering items.
@@ -20,6 +20,7 @@ module Ui
     # A raised card under a title and its description, as an admin index page shows it. The sign-in
     # page pads its card more widely.
     # @param padding select {{ %i[tight related snug part cluster block compact y_tight y_related] }}
+    # @display theme admin
     def default(padding: :cluster)
       render(Ui::CardComponent.new(title: "議程", description: "管理所有議程", padding: padding.to_sym)) { "Content" }
     end
@@ -32,6 +33,7 @@ module Ui
     end
 
     # An agenda slot with nothing in it yet, drawn from its empty state beside a filled one.
+    # @display theme admin
     def empty
       render_with_template
     end
@@ -45,6 +47,7 @@ module Ui
     end
 
     # A list of sessions that may be selected, dragged and dropped into, as the agenda editor's tray holds them.
+    # @display theme admin
     def interactive
       render(Ui::CardComponent.new(variant: :dashed, padding: :related, interactions: %i[drop_target], data: { active: "" })) do
         render(Ui::CardComponent.new(variant: :raised, padding: :compact, interactions: %i[selectable draggable], tabindex: 0)) { "開幕" }

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
+  # @logical_path templates
   # @display theme admin
   # A page holding one form: on an admin page, the title as its h1, the locale switch above the
   # card and the form on it; centred, as the sign-in, the title inside a narrow card above the form.

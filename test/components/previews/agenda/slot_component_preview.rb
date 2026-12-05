@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Agenda
+  # @logical_path molecules
   # @display theme front
   # @display max_width 20rem
   # One slot of the agenda, drawn the same on the front's day and in the admin's editor: its time,
@@ -8,7 +9,7 @@ module Agenda
   # break's title. A slot shorter than `compact_below` minutes shows only its time and heading; a
   # slot holding nothing yet shows only its time, as an empty place.
   #
-  # - Level: Molecule
+  # - Level: Domain Molecule
   # - Kind: Domain
   # - Used in: `agenda/day_component`, `agenda/editor_component`
   class SlotComponentPreview < ViewComponent::Preview

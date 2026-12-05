@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path organisms
 # @display theme front
 # The sticky site header: the logo, the page links, the language switch and the calls to action.
 # Below xl the menus collapse behind the toggle, on ui-sdk Collapsible; the calls to action are action NavItems.

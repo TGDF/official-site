@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path organisms
 # @display theme front
 # The call-for-proposals form embedded from JotForm, with an optional description above it.
 # JotForm sets the form's height through its messages, so the placeholder keeps the initial one.

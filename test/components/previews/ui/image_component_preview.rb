@@ -3,8 +3,7 @@
 require_relative "../preview_images"
 
 module Ui
-  # @display theme front
-  #
+  # @logical_path atoms
   # An attached image drawn at the size of the variant it serves. Its box comes from the
   # variant, so no container stretches it; a narrower container scales it down. Full width
   # is for banners that span their container.

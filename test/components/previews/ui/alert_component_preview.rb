@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   #
   # A status that stays on the page until it is fixed, such as a form's errors: one frame for every

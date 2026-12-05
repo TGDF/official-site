@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme front
   # A full-width strip in the brand colour, behind a partner level name, a speaker's sessions or a
   # block of plans. It is an inverse tone scope, so what sits on it draws in its foreground. Its
@@ -15,12 +16,6 @@ module Ui
     # @param padding select {{ %i[none heading part section] }}
     def default(padding: :heading)
       render(Ui::BandComponent.new(tag: :h2, padding: padding.to_sym)) { "Gold Partners" }
-    end
-
-    # The strip in the admin theme, which takes the admin's primary colour.
-    # @display theme admin
-    def admin
-      render(Ui::BandComponent.new(padding: :part)) { "Gold Partners" }
     end
   end
 end

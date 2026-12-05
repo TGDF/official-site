@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Agenda
+  # @logical_path organisms
   # @display theme front
   # One day of the agenda as a grid: a column per room, a row between consecutive start or end
   # times, each slot spanning its time and rooms. Below lg it lists the slots by start time.

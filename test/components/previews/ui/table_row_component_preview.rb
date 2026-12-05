@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # A table row for one record; a disabled row, such as a deactivated administrator, is drawn in muted text.
   #

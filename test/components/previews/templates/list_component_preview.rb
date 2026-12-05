@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
+  # @logical_path templates
   # @display theme admin
   # An admin index: the page's title as its h1, an action on the whole list beside it, and the
   # records in a table on a card, or an empty state when there are none.

@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # @display theme admin
-  #
+  # @logical_path atoms
   # A button, or a link that looks like one; with a method it submits a form. Colour, size and
   # shape are separate axes, so changing one leaves the others' classes alone.
   #
@@ -24,22 +23,16 @@ module Ui
       render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { text }
     end
 
-    # The same axes in the front theme, where the primary colour and the page differ.
-    # @display theme front
-    # @param variant select {{ %i[primary outline ghost destructive ghost_destructive] }}
-    # @param size select {{ %i[sm md lg xl inline] }}
-    # @param shape select {{ %i[control pill square] }}
-    def front(variant: :primary, size: :md, shape: :control)
-      render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { "閱讀更多" }
-    end
 
     # A form's submit and its cancel link side by side, the same height and weight.
+    # @display theme admin
     def form_actions
       render_with_template
     end
 
     # A table row's actions: links with an icon before the label, and a delete that submits
     # with a method after a confirmation.
+    # @display theme admin
     def row_actions
       render_with_template
     end
@@ -51,6 +44,7 @@ module Ui
 
     # The admin sign-in button, as wide as its form (448px less its padding).
     # @display max_width 400px
+    # @display theme admin
     def block
       render(Ui::ButtonComponent.new(type: "submit", size: :lg, class: "w-full")) { "登入" }
     end

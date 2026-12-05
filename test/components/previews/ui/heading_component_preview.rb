@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # @display theme front
-  #
+  # @logical_path atoms
   # A heading at a type role; the caller places it, names its level in the page outline and
   # chooses the role. A visually hidden heading gives a page with no visible title its place in the
   # outline.

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
+  # @logical_path templates
   # @display theme admin
   # A page editing one view, as the agenda editor: the title as its h1, then a card with the toolbar
   # acting on the view above the editing organism, or an empty state when there is nothing to edit.

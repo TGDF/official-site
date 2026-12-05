@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path organisms
 # @display theme front
 # One news article: its thumbnail with the date, then its title and content. The Article template
 # places it beside the latest news.

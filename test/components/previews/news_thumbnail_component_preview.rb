@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # @display max_width 770px
 # A news thumbnail filling the frame the caller sizes, with the publish date on its corner. A small square is
@@ -16,11 +17,5 @@ class NewsThumbnailComponentPreview < ViewComponent::Preview
   # @param size select [medium, small_square]
   def default(size: :medium)
     render(NewsThumbnailComponent.new(news: with_image(News.new(created_at: Time.current), :thumbnail), size: size.to_sym))
-  end
-
-  # A thumbnail in the admin theme, where the date's colour differs.
-  # @display theme admin
-  def admin
-    render(NewsThumbnailComponent.new(news: with_image(News.new(created_at: Time.current), :thumbnail)))
   end
 end

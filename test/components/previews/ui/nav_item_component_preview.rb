@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme front
   # One entry of a navigation, marked aria-current when it leads to the current page and drawn
   # with the selected role; each theme gives that role its own value. Shown in its real roots:

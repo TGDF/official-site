@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # An image upload: the file input, then the attached image at its variant's size above its
   # remove control, one gap apart.
   #
-  # - Level: Component
+  # - Level: Molecule
   # - Kind: Forms
   # - Used in: app/form_builders/ui/form_builder.rb (`f.image_field`), app/views/admin/speakers/_form.html.erb, app/views/admin/sliders/_form.html.erb, app/views/admin/sponsors/_form.html.erb and 3 more
   # @display theme admin

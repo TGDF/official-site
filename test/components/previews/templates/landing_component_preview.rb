@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
+  # @logical_path templates
   # @display theme front
   # A front page: a visually hidden h1 naming it, then sections one after another. Each section is
   # placed by its width, in the page's container, inset by the gutter or across the full width as a

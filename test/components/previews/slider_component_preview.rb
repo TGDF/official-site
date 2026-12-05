@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path organisms
 # @display theme front
 # The carousel at the top of the home, indie space and night market pages, on ui-sdk Carousel. Each
 # slide shows for its own interval. A page without slides shows the default slide.

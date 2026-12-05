@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme front
   #
   # A video, a stream or a form from another site, in a frame across its container: a video at 16:9,
@@ -15,12 +16,6 @@ module Ui
     # @param kind select {{ %i[video form] }}
     def default(kind: :video)
       render(Ui::EmbedComponent.new(src: "about:blank", title: "Twitch tgdf", kind: kind.to_sym, height: 539))
-    end
-
-    # The stream in the admin theme, which a shared atom renders in as well.
-    # @display theme admin
-    def admin
-      render(Ui::EmbedComponent.new(src: "about:blank", title: "Twitch tgdf"))
     end
   end
 end

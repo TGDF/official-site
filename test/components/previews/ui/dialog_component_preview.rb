@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path organisms
   # @display theme admin
   #
   # A focused task over the page on ui-sdk Dialog: a form under a title, on a modal card over a scrim.

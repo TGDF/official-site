@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# @logical_path molecules
 # @display theme front
 # One of a speaker's sessions on their page, on the band: its title, when it runs or TBA, the
 # language it is given in with how it is translated, and its description.

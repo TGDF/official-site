@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   #
   # A round picture of a person or the site. Given a callable source, it asks for its 1x and

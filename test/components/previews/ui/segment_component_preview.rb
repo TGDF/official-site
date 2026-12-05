@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme admin
   # One option of a segmented control: the ui-sdk Segmented Control item, drawn checked from
   # data-checked. Shown in its ui-sdk root without the control's track, which the

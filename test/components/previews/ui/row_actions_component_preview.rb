@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path molecules
   # @display theme admin
   # The ghost buttons acting on one table row, placed in the row's last cell and lined up with the
   # column's header.
   #
-  # - Level: Part of Table
+  # - Level: Molecule
   # - Kind: Frames
   # - Used in: app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 12 more
   class RowActionsComponentPreview < ViewComponent::Preview

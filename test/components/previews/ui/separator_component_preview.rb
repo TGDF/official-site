@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
+  # @logical_path atoms
   # @display theme front
   #
   # A rule between two parts of a block, across it or down it, in the border colour, or in the text
