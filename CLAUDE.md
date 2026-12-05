@@ -41,6 +41,7 @@ Tests are Minitest under `test/`, Rails' default layout. Always run the suite af
 |---|---|
 | `bundle exec rubocop -A` | Fixes Ruby style; run it before fixing by hand |
 | `pnpm exec herb-lint` | ERB markup and the design system rules (`.herb.yml`) |
+| `pnpm exec eslint` | Scripts style only through attributes and custom properties (`eslint.config.mjs`) |
 | `bundle exec brakeman` | Security analysis |
 | `bundle exec i18n-tasks missing` | Translation keys the locale files lack (`config/i18n-tasks.yml`) |
 

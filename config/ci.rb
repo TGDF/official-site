@@ -5,6 +5,7 @@ CI.run do
 
   step "Style: Ruby", "bin/rubocop"
   step "Style: ERB design system", "pnpm exec herb-lint --no-github"
+  step "Style: JavaScript design system", "pnpm exec eslint"
   step "Translations: missing keys", "bundle exec i18n-tasks missing"
 
   step "Security: Gem audit", "bin/bundler-audit"

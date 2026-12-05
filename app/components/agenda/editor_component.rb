@@ -17,6 +17,9 @@ module Agenda
     SCALES = [ 5, 10, 15, 30 ].freeze
     DEFAULT_SCALE = 15
     FRAME = "agenda_dialog"
+    # What a dragged slot, session or room shows: it fades, and the pointer says whether letting go
+    # there changes anything.
+    DRAGGED = "touch-none data-moving:cursor-grabbing data-moving:opacity-40 data-refused:cursor-not-allowed"
     # A slot's resize handles show on hover, inside its border, so a press on the border moves the slot;
     # a moving slot hides them.
     EDGE = "absolute rounded-full bg-primary opacity-0 group-hover:opacity-100 group-data-moving:hidden"

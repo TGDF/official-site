@@ -159,11 +159,14 @@ module Admin
       place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
       visit admin_agenda_path
       tray = find("section[aria-label=待排議程]")
+      pointer = tray.native.rect.then { |rect| [ rect.x + (rect.width / 2), rect.y + (rect.height / 2) ] }
 
       hold(at(@first, "10:30"), tray)
 
       assert_css "[data-agenda-editor-target=ghost]", text: "開幕演講"
       assert_css "section[aria-label=待排議程] p", text: "放開以移出議程"
+      ghost = find("[data-agenda-editor-target=ghost]").native.rect
+      assert_equal pointer.map { |at| at.floor + 12 }, [ ghost.x, ghost.y ].map(&:floor)
     end
 
     test "fades what is dragged where a drop would change nothing, and drops it there unchanged" do

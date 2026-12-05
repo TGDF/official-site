@@ -120,7 +120,7 @@ export default class extends Controller {
       move: (moved) => {
         target = resolve(moved)
         source.toggleAttribute("data-moving", true)
-        source.style.cursor = target ? "grabbing" : "not-allowed"
+        source.toggleAttribute("data-refused", !target)
         this.trayTarget.toggleAttribute("data-active", Boolean(target?.unschedule))
         if (target?.placement) this.show(target.placement, target.label)
         else this.hide()
@@ -129,7 +129,7 @@ export default class extends Controller {
       drop: () => { if (target) drop(target) },
       end: () => {
         source.removeAttribute("data-moving")
-        source.style.cursor = ""
+        source.removeAttribute("data-refused")
         this.trayTarget.removeAttribute("data-active")
         this.ghostTarget.hidden = true
       }
@@ -139,8 +139,8 @@ export default class extends Controller {
   float(source, event, target) {
     const ghost = this.ghostTarget
     ghost.textContent = source.textContent.replace(/\s+/g, " ").trim()
-    ghost.style.left = `${event.clientX + 12}px`
-    ghost.style.top = `${event.clientY + 12}px`
+    ghost.style.setProperty("--drag-x", `${event.clientX + 12}px`)
+    ghost.style.setProperty("--drag-y", `${event.clientY + 12}px`)
     ghost.toggleAttribute("data-refused", !target)
     ghost.hidden = false
   }
@@ -295,8 +295,8 @@ export default class extends Controller {
   }
 
   place(element, { lane, span, startsAt, endsAt }) {
-    element.style.gridRow = `${this.row(startsAt)} / ${this.row(Math.min(endsAt, this.lastMinute))}`
-    element.style.gridColumn = `${lane + 2} / ${lane + 2 + span}`
+    element.style.setProperty("--row", `${this.row(startsAt)} / ${this.row(Math.min(endsAt, this.lastMinute))}`)
+    element.style.setProperty("--column", `${lane + 2} / ${lane + 2 + span}`)
     element.hidden = false
   }
 

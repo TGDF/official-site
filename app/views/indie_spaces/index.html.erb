@@ -4,7 +4,7 @@
 <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
 <% if current_site.indie_space_apply_mode? %>
   <div class="container px-4 mx-auto mt-5 mb-4">
-    <iframe id="JotFormIFrame" title="<%= t('.form_title') %>" src="<%= current_site.indie_space_form_url %>" allowtransparency="true" frameborder="0" class="w-full" style="height:539px;"></iframe>
+    <iframe id="JotFormIFrame" title="<%= t('.form_title') %>" src="<%= current_site.indie_space_form_url %>" allowtransparency="true" frameborder="0" class="h-(--embed-height) w-full" style="--embed-height: 539px"></iframe>
   </div>
 <% else %>
   <div class="container px-4 mx-auto mt-5 mb-4">

@@ -182,7 +182,7 @@ A Component has a root and named parts, as a ui-sdk component does ([parts and c
 | Forms | `ImageField` (remove), `SegmentedControl` (items) |
 | Dialogs | `AlertDialog` (message, cancel, confirm), `Dialog` (title, actions, close, content) |
 
-General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `Agenda::SlotComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it.
+General-purpose Components live in `app/components/ui/`. A part that renders one domain record, such as `Agenda::SlotComponent`, lives in `app/components/`. It follows the rules of its level: most are Elements, and `NavigationComponent` is a Component. A position computed from data, such as a slot's rows and columns in `Agenda::DayComponent`, goes in an inline `style`, since no class can name it. A script that computes one sets a custom property, such as `--row`, which a class like `row-(--row)` reads.
 
 ## Layouts
 
@@ -296,6 +296,7 @@ Lookbook runs at `/lookbook` in development.
 | Roles only inside their Element | Herb rule `design-system-hand-rolled-role` |
 | Views leave styling to components | Herb rule `design-system-layout-style` |
 | The same rules in Ruby strings | RuboCop `DesignSystem/UtilityClass` |
+| Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Markup, ERB and accessibility | Herb's default rules |
 
-Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
+Herb lints `.erb` files and loads the project rules from `.herb/rules/` ([Herb linter](https://herb-tools.dev/projects/linter)). ESLint checks the scripts with `eslint.config.mjs`. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
