@@ -220,7 +220,7 @@ Each year may set six front slots of its own in the admin's 佈景 section, so i
 | `theme_on_brand`, `theme_link_hover` | `--theme-on-brand`, `--theme-link-hover` |
 | `theme_secondary`, `theme_secondary_foreground` | `--theme-secondary`, `--theme-secondary-foreground` |
 
-A colour is a hex, the only form the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` is the front theme, each Tailwind colour fitted to sRGB as browsers fit it. A year with no colours of its own is pinned to it, so a later default leaves past years as they were shown.
+A colour is a hex, the only form the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` is the front theme, each Tailwind colour fitted to sRGB as browsers fit it. Every year stores its colours, and a new one takes the default on its first options save. A later default so leaves past years as they were shown.
 
 ## Looks
 
