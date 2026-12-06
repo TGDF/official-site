@@ -22,6 +22,10 @@ class SiteOption
     @attribute_names ||= @options.pluck(:name)
   end
 
+  def names_in(group)
+    @options.select { |option| option[:group] == group }.pluck(:name)
+  end
+
   def config
     Rails.application.config_for(:site_options)
   end
@@ -30,6 +34,7 @@ class SiteOption
 
   def format_option(group, option)
     option.symbolize_keys.merge(
+      group: group.to_sym,
       name: :"#{group}_#{option[:name]}",
       type: option[:type].to_sym
     )

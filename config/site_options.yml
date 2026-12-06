@@ -50,6 +50,19 @@ default: &default
       type: string
     - name: enabled_at
       type: datetime
+  theme:
+    - name: brand
+      type: string
+    - name: brand_hover
+      type: string
+    - name: on_brand
+      type: string
+    - name: link_hover
+      type: string
+    - name: secondary
+      type: string
+    - name: secondary_foreground
+      type: string
 
 development:
   <<: *default

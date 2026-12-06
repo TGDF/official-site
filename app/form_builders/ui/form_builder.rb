@@ -47,6 +47,12 @@ module Ui
                                                                   class: @template.look(:stack, gap: :related))
     end
 
+    # A colour picker starting from the attribute's colour, else `default`: a picker always holds one.
+    def color_field(method, default:, **options)
+      @template.render(Ui::ColorPickerComponent.new(object_name: @object_name, method:,
+                                                    value: object.public_send(method).presence || default, **options))
+    end
+
     def file_field(method, options = {})
       self.multipart = true
       @template.render(Ui::FileInputComponent.new(object_name: @object_name, method:, **element_options(options)))

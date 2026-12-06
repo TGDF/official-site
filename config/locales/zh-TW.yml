@@ -99,6 +99,12 @@ zh-TW:
         streaming_track_3_url: 第三軌直播網址
         survey_enabled_at: 問卷開放時間
         survey_url: 問卷網址
+        theme_brand: 品牌色
+        theme_brand_hover: 品牌色（滑過）
+        theme_link_hover: 連結（滑過）
+        theme_on_brand: 品牌色上的文字
+        theme_secondary: 次要色
+        theme_secondary_foreground: 次要色上的文字
         ticket_buy_link: 購票連結
         ticket_early_bird_due_to: 早鳥截止日
         ticket_early_group_price: 團體早鳥票價
@@ -212,6 +218,7 @@ zh-TW:
         description: 設定這個年度網站的功能與連結
         title: 年度設定
       form:
+        apply_preset: 套用%{name}配色
         call_for_paper: 徵稿
         cfp_description: 設定徵稿模式與表單
         general: 一般設定
@@ -220,10 +227,14 @@ zh-TW:
         indie_space_description: 設定獨立遊戲空間的報名
         night_market: 遊戲夜市
         night_market_description: 設定遊戲夜市
+        presets:
+          default: 預設
         streaming: 直播
         streaming_description: 設定直播與各軌連結
         survey: 問卷
         survey_description: 設定問卷連結與開放時間
+        theme: 佈景
+        theme_description: 設定前台的配色；套用預設配色後仍可逐一調整，調整品牌色時會一併建議兩個滑過的顏色
         ticket: 票券
         ticket_description: 設定票價與購票連結
     passkeys:

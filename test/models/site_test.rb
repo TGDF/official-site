@@ -55,6 +55,24 @@ class SiteTest < ActiveSupport::TestCase
     end
   end
 
+
+  test "accepts a hex or an oklch colour for a theme slot" do
+    [ "#fff", "#e11d48", "oklch(63.7% 0.237 25.331)", "oklch(0.6847 0.1479 237.32)", "oklch(1 0 none)" ].each do |color|
+      assert_empty errors_for(theme_brand: color), color
+    end
+  end
+
+  test "refuses a theme colour that could carry other CSS" do
+    [ "red", "#e11d48; color: red", "oklch(0.5 0.1 20) }", "url(x)", "rgb(0 0 0)", "oklch(1 0 nonx)" ].each do |color|
+      assert_not_empty errors_for(theme_brand: color), color
+    end
+  end
+
+  test "leaves a theme slot it does not set out of its palette" do
+    site = Site.new(theme_brand: "oklch(63.7% 0.237 25.331)", theme_on_brand: "", theme_secondary_foreground: "#fff")
+
+    assert_equal({ "brand" => "oklch(63.7% 0.237 25.331)", "secondary-foreground" => "#fff" }, site.palette)
+  end
   private
 
   # The errors the attribute gets when it holds the value.

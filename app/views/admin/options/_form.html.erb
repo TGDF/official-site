@@ -63,4 +63,22 @@
       <%= f.field(:survey_enabled_at) { f.date_field :survey_enabled_at } %>
     <% end %>
   <% end %>
+  <%= f.section(title: t('admin.options.form.theme'), description: t('admin.options.form.theme_description')) do %>
+    <%= tag.div(class: "contents", data: { controller: "palette", palette_presets_value: ThemePreset.all.to_h { [it.name, it.colors] }.to_json }) do %>
+      <%= f.body(columns: 2) do %>
+        <%= tag.div(class: look(:row, gap: :related, wrap: true, class: "md:col-span-2")) do %>
+          <% ThemePreset.all.each do |preset| %>
+            <%= render(Ui::ButtonComponent.new(variant: :outline, size: :sm, data: { action: "palette#apply", palette_preset_param: preset.name })) do %>
+              <%= t('admin.options.form.apply_preset', name: t("admin.options.form.presets.#{preset.name}")) %>
+            <% end %>
+          <% end %>
+        <% end %>
+        <% ThemePreset.find(ThemePreset::DEFAULT).colors.each do |slot, default| %>
+          <%= f.field(:"theme_#{slot}") do %>
+            <%= f.color_field :"theme_#{slot}", default:, data: { palette_target: "color", palette_slot: slot, action: ("valuecommit->palette#suggest" if slot == :brand) } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
 <% end %>

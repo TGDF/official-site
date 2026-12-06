@@ -210,6 +210,18 @@ Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body wit
 
 The `Band` atom sets the scope, so a primary button on the band turns white and rich text follows through `prose-theme`. A part used by only one site, such as the sidebar, stays neutral and takes its look from the theme.
 
+### Site Palette
+
+Each year may set six front slots of its own in the admin's 佈景 section, so its colours follow its key visual. `<body>` carries them as an inline style, which outranks the theme and reaches every slot derived from them.
+
+| Site option | Slot |
+|---|---|
+| `theme_brand`, `theme_brand_hover` | `--theme-brand`, `--theme-brand-hover` |
+| `theme_on_brand`, `theme_link_hover` | `--theme-on-brand`, `--theme-link-hover` |
+| `theme_secondary`, `theme_secondary_foreground` | `--theme-secondary`, `--theme-secondary-foreground` |
+
+A colour is a hex or an `oklch()` value, the only forms the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` spells out the front theme. A year with no colours of its own is pinned to it, so a later default leaves past years as they were shown.
+
 ## Looks
 
 A look is the classes of one part, named in the registry `config/design_system.json`. Nothing else writes a look: a component asks for it by name, and the registry builds it from tokens.
@@ -461,6 +473,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
+| `ColorPicker` | Color Picker, Popover | Picks a colour in OKLCH, or reads a typed one |
 | `Card`, `Band`, `Topbar` | — | A surface, the brand or secondary strip, the top bar |
 | `Alert` | — | Announces a status |
 
@@ -558,6 +571,7 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
 | Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
+| Palette | A preset button, and the brand picker's `valuecommit` | Every picker's value, or the two hover pickers' |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |
@@ -642,6 +656,7 @@ An empty slot dropped on the unscheduled ones changes nothing.
 | `field` | Label, control and hint in `Ui::FieldComponent` |
 | `check_box_field` | A checkbox before its label |
 | `image_field` | File input, the attached image at `variant:` and remove checkbox |
+| `color_field` | `Ui::ColorPickerComponent`, from `default:` when the record has no colour |
 | `errors`, `actions` | `FormErrors`, and the `Form`'s actions |
 | `section` | A titled group of a long form's fields, ending in a submit |
 

@@ -14,9 +14,23 @@ class Site < ApplicationRecord
     store_attribute :options, option[:name], option[:type]
   end
 
+  # The front theme's colour slots a site may set (docs/design-system.md#themes), each a hex or an
+  # oklch() colour, as Tailwind's palette and the admin's colour picker write them.
+  THEME_COLORS = SiteOption.names_in(:theme).freeze
+  COLOR = /\A(?:#\h{3}|#\h{6}|oklch\(\d+(?:\.\d+)?%? \d+(?:\.\d+)? (?:\d+(?:\.\d+)?|none)\))\z/
+
   validates :name, :domain, presence: true
+  validates(*THEME_COLORS, format: { with: COLOR }, allow_blank: true)
   validates :domain, format: /\A[a-z0-9]+([-.]{1}[a-z0-9]+)*\.[a-z]+\z/ix, uniqueness: true
 
   scope :recent, -> { order(updated_at: :desc) }
   default_scope -> { order(created_at: :desc) }
+
+  # The theme slots this site sets, as `{ "brand" => "oklch(...)" }`.
+  def palette
+    THEME_COLORS.filter_map do |name|
+      color = public_send(name)
+      [ name.to_s.delete_prefix("theme_").dasherize, color ] if color.present?
+    end.to_h
+  end
 end

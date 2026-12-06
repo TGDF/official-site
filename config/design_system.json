@@ -37,7 +37,12 @@
       "translate-x-(--drag-x)",
       "outline-none",
       "border-transparent",
-      "bg-transparent"
+      "bg-transparent",
+      "bg-(--color-picker-color)",
+      "bg-(image:--color-area-background)",
+      "bg-(image:--color-slider-background)",
+      "-translate-1/2",
+      "rounded-full"
     ],
     "vendor": [
       "fa",
@@ -63,6 +68,26 @@
     "current_time": "aria-[current=time]:ring-mark aria-[current=time]:ring-primary"
   },
   "looks": {
+    "color_picker": {
+      "slots": {
+        "root": "flex items-center gap-related",
+        "trigger": "shrink-0 size-control-md rounded-control border-hairline border-input p-tight cursor-pointer @focus",
+        "swatch": "block size-full rounded-control bg-(--color-picker-color)",
+        "value": "min-w-0 flex-1",
+        "content": [
+          {
+            "ref": "card",
+            "variant": "floating",
+            "padding": "tight"
+          },
+          "z-overlay flex w-panel flex-col gap-related"
+        ],
+        "area": "relative block h-color-area w-full rounded-control bg-(image:--color-area-background)",
+        "canvas": "absolute inset-0 block size-full rounded-control",
+        "slider": "relative block h-color-track w-full rounded-control bg-(image:--color-slider-background)",
+        "thumb": "block size-icon-md -translate-1/2 rounded-full border-hairline border-background shadow-raised bg-(--color-picker-color) @focus"
+      }
+    },
     "heading": {
       "variants": {
         "role": {

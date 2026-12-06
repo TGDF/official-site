@@ -125,6 +125,8 @@
   --spacing-control-sm: 2rem;
   --spacing-control-md: 2.25rem;
   --spacing-control-lg: 2.5rem;
+  --spacing-color-area: 10rem;
+  --spacing-color-track: 0.75rem;
   --spacing-icon-sm: 0.875rem;
   --spacing-icon-md: 1rem;
   --spacing-icon-lg: 1.25rem;
@@ -207,7 +209,7 @@
   --theme-accent-foreground: var(--color-black);
   /* The front marks the current page by its colour alone. */
   --theme-selected: transparent;
-  --theme-selected-foreground: var(--color-red-500);
+  --theme-selected-foreground: var(--theme-brand);
   --theme-nav-item-hover: transparent;
   --theme-nav-item-hover-foreground: var(--theme-primary);
   --theme-border: var(--color-gray-300);
