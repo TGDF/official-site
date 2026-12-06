@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // time zone. The slot, band and text draw that state (docs/design-system.md#state-fragments). It looks
 // again every minute, and offers a jump to the running slots while any run.
 export default class AgendaNowController extends Controller {
-  static targets = ["jump"]
+  static targets = ["day", "section", "jump"]
 
   connect() {
     this.mark()
@@ -18,7 +18,7 @@ export default class AgendaNowController extends Controller {
 
   mark() {
     let running = false
-    this.element.querySelectorAll("[data-date]").forEach((day) => {
+    this.dayTargets.forEach((day) => {
       const now = wallClock(day.dataset.date, day.dataset.timeZone)
       day.querySelectorAll("[data-starts-at]").forEach((part) => {
         const current = now !== null && part.dataset.startsAt <= now && now < part.dataset.endsAt
@@ -36,8 +36,8 @@ export default class AgendaNowController extends Controller {
     const slot = [...this.element.querySelectorAll("article[aria-current=time]")].find((part) => part.checkVisibility())
     if (!slot) return
 
-    const section = slot.parentElement
-    const target = section.getClientRects().length > 0 ? section : slot
+    const section = this.sectionTargets.find((part) => part.contains(slot))
+    const target = section?.getClientRects().length > 0 ? section : slot
     target.scrollIntoView({ behavior: "smooth", block: "start" })
   }
 }

@@ -71,7 +71,7 @@ module Agenda
 
       render_day
 
-      assert_selector "[data-controller=agenda-filter][data-date='2026-07-16'][data-time-zone='Asia/Taipei']"
+      assert_selector "[data-controller=agenda-filter][data-agenda-now-target=day][data-date='2026-07-16'][data-time-zone='Asia/Taipei']"
       assert_selector "article[data-starts-at='09:00'][data-ends-at='10:00'][data-rooms='#{@rooms[0].id} #{@rooms[1].id}']", text: "報到"
       assert_selector "[data-tone=inverse][data-starts-at='09:00'][data-ends-at='10:30']", text: "09:00"
       assert_selector "div[data-starts-at='10:00'][data-ends-at='10:30']", text: "10:00", visible: :all
