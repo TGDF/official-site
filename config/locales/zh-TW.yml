@@ -161,10 +161,10 @@ zh-TW:
               last_one_active: 至少需保留一位啟用中的帳號
         room:
           attributes:
-            slots:
-              occupied: 仍佔用這個場地：%{slots}，請先移開
             order:
               splits_slots: 會拆開跨場地的時段：%{slots}，請先調整這些時段
+            slots:
+              occupied: 仍佔用這個場地：%{slots}，請先移開
         slot:
           attributes:
             ends_at:
