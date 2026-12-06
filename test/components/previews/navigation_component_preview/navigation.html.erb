@@ -1,5 +1,6 @@
+<%# locals: (current_site:, locale:, primary_items:, secondary_items:, open: false) %>
 <% I18n.with_locale(locale) do %>
-  <%= render NavigationComponent.new(current_site:, current_locale: locale, open: local_assigns.fetch(:open, false)) do |navigation| %>
+  <%= render NavigationComponent.new(current_site:, current_locale: locale, open:) do |navigation| %>
     <% primary_items.each do |key, path| %>
       <% navigation.with_primary_item(name: t("shared.nav.#{key}"), path:) %>
     <% end %>
