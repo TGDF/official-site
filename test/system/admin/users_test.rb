@@ -17,12 +17,8 @@ module Admin
       fill_in "admin_user_email", with: "editor@example.com"
       click_on "新增管理員"
 
-      editor = AdminUser.find_by!(email: "editor@example.com")
-      link = find_field("設定連結").value
-      assert_equal editor, AdminUser.find_by_token_for(:enrollment, link.split("/").last)
-      assert link.start_with?("http://#{Settings.site.default_domain}")
-      visit current_path
       assert_current_path admin_users_path
+      assert_equal [ "editor@example.com" ], ActionMailer::Base.deliveries.last.to
     end
 
     test "deactivates and reactivates an administrator" do

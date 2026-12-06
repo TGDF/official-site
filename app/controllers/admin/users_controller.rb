@@ -21,7 +21,7 @@ module Admin
 
     def create
       @user = AdminUser.new(user_params)
-      return show_enrollment_link if @user.save
+      return send_enrollment_link if @user.save
 
       render :new, status: :unprocessable_content
     end
@@ -51,13 +51,7 @@ module Admin
       return redirect_to(admin_users_path, alert: t(".self")) if @user == current_admin_user
 
       @user.reset_sign_in!
-      show_enrollment_link
-    end
-
-    # The link is shown once: reading it removes it from the session.
-    def enrollment
-      @link = session.delete(:enrollment_link)
-      redirect_to admin_users_path if @link.nil?
+      send_enrollment_link
     end
 
     private
@@ -66,10 +60,14 @@ module Admin
       @user = AdminUser.find(params[:id])
     end
 
-    # Forms must answer with a redirect, so the new link waits in the session for the page that shows it.
-    def show_enrollment_link
-      session[:enrollment_link] = admin_user_enrollment_url(@user.generate_token_for(:enrollment), host: default_domain, port: request.port)
-      redirect_to enrollment_admin_user_path(@user)
+    # The link goes to the administrator's own mailbox only. A failed delivery is reported, and
+    # resetting their sign-in sends a new link.
+    def send_enrollment_link
+      AdminUserMailer.enrollment(@user).deliver_now
+      redirect_to admin_users_path, notice: t("admin.users.enrollment.sent", email: @user.email)
+    rescue *ApplicationMailer::DELIVERY_ERRORS => e
+      Rails.error.report(e)
+      redirect_to admin_users_path, alert: t("admin.users.enrollment.failed", email: @user.email)
     end
 
     def user_params

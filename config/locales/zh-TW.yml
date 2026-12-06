@@ -295,9 +295,8 @@ zh-TW:
       deactivate:
         self: 不能停用自己的帳號
       enrollment:
-        description: 請透過可信任的管道把連結交給 %{email}。連結 24 小時內有效、只能使用一次，離開此頁後不會再顯示。
-        done: 完成
-        title: 設定連結
+        failed: 設定連結沒有寄到 %{email}，請稍後再重設登入方式
+        sent: 已把設定連結寄到 %{email}
       reset_sign_in:
         self: 請到通行金鑰頁管理自己的通行金鑰
       user:
@@ -305,7 +304,13 @@ zh-TW:
         deactivate_confirm: 確定要停用這個管理員嗎？
         reactivate: 恢復
         reset_sign_in: 重設登入方式
-        reset_sign_in_confirm: 確定要重設嗎？這會刪除他所有的通行金鑰並登出所有裝置，再產生新的設定連結。
+        reset_sign_in_confirm: 確定要重設嗎？這會刪除他所有的通行金鑰並登出所有裝置，再寄出新的設定連結。
+  admin_user_mailer:
+    enrollment:
+      body: 請用下方連結設定登入用的通行金鑰：
+      expiry: 連結 24 小時內有效、只能使用一次。如果你沒有預期收到這封信，請忽略它並告知網站的超級管理員。
+      greeting: "%{email} 您好，"
+      subject: 設定台北遊戲開發者論壇後台的通行金鑰
   admin_users:
     enrollments:
       expired: 設定連結已失效，請向超級管理員索取新的連結

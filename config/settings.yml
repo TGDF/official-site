@@ -9,6 +9,9 @@ ticket:
     - personal
     - group
     - student
+mail:
+  from: <%= ENV.fetch('SETTINGS__MAIL__FROM', 'noreply@tgdf.tw') %>
+  region: <%= ENV.fetch('SETTINGS__MAIL__REGION', 'ap-northeast-1') %>
 s3:
   enabled: <%= ENV.fetch('SETTINGS__S3__ENABLED', false) %>
   access_key_id: <%= ENV['SETTINGS__S3__ACCESS_KEY_ID'] %>

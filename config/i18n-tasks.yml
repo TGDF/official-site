@@ -29,5 +29,6 @@ ignore_missing:
   en:
     - "admin.*"
     - "admin_users.*"
+    - "admin_user_mailer.*"
     - "activerecord.*"
     - "helpers.placeholder.*"

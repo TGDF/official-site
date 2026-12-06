@@ -72,6 +72,8 @@ gem "dry-rails"
 gem "dry-transaction"
 
 # Utilities
+# Action Mailer delivers through Amazon SES (SESv2) as the ECS task role.
+gem "aws-actionmailer-ses", "~> 1.2"
 gem "aws-sdk-s3", require: false
 gem "gretel"
 # Active Storage requires ruby-vips itself and tolerates a missing libvips, so the asset

@@ -5,6 +5,15 @@ require "test_helper"
 module Admin
   # Administrators are managed on a host no site owns, by super admins only.
   class UsersIntegrationTest < ActionDispatch::IntegrationTest
+    include ActionMailer::TestHelper
+
+    # Amazon SES refusing every message.
+    class RejectingDelivery
+      def initialize(_settings) = nil
+      def deliver!(_mail) = raise(Aws::SESV2::Errors::MessageRejected.new(nil, "Email address is not verified."))
+    end
+    ActionMailer::Base.add_delivery_method :rejecting, RejectingDelivery
+
     setup do
       host! "admin.example.localhost"
       @editor = create_administrator
@@ -16,6 +25,30 @@ module Admin
 
       assert_redirected_to admin_root_path
       assert_equal I18n.t("admin.errors.super_admin_only"), flash[:alert]
+    end
+
+    test "mails a new administrator their enrollment link" do
+      sign_in admin_users(:admin)
+
+      assert_emails 1 do
+        post admin_users_path, params: { admin_user: { email: "writer@example.com" } }
+      end
+      assert_equal [ "writer@example.com" ], ActionMailer::Base.deliveries.last.to
+      assert_redirected_to admin_users_path
+      assert_equal I18n.t("admin.users.enrollment.sent", email: "writer@example.com"), flash[:notice]
+    end
+
+    test "reports a link that could not be mailed" do
+      sign_in admin_users(:admin)
+      ActionMailer::Base.delivery_method = :rejecting
+
+      assert_error_reported(Aws::SESV2::Errors::MessageRejected) do
+        post admin_users_path, params: { admin_user: { email: "writer@example.com" } }
+      end
+      assert_redirected_to admin_users_path
+      assert_equal I18n.t("admin.users.enrollment.failed", email: "writer@example.com"), flash[:alert]
+    ensure
+      ActionMailer::Base.delivery_method = :test
     end
 
     test "changes an administrator's email" do

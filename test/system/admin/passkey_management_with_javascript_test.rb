@@ -54,7 +54,8 @@ module Admin
       assert_current_path %r{admin\.example\.localhost:\d+#{admin_users_path}\z}, url: true
       reset_on_row "editor@example.com"
 
-      assert_field "設定連結", with: %r{/admin/enrollments/}
+      assert_text "已把設定連結寄到 editor@example.com"
+      assert_equal [ "editor@example.com" ], ActionMailer::Base.deliveries.last.to
       assert_empty AdminUser.find_by!(email: "editor@example.com").passkeys
     end
 

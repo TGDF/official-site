@@ -40,6 +40,9 @@ module Tgdf
       en
     ]
 
+    # Mail links to passkey pages, which live on the default domain (docs/admin-sign-in.md).
+    config.action_mailer.default_url_options = { host: Settings.site.default_domain, protocol: "https" }
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

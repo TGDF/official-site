@@ -99,7 +99,6 @@ Rails.application.routes.draw do
           patch :deactivate
           patch :reactivate
           patch :reset_sign_in
-          get :enrollment
         end
       end
     end

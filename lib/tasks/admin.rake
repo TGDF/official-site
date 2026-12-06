@@ -3,12 +3,16 @@
 namespace :admin do
   # Administrators sign in with passkeys, so a link to register the first one is how anyone
   # gets in: a new administrator, one who lost every device, and a deployment's first super admin.
-  enrollment_url = lambda do |admin|
-    domain = Settings.site.default_domain
-    Rails.application.routes.url_helpers.admin_user_enrollment_url(
-      admin.generate_token_for(:enrollment),
-      host: domain, protocol: Rails.env.local? ? "http" : "https", port: (ENV.fetch("PORT", 3000) if Rails.env.local?)
-    )
+  # The link is mailed, and printed too, as the console is where an undelivered link is recovered.
+  send_enrollment_link = lambda do |admin|
+    begin
+      AdminUserMailer.enrollment(admin).deliver_now
+      puts "Mailed a link to #{admin.email}"
+    rescue *ApplicationMailer::DELIVERY_ERRORS => e
+      puts "Could not mail #{admin.email}: #{e.message}"
+    end
+    puts "The link works once within 24 hours:"
+    puts Rails.application.routes.url_helpers.admin_user_enrollment_url(admin.generate_token_for(:enrollment), **ActionMailer::Base.default_url_options)
   end
 
   desc "Create an admin user and print their enrollment link, e.g. rake 'admin:create[admin@example.com]'"
@@ -18,8 +22,8 @@ namespace :admin do
     admin = AdminUser.new(email: args[:email])
     abort "Create admin failed: #{admin.errors.full_messages.to_sentence}" unless admin.save
 
-    puts "Created #{admin.email}; the link works once within 24 hours:"
-    puts enrollment_url.call(admin)
+    puts "Created #{admin.email}"
+    send_enrollment_link.call(admin)
   end
 
   desc "End an admin user's passkeys and sessions and print a new enrollment link, e.g. rake 'admin:enroll[admin@example.com]'"
@@ -30,8 +34,8 @@ namespace :admin do
     abort "No admin user has the email #{args[:email]}" if admin.nil?
 
     admin.reset_sign_in!
-    puts "Reset #{admin.email}; the link works once within 24 hours:"
-    puts enrollment_url.call(admin)
+    puts "Reset #{admin.email}"
+    send_enrollment_link.call(admin)
   end
 
   # Super admins manage administrators, sites and feature flags; a deployment starts with none,
