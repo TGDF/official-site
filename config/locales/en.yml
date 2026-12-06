@@ -53,12 +53,15 @@ en:
   pages:
     index:
       about:
-        heading: About <span class="text-primary">Taipei Game Developers Forum</span>
+        heading: About Taipei Game Developers Forum
+        heading_highlight: Taipei Game Developers Forum
       news:
-        heading: What's <span class="text-primary">New</span>
+        heading: What's New
+        heading_highlight: New
         read_more: Learn more
       partner:
         heading: Partner
+        heading_highlight: ''
   shared:
     nav:
       agenda: Agenda
@@ -76,6 +79,7 @@ en:
     index:
       description: Speakers line-up and detailed sessions info.
       speakers: Speakers
+      speakers_highlight: ''
       title: Speakers
     show:
       sessions_by: Sessions by %{speaker}

@@ -1,4 +1,4 @@
-<%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "partners") do %>
+<%= render Ui::SectionComponent.new(title: t('.heading'), highlight: t('.heading_highlight'), level: 2, id: "partners") do %>
   <div class="<%= look(:grid, gap: :part, class: "grid-cols-1 place-items-center md:grid-cols-2 lg:grid-cols-6") %>">
     <%= render PartnerItemComponent.with_collection(sponsors, layout: :logo) %>
   </div>

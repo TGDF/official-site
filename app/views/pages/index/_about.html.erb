@@ -1,4 +1,4 @@
-<%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "about") do |section| %>
+<%= render Ui::SectionComponent.new(title: t('.heading'), highlight: t('.heading_highlight'), level: 2, id: "about") do |section| %>
   <% section.with_figure do %>
     <%= render Ui::ImageComponent.new(record: current_site, field: :figure, variant: :default, width: :full) %>
   <% end %>

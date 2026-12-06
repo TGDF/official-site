@@ -1,9 +1,15 @@
 en:
-  participate: 'How to <span class="text-primary">Participate</span>'
-  ticket: '<span class="text-primary">Passes</span> & Prices'
-  streaming: 'Live <span class="text-primary">Streaming</span>'
+  participate: How to Participate
+  participate_highlight: Participate
+  ticket: Passes & Prices
+  ticket_highlight: Passes
+  streaming: Live Streaming
+  streaming_highlight: Streaming
 
 zh-TW:
-  participate: '如何<span class="text-primary">參與</span>'
-  ticket: '<span class="text-primary">購票</span>與售價'
-  streaming: '線上<span class="text-primary">直播</span>'
+  participate: 如何參與
+  participate_highlight: 參與
+  ticket: 購票與售價
+  ticket_highlight: 購票
+  streaming: 線上直播
+  streaming_highlight: 直播

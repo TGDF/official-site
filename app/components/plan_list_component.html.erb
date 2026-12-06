@@ -1,4 +1,4 @@
-<%= render Ui::SectionComponent.new(title: t(".#{section_name}"), level: 2, id: "ticket", **@html) do %>
+<%= render Ui::SectionComponent.new(title: t(".#{section_name}"), highlight: t(".#{section_name}_highlight"), level: 2, id: "ticket", **@html) do %>
   <%= render Ui::BandComponent.new(padding: :section) do %>
     <div class="<%= look(:grid, gap: :region, class: look(:container, class: "lg:grid-cols-3")) %>">
       <% if content? %>
