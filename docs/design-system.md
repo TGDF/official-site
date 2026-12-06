@@ -511,7 +511,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Navigation` | Collapsible | The front site's header |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot |
-| `Section` | — | A titled section of a front page |
+| `Section` | — | A titled section of a front page; `highlight:` tones part of its title primary |
 | `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | — | One day of the agenda: a grid, or below lg a list under start times |
@@ -692,6 +692,8 @@ Lookbook runs at `/lookbook` in development.
 | Every registry class is a token, keyword, vendor class or layout | Registry loading, `DesignSystem::RegistryTest` |
 | No token rewrites a layout class | Registry loading, `DesignSystem::RegistryTest` |
 | `theme.css` holds tokens only | `DesignSystem::StylesheetTest` |
+| Translations hold text only | `DesignSystem::TranslationsTest` |
+| Every source adds no look the registry lacks | `DesignSystem::BuildTest` |
 | Widget roles only from ui-sdk parts | Herb rule `design-system-hand-rolled-role` |
 | Scripts style only through attributes and custom properties | ESLint `no-restricted-syntax` |
 | Every preview renders, with Notes and Params | `Ui::PreviewsTest` |
@@ -707,5 +709,8 @@ Each check runs where the classes it reads are written, and again before code le
 | `design-system-layout-only` | `app/views`, `app/components`, previews | Edit hook, pre-commit, `bin/ci` |
 | `DesignSystem/LayoutOnly` | `class:` pairs, `class_names`, `token_list` in `app/**/*.rb`, previews | Edit hook, pre-commit, `bin/ci` |
 | Strict registry | Every `look(..., class:)` rendered | Development and test |
+| `DesignSystem::BuildTest` | Tailwind's output, registry only against every source and translation | `bin/ci` |
+
+A translated title names its emphasis with a `*_highlight` key, so translations carry no markup. `BuildTest` catches a look any linter misses, since Tailwind sees every file the linters skip.
 
 `.herb/design-system.mjs` reads the layout list from the registry for Herb, as `lib/design_system/classifier.rb` does for Ruby. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.
