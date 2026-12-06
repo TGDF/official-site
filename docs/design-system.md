@@ -278,8 +278,9 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `carried`, `moved` | Carried to another list; following the pointer | `data-dragging`, `data-drag-preview`, `data-resizing` |
 | `reordered`, `resized` | Moved along its row; sized by the drag | `--drag-x`, `--resize-*` |
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
+| `current_time` | Running now | `aria-current="time"` |
 
-The card's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now rings a card, turns a band to the brand colour and tones text primary. The card's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
@@ -460,7 +461,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
-| `Card`, `Band`, `Topbar` | — | A surface, the brand strip, the top bar |
+| `Card`, `Band`, `Topbar` | — | A surface, the brand or secondary strip, the top bar |
 | `Alert` | — | Announces a status |
 
 `NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.

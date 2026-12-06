@@ -11,7 +11,7 @@ class DesignSystem::ClassifierTest < ActiveSupport::TestCase
       "group/menu" => :layout, "h-(--embed-height)" => :layout, "cursor-pointer" => :layout, "mx-auto" => :layout,
       "text-primary" => :token, "hover:bg-primary-hover" => :token, "p-part" => :token, "-mb-hairline" => :token,
       "text-icon-md!" => :token, "rounded-surface" => :token, "z-overlay" => :token, "border-b-hairline" => :token,
-      "font-strong" => :token, "duration-base" => :token, "max-w-dialog" => :token,
+      "font-strong" => :token, "duration-base" => :token, "max-w-dialog" => :token, "scroll-mt-site-header" => :token,
       "truncate" => :keyword, "text-center" => :keyword, "-translate-y-1/2" => :keyword,
       "fa-calendar" => :vendor, "prose" => :vendor,
       "p-4" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-md" => :raw, "w-1/3" => :raw

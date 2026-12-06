@@ -13,7 +13,7 @@ module DesignSystem
       [ /\A(?:bg|text|border#{SIDE}|ring|outline|fill|stroke|placeholder|divide|decoration|caret|accent)-(.+)\z/, %w[color] ],
       [ /\Atext-(.+)\z/, %w[text] ],
       [ /\Afont-(.+)\z/, %w[font-weight font] ],
-      [ /\A(?:[pm][xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end|w|h|size|min-[wh]|max-h|(?:min-|max-)?(?:inline|block)|basis|translate-[xy])-(.+)\z/,
+      [ /\A(?:(?:scroll-)?[pm][xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end|w|h|size|min-[wh]|max-h|(?:min-|max-)?(?:inline|block)|basis|translate-[xy])-(.+)\z/,
         %w[spacing] ],
       [ /\Amax-w-(.+)\z/, %w[container spacing] ],
       [ /\Arounded#{SIDE}-(.+)\z/, %w[radius] ],

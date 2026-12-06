@@ -11,6 +11,13 @@ module Ui
       assert_equal look(:band, padding: :heading), classes(page.find("h1"))
     end
 
+    test "fills a quieter strip in the secondary colour" do
+      render_inline(BandComponent.new(variant: :secondary)) { "13:30" }
+
+      assert_equal look(:band, variant: :secondary), classes(page.find("div[data-tone=inverse]"))
+      assert_not_equal look(:band), look(:band, variant: :secondary)
+    end
+
     test "keeps the caller's data and layout" do
       render_inline(BandComponent.new(tag: :section, id: "sessions", padding: :part, class: "w-full", data: { controller: "x" })) { "Talks" }
 

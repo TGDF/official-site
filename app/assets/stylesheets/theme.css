@@ -165,6 +165,7 @@
 
   --opacity-inactive: 50%;
   --ring-width-focus: 2px;
+  --ring-width-mark: 2px;
   --ease-base: var(--ease-in-out);
 }
 

@@ -59,7 +59,8 @@
     "reordered": "cursor-grab touch-none data-dragging:relative data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing",
     "resized": "touch-none data-resizing:absolute data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing",
     "drop_target": "data-active:border-primary data-active:bg-accent data-active:text-accent-foreground",
-    "empty": "data-empty:border-hairline data-empty:border-dashed data-empty:border-border"
+    "empty": "data-empty:border-hairline data-empty:border-dashed data-empty:border-border",
+    "current_time": "aria-[current=time]:ring-mark aria-[current=time]:ring-primary"
   },
   "looks": {
     "heading": {
@@ -101,6 +102,7 @@
       ]
     },
     "text": {
+      "base": "aria-[current=time]:text-primary",
       "variants": {
         "role": {
           "none": null,
@@ -360,7 +362,7 @@
       }
     },
     "card": {
-      "base": "break-words @empty",
+      "base": "break-words @empty @current_time",
       "slots": {
         "body": "flex flex-col gap-cluster",
         "title": [
@@ -442,8 +444,12 @@
       }
     },
     "band": {
-      "base": "bg-band text-band-foreground break-words",
+      "base": "break-words aria-[current=time]:bg-band aria-[current=time]:text-band-foreground",
       "variants": {
+        "variant": {
+          "brand": "bg-band text-band-foreground",
+          "secondary": "bg-secondary text-secondary-foreground"
+        },
         "padding": {
           "none": null,
           "heading": "px-part py-related",
@@ -452,6 +458,7 @@
         }
       },
       "defaults": {
+        "variant": "brand",
         "padding": "none"
       }
     },
