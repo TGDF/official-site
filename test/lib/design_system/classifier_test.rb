@@ -17,4 +17,8 @@ class DesignSystem::ClassifierTest < ActiveSupport::TestCase
       "p-4" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-md" => :raw, "w-1/3" => :raw
     }.each { |name, kind| assert_equal kind, @classifier.kind(name), name }
   end
+
+  test "keeps a typed value's colon inside the class" do
+    assert_equal "bg-(image:--area)", DesignSystem::Classifier.bare("hover:bg-(image:--area)")
+  end
 end

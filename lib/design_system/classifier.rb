@@ -6,7 +6,7 @@ module DesignSystem
   # (a token utility, a look keyword, a vendor class) may be written only in the registry. Anything
   # else, a raw scale step or an arbitrary value, belongs nowhere outside the stylesheet's tokens.
   class Classifier
-    VARIANTS = /\A(?:[^:\s]+:)*/
+    VARIANTS = /\A(?:[^:\s(]+:)*/
 
     def initialize(layout:, keywords:, vendor:, tokens:)
       @layout = layout.map { Regexp.new("\\A(?:#{it})\\z") }
