@@ -231,10 +231,11 @@ zh-TW:
           default: 預設
         streaming: 直播
         streaming_description: 設定直播與各軌連結
+        suggest_hovers: 依品牌色建議滑過色
         survey: 問卷
         survey_description: 設定問卷連結與開放時間
         theme: 佈景
-        theme_description: 設定前台的配色；套用預設配色後仍可逐一調整，調整品牌色時會一併建議兩個滑過的顏色
+        theme_description: 設定前台的配色；套用預設配色或依品牌色建議滑過色後，仍可逐一調整
         ticket: 票券
         ticket_description: 設定票價與購票連結
     passkeys:

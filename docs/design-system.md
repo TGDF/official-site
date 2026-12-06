@@ -571,7 +571,7 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
 | Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
-| Palette | A preset button, and the brand picker's `valuecommit` | Every picker's value, or the two hover pickers' |
+| Palette | A preset button, or the hover suggestion button | Every picker's value, or the two hover pickers' |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |

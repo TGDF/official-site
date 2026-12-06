@@ -6,8 +6,8 @@ import { convertColor, parseColor } from "@ui-sdk/core/color"
 const HOVERS = { brand_hover: 0.06, link_hover: 0.132 }
 
 // Palette: glue from a year's theme section to its colour pickers (docs/design-system.md#glue-controllers).
-// A preset sets every colour, and a brand colour the admin picks suggests the two hover colours.
-// Each stays the admin's to change before saving.
+// A preset sets every colour, and a suggestion sets the two hover colours from the brand. Both run
+// only when the admin asks, so a colour being tuned is never changed under them.
 export default class extends Controller {
   static targets = ["color"]
   static values = { presets: Object }
@@ -16,9 +16,8 @@ export default class extends Controller {
     Object.entries(this.presetsValue[preset]).forEach(([slot, color]) => this.picker(slot)?.api.setValue(color))
   }
 
-  // Only the admin's own pick commits, so a preset keeps its own hovers.
-  suggest({ detail: { value } }) {
-    const [lightness, chroma, hue] = convertColor(parseColor(value), "oklch").coords
+  suggest() {
+    const [lightness, chroma, hue] = convertColor(parseColor(this.picker("brand").api.getValue()), "oklch").coords
 
     Object.entries(HOVERS).forEach(([slot, step]) => {
       const darker = Math.max(lightness - step, 0).toFixed(3)

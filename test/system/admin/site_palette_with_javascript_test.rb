@@ -19,10 +19,12 @@ module Admin
       assert_selector "body[style*='--theme-secondary: #1e2939'][style*='--theme-on-brand: #ffffff']"
     end
 
-    test "suggests both hover colours from the brand colour picked" do
+    test "suggests both hover colours from the brand colour when asked, never while it is picked" do
       visit edit_admin_options_path
       set_color "site_theme_brand", "#3b82f6"
 
+      assert_equal "#e7000b", color("site_theme_brand_hover")
+      click_on "依品牌色建議滑過色"
       assert_equal "#286fe1", color("site_theme_brand_hover")
       assert_equal "#0d58c8", color("site_theme_link_hover")
     end

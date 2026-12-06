@@ -72,11 +72,12 @@
               <%= t('admin.options.form.apply_preset', name: t("admin.options.form.presets.#{preset.name}")) %>
             <% end %>
           <% end %>
+          <%= render(Ui::ButtonComponent.new(variant: :outline, size: :sm, data: { action: "palette#suggest" })) { t('admin.options.form.suggest_hovers') } %>
         <% end %>
         <% defaults = ThemePreset.find(ThemePreset::DEFAULT).options %>
         <% Site::THEME_COLORS.each do |name| %>
           <%= f.field(name) do %>
-            <%= f.color_field name, default: defaults[name], data: { palette_target: "color", palette_slot: name.to_s.delete_prefix("theme_"), action: ("valuecommit->palette#suggest" if name == :theme_brand) } %>
+            <%= f.color_field name, default: defaults[name], data: { palette_target: "color", palette_slot: name.to_s.delete_prefix("theme_") } %>
           <% end %>
         <% end %>
       <% end %>
