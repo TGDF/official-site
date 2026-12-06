@@ -127,7 +127,7 @@ The admin and the front site are built from one design system (`docs/design-syst
 | Sidebar | `admin_sidebar_treeview` expands the menu of an active item |
 | Access | Only super admins reach administrators, sites and Flipper (`require_super_admin!`) |
 | Accounts | Deactivated, never deleted; `rake 'admin:promote[EMAIL]'` makes a super admin |
-| Sign-in | Passkeys only, on the default domain; `rake 'admin:create[EMAIL]'` / `'admin:enroll[EMAIL]'` print an enrollment link (`docs/admin-sign-in.md`) |
+| Sign-in | Passkeys only, on the default domain; `rake 'admin:create[EMAIL]'` / `'admin:enroll[EMAIL]'` mail and print an enrollment link (`docs/admin-sign-in.md`) |
 
 ### TailwindCSS 4.0
 TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.

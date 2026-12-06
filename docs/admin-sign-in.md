@@ -34,12 +34,12 @@ An enrollment link signs an administrator in once, to register a passkey. It exp
 
 | Source | When |
 |---|---|
-| Super admin creates an administrator | Shown once after saving |
-| Super admin resets sign-in | Deletes their passkeys, ends their sessions, shows a new link |
-| `rake 'admin:create[EMAIL]'` | Creates an administrator and prints a link |
-| `rake 'admin:enroll[EMAIL]'` | Resets an administrator and prints a link |
+| Super admin creates an administrator | Mails a link after saving |
+| Super admin resets sign-in | Deletes their passkeys, ends their sessions, mails a new link |
+| `rake 'admin:create[EMAIL]'` | Creates an administrator, mails a link and prints it |
+| `rake 'admin:enroll[EMAIL]'` | Resets an administrator, mails a link and prints it |
 
-Opening a link only shows a button, so a chat app's link preview does not use it up. The link is passed on by hand through a trusted channel.
+The link goes only to the administrator's mailbox, through Amazon SES as `Settings.mail.from`. A failed delivery shows an alert and reaches Sentry, and a reset or the console sends another. Opening a link only shows a button, so a mail scanner's preview does not use it up.
 
 ## Passkey Check
 
