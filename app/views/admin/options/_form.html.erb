@@ -73,9 +73,10 @@
             <% end %>
           <% end %>
         <% end %>
-        <% ThemePreset.find(ThemePreset::DEFAULT).colors.each do |slot, default| %>
-          <%= f.field(:"theme_#{slot}") do %>
-            <%= f.color_field :"theme_#{slot}", default:, data: { palette_target: "color", palette_slot: slot, action: ("valuecommit->palette#suggest" if slot == :brand) } %>
+        <% defaults = ThemePreset.find(ThemePreset::DEFAULT).options %>
+        <% Site::THEME_COLORS.each do |name| %>
+          <%= f.field(name) do %>
+            <%= f.color_field name, default: defaults[name], data: { palette_target: "color", palette_slot: name.to_s.delete_prefix("theme_"), action: ("valuecommit->palette#suggest" if name == :theme_brand) } %>
           <% end %>
         <% end %>
       <% end %>
