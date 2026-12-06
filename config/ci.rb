@@ -7,6 +7,7 @@ CI.run do
   step "Style: ERB design system", "pnpm exec herb-lint --no-github"
   step "Style: JavaScript design system", "pnpm exec eslint"
   step "Translations: missing keys", "bundle exec i18n-tasks missing"
+  step "Translations: key order", "bundle exec i18n-tasks check-normalized"
 
   step "Security: Gem audit", "bin/bundler-audit"
   step "Security: JavaScript package audit", "pnpm audit"

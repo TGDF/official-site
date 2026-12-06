@@ -28,6 +28,8 @@ jobs:
       run: bin/rubocop -f github
     - name: Check missing translations
       run: bundle exec i18n-tasks missing
+    - name: Check translation key order
+      run: bundle exec i18n-tasks check-normalized
 
   brakeman:
     runs-on: ubuntu-latest

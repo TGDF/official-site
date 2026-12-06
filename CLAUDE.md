@@ -44,6 +44,7 @@ Tests are Minitest under `test/`, Rails' default layout. Always run the suite af
 | `pnpm exec eslint` | Scripts style only through attributes and custom properties (`eslint.config.mjs`) |
 | `bundle exec brakeman` | Security analysis |
 | `bundle exec i18n-tasks missing` | Translation keys the locale files lack (`config/i18n-tasks.yml`) |
+| `bundle exec i18n-tasks check-normalized` | Locale keys sorted as `i18n-tasks normalize` writes them |
 
 Hooks run the same checks automatically.
 
