@@ -1,0 +1,8 @@
+zh-TW:
+  all: 全部
+  filter: 依會議室篩選
+  now: 進行中
+en:
+  all: All
+  filter: Filter by room
+  now: Now

@@ -336,6 +336,7 @@ zh-TW:
   agendas:
     show:
       description: 論壇議程分軌時間總表。
+      jump_to_now: 跳到現在
       title: 議程表
   block_types:
     night_market: 遊戲夜市

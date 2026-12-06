@@ -10,6 +10,9 @@ module Agenda
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
   # with their content, so by default no slot is compact.
   #
+  # On the front's day a start-time heading names the slot's start below lg, so a `headed` slot
+  # shows only when it ends there, and its whole period from lg up.
+  #
   # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
   # link its time and heading become, so a press on it opens the slot's form and its speakers stay
   # plain text, `interactions:` what the card lets the person do with it, and its content, such as
@@ -17,12 +20,13 @@ module Agenda
   class SlotComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(slot:, rooms: nil, compact_below: nil, tag: :article, link: nil, interactions: [], **html)
+    def initialize(slot:, rooms: nil, headed: false, compact_below: nil, tag: :article, link: nil, interactions: [], **html)
       super()
       @slot = slot
       @session = slot.session
       @rooms = rooms
       @period = slot.period
+      @headed = headed
       @compact_below = compact_below
       @tag = tag
       @link = link
@@ -31,6 +35,10 @@ module Agenda
     end
 
     def empty? = @session.nil? && @slot.title.blank?
+
+    def headed? = @headed
+
+    def ending = t(".until", time: @slot.ends_at.strftime("%H:%M"))
 
     def compact? = @compact_below.present? && minutes < @compact_below
 

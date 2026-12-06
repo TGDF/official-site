@@ -32,6 +32,7 @@ en:
   agendas:
     show:
       description: Multi-track session timetables.
+      jump_to_now: Jump to now
       title: Agenda
   block_types:
     night_market: Nightmarket Festival

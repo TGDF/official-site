@@ -1,0 +1,4 @@
+zh-TW:
+  until: 到 %{time}
+en:
+  until: until %{time}

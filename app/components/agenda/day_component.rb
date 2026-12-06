@@ -7,8 +7,15 @@ module Agenda
   # Below lg the grid becomes a list in start order, in a section per start time whose
   # heading stays below the site header while the section scrolls by; each slot names its rooms unless
   # it holds every room. Only slots that show something appear.
+  #
+  # The day carries what its scripts read: each slot's times and rooms, for marking the slots running
+  # now (`agenda-now`) and for showing one room's (`agenda-filter`).
   class DayComponent < ViewComponent::Base
     include LooksHelper
+
+    # The forum takes place in Taipei, so slot times are its wall-clock times.
+    TIME_ZONE = "Asia/Taipei"
+    ALL_ROOMS = "all"
 
     with_collection_parameter :day
 
@@ -27,24 +34,29 @@ module Agenda
     # Every start and end of the day's slots, in order: row n runs from the nth to the next.
     def boundaries = @boundaries ||= slots.flat_map { |slot| [ slot.starts_at, slot.ends_at ] }.uniq.sort
 
-    def grid_style = "grid-template-columns: auto repeat(#{@rooms.size}, minmax(0, 1fr))"
+    # `agenda-filter` narrows the rooms it hides through --agenda-columns.
+    def grid_style = "grid-template-columns: var(--agenda-columns, auto repeat(#{@rooms.size}, minmax(0, 1fr)))"
 
     def placement(slot)
       span = columns(slot)
       "grid-row: #{row(slot.starts_at)} / #{row(slot.ends_at)}; grid-column: #{span.min + 2} / #{span.max + 3}"
     end
 
-    # A slot over every room of the day names none: it is the whole venue's.
-    def room_names(slot)
-      rooms = @rooms.select { |room| slot.room_ids.include?(room.id) }
-      rooms.map(&:name).join(", ") if rooms.size < @rooms.size
-    end
+    # A slot over every room of the day names none: it is the whole venue's, shown whichever room is picked.
+    def room_names(slot) = rooms_of(slot)&.map(&:name)&.join(", ")
+
+    def room_ids(slot) = rooms_of(slot)&.map(&:id)&.join(" ")
 
     def row(time) = boundaries.index(time) + 2
 
     def clock(time) = time.strftime("%H:%M")
 
     private
+
+    def rooms_of(slot)
+      rooms = @rooms.select { |room| slot.room_ids.include?(room.id) }
+      rooms if rooms.size < @rooms.size
+    end
 
     def columns(slot) = slot.room_ids.filter_map { |id| @rooms.index { |room| room.id == id } }
   end

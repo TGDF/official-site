@@ -515,7 +515,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Section` | — | A titled section of a front page; `highlight:` tones part of its title primary |
 | `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
-| `Agenda::Day` | — | One day of the agenda: a grid, or below lg a list under start times |
+| `Agenda::Day` | Segmented Control | A day: a grid, below lg a list under start-time bands; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
 | `Slider` | Carousel | The slides at the top of a page |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
@@ -556,6 +556,8 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Slide interval | The carousel's `pagechange` | Its `interval`, from the slide |
 | Room range | The checkbox group's `valuechange` | Its `value`, with the rooms between |
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
+| Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
+| Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |

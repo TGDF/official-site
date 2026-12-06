@@ -830,15 +830,12 @@
           "hidden lg:block"
         ],
         "time": "hidden lg:block py-part pr-part",
-        "section": "flex flex-col gap-related lg:contents",
-        "start": [
-          {
-            "ref": "text",
-            "role": "label",
-            "weight": "emphasis"
-          },
-          "sticky top-site-header z-raised bg-background px-gutter py-related lg:hidden"
-        ]
+        "section": "flex flex-col gap-related lg:contents scroll-mt-site-header",
+        "start": "sticky top-site-header z-raised flex items-baseline gap-related px-gutter py-related lg:hidden",
+        "now": "hidden in-aria-[current=time]:inline",
+        "slot": "scroll-mt-site-header",
+        "filter": "self-center max-w-full overflow-x-auto",
+        "jump": "fixed bottom-part right-gutter z-raised"
       }
     },
     "agenda_slot": {

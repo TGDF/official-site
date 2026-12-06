@@ -1,10 +1,16 @@
 <% period = capture do %>
-  <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) { @period } %>
+  <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) do %>
+    <% if headed? %>
+      <%= tag.span(ending, class: "lg:hidden") %><%= tag.span(@period, class: "hidden lg:inline") %>
+    <% else %>
+      <%= @period %>
+    <% end %>
+  <% end %>
 <% end %>
 <% placed = capture do %>
   <% if @rooms && detailed? %>
     <%= tag.div(class: look(:agenda_slot, :place)) do %>
-      <%= render(Ui::BadgeComponent.new(variant: :secondary, class: "lg:hidden")) { @rooms } %>
+      <%= render(Ui::BadgeComponent.new(variant: :secondary, class: "lg:hidden", **test_id("slot-rooms"))) { @rooms } %>
       <%= period %>
     <% end %>
   <% else %>

@@ -44,7 +44,7 @@ module Agenda
       render_day
 
       assert_equal %w[先 後], page.all("article h3").map { _1.text.strip }
-      assert_equal [ "R1, R2", "R2" ], page.all("article .lg\\:hidden").map { _1.text.strip }
+      assert_equal [ "R1, R2", "R2" ], page.all("article [data-testid=slot-rooms]").map { _1.text.strip }
     end
 
     test "names no room for a slot over every room of the day" do
@@ -52,7 +52,41 @@ module Agenda
 
       render_day
 
-      assert_no_selector "article .lg\\:hidden"
+      assert_no_selector "article [data-testid=slot-rooms]"
+      assert_no_selector "article[data-rooms]"
+    end
+
+    test "shows when a slot ends below its start-time heading, and its whole period from lg up" do
+      place("09:00", "10:30", @rooms[0], title: "報到")
+
+      render_day
+
+      assert_selector "article span.lg\\:hidden", text: "到 10:30"
+      assert_selector "article span.hidden.lg\\:inline", text: "09:00 - 10:30"
+    end
+
+    test "gives each slot, start time and row its times, and each slot its rooms, for the scripts" do
+      place("09:00", "10:00", @rooms[0], @rooms[1], title: "報到")
+      place("09:00", "10:30", @rooms[2], title: "長")
+
+      render_day
+
+      assert_selector "[data-controller=agenda-filter][data-date='2026-07-16'][data-time-zone='Asia/Taipei']"
+      assert_selector "article[data-starts-at='09:00'][data-ends-at='10:00'][data-rooms='#{@rooms[0].id} #{@rooms[1].id}']", text: "報到"
+      assert_selector "[data-tone=inverse][data-starts-at='09:00'][data-ends-at='10:30']", text: "09:00"
+      assert_selector "div[data-starts-at='10:00'][data-ends-at='10:30']", text: "10:00", visible: :all
+    end
+
+    test "offers a room filter only for a day of several rooms" do
+      place("09:00", "10:00", @rooms[0], title: "報到")
+
+      render_day
+
+      assert_selector "ui-segmented-control[default-value=all][aria-label=依會議室篩選]"
+      assert_equal %w[全部 R1 R2 R3], page.all("ui-segmented-control-item").map { _1.text.strip }
+
+      render_inline(DayComponent.new(day: @day, rooms: @rooms.first(1)))
+      assert_no_selector "ui-segmented-control"
     end
 
     test "heads each start time once, before its slots, below lg" do
@@ -63,7 +97,7 @@ module Agenda
 
       render_day
 
-      sequence = page.all("time.lg\\:hidden, article h3", visible: :all).map { _1.text(:all).strip }
+      sequence = page.all("time, article h3", visible: :all).map { _1.text(:all).strip }
       assert_equal %w[09:00 報到 10:00 短講 閃電 10:30 接續], sequence
     end
 
