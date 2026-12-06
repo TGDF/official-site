@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { convertColor, parseColor } from "@ui-sdk/core/color"
 
 // How much darker in OKLCH lightness each hover colour sits below the brand, as Tailwind's red-600
 // and red-700 sit below red-500.
@@ -17,10 +18,11 @@ export default class extends Controller {
 
   // Only the admin's own pick commits, so a preset keeps its own hovers.
   suggest({ detail: { value } }) {
-    const [, lightness, chroma, hue] = value.match(/oklch\(([\d.]+) ([\d.]+) ([\d.]+|none)\)/)
+    const [lightness, chroma, hue] = convertColor(parseColor(value), "oklch").coords
+
     Object.entries(HOVERS).forEach(([slot, step]) => {
       const darker = Math.max(lightness - step, 0).toFixed(3)
-      this.picker(slot)?.api.setValue(`oklch(${darker} ${chroma} ${hue})`)
+      this.picker(slot)?.api.setValue(`oklch(${darker} ${chroma} ${hue ?? "none"})`)
     })
   }
 

@@ -13,18 +13,18 @@ module Admin
       click_on "更新網站", match: :first
 
       assert_current_path edit_admin_options_path
-      assert_equal "oklch(0.278 0.033 256.85)", color("site_theme_secondary")
-      assert_equal "oklch(0.577 0.245 27.32)", color("site_theme_brand_hover")
+      assert_equal "#1e2939", color("site_theme_secondary")
+      assert_equal "#e7000b", color("site_theme_brand_hover")
       visit root_path
-      assert_selector "body[style*='--theme-secondary: oklch(0.278 0.033 256.85)'][style*='--theme-on-brand: oklch(1 0 none)']"
+      assert_selector "body[style*='--theme-secondary: #1e2939'][style*='--theme-on-brand: #ffffff']"
     end
 
     test "suggests both hover colours from the brand colour picked" do
       visit edit_admin_options_path
-      set_color "site_theme_brand", "oklch(0.6 0.1 250)"
+      set_color "site_theme_brand", "#3b82f6"
 
-      assert_equal "oklch(0.54 0.1 250)", color("site_theme_brand_hover")
-      assert_equal "oklch(0.468 0.1 250)", color("site_theme_link_hover")
+      assert_equal "#286fe1", color("site_theme_brand_hover")
+      assert_equal "#0d58c8", color("site_theme_link_hover")
     end
 
     private

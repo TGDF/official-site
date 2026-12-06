@@ -4,10 +4,10 @@ require "test_helper"
 
 module Ui
   class ColorPickerComponentTest < ViewComponent::TestCase
-    test "submits the attribute's colour in OKLCH within the P3 gamut" do
-      render_inline(ColorPickerComponent.new(object_name: :site, method: :theme_brand, value: "oklch(63.7% 0.237 25.331)"))
+    test "edits the attribute's colour in a saturation and brightness square, which writes a hex" do
+      render_inline(ColorPickerComponent.new(object_name: :site, method: :theme_brand, value: "#fb2c36"))
 
-      assert_selector "ui-color-picker[name='site[theme_brand]'][default-value='oklch(63.7% 0.237 25.331)'][space=oklch][gamut=p3]"
+      assert_selector "ui-color-picker[name='site[theme_brand]'][default-value='#fb2c36'][space=hsv]"
     end
 
     test "types the colour in an input with the attribute's id, drawn like an input" do
@@ -22,7 +22,7 @@ module Ui
       render_inline(ColorPickerComponent.new(object_name: :site, method: :theme_brand, value: "#fff"))
 
       assert_selector "ui-popover-trigger > button[type=button][aria-label=選擇顏色] > ui-color-picker-swatch"
-      assert_selector "ui-popover-content ui-color-picker-area ui-color-picker-area-canvas", visible: :all
+      assert_selector "ui-popover-content ui-color-picker-area ui-color-picker-area-thumb", visible: :all
       assert_selector "ui-popover-content ui-color-picker-slider[channel=hue]", visible: :all
       assert_empty registry.look(:card, variant: :floating).split - page.find("ui-popover-content", visible: :all)[:class].split
     end

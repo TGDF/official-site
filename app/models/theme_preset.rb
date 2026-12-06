@@ -19,7 +19,7 @@ class ThemePreset
     @colors = colors.transform_keys(&:to_sym).freeze
   end
 
-  # The colours as site options, such as `{ theme_brand: "oklch(...)" }`.
+  # The colours as site options, such as `{ theme_brand: "#fb2c36" }`.
   def options
     colors.transform_keys { :"theme_#{it}" }
   end

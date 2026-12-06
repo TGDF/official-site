@@ -1,10 +1,10 @@
 # The front theme's colour presets an admin may apply to a year (docs/design-system.md#themes).
-# Each names a value for every theme option; `default` is the front theme in theme.css, written out
-# in Tailwind's values so a year that applies it keeps its exact colours.
+# Each names a hex for every theme option; `default` is the front theme in theme.css, each Tailwind
+# colour fitted to sRGB as browsers fit it.
 default:
-  brand: oklch(63.7% 0.237 25.331)
-  brand_hover: oklch(57.7% 0.245 27.325)
-  on_brand: "#fff"
-  link_hover: oklch(50.5% 0.213 27.518)
-  secondary: oklch(27.8% 0.033 256.848)
-  secondary_foreground: "#fff"
+  brand: "#fb2c36"
+  brand_hover: "#e7000b"
+  on_brand: "#ffffff"
+  link_hover: "#c10007"
+  secondary: "#1e2939"
+  secondary_foreground: "#ffffff"

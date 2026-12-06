@@ -220,7 +220,7 @@ Each year may set six front slots of its own in the admin's 佈景 section, so i
 | `theme_on_brand`, `theme_link_hover` | `--theme-on-brand`, `--theme-link-hover` |
 | `theme_secondary`, `theme_secondary_foreground` | `--theme-secondary`, `--theme-secondary-foreground` |
 
-A colour is a hex or an `oklch()` value, the only forms the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` spells out the front theme. A year with no colours of its own is pinned to it, so a later default leaves past years as they were shown.
+A colour is a hex, the only form the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` is the front theme, each Tailwind colour fitted to sRGB as browsers fit it. A year with no colours of its own is pinned to it, so a later default leaves past years as they were shown.
 
 ## Looks
 
@@ -473,7 +473,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
-| `ColorPicker` | Color Picker, Popover | Picks a colour in OKLCH, or reads a typed one |
+| `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
 | `Card`, `Band`, `Topbar` | — | A surface, the brand or secondary strip, the top bar |
 | `Alert` | — | Announces a status |
 

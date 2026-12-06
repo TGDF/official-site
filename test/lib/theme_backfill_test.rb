@@ -17,7 +17,7 @@ class ThemeBackfillTest < ActiveSupport::TestCase
     ThemeBackfill.pin!
 
     assert_equal "#123456", @site.reload.theme_brand
-    assert_equal "#fff", @site.theme_on_brand
+    assert_equal "#ffffff", @site.theme_on_brand
   end
 
   test "leaves a site that set every colour alone" do

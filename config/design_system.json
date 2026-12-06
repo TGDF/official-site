@@ -83,7 +83,6 @@
           "z-overlay flex w-panel flex-col gap-related"
         ],
         "area": "relative block h-color-area w-full rounded-control bg-(image:--color-area-background)",
-        "canvas": "absolute inset-0 block size-full rounded-control",
         "slider": "relative block h-color-track w-full rounded-control bg-(image:--color-slider-background)",
         "thumb": "block size-icon-md -translate-1/2 rounded-full border-hairline border-background shadow-raised bg-(--color-picker-color) @focus"
       }

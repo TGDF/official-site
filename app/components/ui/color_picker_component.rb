@@ -1,10 +1,9 @@
 # frozen_string_literal: true
 
 module Ui
-  # A colour for one attribute: the ui-sdk Color Picker, a swatch that opens an OKLCH area and hue
-  # slider beside a text input that reads any CSS colour. It edits and submits in OKLCH within the
-  # P3 gamut, so a Tailwind palette value keeps its exact colour. A picker always holds a colour,
-  # so `value:` is the one it starts from. Its parts are the registry's `color_picker` slots: the
+  # A colour for one attribute: the ui-sdk Color Picker, a swatch that opens a saturation and
+  # brightness square and a hue slider, beside a text input that reads any CSS colour. It submits
+  # the colour as a hex. A picker always holds a colour, so `value:` is the one it starts from. Its parts are the registry's `color_picker` slots: the
   # input draws as an input, the popup as a floating card.
   class ColorPickerComponent < ViewComponent::Base
     include LooksHelper
@@ -18,7 +17,7 @@ module Ui
     end
 
     def call
-      tag.ui_color_picker(name: field_name(@object_name, @method), "default-value": @value, space: "oklch", gamut: "p3",
+      tag.ui_color_picker(name: field_name(@object_name, @method), "default-value": @value, space: "hsv",
                           data: @html[:data], class: look(:color_picker, :root, class: @html[:class])) do
         safe_join([ popover, input ])
       end
@@ -48,7 +47,7 @@ module Ui
 
     def area
       tag.ui_color_picker_area(class: look(:color_picker, :area)) do
-        safe_join([ tag.ui_color_picker_area_canvas(class: look(:color_picker, :canvas)), tag.ui_color_picker_area_thumb(class: look(:color_picker, :thumb)) ])
+        tag.ui_color_picker_area_thumb(class: look(:color_picker, :thumb))
       end
     end
 

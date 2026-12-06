@@ -3,7 +3,8 @@
 module Ui
   # @logical_path atoms
   # A colour for one attribute of an admin form, in the admin form's card: the ui-sdk Color
-  # Picker, a swatch opening an OKLCH area and hue slider beside an input that reads any CSS colour.
+  # Picker, a swatch opening a saturation and brightness square and a hue slider beside an input that
+  # reads any CSS colour.
   #
   # - Level: Atom
   # - Kind: Form controls
@@ -12,7 +13,7 @@ module Ui
   class ColorPickerComponentPreview < ViewComponent::Preview
     # A year's brand colour, as the theme section starts it.
     # @param value text
-    def default(value: "oklch(63.7% 0.237 25.331)")
+    def default(value: "#fb2c36")
       render_with_template(template: "ui/form_component_preview/in_card",
                            locals: { component: Ui::ColorPickerComponent.new(object_name: :site, method: :theme_brand, value:) })
     end
