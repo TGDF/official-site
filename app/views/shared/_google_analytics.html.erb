@@ -5,5 +5,5 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', <%= current_site.google_analytics_id.to_json %>);
+  gtag('config', <%= json_escape(current_site.google_analytics_id.to_json).html_safe %>);
 </script>
