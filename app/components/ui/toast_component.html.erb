@@ -1,6 +1,5 @@
 <%= tag.div(class: "contents", data: { controller: "toast", toast_messages_value: messages.to_json }) do %>
-  <%= tag.ui_toast_region(id: "toasts", side: "top", align: "end", aria: { label: t(".label") }, data: { turbo_permanent: true, toast_target: "region" },
-                          class: look(:toast, :region)) do %>
+  <ui-toast-region id="toasts" side="top" align="end" aria-label="<%= t(".label") %>" data-turbo-permanent data-toast-target="region" class="<%= look(:toast, :region) %>">
     <template>
       <%= tag.ui_toast(class: look(:toast, :item)) do %>
         <%= tag.div(class: look(:toast, :card)) do %>
@@ -14,5 +13,5 @@
         <% end %>
       <% end %>
     </template>
-  <% end %>
+  </ui-toast-region>
 <% end %>
