@@ -16,7 +16,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @slot = Slot.new(slot_params)
-        return close_dialog_or_redirect_to(admin_agenda_path) if @slot.save
+        return close_dialog_or_redirect_to(admin_agenda_path, notice: notice_for(@slot)) if @slot.save
 
         render :new, status: :unprocessable_content
       end
@@ -24,7 +24,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return close_dialog_or_redirect_to(admin_agenda_path) if @slot.update(slot_params)
+        return close_dialog_or_redirect_to(admin_agenda_path, notice: (notice_for(@slot) unless params[:dragged])) if @slot.update(slot_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -32,7 +32,7 @@ module Admin
 
     def destroy
       @slot.destroy
-      close_dialog_or_redirect_to admin_agenda_path
+      close_dialog_or_redirect_to admin_agenda_path, notice: notice_for(@slot)
     end
 
     private

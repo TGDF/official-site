@@ -96,7 +96,7 @@ module Admin
 
       patch admin_room_position_path(@room), params: { position: 0 }, headers: FRAME
 
-      assert_refreshes_editor
+      assert_refreshes_editor(notice: nil)
       assert_equal [ @room, side ], Room.all.to_a
     end
 
@@ -127,8 +127,22 @@ module Admin
     test "reloads the editor once a slot saves from its dialog" do
       post admin_slots_path, params: { slot: { day_id: @first.id, starts_at: "10:00", ends_at: "11:00", room_ids: [ @room.id ], title: "午休" } }, headers: FRAME
 
-      assert_refreshes_editor
+      assert_refreshes_editor(notice: "已新增時段")
       assert_equal "午休", Slot.last.title
+    end
+
+    test "says a slot changed from its dialog, but not one dragged on the grid" do
+      slot = Slot.create!(day: @first, starts_at: "10:00", ends_at: "11:00", room_ids: [ @room.id ], title: "午休")
+      fields = { day_id: @first.id, starts_at: "10:15", ends_at: "11:15", room_ids: [ @room.id ] }
+
+      patch admin_slot_path(slot), params: { slot: fields, dragged: true }, headers: FRAME
+      assert_refreshes_editor(notice: nil)
+
+      patch admin_slot_path(slot), params: { slot: fields.merge(title: "午餐") }, headers: FRAME
+      assert_refreshes_editor(notice: "已更新時段")
+
+      delete admin_slot_path(slot), headers: FRAME
+      assert_refreshes_editor(notice: "已刪除時段")
     end
 
     test "keeps a slot's dialog open with the reason it clashes" do
@@ -142,13 +156,13 @@ module Admin
 
     test "reloads the editor once a day or a room changes from its dialog" do
       patch admin_day_path(@first), params: { day: { label: "第一天" } }, headers: FRAME
-      assert_refreshes_editor
+      assert_refreshes_editor(notice: "已更新日期")
 
       patch admin_room_path(@room), params: { room: { name: "大廳" } }, headers: FRAME
-      assert_refreshes_editor
+      assert_refreshes_editor(notice: "已更新場地")
 
       delete admin_day_path(@second), headers: FRAME
-      assert_refreshes_editor
+      assert_refreshes_editor(notice: "已刪除日期")
       assert_equal [ "第一天", "大廳" ], [ @first.reload.label, @room.reload.name ]
       assert_not Day.exists?(@second.id)
     end
@@ -163,6 +177,23 @@ module Admin
       assert Room.exists?(@room.id)
     end
 
+    test "says why a room stays when its removal comes from outside the editor" do
+      Slot.create!(day: @first, starts_at: "10:00", ends_at: "11:00", room_ids: [ @room.id ], title: "佔用中")
+
+      delete admin_room_path(@room)
+
+      assert_redirected_to admin_agenda_path
+      assert_match "佔用中", flash[:alert]
+    end
+
+    test "says a room was added and removed from its dialog" do
+      post admin_rooms_path, params: { room: { name: "Side Hall" } }, headers: FRAME
+      assert_refreshes_editor(notice: "已新增場地")
+
+      delete admin_room_path(Room.find_by!(name: "Side Hall")), headers: FRAME
+      assert_refreshes_editor(notice: "已刪除場地")
+    end
+
     test "returns to the editor from a save sent outside it" do
       patch admin_day_path(@first), params: { day: { label: "第一天" } }
 
@@ -171,10 +202,12 @@ module Admin
 
     private
 
-    def assert_refreshes_editor
+    # The notice is the one the reloaded editor shows, if any.
+    def assert_refreshes_editor(notice:)
       assert_response :success
       assert_equal "text/vnd.turbo-stream.html", response.media_type
       assert_select "turbo-stream[action=refresh]:not([request-id])"
+      notice ? assert_equal(notice, flash[:notice]) : assert_nil(flash[:notice])
     end
   end
 end

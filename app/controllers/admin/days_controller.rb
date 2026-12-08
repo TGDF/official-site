@@ -14,20 +14,20 @@ module Admin
 
     def create
       @day = Day.new(day_params)
-      return close_dialog_or_redirect_to(admin_agenda_path) if @day.save
+      return close_dialog_or_redirect_to(admin_agenda_path, notice: notice_for(@day)) if @day.save
 
       render :new, status: :unprocessable_content
     end
 
     def update
-      return close_dialog_or_redirect_to(admin_agenda_path) if @day.update(day_params)
+      return close_dialog_or_redirect_to(admin_agenda_path, notice: notice_for(@day)) if @day.update(day_params)
 
       render :edit, status: :unprocessable_content
     end
 
     def destroy
       @day.destroy
-      close_dialog_or_redirect_to admin_agenda_path
+      close_dialog_or_redirect_to admin_agenda_path, notice: notice_for(@day)
     end
 
     private

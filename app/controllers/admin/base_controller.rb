@@ -22,12 +22,14 @@ module Admin
     private
 
     # A form the agenda editor opened in a dialog is done once it saves: the editor reloads in
-    # place and the dialog goes with the old page. The refresh carries no request id, which would
-    # make the page that sent the form ignore it as its own.
-    def close_dialog_or_redirect_to(url, **)
-      return render(turbo_stream: turbo_stream.refresh(request_id: nil)) if turbo_frame_request?
+    # place and the dialog goes with the old page, and the reloaded page shows the flash messages.
+    # The refresh carries no request id, which would make the page that sent the form ignore it as
+    # its own.
+    def close_dialog_or_redirect_to(url, **flash_messages)
+      return redirect_to(url, **flash_messages) unless turbo_frame_request?
 
-      redirect_to(url, **)
+      flash.update(flash_messages.compact)
+      render turbo_stream: turbo_stream.refresh(request_id: nil)
     end
 
     # A change that went through says so, named by what it changed; the action names the change.

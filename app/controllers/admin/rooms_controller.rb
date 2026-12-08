@@ -15,22 +15,23 @@ module Admin
     # name moves it.
     def create
       @room = Room.new(room_params.merge(order: Room.maximum(:order).to_i + 1))
-      return close_dialog_or_redirect_to(admin_agenda_path) if @room.save
+      return close_dialog_or_redirect_to(admin_agenda_path, notice: notice_for(@room)) if @room.save
 
       render :new, status: :unprocessable_content
     end
 
     def update
-      return close_dialog_or_redirect_to(admin_agenda_path) if @room.update(room_params)
+      return close_dialog_or_redirect_to(admin_agenda_path, notice: notice_for(@room)) if @room.update(room_params)
 
       render :edit, status: :unprocessable_content
     end
 
     # A room a slot occupies stays; the dialog shows why, a request from outside the editor gets an alert.
     def destroy
-      return render(:edit, status: :unprocessable_content) if !@room.destroy && turbo_frame_request?
+      return close_dialog_or_redirect_to(admin_agenda_path, notice: notice_for(@room)) if @room.destroy
+      return render(:edit, status: :unprocessable_content) if turbo_frame_request?
 
-      close_dialog_or_redirect_to admin_agenda_path, alert: @room.errors.full_messages.to_sentence.presence
+      redirect_to admin_agenda_path, alert: @room.errors.full_messages.to_sentence
     end
 
     private

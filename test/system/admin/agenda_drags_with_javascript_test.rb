@@ -53,6 +53,7 @@ module Admin
 
       assert_css "agenda-slot", text: "10:15 - 11:15"
       assert_no_css "[role=dialog][data-open]"
+      assert_no_text "已更新時段"
       assert_equal "10:15", Slot.find(slot.id).starts_at.strftime("%H:%M")
     end
 

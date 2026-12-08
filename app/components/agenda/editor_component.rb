@@ -84,8 +84,13 @@ module Agenda
     end
 
     # The form the controller fills in and sends for each change; it carries the method and the
-    # authenticity token, and answers into the dialog's frame.
-    def writer = form_tag("", method: :patch, hidden: true, data: { agenda_editor_target: "writer", turbo_frame: FRAME }) { "" }
+    # authenticity token, and answers into the dialog's frame. It marks the change as dragged, whose
+    # result the grid already shows, so no notice follows it.
+    def writer
+      form_tag("", method: :patch, hidden: true, data: { agenda_editor_target: "writer", turbo_frame: FRAME }) do
+        hidden_field_tag(:dragged, true, id: nil)
+      end
+    end
 
     def clock(minute) = format("%<hour>02d:%<minute>02d", hour: minute / 60, minute: minute % 60)
 

@@ -29,6 +29,7 @@ module Admin
 
       assert_no_css "[role=dialog][data-open]"
       assert_css "a", text: "午餐"
+      assert_text "已更新時段"
       assert_equal "午餐", slot.reload.title
       assert_current_path admin_agenda_path
     end
