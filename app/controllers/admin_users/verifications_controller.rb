@@ -31,7 +31,7 @@ module AdminUsers
     def create
       verify_passkey
       mark_passkey_verified
-      redirect_to verified_return_url, allow_other_host: true
+      redirect_to verified_return_url, allow_other_host: true, flash: { info: t(".verified", minutes: WINDOW.in_minutes.to_i) }
     rescue WebAuthn::Error, ActiveRecord::RecordNotFound
       redirect_to new_admin_user_verification_path, alert: t("devise.failure.passkey_verification_failed")
     end

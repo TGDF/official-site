@@ -52,6 +52,7 @@ module Admin
       reset_on_row "editor@example.com"
       click_on "使用通行金鑰驗證"
       assert_current_path %r{admin\.example\.localhost:\d+#{admin_users_path}\z}, url: true
+      assert_text "已確認身分，請在 5 分鐘內再執行一次剛才的變更"
       reset_on_row "editor@example.com"
 
       assert_text "已把設定連結寄到 editor@example.com"
@@ -67,6 +68,7 @@ module Admin
       delete_on_row "MacBook"
       click_on "使用通行金鑰驗證"
       assert_current_path admin_passkeys_path
+      assert_text "已確認身分，請在 5 分鐘內再執行一次剛才的變更"
       assert admin_users(:admin).passkeys.find_by!(name: "iPad").last_used_at
       delete_on_row "MacBook"
 
