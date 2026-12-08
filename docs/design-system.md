@@ -609,11 +609,11 @@ The admin opens two kinds of dialog.
 
 The admin shell holds one `AlertDialog`. `Turbo.config.forms.confirm` asks through it, so every `confirm:` button uses it instead of the browser's dialog. The confirm button takes the pressed button's accessible name.
 
-Day, room and slot forms render only inside a `Dialog`, through `admin_form_panel`, in the agenda editor's turbo-frame. Asked for on their own, they redirect to the editor at their day. A save answers with a page refresh, which takes the dialog away. An edit dialog puts its delete button beside the title, outside the form.
+Day, room and slot forms render only inside a `Dialog`, through `admin_form_panel`, in the agenda editor's turbo-frame. Asked for on their own, they redirect to the editor at their day. A save answers with a page refresh, which takes the dialog away and shows its notice as a toast. An edit dialog puts its delete button beside the title, outside the form.
 
 ### Drag Writes
 
-The agenda editor saves each drag, or each change made from the keyboard, at once. Each drag finds one target under the pointer, and both the drawing and the drop follow it. A drop with no target changes nothing. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token.
+The agenda editor saves each drag, or each change made from the keyboard, at once. Each drag finds one target under the pointer, and both the drawing and the drop follow it. A drop with no target changes nothing. Its controller fills one hidden writer form and submits it into the dialog's frame, so Turbo carries the method and the authenticity token. The form marks the change as dragged, and its refresh shows no notice, since the grid already shows the change.
 
 | Change | Drag or keys | Sends |
 |---|---|---|
