@@ -17,7 +17,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @session = Session.new(session_params)
-        return redirect_to(admin_sessions_path) if @session.save
+        return redirect_to(admin_sessions_path, notice: notice_for(@session)) if @session.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,7 +25,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_sessions_path) if @session.update(session_params)
+        return redirect_to(admin_sessions_path, notice: notice_for(@session)) if @session.update(session_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -33,7 +33,7 @@ module Admin
 
     def destroy
       @session.destroy
-      redirect_to admin_sessions_path
+      redirect_to admin_sessions_path, notice: notice_for(@session)
     end
 
     private

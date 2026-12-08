@@ -17,7 +17,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @sponsor = Sponsor.new(sponsor_params)
-        return redirect_to(admin_sponsors_path) if @sponsor.save
+        return redirect_to(admin_sponsors_path, notice: notice_for(@sponsor)) if @sponsor.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,7 +25,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_sponsors_path) if @sponsor.update(sponsor_params)
+        return redirect_to(admin_sponsors_path, notice: notice_for(@sponsor)) if @sponsor.update(sponsor_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -33,7 +33,7 @@ module Admin
 
     def destroy
       @sponsor.destroy
-      redirect_to admin_sponsors_path
+      redirect_to admin_sponsors_path, notice: notice_for(@sponsor)
     end
 
     private

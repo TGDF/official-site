@@ -56,7 +56,19 @@ module Admin
       patch admin_user_path(@editor), params: { admin_user: { email: "writer@example.com" } }
 
       assert_redirected_to admin_users_path
+      assert_equal "已更新管理員", flash[:notice]
       assert_equal "writer@example.com", @editor.reload.email
+    end
+
+    test "says an administrator was deactivated, then reactivated" do
+      sign_in admin_users(:admin)
+      patch deactivate_admin_user_path(@editor)
+      assert_equal "已停用管理員", flash[:notice]
+      assert @editor.reload.deactivated?
+
+      patch reactivate_admin_user_path(@editor)
+      assert_equal "已恢復管理員", flash[:notice]
+      assert_not @editor.reload.deactivated?
     end
 
     test "refuses to deactivate the signed-in super admin" do

@@ -17,7 +17,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @level = SponsorLevel.new(sponsor_level_params)
-        return redirect_to(admin_sponsor_levels_path) if @level.save
+        return redirect_to(admin_sponsor_levels_path, notice: notice_for(@level)) if @level.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,7 +25,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_sponsor_levels_path) if @level.update(sponsor_level_params)
+        return redirect_to(admin_sponsor_levels_path, notice: notice_for(@level)) if @level.update(sponsor_level_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -33,7 +33,7 @@ module Admin
 
     def destroy
       @level.destroy
-      redirect_to admin_sponsor_levels_path
+      redirect_to admin_sponsor_levels_path, notice: notice_for(@level)
     end
 
     private

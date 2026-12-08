@@ -17,7 +17,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @game = resource.new(game_params)
-        return redirect_to(index_path) if @game.save
+        return redirect_to(index_path, notice: notice_for(@game)) if @game.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,7 +25,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(index_path) if @game.update(game_params)
+        return redirect_to(index_path, notice: notice_for(@game)) if @game.update(game_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -33,7 +33,7 @@ module Admin
 
     def destroy
       @game.destroy
-      redirect_to index_path
+      redirect_to index_path, notice: notice_for(@game)
     end
 
     private

@@ -15,7 +15,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @plan = Plan.new(plan_params)
-        return redirect_to(admin_plans_path) if @plan.save
+        return redirect_to(admin_plans_path, notice: notice_for(@plan)) if @plan.save
 
         render :new, status: :unprocessable_content
       end
@@ -23,7 +23,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_plans_path) if @plan.update(plan_params)
+        return redirect_to(admin_plans_path, notice: notice_for(@plan)) if @plan.update(plan_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -31,7 +31,7 @@ module Admin
 
     def destroy
       @plan.destroy
-      redirect_to admin_plans_path
+      redirect_to admin_plans_path, notice: notice_for(@plan)
     end
 
     private

@@ -16,7 +16,7 @@ module Admin
     def edit; end
 
     def update
-      return redirect_to(admin_passkeys_path) if @passkey.update(passkey_params)
+      return redirect_to(admin_passkeys_path, notice: notice_for(@passkey)) if @passkey.update(passkey_params)
 
       render :edit, status: :unprocessable_content
     end

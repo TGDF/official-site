@@ -17,7 +17,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @tag = Tag.new(tag_params)
-        return redirect_to(admin_tags_path) if @tag.save
+        return redirect_to(admin_tags_path, notice: notice_for(@tag)) if @tag.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,7 +25,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_tags_path) if @tag.update(tag_params)
+        return redirect_to(admin_tags_path, notice: notice_for(@tag)) if @tag.update(tag_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -33,7 +33,7 @@ module Admin
 
     def destroy
       @tag.destroy
-      redirect_to admin_tags_path
+      redirect_to admin_tags_path, notice: notice_for(@tag)
     end
 
     private

@@ -262,6 +262,13 @@ zh-TW:
       list_source_rows: 列出資料
       new_title: 新增%{model}
       'no': 否
+      notices:
+        copy: 已從「%{site}」複製 %{count} 筆%{model}
+        create: 已新增%{model}
+        deactivate: 已停用%{model}
+        destroy: 已刪除%{model}
+        reactivate: 已恢復%{model}
+        update: 已更新%{model}
       order_help: 數字越小越前面
       preview: 預覽
       resource_locale: 內容語言

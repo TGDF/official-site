@@ -25,6 +25,7 @@ module Admin
       post admin_sponsor_copy_path, params: copy_params(level_id: sponsor_levels(:platinum).id)
 
       assert_redirected_to admin_sponsors_path
+      assert_equal "已從「Other Site」複製 1 筆合作夥伴", flash[:notice]
       assert_equal sponsor_levels(:platinum), Sponsor.i18n.find_by!(name: "去年的夥伴").level
     end
 

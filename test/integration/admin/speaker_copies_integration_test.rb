@@ -30,6 +30,7 @@ module Admin
       post admin_speaker_copy_path, params: { source_site_id: @source_site.id, speaker_ids: [ speaker.id ] }
 
       assert_redirected_to admin_speakers_path
+      assert_equal "已從「Other Site」複製 1 筆講者", flash[:notice]
       assert Speaker.exists?(slug: "last-year")
     end
 

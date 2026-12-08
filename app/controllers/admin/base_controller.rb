@@ -30,6 +30,11 @@ module Admin
       redirect_to(url, **)
     end
 
+    # A change that went through says so, named by what it changed; the action names the change.
+    def notice_for(record)
+      t("admin.shared.notices.#{action_name}", model: record.model_name.human)
+    end
+
     # Day, room and slot forms open only in the agenda editor's dialog; one asked for on its own
     # shows the editor at the day it belongs to.
     def open_in_agenda_editor(day_id = nil)

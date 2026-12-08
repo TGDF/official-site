@@ -17,7 +17,7 @@ module Admin
     def create
       Mobility.with_locale(I18n.default_locale) do
         @speaker = Speaker.new(speaker_params)
-        return redirect_to(admin_speakers_path) if @speaker.save
+        return redirect_to(admin_speakers_path, notice: notice_for(@speaker)) if @speaker.save
 
         render :new, status: :unprocessable_content
       end
@@ -25,7 +25,7 @@ module Admin
 
     def update
       Mobility.with_locale(admin_current_resource_locale) do
-        return redirect_to(admin_speakers_path) if @speaker.update(speaker_params)
+        return redirect_to(admin_speakers_path, notice: notice_for(@speaker)) if @speaker.update(speaker_params)
 
         render :edit, status: :unprocessable_content
       end
@@ -33,7 +33,7 @@ module Admin
 
     def destroy
       @speaker.destroy
-      redirect_to admin_speakers_path
+      redirect_to admin_speakers_path, notice: notice_for(@speaker)
     end
 
     private

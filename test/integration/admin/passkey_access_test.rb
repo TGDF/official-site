@@ -71,6 +71,7 @@ module Admin
       patch admin_passkey_path(webauthn_credentials(:admin_passkey)), params: { webauthn_credential: { name: "1Password" } }
 
       assert_redirected_to admin_passkeys_path
+      assert_equal "已更新通行金鑰", flash[:notice]
       assert_equal "1Password", webauthn_credentials(:admin_passkey).reload.name
     end
 

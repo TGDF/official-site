@@ -5,7 +5,7 @@ module Admin
     def edit; end
 
     def update
-      return redirect_to(edit_admin_options_path) if current_site.update(permitted_params)
+      return redirect_to(edit_admin_options_path, notice: notice_for(current_site)) if current_site.update(permitted_params)
 
       render :edit, status: :unprocessable_content
     end

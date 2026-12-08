@@ -14,20 +14,20 @@ module Admin
 
     def create
       @block = Block.new(permitted_params)
-      return redirect_to(admin_blocks_path) if @block.save
+      return redirect_to(admin_blocks_path, notice: notice_for(@block)) if @block.save
 
       render :new, status: :unprocessable_content
     end
 
     def update
-      return redirect_to(admin_blocks_path) if @block.update(permitted_params)
+      return redirect_to(admin_blocks_path, notice: notice_for(@block)) if @block.update(permitted_params)
 
       render :edit, status: :unprocessable_content
     end
 
     def destroy
       @block.destroy
-      redirect_to admin_blocks_path
+      redirect_to admin_blocks_path, notice: notice_for(@block)
     end
 
     private

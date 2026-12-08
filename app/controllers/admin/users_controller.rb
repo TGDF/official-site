@@ -27,7 +27,7 @@ module Admin
     end
 
     def update
-      return redirect_to(admin_users_path) if @user.update(user_params)
+      return redirect_to(admin_users_path, notice: notice_for(@user)) if @user.update(user_params)
 
       render :edit, status: :unprocessable_content
     end
@@ -36,13 +36,15 @@ module Admin
     def deactivate
       return redirect_to(admin_users_path, alert: t(".self")) if @user == current_admin_user
 
-      @user.deactivate
-      redirect_to admin_users_path, alert: @user.errors.full_messages.to_sentence.presence
+      return redirect_to(admin_users_path, notice: notice_for(@user)) if @user.deactivate
+
+      redirect_to admin_users_path, alert: @user.errors.full_messages.to_sentence
     end
 
     def reactivate
-      @user.reactivate
-      redirect_to admin_users_path
+      return redirect_to(admin_users_path, notice: notice_for(@user)) if @user.reactivate
+
+      redirect_to admin_users_path, alert: @user.errors.full_messages.to_sentence
     end
 
     # A lost device or a leaked link: the administrator starts again from a new link. Your own
