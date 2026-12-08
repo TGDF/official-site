@@ -7,8 +7,8 @@ module Ui
     test "lists the choices in a ui-sdk select named for the attribute" do
       render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: [ %w[中文 ZH], %w[英文 EN] ]))
 
-      assert_selector "ui-select[name='agenda[language]'] ui-select-item", count: 2
-      assert_selector "ui-select-item[value='EN']", text: "英文"
+      assert_selector "ui-select[name='agenda[language]'] ui-select-content[hidden] ui-select-item", count: 2, visible: :all
+      assert_selector "ui-select-item[value='EN']", text: "英文", visible: :all
     end
 
     test "opens from a trigger with the attribute's id, drawn like an input" do
@@ -31,8 +31,8 @@ module Ui
       render_inline(SelectComponent.new(object_name: :agenda, method: :room_id, collection: [ Room.new(id: 7, name: "R7") ],
                                         options: { include_blank: true }))
 
-      assert_selector "ui-select-item:first-child[value='']"
-      assert_selector "ui-select-item[value='7']", text: "R7"
+      assert_selector "ui-select-item:first-child[value='']", visible: :all
+      assert_selector "ui-select-item[value='7']", text: "R7", visible: :all
     end
 
     test "starts at the record's value and sends it unchanged before the select's own" do

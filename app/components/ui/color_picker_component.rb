@@ -40,7 +40,7 @@ module Ui
     end
 
     def content
-      tag.ui_popover_content(align: "start", "side-offset": 8, class: look(:color_picker, :content)) do
+      tag.ui_popover_content(align: "start", "side-offset": 8, hidden: true, class: look(:color_picker, :content)) do
         safe_join([ area, slider ])
       end
     end

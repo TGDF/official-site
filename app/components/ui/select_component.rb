@@ -48,7 +48,7 @@ module Ui
     end
 
     def content
-      tag.ui_select_content(class: look(:select, :content)) do
+      tag.ui_select_content(hidden: true, class: look(:select, :content)) do
         safe_join(items.map { |text, value| item(text, value) })
       end
     end

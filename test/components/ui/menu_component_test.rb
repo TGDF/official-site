@@ -8,7 +8,7 @@ module Ui
       render_menu(label: "Account")
 
       assert_selector "ui-menu:not([default-open]) > ui-menu-trigger > button[aria-label=Account]", text: "Me"
-      assert_selector "ui-menu > ui-menu-content ui-menu-item[as-child] > a[href='/profile']", text: "Profile", visible: :all
+      assert_selector "ui-menu > ui-menu-content[hidden] ui-menu-item[as-child] > a[href='/profile']", text: "Profile", visible: :all
     end
 
     test "shows the avatar, the label and a caret on its trigger" do
@@ -33,7 +33,7 @@ module Ui
     test "renders open when asked" do
       render_menu(open: true)
 
-      assert_selector "ui-menu[default-open]"
+      assert_selector "ui-menu[default-open] > ui-menu-content:not([hidden])"
     end
 
     test "draws its panel as a floating card lined up with the trigger's edge" do

@@ -4,7 +4,7 @@
       <%= trigger %>
     <% end %>
   </ui-menu-trigger>
-  <%= tag.ui_menu_content(align: ALIGNS.fetch(@align), "side-offset": 8, class: look(:menu, :panel)) do %>
+  <%= tag.ui_menu_content(align: ALIGNS.fetch(@align), "side-offset": 8, hidden: !@open, class: look(:menu, :panel)) do %>
     <% if header? %>
       <ui-menu-group>
         <ui-menu-group-label>

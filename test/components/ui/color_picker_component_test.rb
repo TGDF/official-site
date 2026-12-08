@@ -22,7 +22,7 @@ module Ui
       render_inline(ColorPickerComponent.new(object_name: :site, method: :theme_brand, value: "#fff"))
 
       assert_selector "ui-popover-trigger > button[type=button][aria-label=選擇顏色] > ui-color-picker-swatch"
-      assert_selector "ui-popover-content ui-color-picker-area ui-color-picker-area-thumb", visible: :all
+      assert_selector "ui-popover-content[hidden] ui-color-picker-area ui-color-picker-area-thumb", visible: :all
       assert_selector "ui-popover-content ui-color-picker-slider[channel=hue]", visible: :all
       assert_empty registry.look(:card, variant: :floating).split - page.find("ui-popover-content", visible: :all)[:class].split
     end

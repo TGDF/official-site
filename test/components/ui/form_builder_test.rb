@@ -68,7 +68,7 @@ module Ui
       end
 
       assert_selector "ui-select[name='speaker[name]']"
-      assert_selector "ui-select[name='speaker[slug]'] ui-select-item[value='1']"
+      assert_selector "ui-select[name='speaker[slug]'] ui-select-item[value='1']", visible: :all
       assert_selector "ui-file-input[name='speaker[avatar]']"
       assert_no_selector "[skip_default_ids], [allow_method_names_outside_object]"
     end
