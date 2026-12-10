@@ -1,0 +1,16 @@
+
+### <%= name %>
+
+- NTD $<%= current_price %>
+- <%= t("ticket.description.#{@plan}") %>
+- <%= t("ticket.info.#{@plan}.origin_price", price: price) %>
+<% informations.each do |info| -%>
+- <%= info %>
+<% end -%>
+<% if @site.ticket_early_bird_due_to.present? -%>
+- <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
+<% end -%>
+<% if @site.ticket_buy_link.present? -%>
+
+[<%= t("ticket.buy_now") %>](<%= @site.ticket_buy_link %>)
+<% end -%>

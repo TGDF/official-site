@@ -33,6 +33,12 @@ en:
     show:
       description: Multi-track session timetables.
       jump_to_now: Jump to now
+      language: Language
+      rooms: Rooms
+      session_id: Session ID
+      speakers: Speakers
+      tags: Tags
+      time_zone: All times are Taipei time (Asia/Taipei, UTC+08:00).
       title: Agenda
   block_types:
     night_market: Nightmarket Festival

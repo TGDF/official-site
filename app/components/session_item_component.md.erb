@@ -1,0 +1,15 @@
+
+### <%= @session.subject %>
+
+- <%= t(".when") %>: <%= period %><% if @session.slot %> (<%= @session.slot.rooms.map(&:name).join(", ") %>)<% end %>
+<% if @session.speakers.any? -%>
+- <%= t(".speakers") %>: <%= @session.speakers.map(&:name).join(", ") %>
+<% end -%>
+<% if @session.language.present? -%>
+- <%= t(".language") %><%= t(".lang.#{@session.language.downcase}") %><% if @session.translated? %><%= translation %><% end %>
+<% end -%>
+<% if @session.tags.any? -%>
+- <%= t(".tags") %>: <%= @session.tags.map(&:name).join(", ") %>
+<% end -%>
+
+<%= helpers.markdown(@session.description) %>

@@ -33,6 +33,8 @@ Rails.application.routes.draw do
   scope "/(:lang)", lang: /#{I18n.available_locales.join('|')}/ do
     # TODO: Use get instead resources
     root to: "pages#index", format: false
+    # Agents read the home page as Markdown at /index.md; the root itself takes no format.
+    get "index", to: "pages#index", format: true, constraints: { format: :md }, as: :markdown_index
     resources :news, only: %i[index show]
     resources :speakers, only: %i[index show]
     resource :agenda, only: %i[show]

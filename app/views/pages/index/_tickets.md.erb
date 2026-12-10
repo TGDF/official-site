@@ -1,0 +1,5 @@
+<% if plans.any? -%>
+<%= render(PlanListComponent.new(site: current_site)) { render PlanComponent.with_collection(plans) }.strip %>
+<% else -%>
+<%= render(PlanListComponent.new(site: current_site)).strip %>
+<% end -%>

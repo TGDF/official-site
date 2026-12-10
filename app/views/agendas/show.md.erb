@@ -1,0 +1,25 @@
+# <%= t(".title") %> - <%= current_site.name %>
+
+<%= t(".time_zone") %>
+<% @days.each do |day| -%>
+
+## <%= day.name %>
+<% day.slots.select(&:heading).sort_by { |slot| [ slot.starts_at, slot.rooms.map(&:order).min || 0 ] }.each do |slot| -%>
+
+### <%= slot.period %> <%= slot.heading %>
+
+- <%= t(".rooms") %>: <%= slot.rooms.map(&:name).join(", ") %>
+<% if slot.session -%>
+- <%= t(".session_id") %>: <%= slot.session.id %>
+<% if slot.session.speakers.any? -%>
+- <%= t(".speakers") %>: <%= slot.session.speakers.map(&:name).join(", ") %>
+<% end -%>
+<% if slot.session.language.present? -%>
+- <%= t(".language") %>: <%= slot.session.translated? ? "#{slot.session.language} → #{slot.session.translated_language}" : slot.session.language %>
+<% end -%>
+<% if slot.session.tags.any? -%>
+- <%= t(".tags") %>: <%= slot.session.tags.map(&:name).join(", ") %>
+<% end -%>
+<% end -%>
+<% end -%>
+<% end -%>

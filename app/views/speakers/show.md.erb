@@ -1,0 +1,11 @@
+# <%= @speaker.name %>
+
+<% if @speaker.title.present? -%>
+<%= @speaker.title %>
+
+<% end -%>
+<%= markdown(@speaker.description) %>
+
+## <%= t(".sessions_by", speaker: @speaker.name) %>
+
+<%= render(SessionItemComponent.with_collection(@speaker.sessions)).strip %>

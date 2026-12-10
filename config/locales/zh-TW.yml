@@ -358,6 +358,12 @@ zh-TW:
     show:
       description: 論壇議程分軌時間總表。
       jump_to_now: 跳到現在
+      language: 語言
+      rooms: 場地
+      session_id: 議程 ID
+      speakers: 講者
+      tags: 標籤
+      time_zone: 時間皆為台北時間（Asia/Taipei，UTC+08:00）。
       title: 議程表
   block_types:
     night_market: 遊戲夜市

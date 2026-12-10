@@ -1,0 +1,13 @@
+# <%= current_site.name %>
+
+<%= current_site.description.present? ? markdown(current_site.description) : html_markdown(t("site_introduce")) %>
+
+<%= render("pages/index/tickets", plans: @plans).strip %>
+<% if @news.exists? -%>
+
+## <%= t(".news.heading") %>
+
+<% @news.each do |news| -%>
+- [<%= news.title %>](<%= news_url(news, format: :md) %>) (<%= l(news.created_at.to_date, format: :long) %>)
+<% end -%>
+<% end -%>

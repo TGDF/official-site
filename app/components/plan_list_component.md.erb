@@ -1,0 +1,3 @@
+## <%= t(content? ? ".participate" : ".ticket") %>
+
+<%= content? ? content.strip : render(PassComponent.with_collection(Settings.ticket.types, site: @site)).strip %>
