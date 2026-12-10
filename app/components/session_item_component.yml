@@ -3,7 +3,9 @@ zh-TW:
     en: 英文
     jp: 日文
     zh: 中文
+  in_language: 語言
   language: 語言：
+  rooms: 場地
   speakers: 講者
   tags: 標籤
   time_zone: （台北時間，UTC+08:00）
@@ -16,10 +18,12 @@ en:
     en: English
     jp: Japanese
     zh: Mandarin/Chinese
+  in_language: Language
   language: 'Language: '
+  rooms: Rooms
   speakers: Speakers
   tags: Tags
-  time_zone: "(Taipei time, UTC+08:00)"
+  time_zone: " (Taipei time, UTC+08:00)"
   when: When
   sentence: " (consecutively interpreted into %{to})"
   subtitle: " (accompanied with %{to} subtitles.)"

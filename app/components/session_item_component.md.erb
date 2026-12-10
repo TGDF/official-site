@@ -1,12 +1,16 @@
-
 ### <%= @session.subject %>
 
-- <%= t(".when") %>: <%= period %><% if @session.slot %> <%= t(".time_zone") %><% end %><% if @session.slot %> (<%= @session.slot.rooms.map(&:name).join(", ") %>)<% end %>
+<% if (slot = @session.slot) -%>
+- <%= t(".when") %>: <%= slot.day.name %> <%= slot.period %><%= t(".time_zone") %>
+- <%= t(".rooms") %>: <%= slot.rooms.map(&:name).join(", ") %>
+<% else -%>
+- <%= t(".when") %>: TBA
+<% end -%>
 <% if @session.speakers.any? -%>
-- <%= t(".speakers") %>: <%= @session.speakers.map(&:name).join(", ") %>
+- <%= t(".speakers") %>: <%= @session.speakers.map { |speaker| "[#{speaker.name}](#{helpers.speaker_url(speaker, format: :md)})" }.join(", ") %>
 <% end -%>
 <% if @session.language.present? -%>
-- <%= t(".language") %><%= t(".lang.#{@session.language.downcase}") %><% if @session.translated? %><%= translation %><% end %>
+- <%= t(".in_language") %>: <%= t(".lang.#{@session.language.downcase}") %><% if @session.translated? %><%= translation %><% end %>
 <% end -%>
 <% if @session.tags.any? -%>
 - <%= t(".tags") %>: <%= @session.tags.map(&:name).join(", ") %>

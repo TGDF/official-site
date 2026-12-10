@@ -19,7 +19,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "### 09:00 - 09:30 開幕演講"
     assert_includes response.body, "- 場地: Main Hall"
     assert_includes response.body, "- 議程 ID: #{@session.id}"
-    assert_includes response.body, "- 講者: 範例講者"
+    assert_includes response.body, "- 講者: [範例講者](http://#{TEST_SITE_DOMAIN}/speakers/sample-speaker.md)"
     assert_includes response.body, "- 標籤: 遊戲設計"
   end
 
@@ -34,7 +34,9 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
 
     assert_includes response.body, "# 範例講者"
     assert_includes response.body, "### 開幕演講"
-    assert_includes response.body, "- 時間: Day 1 - 09:00 - 09:30 （台北時間，UTC+08:00） (Main Hall)"
+    assert_includes response.body, "- 時間: Day 1 (#{days(:day_one).date}) 09:00 - 09:30（台北時間，UTC+08:00）\n- 場地: Main Hall\n"
+    assert_includes response.body, "- 講者: [範例講者](http://#{TEST_SITE_DOMAIN}/speakers/sample-speaker.md)"
+    assert_includes response.body, "- 語言: 中文\n"
     assert_includes response.body, "Opening **talk**"
   end
 
