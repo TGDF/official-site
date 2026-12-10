@@ -30,6 +30,9 @@ Rails.application.routes.draw do
 
   get "sitemap", to: "sitemaps#show", format: :xml, constraints: { format: :xml }
 
+  # The public MCP endpoint; the transport answers each method, refusing what a stateless server does not serve.
+  match "mcp", to: "mcp#handle", via: %i[get post delete], format: false
+
   scope "/(:lang)", lang: /#{I18n.available_locales.join('|')}/ do
     # TODO: Use get instead resources
     root to: "pages#index", format: false
