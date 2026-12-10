@@ -8,6 +8,16 @@ AI agents read the public content of each year as Markdown, either from `.md` pa
 /mcp tool ──┘
 ```
 
+## Discovery
+
+An agent finds the Markdown and the MCP endpoint from any page of a year. `AgentsController` serves the two indexes; `MarkdownNegotiation` adds the links to each page that has a `*.md.erb` template.
+
+| Entry | Points to |
+|---|---|
+| `/llms.txt` | The `.md` page of each item the navigation shows, and `/mcp` while it is on |
+| `/.well-known/api-catalog` | `/mcp`, with `/llms.txt` as its documentation (RFC 9727); empty while `/mcp` is off |
+| `Link` header and `<head>` | The page's `.md` (`rel="alternate"`) and the API catalog (`rel="api-catalog"`) |
+
 ## Markdown Pages
 
 A page with a `*.md.erb` template answers Markdown at its `.md` URL. It also answers Markdown when the `Accept` header ranks `text/markdown` above `text/html`, as agents send it, and then names `Accept` in `Vary`. Every other page keeps its HTML.
@@ -19,8 +29,10 @@ A page with a `*.md.erb` template answers Markdown at its `.md` URL. It also ans
 | Speakers, a speaker | `/speakers.md`, `/speakers/:slug.md` |
 | News, an article | `/news.md`, `/news/:slug.md` |
 | Code of conduct | `/code_of_conduct.md` |
+| Partners | `/sponsors.md` |
+| Indie games, night market | `/indie_spaces.md`, `/night_market.md` |
 
-The output is text only. Rich text is converted by `MarkdownHelper`, and an image keeps only its alt text. Agenda times state Asia/Taipei.
+The output is text only. Rich text is converted by `MarkdownHelper`: an image keeps only its alt text, and leftover spacing and heading emphasis are dropped. Agenda times state Asia/Taipei.
 
 ## MCP Endpoint
 
