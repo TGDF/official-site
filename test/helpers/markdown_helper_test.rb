@@ -15,6 +15,12 @@ class MarkdownHelperTest < ActionView::TestCase
     assert_equal "Stage photo\n\nAfter", markdown(news.content)
   end
 
+  test "drops paragraphs that hold only spacing" do
+    news = news_with("<p>Before</p><p>&nbsp;</p><p>After</p>")
+
+    assert_equal "Before\n\nAfter", markdown(news.content)
+  end
+
   test "writes nothing for missing rich text" do
     assert_equal "", markdown(nil)
   end
