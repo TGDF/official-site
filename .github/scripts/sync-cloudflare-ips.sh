@@ -3,12 +3,16 @@
 # Cloudflare's published edge ranges, so only Cloudflare can reach the origin and a
 # range Cloudflare adds is let in without anyone watching for it.
 #
-# Usage: sync-cloudflare-ips.sh <ipv4-prefix-list-id> <ipv6-prefix-list-id>
+# The same ranges go to an SSM parameter, which the app reads to trust Cloudflare as a
+# proxy and so see each visitor's own address.
+#
+# Usage: sync-cloudflare-ips.sh <ipv4-prefix-list-id> <ipv6-prefix-list-id> <ssm-parameter-name>
 # DRY_RUN=1 reports the difference without modifying anything.
 set -euo pipefail
 
 PL_V4=${1:?ipv4 prefix list id}
 PL_V6=${2:?ipv6 prefix list id}
+PARAMETER=${3:?ssm parameter name}
 DRY_RUN=${DRY_RUN:-0}
 
 # A malformed or truncated answer must never shrink the allowlist: an emptied list
@@ -58,5 +62,26 @@ sync_list() {
   echo "::notice::${list_id} (${key}) updated: add [$(paste -sd" " <<<"$add")] remove [$(paste -sd" " <<<"$remove")]"
 }
 
+sync_parameter() {
+  local wanted current
+
+  wanted=$(jq -r '.result.ipv4_cidrs[], .result.ipv6_cidrs[]' <<<"$ips" | sort -u | paste -sd, -)
+  current=$(aws ssm get-parameter --name "$PARAMETER" --query 'Parameter.Value' --output text 2>/dev/null || true)
+
+  if [ "$wanted" = "$current" ]; then
+    echo "${PARAMETER}: in sync"
+    return
+  fi
+
+  echo "${PARAMETER}: [${current}] -> [${wanted}]"
+  [ "$DRY_RUN" = "1" ] && return
+
+  aws ssm put-parameter --name "$PARAMETER" --type String --overwrite --value "$wanted" \
+    --query 'Version' --output text
+  echo "::notice::${PARAMETER} updated; running tasks read it when they next start"
+}
+
+# The prefix lists check each range count first, so the parameter never takes a short answer.
 sync_list "$PL_V4" ipv4_cidrs "$MIN_V4"
 sync_list "$PL_V6" ipv6_cidrs "$MIN_V6"
+sync_parameter
