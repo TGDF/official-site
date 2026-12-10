@@ -79,9 +79,19 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "購票與售價"
   end
 
-  test "keeps the HTML pages as they were" do
-    get "/speakers/sample-speaker"
+  test "answers Markdown to an agent that ranks it above HTML" do
+    get "/", headers: { "Accept" => "text/markdown, text/html, */*" }
 
+    assert_equal "text/markdown", response.media_type
+    assert_equal "Accept", response.headers["Vary"]
+    assert_includes response.body, "## 購票與售價"
+  end
+
+  test "keeps HTML for browsers and for pages without Markdown" do
+    get "/speakers/sample-speaker", headers: { "Accept" => "text/html, text/markdown;q=0.5, */*" }
+    assert_equal "text/html", response.media_type
+
+    get "/sponsors", headers: { "Accept" => "text/markdown, */*" }
     assert_equal "text/html", response.media_type
   end
 end
