@@ -6,6 +6,7 @@ zh-TW:
   language: 語言：
   speakers: 講者
   tags: 標籤
+  time_zone: （台北時間，UTC+08:00）
   when: 時間
   sentence: 逐句翻譯為%{to}
   subtitle: 演講附帶%{to}字幕
@@ -18,6 +19,7 @@ en:
   language: 'Language: '
   speakers: Speakers
   tags: Tags
+  time_zone: "(Taipei time, UTC+08:00)"
   when: When
   sentence: " (consecutively interpreted into %{to})"
   subtitle: " (accompanied with %{to} subtitles.)"

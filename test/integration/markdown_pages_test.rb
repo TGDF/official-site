@@ -34,7 +34,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
 
     assert_includes response.body, "# 範例講者"
     assert_includes response.body, "### 開幕演講"
-    assert_includes response.body, "- 時間: Day 1 - 09:00 - 09:30 (Main Hall)"
+    assert_includes response.body, "- 時間: Day 1 - 09:00 - 09:30 （台北時間，UTC+08:00） (Main Hall)"
     assert_includes response.body, "Opening **talk**"
   end
 

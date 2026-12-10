@@ -1,7 +1,7 @@
 
 ### <%= @session.subject %>
 
-- <%= t(".when") %>: <%= period %><% if @session.slot %> (<%= @session.slot.rooms.map(&:name).join(", ") %>)<% end %>
+- <%= t(".when") %>: <%= period %><% if @session.slot %> <%= t(".time_zone") %><% end %><% if @session.slot %> (<%= @session.slot.rooms.map(&:name).join(", ") %>)<% end %>
 <% if @session.speakers.any? -%>
 - <%= t(".speakers") %>: <%= @session.speakers.map(&:name).join(", ") %>
 <% end -%>
