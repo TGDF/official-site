@@ -149,6 +149,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 - `docs/design-system.md` - Levels, tokens, themes and the checks every view follows
 - `docs/data-sharing.md` - Which per-site data should be shared across years
 - `docs/admin-sign-in.md` - Passkey sign-in, enrollment links and the passkey check
+- `docs/mcp.md` - Markdown pages and the public MCP endpoint (`app/tools`) that agents read
 
 ### Development Notes
 
