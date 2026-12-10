@@ -1,0 +1,11 @@
+# <%= t("shared.nav.indie_spaces") %> - <%= current_site.name %>
+<% if current_site.indie_space_apply_mode? -%>
+
+[<%= t(".form_title") %>](<%= current_site.indie_space_form_url %>)
+<% else -%>
+<% if current_site.indie_space_description.present? -%>
+
+<%= markdown(current_site.indie_space_description) %>
+<% end -%>
+<%= render "shared/games", games: @games %>
+<% end -%>

@@ -1,0 +1,10 @@
+# <%= t("shared.nav.night_market") %> - <%= current_site.name %>
+<% @blocks.each do |block| -%>
+
+<% if block.twitch_live? -%>
+[Twitch <%= block.content.to_plain_text %>](https://www.twitch.tv/<%= block.content.to_plain_text %>)
+<% else -%>
+<%= markdown(block.content) %>
+<% end -%>
+<% end -%>
+<%= render "shared/games", games: @games %>

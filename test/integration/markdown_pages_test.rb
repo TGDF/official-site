@@ -83,6 +83,43 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "購票與售價"
   end
 
+  test "writes the partners under their levels" do
+    sponsors(:partner).update!(description: "<p>Engine maker</p>")
+
+    get "/sponsors.md"
+
+    assert_includes response.body, "## 範例等級\n\n### [範例夥伴](https://partner.example.com)\n\nEngine maker"
+  end
+
+  test "writes the indie games, or the form while the year takes applications" do
+    games(:indie_game).update!(website: "https://game.example", video: "https://video.example", description: "<p>A puzzle</p>")
+
+    get "/indie_spaces.md"
+    assert_includes response.body, "## [獨立遊戲](https://game.example)\n\n- 團隊: 獨立工作室\n- 影片: https://video.example\n\nA puzzle"
+    assert_not_includes response.body, "夜市遊戲"
+
+    sites(:main).update!(indie_space_apply_mode: true, indie_space_form_url: "https://form.example")
+    get "/indie_spaces.md"
+    assert_includes response.body, "[報名表單](https://form.example)"
+    assert_not_includes response.body, "獨立遊戲]"
+  end
+
+  test "writes the night market blocks and games" do
+    blocks(:night_market_text).update!(content: "<p>Open at dusk</p>")
+    Block.create!(page: :night_market, language: "zh-TW", component_type: :twitch_live, content: "tgdf_official", order: 1)
+
+    get "/night_market.md"
+
+    assert_includes response.body, "Open at dusk\n\n[Twitch tgdf_official](https://www.twitch.tv/tgdf_official)"
+    assert_includes response.body, "## 夜市遊戲\n\n- 團隊: 夜市工作室"
+  end
+
+  test "lists the partners on the home page" do
+    get "/index.md"
+
+    assert_includes response.body, "## 合作夥伴\n\n- [範例夥伴](https://partner.example.com)"
+  end
+
   test "answers Markdown to an agent that ranks it above HTML" do
     get "/", headers: { "Accept" => "text/markdown, text/html, */*" }
 
@@ -95,7 +132,9 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     get "/speakers/sample-speaker", headers: { "Accept" => "text/html, text/markdown;q=0.5, */*" }
     assert_equal "text/html", response.media_type
 
-    get "/sponsors", headers: { "Accept" => "text/markdown, */*" }
+    host! Settings.site.default_domain
+    get "/admin/sign_in", headers: { "Accept" => "text/markdown, */*" }
+    assert_response :success
     assert_equal "text/html", response.media_type
   end
 end

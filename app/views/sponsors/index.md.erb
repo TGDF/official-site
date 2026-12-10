@@ -1,0 +1,14 @@
+# <%= t(".title") %> - <%= current_site.name %>
+<% @sponsor_levels.each do |level| -%>
+<% next if level.sponsors.empty? -%>
+
+## <%= level.name %>
+<% level.sponsors.each do |sponsor| -%>
+
+### <%= sponsor.url.present? ? "[#{sponsor.name}](#{sponsor.url})" : sponsor.name %>
+<% if sponsor.description.present? -%>
+
+<%= markdown(sponsor.description) %>
+<% end -%>
+<% end -%>
+<% end -%>

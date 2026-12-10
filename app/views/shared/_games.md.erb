@@ -1,0 +1,14 @@
+<%# locals: (games:) -%>
+<% games.each do |game| -%>
+
+## <%= game.website.present? ? "[#{game.name}](#{game.website})" : game.name %>
+
+- <%= Game.human_attribute_name(:team) %>: <%= game.team %>
+<% if game.video.present? -%>
+- <%= Game.human_attribute_name(:video) %>: <%= game.video %>
+<% end -%>
+<% if game.description.present? -%>
+
+<%= markdown(game.description) %>
+<% end -%>
+<% end -%>

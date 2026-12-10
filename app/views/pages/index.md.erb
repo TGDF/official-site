@@ -11,3 +11,11 @@
 - [<%= news.title %>](<%= news_url(news, format: :md) %>) (<%= l(news.created_at.to_date, format: :long) %>)
 <% end -%>
 <% end -%>
+<% if @sponsors.any? -%>
+
+## <%= t(".partner.heading") %>
+
+<% @sponsors.each do |sponsor| -%>
+- <%= sponsor.url.present? ? "[#{sponsor.name}](#{sponsor.url})" : sponsor.name %>
+<% end -%>
+<% end -%>
