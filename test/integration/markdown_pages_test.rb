@@ -147,4 +147,10 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_equal "text/html", response.media_type
     assert_nil response.headers["Link"].to_s[/text\/markdown/]
   end
+
+  test "refuses an Accept header Rails cannot parse" do
+    get "/", headers: { "Accept" => "application/vnd.openxmlformats-officedocument.*, */*" }
+
+    assert_response :not_acceptable
+  end
 end

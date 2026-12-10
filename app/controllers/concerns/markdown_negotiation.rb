@@ -31,7 +31,7 @@ module MarkdownNegotiation
   end
 
   def markdown_preferred?
-    Mime::Type.parse(request.accept.to_s).find { |type| type == Mime[:md] || type == Mime[:html] } == Mime[:md]
+    request.accepts.find { |type| type == Mime[:md] || type == Mime[:html] } == Mime[:md]
   end
 
   def link_markdown
