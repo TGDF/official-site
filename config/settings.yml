@@ -4,6 +4,8 @@ site:
 news:
   latest:
     size: <%= ENV.fetch('NEWS_LATEST_SIZE', 5).to_i %>
+proxy:
+  trusted_ranges: "<%= ENV.fetch('SETTINGS__PROXY__TRUSTED_RANGES', '') %>"
 ticket:
   types:
     - personal

@@ -4,8 +4,9 @@
 # the passkey check before a sensitive change.
 sign_in_paths = %r{\A/admin/(sign_in|enrollments/[^/]+|verification)\z}
 
+# Counted per client IP as Rails resolves it, so the trusted proxies are configured in one place.
 Rack::Attack.throttle("admin/sign_in", limit: 20, period: 1.hour) do |req|
-  req.ip if sign_in_paths.match?(req.path) && !req.get?
+  ActionDispatch::Request.new(req.env).remote_ip if sign_in_paths.match?(req.path) && !req.get?
 end
 
 ActiveSupport::Notifications.subscribe("rack.attack") do |_name, _start, _finish, _request_id, payload|

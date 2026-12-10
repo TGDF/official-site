@@ -43,6 +43,12 @@ module Tgdf
     # Mail links to passkey pages, which live on the default domain (docs/admin-sign-in.md).
     config.action_mailer.default_url_options = { host: Settings.site.default_domain, protocol: "https" }
 
+    # The edge proxies in front of the load balancer are trusted like the private network,
+    # so the client IP is the visitor's rather than the edge's. Their ranges come from the
+    # environment, never from code.
+    config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES +
+      Settings.proxy.trusted_ranges.to_s.split(/[\s,]+/).compact_blank.map { IPAddr.new(it) }
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

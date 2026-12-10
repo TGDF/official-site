@@ -1,3 +1,6 @@
 # The site list host is the parent of the test site, as tgdf.tw is of each year.
 site:
   default_domain: example.localhost
+# A documentation range stands in for the edge proxies, so tests can send a request through one.
+proxy:
+  trusted_ranges: 192.0.2.0/24
