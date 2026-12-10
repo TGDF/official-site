@@ -21,6 +21,18 @@ class MarkdownHelperTest < ActionView::TestCase
     assert_equal "Before\n\nAfter", markdown(news.content)
   end
 
+  test "writes spacing and headings without leftover markup" do
+    news = news_with("<h2><strong>Event Info</strong></h2><p>Ended on May 25.&nbsp;Now</p>")
+
+    assert_equal "## Event Info\n\nEnded on May 25. Now", markdown(news.content)
+  end
+
+  test "closes emphasis right before full-width punctuation" do
+    news = news_with("<p><strong>票價</strong>。<strong>排隊</strong>：請配合</p>")
+
+    assert_equal "**票價**。**排隊**：請配合", markdown(news.content)
+  end
+
   test "writes nothing for missing rich text" do
     assert_equal "", markdown(nil)
   end

@@ -13,6 +13,23 @@ module MarkdownHelper
     fragment.css("img").each { |image| image.replace(image["alt"].to_s) }
     # Editors space paragraphs apart with empty ones, which carry no text an agent needs.
     fragment.css("p").each { |paragraph| paragraph.remove if paragraph.text.gsub(/[[:space:]]/, "").empty? }
-    ReverseMarkdown.convert(fragment.to_html, github_flavored: true, unknown_tags: :bypass).strip
+    tidy(fragment)
+    ReverseMarkdown.convert(fragment.to_html, github_flavored: true, unknown_tags: :bypass)
+                   .gsub(SPACE_BESIDE_WIDE_PUNCTUATION, "").strip
+  end
+
+  # The converter spaces emphasis off the text around it so it keeps its meaning, but emphasis
+  # next to a full-width mark opens or closes without one, and the space shows as a gap in CJK text.
+  WIDE_PUNCTUATION = "[[:punct:]&&[^\\x00-\\x7F]]"
+  SPACE_BESIDE_WIDE_PUNCTUATION = /(?<=\*\*|_) (?=#{WIDE_PUNCTUATION})|(?<=#{WIDE_PUNCTUATION}) (?=\*\*|_)/
+
+  private
+
+  # Non-breaking spaces would come out as `&nbsp;`, and emphasis inside a heading adds nothing.
+  def tidy(fragment)
+    fragment.xpath(".//text()").each { |text| text.content = text.content.tr("\u00A0", " ") }
+    fragment.css("h1, h2, h3, h4, h5, h6").each do |heading|
+      heading.css("strong, b, em, i").each { |emphasis| emphasis.replace(emphasis.children) }
+    end
   end
 end
