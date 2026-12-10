@@ -1,0 +1,18 @@
+# <%= current_site.name %>
+
+> <%= t(".summary") %>
+
+## <%= t(".pages") %>
+
+<% markdown_pages.each do |name, url| -%>
+- [<%= name %>](<%= url %>)
+<% end -%>
+
+<%= t(".english", example: "#{request.base_url}/en/agenda.md") %>
+<% if Flipper.enabled?(:mcp) -%>
+
+## MCP
+
+- [<%= t(".mcp_year") %>](<%= mcp_url %>): <%= PublicServer::TOOLS.map(&:tool_name).join(", ") %>
+- [<%= t(".mcp_events") %>](https://<%= Settings.site.default_domain %>/mcp): <%= t(".mcp_events_usage") %>
+<% end -%>

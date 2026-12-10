@@ -4,6 +4,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <%= alternate_langs %>
+    <% if markdown_alternate_url %><%= tag.link(rel: "alternate", type: "text/markdown", href: markdown_alternate_url) %><% end %>
     <%= csrf_meta_tags %>
     <%= seo_tags(current_site) %>
     <%= stylesheet_link_tag    'https://use.fontawesome.com/b2e3e84e95.css', media: 'all' %>

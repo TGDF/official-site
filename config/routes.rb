@@ -33,6 +33,10 @@ Rails.application.routes.draw do
   # The public MCP endpoint; the transport answers each method, refusing what a stateless server does not serve.
   match "mcp", to: "mcp#handle", via: %i[get post delete], format: false
 
+  # Agents start here: an index of the Markdown pages, and the API catalog naming the MCP endpoint.
+  get "llms.txt", to: "agents#llms", format: false, as: :llms
+  get ".well-known/api-catalog", to: "agents#api_catalog", format: false, as: :api_catalog
+
   scope "/(:lang)", lang: /#{I18n.available_locales.join('|')}/ do
     # TODO: Use get instead resources
     root to: "pages#index", format: false

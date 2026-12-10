@@ -365,6 +365,14 @@ zh-TW:
       tags: 標籤
       time_zone: 時間皆為台北時間（Asia/Taipei，UTC+08:00）。
       title: 議程表
+  agents:
+    llms:
+      english: 英文版的網址在路徑前加上 /en，例如 %{example}。
+      mcp_events: 跨年度 MCP
+      mcp_events_usage: 先呼叫 events 選年度，再把年度網域當作 event 傳給其他工具
+      mcp_year: 本年度 MCP
+      pages: 頁面
+      summary: 台北遊戲開發者論壇（TGDF）本年度的官方網站，每一頁都有 Markdown 版。時間皆為台北時間（UTC+08:00）。
   block_types:
     night_market: 遊戲夜市
   devise:

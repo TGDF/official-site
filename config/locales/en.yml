@@ -40,6 +40,16 @@ en:
       tags: Tags
       time_zone: All times are Taipei time (Asia/Taipei, UTC+08:00).
       title: Agenda
+  agents:
+    llms:
+      english: For English, put /en before the path, as in %{example}.
+      mcp_events: MCP for every year
+      mcp_events_usage: call events to pick a year, then pass its domain as event
+        to the other tools
+      mcp_year: MCP for this year
+      pages: Pages
+      summary: The Taipei Game Developers Forum (TGDF) site for this year, with every
+        page in Markdown. Times are Taipei time (UTC+08:00).
   block_types:
     night_market: Nightmarket Festival
   indie_spaces:
