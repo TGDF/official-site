@@ -12,7 +12,7 @@ class ApplicationTool
       self.arguments = arguments.merge(name => { type:, description: })
     end
 
-    def tool_name = name.delete_suffix("Tool").underscore
+    def tool_name = name.demodulize.delete_suffix("Tool").underscore
 
     def to_mcp(apex:)
       tool = self
@@ -45,6 +45,7 @@ class ApplicationTool
     @site ||= Tgdf::Container["events_query"].find(event)
     return error("No event at #{event}. Call the events tool for the event domains.") unless @site
 
+    Rails.error.set_context(mcp_tool: self.class.tool_name, mcp_action: action, mcp_event: @site.domain)
     @locale = locale
     action ? public_send(action, **arguments) : read(**arguments)
   end

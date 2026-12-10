@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+class McpThrottleTest < ActionDispatch::IntegrationTest
+  setup do
+    Flipper.enable(:mcp)
+    @store = Rack::Attack.cache.store
+    Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
+  end
+
+  teardown do
+    Rack::Attack.cache.store = @store
+  end
+
+  test "limits each client to 60 requests a minute" do
+    60.times { assert_equal 200, list_tools_from("203.0.113.1") }
+
+    assert_equal 429, list_tools_from("203.0.113.1")
+    assert_equal 200, list_tools_from("203.0.113.2")
+  end
+
+  private
+
+  def list_tools_from(client)
+    post "/mcp", params: { jsonrpc: "2.0", id: 1, method: "tools/list" }.to_json,
+                 headers: { "Content-Type" => "application/json", "Accept" => "application/json, text/event-stream" },
+                 env: { "REMOTE_ADDR" => client }
+    response.status
+  end
+end

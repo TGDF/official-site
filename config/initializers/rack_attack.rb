@@ -9,6 +9,11 @@ Rack::Attack.throttle("admin/sign_in", limit: 20, period: 1.hour) do |req|
   ActionDispatch::Request.new(req.env).remote_ip if sign_in_paths.match?(req.path) && !req.get?
 end
 
+# Anyone may read the MCP endpoint; this keeps one client from taking the server for itself.
+Rack::Attack.throttle("mcp", limit: 60, period: 1.minute) do |req|
+  ActionDispatch::Request.new(req.env).remote_ip if req.path == "/mcp"
+end
+
 ActiveSupport::Notifications.subscribe("rack.attack") do |_name, _start, _finish, _request_id, payload|
   Rails.logger.tagged("Rack::Attack") do
     Rails.logger.warn("Throttled #{payload[:request].env['rack.attack.match_discriminator']}")
