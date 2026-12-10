@@ -1,8 +1,14 @@
 
 ### <%= name %>
+<% if content.present? -%>
 
 <%= helpers.markdown(@plan.content) %>
+<% end -%>
 <% if button_label.present? -%>
 
+<% if button_target.present? -%>
 [<%= button_label %>](<%= button_target %>)
+<% else -%>
+<%= button_label %>
+<% end -%>
 <% end -%>

@@ -70,12 +70,14 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
 
   test "writes the home page with the year's plans instead of passes" do
     Plan.create!(name: "Volunteer", content: "<p>Join the crew</p>", button_label: "Apply", button_target: "https://apply.example")
+    Plan.create!(name: "Streaming", button_label: "Closed")
 
     get "/index.md"
 
     assert_includes response.body, "## 如何參與"
     assert_includes response.body, "### Volunteer"
     assert_includes response.body, "[Apply](https://apply.example)"
+    assert_includes response.body, "### Streaming\n\nClosed\n"
     assert_not_includes response.body, "購票與售價"
   end
 
