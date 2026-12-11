@@ -11,4 +11,6 @@ class MenuItem < ApplicationRecord
   enum :menu_id, {
     secondary: "secondary"
   }
+
+  scope :ordered, -> { order(:position) }
 end

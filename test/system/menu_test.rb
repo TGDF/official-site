@@ -29,14 +29,15 @@ class MenuTest < ApplicationSystemTestCase
     end
   end
 
-  test "shows only the visible items of a customized secondary menu" do
-    MenuItem.create!(name: "立即購票", link: "https://example.com", visible: true, menu_id: "secondary")
-    MenuItem.create!(name: "會後問卷", link: "https://example.com", visible: false, menu_id: "secondary")
+  test "shows only the visible items of a customized secondary menu, in their order" do
+    MenuItem.create!(name: "立即購票", link: "https://example.com", visible: true, menu_id: "secondary", position: 2)
+    MenuItem.create!(name: "會後問卷", link: "https://example.com", visible: false, menu_id: "secondary", position: 1)
+    MenuItem.create!(name: "大會手冊", link: "https://example.com", visible: true, menu_id: "secondary", position: 0)
 
     visit "/"
 
     within_main_menu do
-      assert_text "立即購票"
+      assert_text(/大會手冊.*立即購票/m)
       assert_no_text "會後問卷"
     end
   end

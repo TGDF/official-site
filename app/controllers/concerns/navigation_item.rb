@@ -23,7 +23,9 @@ module NavigationItem
   end
 
   def secondary_menu_items
-    @secondary_menu_items ||= menu_query.execute(:secondary)
+    @secondary_menu_items ||= MenuItem.secondary.ordered.map do |item|
+      { name: item.name, path: item.link, visible: item.visible? }
+    end
   end
 
   def closed?
@@ -48,9 +50,5 @@ module NavigationItem
 
   def night_market?
     opened? && current_site.night_market_enabled?
-  end
-
-  def menu_query
-    @menu_query ||= Tgdf::Container["menu_query"]
   end
 end
