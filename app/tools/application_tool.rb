@@ -42,7 +42,7 @@ class ApplicationTool
 
   # The input schema limits action and locale to their enums before a call reaches here.
   def call(event: nil, locale: I18n.default_locale.to_s, action: actions.first, **arguments)
-    @site ||= Tgdf::Container["events_query"].find(event)
+    @site ||= Site.find_by(domain: event)
     return error("No event at #{event}. Call the events tool for the event domains.") unless @site
 
     Rails.error.set_context(mcp_tool: self.class.tool_name, mcp_action: action, mcp_event: @site.domain)

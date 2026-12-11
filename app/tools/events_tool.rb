@@ -13,7 +13,7 @@ class EventsTool < ApplicationTool
 
   def call(locale: I18n.default_locale.to_s, **)
     I18n.with_locale(locale) do
-      years = Tgdf::Container["events_query"].all.map { |site| "- #{site.domain}: #{site.name}" }
+      years = Site.all.map { |site| "- #{site.domain}: #{site.name}" }
       text("# Taipei Game Developers Forum\n\n#{years.join("\n")}")
     end
   end

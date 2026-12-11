@@ -10,18 +10,14 @@ class AgendaTool < ApplicationTool
   self.actions = %w[list get]
   argument :id, "integer", "The session ID from list; get needs it."
 
-  def list(**) = render(template: "agendas/show", assigns: { days: with_tenant { query.days.to_a } })
+  def list(**) = render(template: "agendas/show", assigns: { days: with_tenant { Day.with_schedule.to_a } })
 
   def get(id: nil)
     return error("get needs id. Call agenda with action list for the session IDs.") unless id
 
-    session = with_tenant { query.session(id) }
+    session = with_tenant { Session.with_details.find_by(id:) }
     return error("No session #{id} in #{@site.domain}. Call agenda with action list for the session IDs.") unless session
 
     render(SessionItemComponent.new(session:))
   end
-
-  private
-
-  def query = Tgdf::Container["agenda_query"]
 end

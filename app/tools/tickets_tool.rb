@@ -9,7 +9,7 @@ class TicketsTool < ApplicationTool
   TEXT
 
   def read(**)
-    plans = with_tenant { Tgdf::Container["tickets_query"].plans.to_a }
+    plans = with_tenant { Plan.ordered.with_rich_text_translations.to_a }
     render(partial: "pages/index/tickets", locals: { plans: })
   end
 end

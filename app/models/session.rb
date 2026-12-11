@@ -18,6 +18,7 @@ class Session < ApplicationRecord
 
   # What a session item shows: when and where it runs, who gives it, its tags and its description.
   DETAILS = [ :speakers, :tags, :rich_text_translations, { slot: %i[day rooms] } ].freeze
+  scope :with_details, -> { includes(DETAILS).strict_loading }
 
   enum :language, {
     ZH: 1,

@@ -69,6 +69,13 @@ class PublicServerTest < ActiveSupport::TestCase
     end
   end
 
+  test "lists published news only" do
+    news = call(year, "news")
+
+    assert_includes news, "[報名開始](https://#{TEST_SITE_DOMAIN}/news/registration-opens.md)"
+    assert_not_includes news, "議程草稿"
+  end
+
   test "reads tickets, the agenda and the code of conduct" do
     assert_includes call(year, "tickets"), "## 購票與售價"
     assert_includes call(year, "agenda"), "時間皆為台北時間"
