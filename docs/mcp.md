@@ -44,7 +44,7 @@ The host decides which years `/mcp` answers for. The apex covers every year, so 
 | A site's domain | `tickets`, `agenda`, `speakers`, `news`, `code_of_conduct` | absent |
 | Any other | 404 | — |
 
-Each tool lives in `app/tools`, reads through a query in `app/queries`, and renders its template for the site and locale it was given. A miss returns an error result that names the call that finds the right id.
+Each tool lives in `app/tools` and reads through the same model scopes as its page. It renders its template for the site and locale it was given. A miss returns an error result that names the call that finds the right id.
 
 ## Requests
 

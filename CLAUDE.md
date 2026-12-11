@@ -86,14 +86,17 @@ Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game D
 
 ### Technology Stack
 
-- **Backend**: Rails 8.1 + Ruby 3.4 + PostgreSQL
-- **Frontend**: Turbo + Stimulus + TailwindCSS 4.0 + esbuild
-- **File Uploads**: ActiveStorage
-- **Internationalization**: Mobility gem with zh-TW (default)/en locales, fallbacks enabled
-- **Authentication**: Devise with devise-webauthn passkeys for admin users
-- **View Layer**: ERB templates + ViewComponent
-- **Functional patterns**: dry-monads, dry-rails for business logic
-- **Feature Flags**: Flipper for feature toggles
+Each layer has one library, so a new feature reaches for these first.
+
+| Layer | Choice |
+|---|---|
+| Backend | Rails 8.1, Ruby 3.4, PostgreSQL |
+| Frontend | Turbo, Stimulus, TailwindCSS 4.0, esbuild |
+| File uploads | ActiveStorage |
+| Internationalization | Mobility, zh-TW (default) and en, with fallbacks |
+| Authentication | Devise, devise-webauthn passkeys for admin users |
+| View layer | ERB templates and ViewComponent |
+| Feature flags | Flipper |
 
 ### Key Patterns
 
@@ -115,6 +118,11 @@ end
 ```
 
 **STI Pattern**: Game models use Single Table Inheritance (`IndieSpace::Game`, `NightMarket::Game`)
+
+**Shared reads**: A page and its MCP tool read through the same named model scope. The scope preloads what their templates read and marks the records `strict_loading`. A lazy load it leaves out raises in development and test; production logs it and reports it to Sentry (`config/initializers/strict_loading.rb`).
+```ruby
+Speaker.with_session_details.friendly.find(params[:id])  # SpeakersController#show and SpeakersTool#get
+```
 
 ### Admin Interface
 The admin and the front site are built from one design system (`docs/design-system.md`): `Ui::` components in `app/components/ui/`, semantic colour tokens, and `Ui::FormBuilder` for forms. The admin has two levels of access.
