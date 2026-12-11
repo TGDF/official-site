@@ -4,5 +4,5 @@
 class NewsQuery
   def all = News.published.latest
 
-  def find(slug) = News.published.find_by(slug:)
+  def find(slug) = News.published.friendly.find(slug, allow_nil: true)
 end

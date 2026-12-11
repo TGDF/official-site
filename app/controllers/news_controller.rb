@@ -7,6 +7,6 @@ class NewsController < ApplicationController
 
   def show
     @latest = News.recent
-    @news = News.friendly.find(params[:id])
+    @news = News.published.friendly.find(params[:id])
   end
 end
