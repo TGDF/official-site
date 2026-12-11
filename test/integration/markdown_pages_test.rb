@@ -40,6 +40,17 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Opening **talk**"
   end
 
+  test "loads a speaker's sessions together instead of one by one" do
+    second = Session.create!(subject: "閉幕座談", description: "<p>Closing</p>", speakers: [ speakers(:speaker) ],
+                             tags: [ tags(:game_design) ])
+    second.update!(slot: Slot.create!(day: days(:day_one), starts_at: "17:00", ends_at: "17:30", room_ids: [ rooms(:main_hall).id ]))
+
+    [ "/speakers/sample-speaker.md", "/speakers/sample-speaker" ].each do |path|
+      assert_queries_match(/"(session_id|slot_id)" = \$\d/, count: 0) { get path }
+    end
+    assert_includes response.body, "閉幕座談"
+  end
+
   test "writes published news only" do
     news(:published).update!(content: "<p>Tickets on sale</p>")
 

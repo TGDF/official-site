@@ -17,6 +17,9 @@ class Speaker < ApplicationRecord
 
   default_scope -> { order(order: :asc, created_at: :asc) }
 
+  # A speaker's page: their description and each of their sessions in detail.
+  scope :with_session_details, -> { includes(:rich_text_translations, sessions: Session::DETAILS).strict_loading }
+
   validates :name, :slug, :description, presence: true
   validates_uniqueness_to_tenant :slug
 

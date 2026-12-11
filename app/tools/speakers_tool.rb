@@ -10,18 +10,14 @@ class SpeakersTool < ApplicationTool
   self.actions = %w[list get]
   argument :slug, "string", "The speaker's slug, the last part of their link in list; get needs it."
 
-  def list(**) = render(template: "speakers/index", assigns: { speakers: with_tenant { query.all.to_a } })
+  def list(**) = render(template: "speakers/index", assigns: { speakers: with_tenant { Speaker.all.to_a } })
 
   def get(slug: nil)
     return error("get needs slug. Call speakers with action list for the speaker links.") unless slug
 
-    speaker = with_tenant { query.find(slug) }
+    speaker = with_tenant { Speaker.with_session_details.friendly.find(slug, allow_nil: true) }
     return error("No speaker #{slug} in #{@site.domain}. Call speakers with action list for the speaker links.") unless speaker
 
     render(template: "speakers/show", assigns: { speaker: })
   end
-
-  private
-
-  def query = Tgdf::Container["speakers_query"]
 end

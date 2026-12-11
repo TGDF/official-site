@@ -48,6 +48,17 @@ class PublicServerTest < ActiveSupport::TestCase
     assert_includes call(year, "news", action: "get", slug: "registration-opens"), "# 報名開始"
   end
 
+  test "loads a speaker's sessions together instead of one by one" do
+    slot = ->(starts_at, ends_at) { Slot.create!(day: days(:day_one), starts_at:, ends_at:, room_ids: [ rooms(:main_hall).id ]) }
+    sessions(:keynote).update!(speakers: [ speakers(:speaker) ], tags: [ tags(:game_design) ], slot: slot.call("09:00", "09:30"))
+    Session.create!(subject: "閉幕座談", description: "<p>Closing</p>", speakers: [ speakers(:speaker) ],
+                    slot: slot.call("17:00", "17:30"))
+
+    assert_queries_match(/"(session_id|slot_id)" = \$\d/, count: 0) do
+      assert_includes call(year, "speakers", action: "get", slug: "sample-speaker"), "- 場地: Main Hall"
+    end
+  end
+
   test "points a missing or unknown id back to list" do
     [ [ "news", { action: "get", slug: "agenda-draft" } ], [ "speakers", { action: "get" } ],
       [ "agenda", { action: "get", id: 0 } ] ].each do |name, arguments|
