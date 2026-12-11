@@ -71,11 +71,6 @@ gem "mcp", "~> 1.13"
 # Action Text gains to_markdown in Rails 8.2; until then rich text converts through this.
 gem "reverse_markdown", "~> 3.1"
 
-# Architecture
-gem "dry-monads"
-gem "dry-rails"
-gem "dry-transaction"
-
 # Utilities
 # Action Mailer delivers through Amazon SES (SESv2) as the ECS task role.
 gem "aws-actionmailer-ses", "~> 1.2"
