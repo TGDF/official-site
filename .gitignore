@@ -58,3 +58,4 @@ coverage/
 .envrc
 .aider*
 *.local.md
+/.claude/worktrees/
