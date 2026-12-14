@@ -91,7 +91,7 @@ class PublicServerTest < ActiveSupport::TestCase
       result = call_result(year, name, **arguments)
 
       assert result["isError"], name
-      assert_includes result.dig("content", 0, "text"), "is not open yet", name
+      assert_includes result.dig("content", 0, "text"), "The #{name} section of #{TEST_SITE_DOMAIN} is not open yet.", name
     end
     assert_includes call(year, "code_of_conduct"), "coc-help@tgdf.tw"
   end
