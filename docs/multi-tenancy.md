@@ -17,6 +17,19 @@ request.host ──▶ Site (domain) ──▶ ActsAsTenant.current_tenant ─�
 
 On a host without a site, admin site content redirects to the dashboard.
 
+## Site Sections
+
+A site opens or closes each section of its year through its options. `Site#open?(section)` holds the rule, so the navigation, the pages, their Markdown, the MCP tools and the sitemap all hide a closed section. Its pages answer 404, and its tool answers an error.
+
+| Section | Open while |
+|---|---|
+| `home`, `code_of_conduct` | always |
+| `news`, `speakers`, `agenda`, `sponsors`, `tickets` | not `cfp_only_mode` |
+| `indie_spaces` | not `cfp_only_mode`, not `indie_space_disabled` |
+| `night_market` | not `cfp_only_mode`, `night_market_enabled` |
+
+An open section may still show its call for proposals instead of its content: the home page under `cfp_only_mode`, the agenda under `cfp_on_agenda_mode`.
+
 ## Tenant Scope
 
 Models that belong to one year declare `acts_as_tenant :site`, so their queries and new rows take the current site. The association is required, so a row without a site fails validation.

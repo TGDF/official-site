@@ -152,7 +152,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 - `app/components/` - ViewComponent-based UI components (tests in `test/components/`, previews in `test/components/previews`, browsed at `/lookbook` in dev)
 - `app/models/concerns/has_image_attachment.rb` - Image uploads, variants and removal
 - `app/controllers/concerns/tenant_site.rb` - Domain-to-tenant resolution
-- `docs/multi-tenancy.md` - How a request finds its site and what is scoped to it
+- `docs/multi-tenancy.md` - How a request finds its site, what is scoped to it and which sections it opens
 - `docs/rich-text.md` - Action Text storage behind Mobility
 - `docs/design-system.md` - Levels, tokens, themes and the checks every view follows
 - `docs/data-sharing.md` - Which per-site data should be shared across years
