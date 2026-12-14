@@ -73,7 +73,35 @@ class SiteTest < ActiveSupport::TestCase
 
     assert_equal({ "brand" => "#fb2c36", "secondary-foreground" => "#fff" }, site.palette)
   end
+
+  test "opens every section but the night market by default" do
+    site = Site.new
+
+    assert_equal %i[home code_of_conduct news speakers agenda sponsors tickets indie_spaces], opened(site)
+  end
+
+  test "opens only the home page and the code of conduct while the year only calls for proposals" do
+    site = Site.new(cfp_only_mode: true, night_market_enabled: true)
+
+    assert_equal %i[home code_of_conduct], opened(site)
+  end
+
+  test "closes the indie space it disables and opens the night market it enables" do
+    site = Site.new(indie_space_disabled: true, night_market_enabled: true)
+
+    assert_not site.open?(:indie_spaces)
+    assert site.open?(:night_market)
+  end
+
+  test "refuses a section it does not know" do
+    assert_raises(ArgumentError) { Site.new.open?(:tikcets) }
+  end
+
   private
+
+  SECTIONS = %i[home code_of_conduct news speakers agenda sponsors tickets indie_spaces night_market].freeze
+
+  def opened(site) = SECTIONS.select { |section| site.open?(section) }
 
   # The errors the attribute gets when it holds the value.
   def errors_for(**attributes)

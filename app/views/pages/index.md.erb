@@ -1,5 +1,8 @@
 # <%= current_site.name %>
 
+<% if cfp_only? -%>
+<%= render(ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description)).strip %>
+<% else -%>
 <%= current_site.description.present? ? markdown(current_site.description) : html_markdown(t("site_introduce")) %>
 
 <%= render("pages/index/tickets", plans: @plans).strip %>
@@ -17,5 +20,6 @@
 
 <% @sponsors.each do |sponsor| -%>
 - <%= sponsor.url.present? ? "[#{sponsor.name}](#{sponsor.url})" : sponsor.name %>
+<% end -%>
 <% end -%>
 <% end -%>

@@ -38,12 +38,16 @@ class NavigationComponent < ViewComponent::Base
     (current_locale || :"zh-TW") == :"zh-TW" ? :en : :"zh-TW"
   end
 
-  # The links out of the site in its header, each an action NavItem: watching or pre-registering
-  # while it streams, buying a ticket otherwise, and the survey once it opens.
+  # The links out of the site in its header, each an action NavItem: while tickets are open, watching
+  # or pre-registering while it streams and buying a ticket otherwise; the survey once it opens.
   def calls_to_action
-    links = current_site.streaming_enabled? ? streaming_links : { buy_ticket: current_site.ticket_buy_link }
+    links = current_site.open?(:tickets) ? ticket_links : {}
     links[:survey] = current_site.survey_url if survey_open?
     links.compact_blank
+  end
+
+  def ticket_links
+    current_site.streaming_enabled? ? streaming_links : { buy_ticket: current_site.ticket_buy_link }
   end
 
   def streaming_links

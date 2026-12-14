@@ -23,6 +23,15 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "- 標籤: 遊戲設計"
   end
 
+  test "writes the call for proposals instead of the agenda while the agenda takes proposals" do
+    sites(:main).update!(cfp_on_agenda_mode: true, cfp_form_url: "https://form.example/cfp")
+
+    get "/agenda.md"
+
+    assert_includes response.body, "[投稿表單](https://form.example/cfp)"
+    assert_not_includes response.body, "開幕演講"
+  end
+
   test "lists speakers with links to their Markdown pages" do
     get "/speakers.md"
 
@@ -94,6 +103,17 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "購票與售價"
   end
 
+  test "writes only the call for proposals on the home page while the year only calls for proposals" do
+    sites(:main).update!(cfp_only_mode: true, cfp_form_url: "https://form.example/cfp",
+                         cfp_description: "<p>Send your talk</p>")
+
+    get "/index.md"
+
+    assert_includes response.body, "Send your talk\n\n[投稿表單](https://form.example/cfp)"
+    assert_not_includes response.body, "購票與售價"
+    assert_not_includes response.body, "合作夥伴"
+  end
+
   test "writes the partners under their levels" do
     sponsors(:partner).update!(description: "<p>Engine maker</p>")
 
@@ -116,6 +136,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "writes the night market blocks and games" do
+    sites(:main).update!(night_market_enabled: true)
     blocks(:night_market_text).update!(content: "<p>Open at dusk</p>")
     Block.create!(page: :night_market, language: "zh-TW", component_type: :twitch_live, content: "tgdf_official", order: 1)
 

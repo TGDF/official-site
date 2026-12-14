@@ -26,6 +26,18 @@ class Site < ApplicationRecord
   scope :recent, -> { order(updated_at: :desc) }
   default_scope -> { order(created_at: :desc) }
 
+  # Whether the year shows a section to the public. The navigation, the pages, their Markdown, the MCP
+  # tools and the sitemap all ask this, so a closed section is hidden from every one of them.
+  def open?(section)
+    case section
+    when :home, :code_of_conduct then true
+    when :news, :speakers, :agenda, :sponsors, :tickets then !cfp_only_mode?
+    when :indie_spaces then !cfp_only_mode? && !indie_space_disabled?
+    when :night_market then !cfp_only_mode? && night_market_enabled?
+    else raise ArgumentError, "Unknown section #{section.inspect}"
+    end
+  end
+
   # The theme slots this site sets, as `{ "brand" => "#fb2c36" }`.
   def palette
     THEME_COLORS.filter_map do |name|

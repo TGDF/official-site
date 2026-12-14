@@ -1,5 +1,8 @@
 # <%= t(".title") %> - <%= current_site.name %>
 
+<% if current_site.cfp_on_agenda_mode? -%>
+<%= render(ProposalFormComponent.new(src: current_site.cfp_form_url)).strip %>
+<% else -%>
 <%= t(".time_zone") %>
 <% @days.each do |day| -%>
 
@@ -19,6 +22,7 @@
 <% end -%>
 <% if slot.session.tags.any? -%>
 - <%= t(".tags") %>: <%= slot.session.tags.map(&:name).join(", ") %>
+<% end -%>
 <% end -%>
 <% end -%>
 <% end -%>

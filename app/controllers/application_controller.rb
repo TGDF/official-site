@@ -7,6 +7,7 @@ class ApplicationController < ActionController::Base
   include NavigationItem
   include DefaultDomain
   include MarkdownNegotiation
+  include SiteSection
 
   before_action :ensure_site_created!, unless: :devise_controller?
 

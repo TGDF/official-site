@@ -82,6 +82,26 @@ class PublicServerTest < ActiveSupport::TestCase
     assert_includes call(year, "code_of_conduct"), "coc-help@tgdf.tw"
   end
 
+  test "answers only the code of conduct while the year only calls for proposals" do
+    sites(:main).update!(cfp_only_mode: true)
+
+    [ [ "tickets", {} ], [ "agenda", {} ], [ "agenda", { action: "get", id: sessions(:keynote).id } ],
+      [ "speakers", {} ], [ "speakers", { action: "get", slug: "sample-speaker" } ], [ "news", {} ],
+      [ "news", { action: "get", slug: "registration-opens" } ] ].each do |name, arguments|
+      result = call_result(year, name, **arguments)
+
+      assert result["isError"], name
+      assert_includes result.dig("content", 0, "text"), "is not open yet", name
+    end
+    assert_includes call(year, "code_of_conduct"), "coc-help@tgdf.tw"
+  end
+
+  test "gives the call for proposals instead of the agenda while the agenda takes proposals" do
+    sites(:main).update!(cfp_on_agenda_mode: true, cfp_form_url: "https://form.example/cfp")
+
+    assert_includes call(apex, "agenda", event: TEST_SITE_DOMAIN), "[投稿表單](https://form.example/cfp)"
+  end
+
   private
 
   def apex = PublicServer.build(site: nil)

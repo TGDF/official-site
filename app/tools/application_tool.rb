@@ -4,6 +4,8 @@
 # On the apex every call names its year with `event`; a year host answers for its own year only.
 class ApplicationTool
   class_attribute :title, :description
+  # The section of the year it reads, which answers only while the year opens it (Site#open?).
+  class_attribute :section
   class_attribute :actions, default: []
   class_attribute :arguments, default: {}
 
@@ -44,6 +46,7 @@ class ApplicationTool
   def call(event: nil, locale: I18n.default_locale.to_s, action: actions.first, **arguments)
     @site ||= Site.find_by(domain: event)
     return error("No event at #{event}. Call the events tool for the event domains.") unless @site
+    return error("The #{section.to_s.humanize(capitalize: false)} of #{@site.domain} is not open yet.") unless @site.open?(section)
 
     Rails.error.set_context(mcp_tool: self.class.tool_name, mcp_action: action, mcp_event: @site.domain)
     @locale = locale

@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class SpeakersController < ApplicationController
+  serves_section :speakers
+
   def index
     @speakers = Speaker.with_attached_avatar
   end

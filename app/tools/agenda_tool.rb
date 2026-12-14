@@ -2,6 +2,7 @@
 
 class AgendaTool < ApplicationTool
   self.title = "Agenda"
+  self.section = :agenda
   self.description = <<~TEXT.squish
     The schedule of a year: list gives every day with its time slots, rooms, sessions and speakers;
     get gives one session in full, with its description, language and interpretation.

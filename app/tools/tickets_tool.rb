@@ -2,6 +2,7 @@
 
 class TicketsTool < ApplicationTool
   self.title = "Tickets"
+  self.section = :tickets
   self.description = <<~TEXT.squish
     How to take part in a year of the Taipei Game Developers Forum: its passes with prices and the
     link to buy them, or, for a year that lists plans instead, each plan and how to join it.

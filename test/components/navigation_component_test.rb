@@ -51,6 +51,20 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_no_link "立即購票"
   end
 
+  test "offers no tickets while the year only calls for proposals" do
+    render_navigation(cfp_only_mode: true, ticket_buy_link: "https://tickets.example")
+
+    assert_no_link "立即購票"
+  end
+
+  test "offers no streams but still the survey while the year only calls for proposals" do
+    render_navigation(cfp_only_mode: true, streaming_enabled: true, streaming_track_1_url: "https://watch.example",
+                      survey_url: "https://survey.example", survey_enabled_at: 1.day.ago)
+
+    assert_no_link "前往參與"
+    assert_link "會後問卷", href: "https://survey.example"
+  end
+
   test "offers the survey once it opens" do
     render_navigation(survey_url: "https://survey.example", survey_enabled_at: 1.day.ago)
 

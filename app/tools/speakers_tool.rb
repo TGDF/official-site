@@ -2,6 +2,7 @@
 
 class SpeakersTool < ApplicationTool
   self.title = "Speakers"
+  self.section = :speakers
   self.description = <<~TEXT.squish
     The speakers of a year: list gives each speaker's name, title and link; get gives one speaker's
     biography with their sessions, times and descriptions. Take the slug that get needs from the

@@ -2,6 +2,7 @@
 
 class NewsTool < ApplicationTool
   self.title = "News"
+  self.section = :news
   self.description = <<~TEXT.squish
     The published news of a year, newest first: list gives each article's title, date and link;
     get gives one article in full. Take the slug that get needs from the last part of an article's

@@ -5,6 +5,7 @@ require "test_helper"
 class ApplicationToolTest < ActiveSupport::TestCase
   class FailingTool < ApplicationTool
     self.title = "Failing"
+    self.section = :home
     self.description = "Raises on every call."
 
     def read(**) = raise("broken")
