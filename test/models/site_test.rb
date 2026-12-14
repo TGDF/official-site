@@ -77,7 +77,7 @@ class SiteTest < ActiveSupport::TestCase
   test "opens every section but the night market by default" do
     site = Site.new
 
-    assert_equal %i[home code_of_conduct news speakers agenda sponsors tickets indie_spaces], opened(site)
+    assert_equal %i[home news speakers agenda sponsors tickets indie_spaces code_of_conduct], opened(site)
   end
 
   test "opens only the home page and the code of conduct while the year only calls for proposals" do
@@ -93,15 +93,22 @@ class SiteTest < ActiveSupport::TestCase
     assert site.open?(:night_market)
   end
 
+  test "calls for proposals on the home page or the agenda as its options say" do
+    assert_empty proposing(Site.new)
+    assert_equal %i[home], proposing(Site.new(cfp_only_mode: true))
+    assert_equal %i[agenda], proposing(Site.new(cfp_on_agenda_mode: true))
+  end
+
   test "refuses a section it does not know" do
     assert_raises(ArgumentError) { Site.new.open?(:tikcets) }
+    assert_raises(ArgumentError) { Site.new.calls_for_proposals?(:tikcets) }
   end
 
   private
 
-  SECTIONS = %i[home code_of_conduct news speakers agenda sponsors tickets indie_spaces night_market].freeze
+  def opened(site) = Site::SECTIONS.select { |section| site.open?(section) }
 
-  def opened(site) = SECTIONS.select { |section| site.open?(section) }
+  def proposing(site) = Site::SECTIONS.select { |section| site.calls_for_proposals?(section) }
 
   # The errors the attribute gets when it holds the value.
   def errors_for(**attributes)

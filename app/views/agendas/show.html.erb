@@ -1,7 +1,7 @@
 <% description t('.description') %>
 <% breadcrumb :agenda %>
 <%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
-  <% if current_site.cfp_on_agenda_mode? %>
+  <% if current_site.calls_for_proposals?(:agenda) %>
     <% page.with_section(width: :full) do %>
       <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
     <% end %>

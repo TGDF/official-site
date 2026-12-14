@@ -26,6 +26,9 @@ class Site < ApplicationRecord
   scope :recent, -> { order(updated_at: :desc) }
   default_scope -> { order(created_at: :desc) }
 
+  # The parts of a year's site that its options open, close or turn into a call for proposals.
+  SECTIONS = %i[home news speakers agenda sponsors tickets indie_spaces night_market code_of_conduct].freeze
+
   # Whether the year shows a section to the public. The navigation, the pages, their Markdown, the MCP
   # tools and the sitemap all ask this, so a closed section is hidden from every one of them.
   def open?(section)
@@ -34,6 +37,16 @@ class Site < ApplicationRecord
     when :news, :speakers, :agenda, :sponsors, :tickets then !cfp_only_mode?
     when :indie_spaces then !cfp_only_mode? && !indie_space_disabled?
     when :night_market then !cfp_only_mode? && night_market_enabled?
+    else raise ArgumentError, "Unknown section #{section.inspect}"
+    end
+  end
+
+  # Whether an open section shows the year's call for proposals in place of its own content.
+  def calls_for_proposals?(section)
+    case section
+    when :home then cfp_only_mode?
+    when :agenda then cfp_on_agenda_mode?
+    when *SECTIONS then false
     else raise ArgumentError, "Unknown section #{section.inspect}"
     end
   end

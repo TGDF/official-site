@@ -13,8 +13,6 @@ class ApplicationController < ActionController::Base
 
   protect_from_forgery
 
-  helper_method :cfp_only?
-
   layout :layout_by_resource
 
   # TODO: Create 404 page with common style
@@ -22,10 +20,6 @@ class ApplicationController < ActionController::Base
 
   def default_url_options(options = {})
     { lang: current_locale }.merge(options)
-  end
-
-  def cfp_only?
-    current_site.cfp_only_mode?
   end
 
   # TODO: Use Rails to handler errors

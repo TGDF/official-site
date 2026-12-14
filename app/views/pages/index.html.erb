@@ -1,6 +1,6 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(:large)) } } %>
 <%= render Templates::LandingComponent.new(title: current_site.name) do |page| %>
-  <% if cfp_only? %>
+  <% if current_site.calls_for_proposals?(:home) %>
     <% page.with_section(width: :full) do %>
       <%= render ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description) %>
     <% end %>
