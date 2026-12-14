@@ -36,8 +36,8 @@ importers:
         specifier: 0.1.0-beta.24
         version: 0.1.0-beta.24
       '@ui-sdk/web':
-        specifier: 0.1.0-beta.23
-        version: 0.1.0-beta.23(@ui-sdk/core@0.1.0-beta.24)
+        specifier: 0.1.0-beta.25
+        version: 0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.24)
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -728,10 +728,10 @@ packages:
   '@ui-sdk/core@0.1.0-beta.24':
     resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
 
-  '@ui-sdk/web@0.1.0-beta.23':
-    resolution: {integrity: sha512-F9pBNGyn8MAxuKnGNVChDCJiqaOs3+cEeNIGEEy9edLNDGRsogJMvzp+x+zHFMc+74lAXl0XByeHJmLJ+0vf8g==}
+  '@ui-sdk/web@0.1.0-beta.25':
+    resolution: {integrity: sha512-Nb2uax3QkYkQjvpL48hMmSv/7BV1HYeYFnUcvjSwuKAnvm2ZVbkp+Qsfu7y03f127N+vg/RD5HjufzkUJDLSDw==}
     peerDependencies:
-      '@ui-sdk/core': ^0.1.0-beta.23
+      '@ui-sdk/core': ^0.1.0-beta.25
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -1799,7 +1799,7 @@ snapshots:
 
   '@ui-sdk/core@0.1.0-beta.24': {}
 
-  '@ui-sdk/web@0.1.0-beta.23(@ui-sdk/core@0.1.0-beta.24)':
+  '@ui-sdk/web@0.1.0-beta.25(@ui-sdk/core@0.1.0-beta.24)':
     dependencies:
       '@ui-sdk/core': 0.1.0-beta.24
 
