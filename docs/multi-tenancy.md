@@ -28,7 +28,7 @@ A site opens or closes each section of its year through its options. `Site#open?
 | `indie_spaces` | not `cfp_only_mode`, not `indie_space_disabled` |
 | `night_market` | not `cfp_only_mode`, `night_market_enabled` |
 
-An open section may still show its call for proposals instead of its content: the home page under `cfp_only_mode`, the agenda under `cfp_on_agenda_mode`.
+`Site#calls_for_proposals?(section)` tells whether an open section shows the call for proposals in place of its content. The home page does so under `cfp_only_mode`, the agenda under `cfp_on_agenda_mode`.
 
 ## Tenant Scope
 
