@@ -21,6 +21,11 @@ updates:
       default-days: 3
       semver-major-days: 7
       semver-minor-days: 5
+    groups:
+      # @ui-sdk/web requires the @ui-sdk/core release it ships with
+      ui-sdk:
+        patterns:
+          - "@ui-sdk/*"
   - package-ecosystem: "github-actions"
     schedule:
       interval: "weekly"
