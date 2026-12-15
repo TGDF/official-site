@@ -151,7 +151,7 @@ GEM
     cose (1.4.0)
       cbor (~> 0.6.2.2)
       openssl-signature_algorithm (~> 1.0)
-    crass (1.0.9)
+    crass (1.0.10)
     css_parser (3.4.0)
       addressable
       base64
@@ -276,8 +276,8 @@ GEM
     matrix (0.4.3)
     mcp (1.13.1)
       json_schemer (>= 2.4)
-    meta-tags (2.24.0)
-      actionpack (>= 6.0.0)
+    meta-tags (2.25.0)
+      actionpack (>= 6.1.0)
     mini_mime (1.1.5)
     mini_portile2 (2.8.9)
     minitest (6.1.0)
