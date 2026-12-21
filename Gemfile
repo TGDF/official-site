@@ -78,7 +78,7 @@ gem "aws-sdk-s3", require: false
 gem "gretel"
 # Active Storage requires ruby-vips itself and tolerates a missing libvips, so the asset
 # build still boots without libvips.
-gem "image_processing", "~> 2.0"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.3", require: false
 gem "irb"
 gem "liveness"
