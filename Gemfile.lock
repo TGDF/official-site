@@ -1,7 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    action_text-trix (2.1.19)
+    action_text-trix (2.1.21)
       railties
     actioncable (8.1.4.1)
       actionpack (= 8.1.4.1)
@@ -75,7 +75,7 @@ GEM
       securerandom (>= 0.3)
       tzinfo (~> 2.0, >= 2.0.5)
       uri (>= 0.13.1)
-    acts_as_tenant (2.3.2)
+    acts_as_tenant (2.3.5)
       rails (>= 6.0)
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
@@ -158,7 +158,7 @@ GEM
       ssrf_filter (~> 1.5)
     cssbundling-rails (1.4.3)
       railties (>= 6.0.0)
-    date (3.5.1)
+    date (3.7.1)
     debug (1.12.0)
       irb (~> 1.10)
       reline (>= 0.3.8)
@@ -204,7 +204,7 @@ GEM
       sanitize (< 8)
     friendly_id (5.7.0)
       activerecord (>= 4.0.0)
-    globalid (1.4.0)
+    globalid (1.5.0)
       activesupport (>= 6.1)
     gretel (5.1.0)
       actionview (>= 6.1)
@@ -287,14 +287,14 @@ GEM
       i18n (>= 0.6.10, < 2)
       request_store (~> 1.0)
     msgpack (1.8.7)
-    net-imap (0.6.7)
+    net-imap (0.7.0)
       date
       net-protocol
     net-pop (0.1.2)
       net-protocol
     net-protocol (0.4.0)
       timeout
-    net-smtp (0.5.1)
+    net-smtp (0.5.2)
       net-protocol
     nio4r (2.7.5)
     nokogiri (1.19.7)
