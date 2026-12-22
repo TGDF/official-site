@@ -8,3 +8,5 @@ WebAuthn.configure do |config|
   config.rp_name = "TGDF"
   config.allowed_origins = [ Rails.env.local? ? "http://#{domain}:#{ENV.fetch('PORT', 3000)}" : "https://#{domain}" ]
 end
+
+Rails.application.config.to_prepare { Devise::Webauthn.challenge_store = PasskeyChallengeStore }

@@ -27,6 +27,7 @@ An administrator may hold several passkeys, one per device or password manager, 
 | `webauthn_id` never changes | A device registering again replaces its passkey instead of adding one |
 | `session_token` is the session salt | Replacing it signs the administrator out everywhere |
 | `last_used_at` records each use | A synced passkey's signature counter stays at zero |
+| A challenge is answered once, within 5 minutes | A copied sign-in request cannot sign in again (`PasskeyChallengeStore`) |
 
 ## Enrollment Links
 

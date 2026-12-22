@@ -5,6 +5,7 @@ module AdminUsers
   # sign in, then returns to that change.
   class VerificationsController < ApplicationController
     include PasskeyVerification
+    include Devise::Webauthn::ChallengeStoreAccess
     include Devise::Webauthn::PublicKeyCredentialParam
 
     layout "admin_login"
@@ -20,7 +21,7 @@ module AdminUsers
       options = WebAuthn::Credential.options_for_get(
         allow: current_admin_user.passkeys.pluck(:external_id), user_verification: "required"
       )
-      session[:passkey_verification_challenge] = options.challenge
+      challenge_store.write(:passkey_verification, options.challenge)
       render json: options
     end
 
@@ -39,8 +40,8 @@ module AdminUsers
 
       credential = WebAuthn::Credential.from_get(public_key_credential_param)
       passkey = current_admin_user.passkeys.find_by!(external_id: credential.id)
-      credential.verify(session.delete(:passkey_verification_challenge), public_key: passkey.public_key,
-                                                                         sign_count: passkey.sign_count, user_verification: true)
+      credential.verify(challenge_store.consume(:passkey_verification), public_key: passkey.public_key,
+                                                                        sign_count: passkey.sign_count, user_verification: true)
       passkey.update!(sign_count: credential.sign_count, last_used_at: Time.current)
     end
 
