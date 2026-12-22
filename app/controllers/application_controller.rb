@@ -11,8 +11,6 @@ class ApplicationController < ActionController::Base
 
   before_action :ensure_site_created!, unless: :devise_controller?
 
-  protect_from_forgery
-
   layout :layout_by_resource
 
   # TODO: Create 404 page with common style
