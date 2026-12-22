@@ -11,10 +11,6 @@ module AdminUsers
 
     skip_before_action :ensure_site_created!
 
-    # The browser fetches the options without a form, as devise-webauthn's own options do;
-    # they only hold a challenge, which proves nothing until a passkey signs it.
-    skip_forgery_protection only: :options
-
     before_action :authenticate_admin_user!
     before_action :require_default_domain, only: :new
 

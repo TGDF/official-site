@@ -22,5 +22,17 @@ module Admin
 
       assert_response :unprocessable_content
     end
+
+    test "starts a passkey check only from its own page" do
+      get new_admin_user_verification_path
+      options_url = css_select("webauthn-get").first["data-options-url"]
+
+      post options_admin_user_verification_path
+      assert_response :unprocessable_content
+
+      post options_url
+      assert_response :success
+      assert response.parsed_body["challenge"]
+    end
   end
 end

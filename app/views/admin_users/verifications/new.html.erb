@@ -1,6 +1,9 @@
+<%# devise-webauthn fetches the options without a CSRF token, so the address carries one that is valid for it alone. %>
+<% options_token = form_authenticity_token(form_options: { action: options_admin_user_verification_path, method: 'post' }) %>
+<% options_url = options_admin_user_verification_path(authenticity_token: options_token) %>
 <%= render Templates::FormComponent.new(title: t('.title'), description: t('.hint'), layout: :centered) do %>
   <%= render Ui::FormComponent.new(url: admin_user_verification_path, data: { turbo: false }) do |f| %>
-    <%= tag.webauthn_get(data: { options_url: options_admin_user_verification_path }) do %>
+    <%= tag.webauthn_get(data: { options_url: }) do %>
       <%= hidden_field_tag :public_key_credential, nil, data: { webauthn_target: 'response' } %>
       <%= f.submit t('admin_users.verifications.new.submit'), size: :lg, class: 'w-full' %>
     <% end %>
