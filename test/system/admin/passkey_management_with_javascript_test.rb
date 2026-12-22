@@ -42,6 +42,18 @@ module Admin
       assert_current_path %r{\Ahttp://#{TEST_SITE_DOMAIN}:\d+#{admin_speakers_path}\z}, url: true
     end
 
+    test "returns to the year's admin when its sign-in page is opened directly, as signing out does" do
+      add_passkey(@authenticator, admin_users(:admin))
+      Capybara.app_host = "http://#{sites(:other).domain}"
+      visit admin_speakers_path
+      Capybara.app_host = "http://#{TEST_SITE_DOMAIN}"
+
+      visit new_admin_user_session_path
+      click_on "使用通行金鑰登入"
+
+      assert_current_path %r{\Ahttp://#{TEST_SITE_DOMAIN}:\d+#{admin_root_path}\z}, url: true
+    end
+
     test "asks for a passkey before resetting another administrator" do
       add_passkey(@authenticator, admin_users(:admin))
       create_administrator

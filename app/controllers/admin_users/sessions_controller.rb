@@ -6,6 +6,7 @@ module AdminUsers
     include PasskeyVerification
     include Devise::Webauthn::PublicKeyCredentialParam
 
+    before_action :remember_admin_host, only: :new
     before_action :require_default_domain, only: :new
 
     def create
@@ -17,6 +18,14 @@ module AdminUsers
     end
 
     private
+
+    # The sign-in page opened on a year's host, as signing out there does, returns to that year's
+    # admin; a page there that asked for the sign-in is already remembered and stays.
+    def remember_admin_host
+      return if request.host == default_domain || URI(session[:admin_return_url].to_s).host == request.host
+
+      session[:admin_return_url] = admin_root_url
+    end
 
     # devise-webauthn's sign-in reports the administrator, not which passkey signed; the
     # credential it verified names that passkey.
