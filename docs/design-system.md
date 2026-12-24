@@ -172,7 +172,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Sidebar | `surface` `flat` | `card`, flat |
 | Tab or segment track, agenda slot | `surface` `muted` | `muted`, flat |
 
-`outline`, `outline_strong`, `dashed`, `secondary` and `highlight` frame a record, a part on the band, a gathering place, a room's heading or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
+`outline`, `outline_strong`, `dashed` and `highlight` frame a record, a part on the band, a gathering place or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
 
 ### Size
 
@@ -689,7 +689,7 @@ Every component, domain components included, has a Lookbook preview under `test/
 | `@display theme`, `@display max_width` | A fixed theme, and the width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 
-A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone. A scenario shows combinations the app uses, in the theme of the site that uses them, and opens a state through the component's own argument. Without a fixed theme, the toolbar switches a shared part between the two themes; a scenario fixes the theme only for one site's use.
+A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone; a value only one site uses may be a scenario of its own name instead. A scenario shows combinations the app uses, in the theme of the site that uses them, and opens a state through the component's own argument. Without a fixed theme, the toolbar switches a shared part between the two themes; a scenario fixes the theme only for one site's use.
 
 ### Files
 

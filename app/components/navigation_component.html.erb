@@ -1,4 +1,4 @@
-<%= render Ui::TopbarComponent.new(variant: :plain, position: :sticky) do %>
+<%= render Ui::TopbarComponent.new(variant: :plain) do %>
   <nav id="main-menu">
     <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>

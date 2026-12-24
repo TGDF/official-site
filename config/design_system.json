@@ -378,7 +378,6 @@
           "outline": "border-hairline border-border",
           "outline_strong": "border-strong border-border",
           "dashed": "border-hairline border-dashed border-border",
-          "secondary": "bg-secondary text-secondary-foreground",
           "highlight": "bg-background text-primary"
         },
         "shape": {
@@ -457,16 +456,11 @@
       "variants": {
         "variant": {
           "bar": "flex h-topbar items-center justify-end gap-part border-b-hairline border-border bg-card px-cluster",
-          "plain": "bg-background"
-        },
-        "position": {
-          "static": null,
-          "sticky": "sticky top-0 z-sticky"
+          "plain": "sticky top-0 z-sticky bg-background"
         }
       },
       "defaults": {
-        "variant": "bar",
-        "position": "static"
+        "variant": "bar"
       }
     },
     "alert": {
@@ -802,7 +796,7 @@
         "grid": "flex flex-col gap-related lg:grid lg:gap-tight",
         "room": [
           {
-            "ref": "surface",
+            "ref": "band",
             "variant": "secondary"
           },
           {
