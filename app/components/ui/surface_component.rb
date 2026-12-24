@@ -2,13 +2,13 @@
 
 module Ui
   # The bare ground a part sits on: its fill, edge, corners and padding, never what it holds
-  # (docs/design-system.md#surfaces). A raised surface rests on the page; a floating one is a menu, a
-  # popover or a carried copy; a modal one is a dialog and a scrim the shade behind it; a flat one is
-  # the sidebar; a muted one is a track or an agenda slot. An outline frames a record (a strong one a
-  # part on the primary band), a dashed edge a place that gathers items; a secondary one heads a room
-  # and a highlight lifts a mark, such as a date, off an image. A place with nothing in it yet is
+  # (docs/design-system.md#surfaces). A raised surface rests on the page; a flat one is the sidebar; a
+  # muted one is a track or an agenda slot. An outline frames a record (a strong one a part on the
+  # primary band), a dashed edge a place that gathers items; a secondary one heads a room and a
+  # highlight lifts a mark, such as a date, off an image. A place with nothing in it yet is
   # `data-empty`, drawn with a dashed edge. `interactions:` names what the person may do with it
-  # (select, drag, reorder, resize, drop onto), each drawn by its state.
+  # (select, drag, reorder, resize, drop onto), each drawn by its state. What floats over the page,
+  # such as a menu or a dialog, is the registry's `overlay`.
   #
   # The look is the registry's `surface`; the shape and padding default by variant there. It never
   # clips: content wider than it breaks its words or scrolls inside its own part, such as a table.

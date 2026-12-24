@@ -1,8 +1,0 @@
-<div class="<%= look(:grid, gap: :part, class: "grid-cols-2") %>">
-  <%= render Ui::SurfaceComponent.new(variant: :raised, padding: :related) do %>
-    <%= render(Ui::TextComponent.new(role: :caption)) { "10:00 - 11:00" } %>
-  <% end %>
-  <%= render Ui::SurfaceComponent.new(variant: :outline, padding: :related, data: { empty: true }) do %>
-    <%= render(Ui::TextComponent.new(role: :caption)) { "11:00 - 12:00" } %>
-  <% end %>
-</div>

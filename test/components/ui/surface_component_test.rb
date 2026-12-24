@@ -7,15 +7,15 @@ module Ui
     test "rests a raised card on the page, padded" do
       render_inline(SurfaceComponent.new) { "Body" }
 
-      assert_equal look_classes(:surface, variant: :raised, shape: :surface, padding: :cluster), classes_of("div")
+      assert_equal look_classes(:surface, variant: :raised, shape: :surface, padding: :lg), classes_of("div")
     end
 
     test "takes the shape and padding of its variant unless the caller names them" do
       render_inline(SurfaceComponent.new(variant: :muted)) { "Track" }
       assert_equal look_classes(:surface, variant: :muted, shape: :square, padding: :none), classes_of("div")
 
-      render_inline(SurfaceComponent.new(variant: :muted, shape: :surface, padding: :related)) { "Track" }
-      assert_equal look_classes(:surface, variant: :muted, shape: :surface, padding: :related), classes_of("div")
+      render_inline(SurfaceComponent.new(variant: :muted, shape: :surface, padding: :sm)) { "Track" }
+      assert_equal look_classes(:surface, variant: :muted, shape: :surface, padding: :sm), classes_of("div")
     end
 
     test "sets a highlight off the image behind it" do

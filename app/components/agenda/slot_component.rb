@@ -59,7 +59,7 @@ module Agenda
     # it shows its details and rounded when compact.
     def surface
       Ui::SurfaceComponent.new(variant: empty? ? :outline : :muted, shape: detailed? ? :square : :surface,
-                            padding: compact? ? :compact : :part, interactions: @interactions, tag: @tag, **@html,
+                            padding: compact? ? :compact : :md, interactions: @interactions, tag: @tag, **@html,
                             data: { **@html.fetch(:data, {}), **states }, class: look(:agenda_slot, class: @html[:class]))
     end
 

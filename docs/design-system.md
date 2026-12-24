@@ -161,18 +161,18 @@ Pick a name no layout class ends in, such as `cluster` instead of `block`.
 
 ### Surfaces
 
-A panel is a surface role at an elevation, drawn by the `Surface` atom's `variant:`. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
+A part rests on the page on a `Surface`, picked by its `variant:`, or floats over it on the registry's `overlay`, picked by its `level:`. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
 
-| Panel | Variant | Surface, elevation |
+| Panel | Look | Fill, elevation |
 |---|---|---|
-| Panel on the page | `raised` | `card`, `shadow-raised` |
-| Menu, popover, carried copy | `floating` | `popover`, `shadow-floating` |
-| Dialog | `modal` | `popover`, `shadow-modal` |
-| Dialog backdrop | `scrim` | `scrim`, flat |
-| Sidebar | `flat` | `card`, flat |
-| Tab or segment track, agenda slot | `muted` | `muted`, flat |
+| Panel on the page | `surface` `raised` | `card`, `shadow-raised` |
+| Menu, popover, carried copy | `overlay` `floating` | `popover`, `shadow-floating` |
+| Dialog | `overlay` `modal` | `popover`, `shadow-modal` |
+| Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
+| Sidebar | `surface` `flat` | `card`, flat |
+| Tab or segment track, agenda slot | `surface` `muted` | `muted`, flat |
 
-`outline`, `outline_strong`, `dashed`, `secondary` and `highlight` frame a record, a part on the band, a gathering place or a mark on an image.
+`outline`, `outline_strong`, `dashed`, `secondary` and `highlight` frame a record, a part on the band, a gathering place, a room's heading or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
 
 ### Size
 
@@ -261,7 +261,7 @@ An entry has a root slot and named slots. Each axis adds classes to the root, or
 }
 ```
 
-A part may be a string, or a list mixing strings and references such as `{ "ref": "surface", "variant": "floating" }`. A slot then reuses another entry and adds to it. A default may be keyed by another axis, as the surface's shape follows its variant.
+A part may be a string, or a list mixing strings and references such as `{ "ref": "surface", "variant": "muted" }`. A slot then reuses another entry and adds to it. A default may be keyed by another axis, as the surface's shape follows its variant.
 
 ### Entry Kinds
 
@@ -300,7 +300,7 @@ Running now rings a surface, turns a band to the brand colour and tones text pri
 
 ```erb
 <div class="<%= look(:stack, gap: :cluster) %>">
-<%= tag.div(class: look(:surface, variant: :muted, padding: :part, class: "hidden lg:block")) %>
+<%= tag.div(class: look(:surface, variant: :muted, padding: :md, class: "hidden lg:block")) %>
 ```
 
 | Argument | Takes |

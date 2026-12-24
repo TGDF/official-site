@@ -17,7 +17,7 @@ module RuboCop
       #   tag.div(class: "rounded-surface bg-muted p-part")
       #
       #   # good
-      #   tag.div(class: look(:surface, variant: :muted, padding: :part, class: "hidden lg:block"))
+      #   tag.div(class: look(:surface, variant: :muted, padding: :md, class: "hidden lg:block"))
       class LayoutOnly < Base
         include RangeHelp
 

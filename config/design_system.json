@@ -76,11 +76,10 @@
         "value": "min-w-0 flex-1",
         "content": [
           {
-            "ref": "surface",
-            "variant": "floating",
-            "padding": "tight"
+            "ref": "overlay",
+            "level": "floating"
           },
-          "z-overlay flex w-panel flex-col gap-related"
+          "p-tight z-overlay flex w-panel flex-col gap-related"
         ],
         "area": "relative block h-color-area w-full rounded-control bg-(image:--color-area-background)",
         "slider": "relative block h-color-track w-full rounded-control bg-(image:--color-slider-background)",
@@ -333,11 +332,10 @@
         "value": "truncate",
         "content": [
           {
-            "ref": "surface",
-            "variant": "floating",
-            "padding": "tight"
+            "ref": "overlay",
+            "level": "floating"
           },
-          "z-overlay max-h-(--available-height) min-w-(--anchor-width) overflow-auto"
+          "p-tight z-overlay max-h-(--available-height) min-w-(--anchor-width) overflow-auto"
         ],
         "item": [
           {
@@ -375,16 +373,13 @@
       "variants": {
         "variant": {
           "raised": "border-hairline border-border bg-card shadow-raised",
-          "floating": "border-hairline border-border bg-popover text-foreground shadow-floating",
-          "modal": "border-hairline border-border bg-popover text-foreground shadow-modal",
           "flat": "bg-card",
           "muted": "bg-muted text-foreground",
           "outline": "border-hairline border-border",
           "outline_strong": "border-strong border-border",
           "dashed": "border-hairline border-dashed border-border",
           "secondary": "bg-secondary text-secondary-foreground",
-          "highlight": "bg-background text-primary",
-          "scrim": "bg-scrim"
+          "highlight": "bg-background text-primary"
         },
         "shape": {
           "surface": "rounded-surface",
@@ -392,14 +387,11 @@
         },
         "padding": {
           "none": null,
-          "tight": "p-tight",
-          "related": "p-related",
-          "part": "p-part",
-          "cluster": "p-cluster",
-          "region": "p-region",
           "compact": "px-related py-tight",
-          "y_tight": "py-tight",
-          "y_related": "py-related"
+          "sm": "p-related",
+          "md": "p-part",
+          "lg": "p-cluster",
+          "xl": "p-region"
         },
         "interactions": {
           "selectable": "@hover @selected @focus",
@@ -418,8 +410,6 @@
           "by": "variant",
           "surface": [
             "raised",
-            "floating",
-            "modal",
             "outline",
             "dashed"
           ],
@@ -427,10 +417,20 @@
         },
         "padding": {
           "by": "variant",
-          "cluster": [
+          "lg": [
             "raised"
           ],
           "else": "none"
+        }
+      }
+    },
+    "overlay": {
+      "base": "break-words",
+      "variants": {
+        "level": {
+          "floating": "rounded-surface border-hairline border-border bg-popover text-foreground shadow-floating",
+          "modal": "rounded-surface border-hairline border-border bg-popover text-foreground shadow-modal",
+          "scrim": "bg-scrim"
         }
       }
     },
@@ -647,18 +647,17 @@
       "slots": {
         "backdrop": [
           {
-            "ref": "surface",
-            "variant": "scrim"
+            "ref": "overlay",
+            "level": "scrim"
           },
           "fixed inset-0 size-full"
         ],
         "panel": [
           {
-            "ref": "surface",
-            "variant": "modal",
-            "padding": "cluster"
+            "ref": "overlay",
+            "level": "modal"
           },
-          "fixed inset-0 m-auto h-fit w-full"
+          "p-cluster fixed inset-0 m-auto h-fit w-full"
         ],
         "body": "flex flex-col gap-cluster"
       },
@@ -700,11 +699,10 @@
       "slots": {
         "panel": [
           {
-            "ref": "surface",
-            "variant": "floating",
-            "padding": "y_tight"
+            "ref": "overlay",
+            "level": "floating"
           },
-          "min-w-panel-narrow"
+          "py-tight min-w-panel-narrow"
         ],
         "header": [
           {
@@ -728,11 +726,10 @@
         "item": "block pb-related",
         "card": [
           {
-            "ref": "surface",
-            "variant": "floating",
-            "padding": "part"
+            "ref": "overlay",
+            "level": "floating"
           },
-          "flex items-center gap-snug"
+          "p-part flex items-center gap-snug"
         ]
       }
     },
@@ -742,7 +739,7 @@
           {
             "ref": "surface",
             "variant": "dashed",
-            "padding": "related",
+            "padding": "sm",
             "interactions": [
               "drop_target"
             ]
@@ -755,7 +752,7 @@
             "ref": "surface",
             "variant": "muted",
             "shape": "surface",
-            "padding": "related",
+            "padding": "sm",
             "interactions": [
               "reorderable",
               "selectable"
@@ -806,15 +803,14 @@
         "room": [
           {
             "ref": "surface",
-            "variant": "secondary",
-            "padding": "y_related"
+            "variant": "secondary"
           },
           {
             "ref": "text",
             "tone": "inherit",
             "align": "center"
           },
-          "hidden lg:block"
+          "py-related hidden lg:block"
         ],
         "time": "hidden lg:block py-part pr-part",
         "section": "flex flex-col gap-related lg:contents scroll-mt-site-header",
@@ -854,7 +850,7 @@
           {
             "ref": "surface",
             "variant": "highlight",
-            "padding": "part"
+            "padding": "md"
           },
           {
             "ref": "text",
