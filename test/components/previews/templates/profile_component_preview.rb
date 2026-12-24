@@ -4,7 +4,7 @@ module Templates
   # @logical_path templates
   # @display theme front
   # A page about one person: the picture beside the name as the h1, the title and the description;
-  # then the sessions they give, on the band across the page under their own title.
+  # then the sessions they give, on the strip across the page under their own title.
   #
   # - Level: Template
   # - Used in: app/views/speakers/show.html.erb

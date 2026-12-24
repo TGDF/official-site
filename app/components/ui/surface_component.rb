@@ -4,7 +4,7 @@ module Ui
   # The bare ground a part sits on: its fill, edge, corners and padding, never what it holds
   # (docs/design-system.md#surfaces). A raised surface rests on the page; a flat one is the sidebar; a
   # muted one is a track or an agenda slot. An outline frames a record (a strong one a part on the
-  # primary band), a dashed edge a place that gathers items; a
+  # primary strip), a dashed edge a place that gathers items; a
   # highlight lifts a mark, such as a date, off an image. A place with nothing in it yet is
   # `data-empty`, drawn with a dashed edge. `interactions:` names what the person may do with it
   # (select, drag, reorder, resize, drop onto), each drawn by its state. What floats over the page,

@@ -14,7 +14,7 @@ module Ui
   class ButtonComponentPreview < ViewComponent::Preview
     # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at lg
     # spanning the sign-in form, and destructive for the alert dialog's confirm.
-    # On the front's primary band the primary button turns white; see the call to action scenario.
+    # On the front's primary strip the primary button turns white; see the call to action scenario.
     # @param variant select {{ DesignSystem.registry.values(:button, :variant) }}
     # @param size select {{ DesignSystem.registry.values(:button, :size) }}
     # @param shape select {{ DesignSystem.registry.values(:button, :shape) }}
@@ -56,7 +56,7 @@ module Ui
     end
 
     # The front's call to action at the foot of a ticket, plan or streaming card on the primary
-    # band: primary, which the band's inverse scope turns white, xl and pill.
+    # strip: primary, which the strip's inverse scope turns white, xl and pill.
     # @display theme front
     def call_to_action
       render_with_template

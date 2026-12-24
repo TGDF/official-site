@@ -8,8 +8,8 @@
     </ul>
   <% end %>
 <% end %>
-<% if on_band %>
-  <%= render(Ui::BandComponent.new) { tag.div(prose, class: look(:container)) } %>
+<% if on_strip %>
+  <%= render(Ui::StripComponent.new) { tag.div(prose, class: look(:container)) } %>
 <% else %>
   <%= prose %>
 <% end %>

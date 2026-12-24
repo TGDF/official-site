@@ -5,13 +5,13 @@ module Templates
   # @display theme front
   # A front page: a visually hidden h1 naming it, then sections one after another. Each section is
   # placed by its width, in the page's container, inset by the gutter or across the full width as a
-  # band, and spaced from its neighbours by its rhythm, so a page writes no margin.
+  # strip, and spaced from its neighbours by its rhythm, so a page writes no margin.
   #
   # - Level: Template
   # - Used in: every front page but a news article and a speaker: app/views/pages, news/index,
   #   speakers/index, sponsors, agendas, night_market and indie_spaces
   class LandingComponentPreview < ViewComponent::Preview
-    # A section in the container, then a band placed by the chosen width, both at the chosen rhythm.
+    # A section in the container, then a strip placed by the chosen width, both at the chosen rhythm.
     # @param width select {{ DesignSystem.registry.values(:landing, :width) }}
     # @param rhythm select {{ DesignSystem.registry.values(:landing, :rhythm) }}
     def default(width: :full, rhythm: :section)

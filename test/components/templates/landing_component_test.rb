@@ -7,12 +7,12 @@ module Templates
     test "names the page with a visually hidden h1 above its sections" do
       render_inline(LandingComponent.new(title: "合作夥伴")) do |page|
         page.with_section { "Partners" }
-        page.with_section(width: :full) { "Band" }
+        page.with_section(width: :full) { "Strip" }
       end
 
       assert_selector "h1.sr-only", text: "合作夥伴"
       assert_equal look(:landing, width: :contained), page.find("div", text: "Partners")[:class]
-      assert_nil page.find("div", text: "Band")[:class]
+      assert_nil page.find("div", text: "Strip")[:class]
     end
 
     test "leaves the h1 to a section that carries it" do

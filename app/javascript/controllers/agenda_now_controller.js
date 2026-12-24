@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Agenda now: on the event day, marks what runs at this moment as `aria-current="time"`: each slot,
 // start time and row whose data-starts-at and data-ends-at hold the day's wall-clock time in its
-// time zone. The slot, band and text draw that state (docs/design-system.md#state-fragments). It looks
+// time zone. The slot, strip and text draw that state (docs/design-system.md#state-fragments). It looks
 // again every minute, and offers a jump to the running slots while any run.
 export default class AgendaNowController extends Controller {
   static targets = ["day", "section", "jump"]

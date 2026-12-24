@@ -5,7 +5,7 @@
     <% end %>
   <% end %>
   <% page.with_section(width:, rhythm:) do %>
-    <%= render(Ui::BandComponent.new(padding: :section)) do %>
+    <%= render(Ui::StripComponent.new(padding: :section)) do %>
       <%= render(Ui::TextComponent.new(tone: :inherit, role: :body, align: :center, tag: :p)) { t("sponsors.index.description") } %>
     <% end %>
   <% end %>

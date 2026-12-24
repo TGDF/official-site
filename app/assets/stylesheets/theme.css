@@ -26,8 +26,8 @@
   --color-primary-foreground: var(--theme-primary-foreground);
   --color-primary-hover: var(--theme-primary-hover);
   --color-link-hover: var(--theme-link-hover);
-  --color-band: var(--theme-brand);
-  --color-band-foreground: var(--theme-on-brand);
+  --color-strip: var(--theme-brand);
+  --color-strip-foreground: var(--theme-on-brand);
   --color-secondary: var(--theme-secondary);
   --color-secondary-foreground: var(--theme-secondary-foreground);
   --color-muted: var(--theme-muted);
@@ -328,8 +328,8 @@
 }
 
 /*
- * On the band (`bg-band`, which keeps the brand) the brand and its foreground trade places, so every atom keeps its default
- * look: a primary button turns white, text and rules follow the band's foreground.
+ * On the strip (`bg-strip`, which keeps the brand) the brand and its foreground trade places, so every atom keeps its default
+ * look: a primary button turns white, text and rules follow the strip's foreground.
  */
 [data-tone="inverse"] {
   --theme-primary: var(--theme-on-brand);
@@ -356,7 +356,7 @@
 /* aria-current is "page" on the current page and "true" on its section. */
 @custom-variant aria-current (&[aria-current]:not([aria-current="false"]));
 
-/* Rich text colours follow the theme tokens, so on the band they follow its inverse scope. */
+/* Rich text colours follow the theme tokens, so on the strip they follow its inverse scope. */
 @utility prose-theme {
   --tw-prose-body: var(--theme-foreground);
   --tw-prose-headings: var(--theme-foreground);

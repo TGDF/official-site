@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Ui
-  # A card outlined on the primary band: a title, its body, and an action at the foot when there is one.
-  # The Surface atom draws the strong outline, which the band's tone scope colours in its foreground; the
+  # A card outlined on the primary strip: a title, its body, and an action at the foot when there is one.
+  # The Surface atom draws the strong outline, which the strip's tone scope colours in its foreground; the
   # card spaces its title, each top-level block of its body, and the action with one gap, and fills
   # the height its row gives it so the actions of a row line up. Centred cards centre everything;
   # the others centre only the title and the action.

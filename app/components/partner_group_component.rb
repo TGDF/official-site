@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# PartnerGroup: the partners of one level under its name on the primary band.
+# PartnerGroup: the partners of one level under its name on the primary strip.
 class PartnerGroupComponent < ViewComponent::Base
   include LooksHelper
 

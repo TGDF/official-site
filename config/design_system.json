@@ -433,11 +433,11 @@
         }
       }
     },
-    "band": {
-      "base": "break-words aria-[current=time]:bg-band aria-[current=time]:text-band-foreground",
+    "strip": {
+      "base": "break-words aria-[current=time]:bg-strip aria-[current=time]:text-strip-foreground",
       "variants": {
         "variant": {
-          "brand": "bg-band text-band-foreground",
+          "brand": "bg-strip text-strip-foreground",
           "secondary": "bg-secondary text-secondary-foreground"
         },
         "padding": {
@@ -796,7 +796,7 @@
         "grid": "flex flex-col gap-related lg:grid lg:gap-tight",
         "room": [
           {
-            "ref": "band",
+            "ref": "strip",
             "variant": "secondary"
           },
           {

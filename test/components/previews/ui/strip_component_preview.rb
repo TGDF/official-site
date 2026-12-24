@@ -11,17 +11,17 @@ module Ui
   # - Kind: Frames
   # - Used in: `app/components/partner_group_component.html.erb`, `app/components/plan_list_component.html.erb`,
   #   `app/views/speakers/show.html.erb`, `app/components/agenda/day_component.html.erb`
-  class BandComponentPreview < ViewComponent::Preview
+  class StripComponentPreview < ViewComponent::Preview
     # A heading strip, as a partner level shows its name; a larger padding holds a section or a block.
-    # @param variant select {{ DesignSystem.registry.values(:band, :variant) }}
-    # @param padding select {{ DesignSystem.registry.values(:band, :padding) }}
+    # @param variant select {{ DesignSystem.registry.values(:strip, :variant) }}
+    # @param padding select {{ DesignSystem.registry.values(:strip, :padding) }}
     def default(variant: :brand, padding: :heading)
-      render(Ui::BandComponent.new(tag: :h2, variant: variant.to_sym, padding: padding.to_sym)) { "Gold Partners" }
+      render(Ui::StripComponent.new(tag: :h2, variant: variant.to_sym, padding: padding.to_sym)) { "Gold Partners" }
     end
 
     # An agenda start time while its slots run: marked as the current time, the strip turns to the brand colour.
     def current_time
-      render(Ui::BandComponent.new(variant: :secondary, padding: :heading, aria: { current: "time" })) { "13:30" }
+      render(Ui::StripComponent.new(variant: :secondary, padding: :heading, aria: { current: "time" })) { "13:30" }
     end
   end
 end

@@ -2,7 +2,7 @@
 
 module Ui
   # Rich text set with the typography plugin; long words and URLs break inside the frame instead of
-  # widening the page. Its colours follow the theme, and on the band its inverse scope.
+  # widening the page. Its colours follow the theme, and on the strip its inverse scope.
   class ProseComponent < ViewComponent::Base
     include LooksHelper
 

@@ -124,7 +124,7 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 |---|---|
 | `background`, `foreground` | The page and its text |
 | `card`, `popover` | A surface resting on the page, or floating above it |
-| `primary`, `band` | The main action; the full-width brand strip |
+| `primary`, `strip` | The main action; the full-width brand strip |
 | `secondary`, `muted`, `accent` | A filled, a quiet, and a hovered surface |
 | `selected` | The current or selected item |
 | `border`, `input`, `ring` | Edges, form fields and focus |
@@ -172,7 +172,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Sidebar | `surface` `flat` | `card`, flat |
 | Tab or segment track, agenda slot | `surface` `muted` | `muted`, flat |
 
-`outline`, `outline_strong`, `dashed` and `highlight` frame a record, a part on the band, a gathering place or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
+`outline`, `outline_strong`, `dashed` and `highlight` frame a record, a part on the strip, a gathering place or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
 
 ### Size
 
@@ -208,7 +208,7 @@ Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body wit
 | `foreground`, `muted-foreground`, `border`, `ring` | The brand's foreground |
 | `muted` | The brand's hover colour |
 
-The `Band` atom sets the scope, so a primary button on the band turns white and rich text follows through `prose-theme`. A part used by only one site, such as the sidebar, stays neutral and takes its look from the theme.
+The `Strip` atom sets the scope, so a primary button on the strip turns white and rich text follows through `prose-theme`. A part used by only one site, such as the sidebar, stays neutral and takes its look from the theme.
 
 ### Site Palette
 
@@ -292,7 +292,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
 
-Running now rings a surface, turns a band to the brand colour and tones text primary. The surface's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now rings a surface, turns a strip to the brand colour and tones text primary. The surface's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
@@ -432,7 +432,7 @@ A view writes no margin and no look. Markup repeated on two or more views belong
 |---|---|
 | `contained` | In the page's container, inside the gutter |
 | `inset` | Inset by the gutter, with the container inside |
-| `full` | Across the full width, such as a band or a slider |
+| `full` | Across the full width, such as a strip or a slider |
 
 | `rhythm:` | Spaces it by |
 |---|---|
@@ -475,7 +475,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
-| `Surface`, `Band`, `Topbar` | — | The bare ground a card or panel is built on, the brand or secondary strip, the top bar |
+| `Surface`, `Strip`, `Topbar` | — | The bare ground a card or panel is built on, the brand or secondary strip, the top bar |
 | `Alert` | — | Announces a status |
 
 `NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
@@ -529,7 +529,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Section` | — | A titled section of a front page; `highlight:` tones part of its title primary |
 | `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
-| `Agenda::Day` | Segmented Control | A day: a grid, below lg a list under start-time bands; a room filter |
+| `Agenda::Day` | Segmented Control | A day: a grid, below lg a list under start-time strips; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
 | `Slider` | Carousel | The slides at the top of a page |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
@@ -546,7 +546,7 @@ Each template is one kind of page, shared by both sites.
 | `Form` | `PageHeader`, a `Form` in a `Surface`, a secondary action | Admin new and edit, sign-in |
 | `Editor` | `PageHeader`, one editing organism | The agenda editor |
 | `Article` | An article beside related entries | A news article |
-| `Profile` | A person, then their sessions on the band | A speaker |
+| `Profile` | A person, then their sessions on the strip | A speaker |
 | `Landing` | Sections one after another | Other front pages |
 
 ## Behaviour

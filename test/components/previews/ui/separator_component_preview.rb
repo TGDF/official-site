@@ -5,7 +5,7 @@ module Ui
   # @display theme front
   #
   # A rule between two parts of a block, across it or down it, in the border colour, or in the text
-  # colour around it (`inherit`), as the front's rules and the one on the primary band.
+  # colour around it (`inherit`), as the front's rules and the one on the primary strip.
   #
   # - Level: Atom
   # - Kind: Media
@@ -17,8 +17,8 @@ module Ui
       render(Ui::SeparatorComponent.new(variant: :inherit))
     end
 
-    # A rule under the sessions heading on the primary band of a speaker's page.
-    def on_band
+    # A rule under the sessions heading on the primary strip of a speaker's page.
+    def on_strip
       render_with_template
     end
 
