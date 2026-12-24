@@ -23,12 +23,5 @@ module Ui
     def floating
       render(Ui::AlertComponent.new(variant: :destructive, message: "Invalid Email or password.", mode: :floating))
     end
-
-    # The alert in the front theme, which takes the front's surface and shape values.
-    # @display theme front
-    # @param variant select {{ Ui::AlertComponent::STATUSES.keys }}
-    def front(variant: :success)
-      render(Ui::AlertComponent.new(variant: variant.to_sym, message: "已送出。"))
-    end
   end
 end

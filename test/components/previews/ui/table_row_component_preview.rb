@@ -14,11 +14,5 @@ module Ui
     def default(disabled: false)
       render_with_template(locals: { disabled: })
     end
-
-    # A disabled row in the front theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/table_row_component_preview/default", locals: { disabled: true })
-    end
   end
 end

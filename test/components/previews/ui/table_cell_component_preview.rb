@@ -16,11 +16,5 @@ module Ui
     def default(variant: :default)
       render_with_template(locals: { variant: variant.to_sym })
     end
-
-    # The same row in the front theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/table_cell_component_preview/default", locals: { variant: :default })
-    end
   end
 end

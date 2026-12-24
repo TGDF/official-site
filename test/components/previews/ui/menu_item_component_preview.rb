@@ -25,11 +25,5 @@ module Ui
     def with_method
       render_with_template
     end
-
-    # The current site above one that is not, in the front theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/menu_item_component_preview/current")
-    end
   end
 end

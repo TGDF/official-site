@@ -17,11 +17,5 @@ module Ui
       component = Ui::FileInputComponent.new(object_name: :speaker, method: :avatar, aria: { invalid: invalid.presence })
       render_with_template(template: "ui/form_component_preview/in_card", locals: { component: })
     end
-
-    # The same file input in the front theme.
-    # @display theme front
-    def front
-      default
-    end
   end
 end

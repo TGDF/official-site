@@ -30,13 +30,6 @@ module Ui
       end
     end
 
-    # The same select in the front theme.
-    # @display theme front
-    def front
-      in_card(Ui::SelectComponent.new(object_name: :session, method: :translated_language,
-                                      choices: [ %w[中文 ZH], %w[英文 EN] ], options: { include_blank: true }))
-    end
-
     private
 
     def days

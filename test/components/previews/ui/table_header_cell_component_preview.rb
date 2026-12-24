@@ -14,11 +14,5 @@ module Ui
     def default
       render_with_template
     end
-
-    # The same header cells in the front theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/table_header_cell_component_preview/default")
-    end
   end
 end

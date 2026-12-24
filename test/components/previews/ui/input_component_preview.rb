@@ -24,13 +24,6 @@ module Ui
       in_card(Ui::InputComponent.new(object_name: :room, method: :name, object: Room.new(name: "第一會議室")))
     end
 
-    # The same control in the front theme, where body text is larger.
-    # @display theme front
-    # @param as select [text_field, email_field, password_field, number_field, url_field, date_field, time_field, text_area]
-    def front(as: :text_field)
-      in_card(Ui::InputComponent.new(object_name: :room, method: :name, as: as.to_sym, placeholder: "例如：第一會議室"))
-    end
-
     private
 
     def in_card(component)

@@ -15,11 +15,5 @@ module Ui
     def default(selected: 2)
       render_with_template(locals: { selected: selected.to_i })
     end
-
-    # The same days in the front theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/tab_component_preview/default", locals: { selected: 1 })
-    end
   end
 end

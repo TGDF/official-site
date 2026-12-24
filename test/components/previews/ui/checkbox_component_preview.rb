@@ -16,12 +16,5 @@ module Ui
       render_with_template(template: "ui/form_component_preview/in_card",
                            locals: { component: Ui::CheckboxComponent.new(object_name: :menu_item, method: :visible, checked:) })
     end
-
-    # The same checkbox in the front theme, in its primary colour.
-    # @display theme front
-    # @param checked toggle
-    def front(checked: true)
-      default(checked:)
-    end
   end
 end
