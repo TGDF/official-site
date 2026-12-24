@@ -15,9 +15,9 @@ module Ui
     # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at lg
     # spanning the sign-in form, and destructive for the alert dialog's confirm.
     # On the front's primary band the primary button turns white; see the call to action scenario.
-    # @param variant select {{ %i[primary outline ghost destructive ghost_destructive] }}
-    # @param size select {{ %i[sm md lg xl inline] }}
-    # @param shape select {{ %i[control pill square] }}
+    # @param variant select {{ DesignSystem.registry.values(:button, :variant) }}
+    # @param size select {{ DesignSystem.registry.values(:button, :size) }}
+    # @param shape select {{ DesignSystem.registry.values(:button, :shape) }}
     # @param text text
     def default(variant: :primary, size: :md, shape: :control, text: "儲存")
       render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { text }

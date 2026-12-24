@@ -688,7 +688,7 @@ Every component, domain components included, has a Lookbook preview under `test/
 | `@display theme`, `@display max_width` | A fixed theme, and the width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 
-A `@param` may list an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`. A scenario shows combinations the app uses, and opens a state through the component's own argument. Without a fixed theme, the toolbar switches a shared part between the two themes; a scenario fixes the theme only for one site's use.
+A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone. A scenario shows combinations the app uses, and opens a state through the component's own argument. Without a fixed theme, the toolbar switches a shared part between the two themes; a scenario fixes the theme only for one site's use.
 
 ### Files
 

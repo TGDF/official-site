@@ -13,7 +13,7 @@ module Ui
     # A title with its description.
     # @param title text
     # A page's description reads at body size; on a card, as the sign-in's, it is a caption.
-    # @param context select {{ %i[page card] }}
+    # @param context select {{ DesignSystem.registry.values(:page_header, :context) }}
     def default(title: "Rooms", context: :page)
       render(Ui::PageHeaderComponent.new(title:, description: "Manage every room", context: context.to_sym))
     end

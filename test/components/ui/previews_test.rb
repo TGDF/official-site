@@ -8,13 +8,24 @@ module Ui
   class PreviewsTest < ViewComponent::TestCase
     ROOT = Rails.root.join("test/components/previews")
 
-    # A Hash constant named after an argument, such as SIZES for size:, holds that argument's variants.
-    def self.axis_arguments(component)
-      arguments = component.instance_method(:initialize).parameters.filter_map { |type, name| name.to_s if %i[key keyreq].include?(type) }
-      component.constants(false).filter_map do |constant|
-        argument = constant.to_s.downcase.singularize
-        argument if arguments.include?(argument) && component.const_get(constant).is_a?(Hash)
-      end
+    LOOKS = JSON.parse(Rails.root.join(DesignSystem::Registry::CONFIG).read).fetch("looks")
+
+    # The registry entry a component draws, when it is not named after the component.
+    ENTRIES = { "Templates::FormComponent" => :form_page }.freeze
+
+    # The axes of the component's entry that a caller may pick, each with its values.
+    def self.axes(component)
+      entry = ENTRIES.fetch(component.name) { component.name.demodulize.delete_suffix("Component").underscore.to_sym }
+      arguments = component.instance_method(:initialize).parameters.filter_map { |type, name| name if %i[key keyreq].include?(type) }
+      arguments.intersection(LOOKS.dig(entry.to_s, "variants").to_h.keys.map(&:to_sym)).index_with { |axis| DesignSystem.registry.values(entry, axis) }
+    end
+
+    # The choices each `@param … select {{ … }}` or toggle above a scenario offers.
+    def self.choices(preview, source, scenario)
+      index = source.index { |line| line.match?(/^\s*def #{scenario}\b/) }
+      source[0...index].reverse.take_while { |line| line.match?(/^\s*#/) }
+                       .filter_map { |line| line.match(/@param\s+(\w+)\s+(?:toggle|select\s+\{\{(.+)\}\})/)&.captures }
+                       .to_h { |name, code| [ name, -> { code ? preview.class_eval(code) : [ true, false ] } ] }
     end
 
     ROOT.glob("**/*_preview.rb").each do |file|
@@ -26,6 +37,16 @@ module Ui
           with_request_url("/") { render_preview(scenario, from: preview) }
 
           assert_predicate page.native.to_html.strip, :present?
+        end
+
+        choices(preview, source, scenario).each do |param, values|
+          test "opens every #{param} of #{preview.name}##{scenario}" do
+            values.call.each do |value|
+              with_request_url("/") { render_preview(scenario, from: preview, params: { param => value.to_s }) }
+
+              assert_predicate page.native.to_html.strip, :present?, "#{param}: #{value}"
+            end
+          end
         end
 
         test "notes #{preview.name}##{scenario}" do
@@ -40,9 +61,11 @@ module Ui
       component = preview.name.delete_suffix("Preview").safe_constantize
       next unless component
 
-      axis_arguments(component).each do |argument|
-        test "#{preview.name} switches #{argument}" do
-          assert source.any?(/@param\s+#{argument}\b/), "no @param #{argument}"
+      axes(component).each do |axis, values|
+        test "#{preview.name} switches every #{axis}" do
+          offered = preview.public_instance_methods(false).flat_map { |scenario| self.class.choices(preview, source, scenario)[axis.to_s]&.call.to_a }
+
+          assert_empty values.map(&:to_s) - offered.map(&:to_s)
         end
       end
     end

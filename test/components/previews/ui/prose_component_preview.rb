@@ -11,7 +11,7 @@ module Ui
   # - Used in: `app/components/block_component.html.erb`, `app/components/news_article_component.html.erb`, `app/components/news_item_component.html.erb`, `app/views/indie_spaces/index.html.erb`, and 7 more
   class ProseComponentPreview < ViewComponent::Preview
     # Full-width rich text on the page.
-    # @param width select {{ %i[readable full] }}
+    # @param width select {{ DesignSystem.registry.values(:prose, :width) }}
     def default(width: :full)
       render_with_template(locals: { width: width.to_sym, on_band: false })
     end

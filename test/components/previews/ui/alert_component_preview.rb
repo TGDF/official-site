@@ -13,7 +13,7 @@ module Ui
   class AlertComponentPreview < ViewComponent::Preview
     # An alert in the page; floating, it overlays the page.
     # @param variant select {{ Ui::AlertComponent::STATUSES.keys }}
-    # @param mode select {{ %i[inline floating] }}
+    # @param mode select {{ DesignSystem.registry.values(:alert, :mode) }}
     # @param message text
     def default(variant: :info, mode: :inline, message: "儲存後內容會出現在網站上。")
       render(Ui::AlertComponent.new(variant: variant.to_sym, message:, mode: mode.to_sym))

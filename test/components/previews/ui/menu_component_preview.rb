@@ -15,7 +15,7 @@ module Ui
     # current site marked and a link footer.
     # The trigger is as wide as its content in the topbar and fills the sidebar header.
     # @param align select {{ Ui::MenuComponent::ALIGNS.keys }}
-    # @param width select {{ Ui::MenuComponent::WIDTHS.keys }}
+    # @param width select {{ %i[full fit] }}
     # @param open toggle
     def default(align: :end, width: nil, open: true)
       align = align.to_sym

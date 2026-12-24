@@ -24,8 +24,8 @@ module Ui
 
     # The lines of the agenda editor's grid: solid on the hour, dashed between, and down each room.
     # @display theme admin
-    # @param variant select {{ %i[solid dashed inherit] }}
-    # @param orientation select {{ %i[horizontal vertical] }}
+    # @param variant select {{ DesignSystem.registry.values(:separator, :variant) }}
+    # @param orientation select {{ DesignSystem.registry.values(:separator, :orientation) }}
     def grid_line(variant: :solid, orientation: :horizontal)
       render_with_template(locals: { variant: variant.to_sym, orientation: orientation.to_sym })
     end

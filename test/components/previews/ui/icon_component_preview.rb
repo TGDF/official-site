@@ -15,10 +15,11 @@ module Ui
     # An admin icon beside a label, at each size and tone.
     # @display theme admin
     # @param name text
-    # @param size select {{ %i[inline sm md lg] }}
-    # @param tone select {{ %i[inherit muted subtle destructive success warning info] }}
-    def default(name: "edit", size: :md, tone: :inherit)
-      render_with_template(locals: { name:, size: size.to_sym, tone: tone.to_sym })
+    # @param size select {{ DesignSystem.registry.values(:icon, :size) }}
+    # @param tone select {{ DesignSystem.registry.values(:icon, :tone) }}
+    # @param turn select {{ DesignSystem.registry.values(:icon, :turn) }}
+    def default(name: "edit", size: :md, tone: :inherit, turn: :none)
+      render_with_template(locals: { name:, size: size.to_sym, tone: tone.to_sym, turn: turn.to_sym })
     end
 
     # A front icon at the text's own size, as before a news date.

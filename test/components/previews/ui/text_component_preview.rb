@@ -11,12 +11,15 @@ module Ui
   #   `app/components/footer_component.rb`, `app/components/speaker_item_component.html.erb`, and 7 more
   class TextComponentPreview < ViewComponent::Preview
     # A muted caption, as a session's time on the agenda.
-    # @param tone select {{ %i[muted subtle inherit primary destructive] }}
-    # @param role select {{ %i[none body label caption subtitle] }}
-    # @param weight select {{ %i[normal emphasis strong] }}
+    # @param tone select {{ DesignSystem.registry.values(:text, :tone) }}
+    # @param role select {{ DesignSystem.registry.values(:text, :role) }}
+    # @param weight select {{ DesignSystem.registry.values(:text, :weight) }}
+    # @param align select {{ DesignSystem.registry.values(:text, :align) }}
+    # @param flow select {{ DesignSystem.registry.values(:text, :flow) }}
     # @param text text
-    def default(tone: :muted, role: :caption, weight: :normal, text: "10:00 - 10:40")
-      render(Ui::TextComponent.new(tone: tone.to_sym, role: role.to_sym, weight: weight.to_sym)) { text }
+    def default(tone: :muted, role: :caption, weight: :normal, align: :inherit, flow: :normal, text: "10:00 - 10:40")
+      render(Ui::TextComponent.new(tone: tone.to_sym, role: role.to_sym, weight: weight.to_sym,
+                                   align: align.to_sym, flow: flow.to_sym, tag: :p)) { text }
     end
 
     # The site name at the top of the admin sidebar, in the page's own tone.

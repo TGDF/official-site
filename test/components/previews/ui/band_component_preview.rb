@@ -13,8 +13,8 @@ module Ui
   #   `app/views/speakers/show.html.erb`, `app/components/agenda/day_component.html.erb`
   class BandComponentPreview < ViewComponent::Preview
     # A heading strip, as a partner level shows its name; a larger padding holds a section or a block.
-    # @param variant select {{ %i[brand secondary] }}
-    # @param padding select {{ %i[none heading part section] }}
+    # @param variant select {{ DesignSystem.registry.values(:band, :variant) }}
+    # @param padding select {{ DesignSystem.registry.values(:band, :padding) }}
     def default(variant: :brand, padding: :heading)
       render(Ui::BandComponent.new(tag: :h2, variant: variant.to_sym, padding: padding.to_sym)) { "Gold Partners" }
     end
