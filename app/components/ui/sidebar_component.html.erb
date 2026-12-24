@@ -1,6 +1,6 @@
 <%= tag.ui_collapsible(class: "group/sidebar contents", "default-open": @open || nil, data: { open: @open || nil, controller: "sidebar" }) do %>
-  <%= tag.ui_collapsible_trigger(class: look(:sidebar, :toggle)) do %>
-    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :lg, aria: { label: t(".toggle"), expanded: @open.to_s, controls: "admin-sidebar" }) do %>
+  <%= tag.ui_collapsible_trigger do %>
+    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :lg, class: look(:sidebar, :toggle), aria: { label: t(".toggle"), expanded: @open.to_s, controls: "admin-sidebar" }) do %>
       <%= render Ui::IconComponent.new(name: "bars", size: :lg) %>
     <% end %>
   <% end %>

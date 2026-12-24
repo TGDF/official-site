@@ -17,8 +17,8 @@ module Ui
         "Nav"
       end
 
-      assert_selector "ui-collapsible-trigger button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]"
-      assert_equal look(:sidebar, :toggle), classes(page.find("ui-collapsible-trigger"))
+      toggle = page.find("ui-collapsible-trigger button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]")
+      assert_empty look(:sidebar, :toggle) - toggle[:class].split
       assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-background + hr[aria-orientation=vertical]"
       assert_selector "aside > div > div + hr", visible: :all
       assert_selector "aside > div", text: "Site"

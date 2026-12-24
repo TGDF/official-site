@@ -35,6 +35,7 @@ module Admin
       page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 390, height: 800, deviceScaleFactor: 1, mobile: false)
       visit admin_root_path
 
+      assert_equal 0, evaluate_script("document.querySelector('header').getBoundingClientRect().top"), "the toggle rests on the top bar"
       assert_no_selector "nav[aria-label='側邊選單']"
       find("button[aria-label='選單']").click
       assert_selector "nav[aria-label='側邊選單'] a", text: "總覽"
