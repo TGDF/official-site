@@ -186,6 +186,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | Sidebar | `surface` `flat` | `background`, flat |
+| Admin page ground | `shell` | `muted`, flat; its panels stand out as `background` |
 | Agenda slot, breadcrumb | `surface` `muted` | `muted`, flat |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
