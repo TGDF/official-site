@@ -12,35 +12,35 @@ module Ui
   #   the admin sign-in button, `app/components/news_item_component.html.erb` (read more), and the
   #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
-    # The buttons each site draws, named by what they are for.
+    # The buttons each site draws, named by what they are for, with the label or icon each one carries.
     USES = {
       admin: {
-        save: { variant: :primary, size: :md }, sign_in: { variant: :primary, size: :lg },
-        cancel: { variant: :outline, size: :md }, confirm_delete: { variant: :destructive, size: :md },
-        row_action: { variant: :ghost, size: :sm }, row_delete: { variant: :ghost_destructive, size: :sm },
-        colour_preset: { variant: :outline, size: :sm }, secondary_action: { variant: :ghost, size: :md },
-        sidebar_toggle: { variant: :ghost, size: :lg }
+        save: { variant: :primary, size: :md, label: "儲存" }, sign_in: { variant: :primary, size: :lg, label: "登入" },
+        cancel: { variant: :outline, size: :md, label: "取消" }, confirm_delete: { variant: :destructive, size: :md, label: "刪除" },
+        row_action: { variant: :ghost, size: :sm, icon: "edit", label: "編輯" },
+        row_delete: { variant: :ghost_destructive, size: :sm, icon: "trash", label: "刪除" },
+        colour_preset: { variant: :outline, size: :sm, label: "依品牌色建議滑過色" }, secondary_action: { variant: :ghost, size: :md, label: "取消" },
+        sidebar_toggle: { variant: :ghost, size: :lg, icon: "bars", aria: { label: "切換選單" } }
       },
       front: {
-        header_action: { variant: :primary, size: :md }, header_menu: { variant: :outline, size: :sm },
-        read_more: { variant: :primary, size: :md }, buy_ticket: { variant: :primary, size: :xl }
+        header_action: { variant: :primary, size: :md, label: "購票" },
+        header_menu: { variant: :outline, size: :sm, icon: "bars", aria: { label: "選單" } },
+        read_more: { variant: :primary, size: :md, label: "了解更多" }, buy_ticket: { variant: :primary, size: :xl, label: "立即購票" }
       }
     }.freeze
 
     # Each button the admin draws, by what it is for.
     # @display theme admin
     # @param use select {{ Ui::ButtonComponentPreview::USES[:admin].keys }}
-    # @param text text
-    def default(use: :save, text: "儲存")
-      render(Ui::ButtonComponent.new(**USES[:admin].fetch(use.to_sym))) { text }
+    def default(use: :save)
+      button(USES[:admin].fetch(use.to_sym))
     end
 
     # Each button the front draws, by what it is for; the call to action scenario shows buying a ticket on its strip.
     # @display theme front
     # @param use select {{ Ui::ButtonComponentPreview::USES[:front].keys }}
-    # @param text text
-    def front(use: :header_action, text: "立即購票")
-      render(Ui::ButtonComponent.new(**USES[:front].fetch(use.to_sym), href: "#")) { text }
+    def front(use: :header_action)
+      button(USES[:front].fetch(use.to_sym))
     end
 
     # A form's submit and its cancel link side by side, the same height and weight.
@@ -65,7 +65,7 @@ module Ui
     # @display max_width 400px
     # @display theme admin
     def block
-      render(Ui::ButtonComponent.new(type: "submit", **USES[:admin][:sign_in], class: "w-full")) { "登入" }
+      button(USES[:admin][:sign_in], type: "submit", class: "w-full")
     end
 
     # The front's call to action at the foot of a ticket, plan or streaming card on the brand
@@ -73,6 +73,13 @@ module Ui
     # @display theme front
     def call_to_action
       render_with_template
+    end
+
+    private
+
+    def button(use, **html)
+      label = use[:label]
+      render(Ui::ButtonComponent.new(**use.except(:label), **html).then { label ? it.with_content(label) : it })
     end
   end
 end

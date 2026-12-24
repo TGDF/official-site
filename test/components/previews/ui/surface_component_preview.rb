@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../preview_images"
+
 module Ui
   # @logical_path atoms
   # The bare ground a part sits on: its fill, edge, corners and padding.
@@ -10,6 +12,8 @@ module Ui
   #   agenda slots and rooms (`muted`), speaker, partner and game cards (`outline`), ticket cards
   #   (`outline_strong`), the editor's tray (`dashed`), a news picture's date (`highlight`)
   class SurfaceComponentPreview < ViewComponent::Preview
+    include PreviewImages
+
     # The surfaces each site draws: a record or a form, the page's sidebar, a slot, a card, a mark on an image.
     USES = {
       admin: {
@@ -38,11 +42,11 @@ module Ui
       render(Ui::SurfaceComponent.new(**USES[:admin].fetch(use.to_sym))) { "內容" }
     end
 
-    # Each surface the front draws, by where it is used.
+    # Each surface the front draws, by where it is used. A record's card has no padding, so its picture fills it.
     # @display theme front
     # @param use select {{ Ui::SurfaceComponentPreview::USES[:front].keys }}
     def front(use: :record_card)
-      render(Ui::SurfaceComponent.new(**USES[:front].fetch(use.to_sym))) { "內容" }
+      render_with_template(locals: { use: use.to_sym, surface: USES[:front].fetch(use.to_sym), speaker: with_image(Speaker.new, :avatar) })
     end
 
     # What a person may do with a surface: selected, dragged, moved in its row, resized, or about to

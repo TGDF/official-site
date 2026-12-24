@@ -17,11 +17,10 @@ module Ui
     # current site marked and a link footer.
     # The trigger is as wide as its content in the topbar and fills the sidebar header.
     # @param align select {{ Ui::MenuComponent::ALIGNS.keys }}
-    # @param width select {{ %i[full fit] }}
     # @param open toggle
-    def default(align: :end, width: nil, open: true)
+    def default(align: :end, open: true)
       align = align.to_sym
-      render_with_template(locals: { align:, width: (width || (align == :start ? :full : :fit)).to_sym, open: })
+      render_with_template(locals: { align:, width: align == :start ? :full : :fit, open: })
     end
 
     # The site switcher for an editor who is not a super admin: items alone, without the footer.

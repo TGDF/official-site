@@ -1,0 +1,7 @@
+<%= render Ui::StripComponent.new(**strip) do %>
+  <% if strip[:padding] == :heading %>
+    <%= text %>
+  <% else %>
+    <div class="<%= look(:container) %>"><%= text %></div>
+  <% end %>
+<% end %>

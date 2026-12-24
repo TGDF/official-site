@@ -20,10 +20,13 @@ module Ui
       }
     }.freeze
 
+    # What each strip holds; the wide ones keep it in the page's container.
+    HOLDS = { partner_level: "Gold Partners", sessions: "講者的議程列表", plans: "票券方案的卡片", agenda_time: "13:00" }.freeze
+
     # Each strip, by what it holds.
     # @param use select {{ Ui::StripComponentPreview::USES[:front].keys }}
     def default(use: :partner_level)
-      render(Ui::StripComponent.new(**USES[:front].fetch(use.to_sym))) { "Gold Partners" }
+      render_with_template(locals: { strip: USES[:front].fetch(use.to_sym), text: HOLDS.fetch(use.to_sym) })
     end
 
     # Two agenda start times: the second runs now, so it turns from the secondary to the brand colour.

@@ -35,7 +35,7 @@ module Ui
     def label
       return content unless @icon
 
-      safe_join([ render(Ui::IconComponent.new(name: @icon)), tag.span(content) ])
+      safe_join([ render(Ui::IconComponent.new(name: @icon)), (tag.span(content) if content?) ].compact)
     end
 
     def attributes(data: {})

@@ -24,6 +24,12 @@ module Ui
       assert_selector "form button[data-turbo-confirm='Sure?']", text: "Delete"
     end
 
+    test "renders an icon alone, so nothing beside it moves it off centre" do
+      render_inline(ButtonComponent.new(icon: "bars", aria: { label: "Menu" }))
+
+      assert_selector "button[aria-label=Menu] > i.fa-bars:only-child", visible: :all
+    end
+
     test "renders its icon before its label" do
       render_inline(ButtonComponent.new(icon: "edit", href: "/rooms/1/edit")) { "Edit" }
 
