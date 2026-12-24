@@ -117,7 +117,7 @@ GEM
     bigdecimal (4.1.4)
     bindata (2.5.1)
     bindex (0.8.1)
-    bootsnap (1.27.0)
+    bootsnap (1.27.1)
       msgpack (~> 1.5)
     boxing (0.11.0)
       bundler (~> 2.0)
