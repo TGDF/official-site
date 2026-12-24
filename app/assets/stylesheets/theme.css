@@ -83,6 +83,7 @@
   --spacing-site-header-height: calc(var(--spacing-site-logo-height) + 2 * var(--spacing-2));
 
   --container-3xs: 16rem;
+  --container-2xs: 18rem;
   --container-sm: 24rem;
   --container-md: 28rem;
   --container-lg: 32rem;

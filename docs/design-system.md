@@ -159,7 +159,7 @@ Spacing and sizes share one scale, numbered in Tailwind's units of 4px. A value 
 | `16` | 64px | Between sections of a front page |
 | `32` | 128px | A size, such as a room's narrowest column |
 
-A wider box takes Tailwind's container widths `3xs`, `sm`, `md` and `lg`, 256px to 512px, and a share of its row is a fraction, such as `w-1/3`. `--spacing-gutter` is the edge of the page, 16px on the front and 24px in the admin. Embeds are the exception: the site inside sets the least height, so `Ui::EmbedComponent` holds it.
+A wider box takes Tailwind's container widths `3xs`, `2xs`, `sm`, `md` and `lg`, 256px to 512px, and a share of its row is a fraction, such as `w-1/3`. `--spacing-gutter` is the edge of the page, 16px on the front and 24px in the admin. Embeds are the exception: the site inside sets the least height, so `Ui::EmbedComponent` holds it.
 
 ### Token Names
 
