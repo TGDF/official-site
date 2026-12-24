@@ -10,7 +10,7 @@ module Ui
   class StripComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(tag: :div, variant: :brand, padding: :none, **html)
+    def initialize(padding:, tag: :div, variant: :brand, **html)
       super()
       @tag = tag
       @variant = variant

@@ -473,7 +473,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `SiteMark` | — | The mark standing for the site beside its name |
 | `Separator` | Separator | Divides content |
 | `Button` | Button | Runs an action, or a link drawn as one |
-| `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
+| `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
 | `Surface`, `Strip`, `Topbar` | — | The bare ground a card or panel is built on, the brand or secondary strip, the top bar |
@@ -680,13 +680,14 @@ A test finds an element through `data-testid`, never through a look class. `test
 
 ## Previews
 
-Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. Previews build unsaved records, so they show the same page in development and in tests.
+Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A part that exists only inside another, as a `TableCell`, `MenuItem`, `Segment` or `Tab`, shows on that one's preview. Previews build unsaved records, so they show the same page in development and in tests.
 
 | Part of a preview | Shows in Lookbook |
 |---|---|
 | Comment above the class and each scenario | Notes: its level and where it is used |
 | `@logical_path` | Its level's group: atoms, molecules, organisms, templates |
 | `@param` for each axis | Params that switch every value |
+| `USES`, for an atom of several axes | The combinations each site draws, picked by name |
 | `@display theme`, `@display max_width` | A fixed theme, and the width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 

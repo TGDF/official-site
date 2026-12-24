@@ -25,7 +25,7 @@
     <% end %>
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
       <%= tag.div(class: look(:agenda_day, :section), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
-        <%= render Ui::StripComponent.new(variant: :secondary, class: look(:agenda_day, :start),
+        <%= render Ui::StripComponent.new(variant: :secondary, padding: :heading, class: look(:agenda_day, :start),
                                          data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
           <%= render(Ui::TextComponent.new(role: :body, tone: :inherit, weight: :emphasis, tag: :time, datetime: clock(starting.first.starts_at))) { clock(starting.first.starts_at) } %>
           <%= render(Ui::TextComponent.new(role: :label, tone: :inherit, class: look(:agenda_day, :now))) { t(".now") } %>

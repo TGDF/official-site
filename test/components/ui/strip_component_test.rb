@@ -12,10 +12,10 @@ module Ui
     end
 
     test "fills a quieter strip in the secondary colour" do
-      render_inline(StripComponent.new(variant: :secondary)) { "13:30" }
+      render_inline(StripComponent.new(variant: :secondary, padding: :heading)) { "13:30" }
 
-      assert_equal look(:strip, variant: :secondary), classes(page.find("div[data-tone=inverse]"))
-      assert_not_equal look(:strip), look(:strip, variant: :secondary)
+      assert_equal look(:strip, variant: :secondary, padding: :heading), classes(page.find("div[data-tone=inverse]"))
+      assert_not_equal look(:strip, padding: :heading), look(:strip, variant: :secondary, padding: :heading)
     end
 
     test "keeps the caller's data and layout" do

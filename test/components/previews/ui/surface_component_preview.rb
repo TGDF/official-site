@@ -10,18 +10,39 @@ module Ui
   #   agenda slots and rooms (`muted`), speaker, partner and game cards (`outline`), ticket cards
   #   (`outline_strong`), the editor's tray (`dashed`), a news picture's date (`highlight`)
   class SurfaceComponentPreview < ViewComponent::Preview
+    # The surfaces each site draws: a record or a form, the page's sidebar, a slot, a card, a mark on an image.
+    USES = {
+      admin: {
+        list: { variant: :raised, shape: :surface, padding: :lg }, form: { variant: :raised, shape: :surface, padding: :xl },
+        session: { variant: :raised, shape: :surface, padding: :compact }, sidebar: { variant: :flat, shape: :square, padding: :none },
+        breadcrumb: { variant: :muted, shape: :square, padding: :md }, agenda_room: { variant: :muted, shape: :surface, padding: :sm },
+        agenda_tray: { variant: :dashed, shape: :surface, padding: :sm }, agenda_hint: { variant: :dashed, shape: :surface, padding: :compact }
+      },
+      front: {
+        agenda_slot: { variant: :muted, shape: :square, padding: :md }, record_card: { variant: :outline, shape: :surface, padding: :none },
+        partner_card: { variant: :outline, shape: :surface, padding: :lg }, plan_card: { variant: :outline_strong, shape: :square, padding: :xl },
+        news_date: { variant: :highlight, shape: :square, padding: :md }
+      }
+    }.freeze
+
     # The state each interaction is drawn in while it happens.
     UNDERWAY = {
       selectable: { aria: { selected: true } }, draggable: { data: { dragging: "" } }, reorderable: { data: { dragging: "" } },
       resizable: { data: { resizing: "" } }, drop_target: { data: { active: "" } }
     }.freeze
 
-    # Each surface; left empty, the shape and padding are the variant's own.
-    # @param variant select {{ DesignSystem.registry.values(:surface, :variant) }}
-    # @param shape select {{ DesignSystem.registry.values(:surface, :shape) }}
-    # @param padding select {{ DesignSystem.registry.values(:surface, :padding) }}
-    def default(variant: :raised, shape: nil, padding: :lg)
-      render(Ui::SurfaceComponent.new(variant: variant.to_sym, shape: shape.presence&.to_sym, padding: padding.to_sym)) { "內容" }
+    # Each surface the admin draws, by where it is used.
+    # @display theme admin
+    # @param use select {{ Ui::SurfaceComponentPreview::USES[:admin].keys }}
+    def default(use: :list)
+      render(Ui::SurfaceComponent.new(**USES[:admin].fetch(use.to_sym))) { "內容" }
+    end
+
+    # Each surface the front draws, by where it is used.
+    # @display theme front
+    # @param use select {{ Ui::SurfaceComponentPreview::USES[:front].keys }}
+    def front(use: :record_card)
+      render(Ui::SurfaceComponent.new(**USES[:front].fetch(use.to_sym))) { "內容" }
     end
 
     # What a person may do with a surface: selected, dragged, moved in its row, resized, or about to

@@ -12,16 +12,23 @@ module Ui
   # - Used in: `app/components/partner_group_component.html.erb`, `app/components/plan_list_component.html.erb`,
   #   `app/views/speakers/show.html.erb`, `app/components/agenda/day_component.html.erb`
   class StripComponentPreview < ViewComponent::Preview
-    # A heading strip, as a partner level shows its name; a larger padding holds a section or a block.
-    # @param variant select {{ DesignSystem.registry.values(:strip, :variant) }}
-    # @param padding select {{ DesignSystem.registry.values(:strip, :padding) }}
-    def default(variant: :brand, padding: :heading)
-      render(Ui::StripComponent.new(tag: :h2, variant: variant.to_sym, padding: padding.to_sym)) { "Gold Partners" }
+    # The strips the front draws, by what they hold.
+    USES = {
+      front: {
+        partner_level: { variant: :brand, padding: :heading }, sessions: { variant: :brand, padding: :part },
+        plans: { variant: :brand, padding: :section }, agenda_time: { variant: :secondary, padding: :heading }
+      }
+    }.freeze
+
+    # Each strip, by what it holds.
+    # @param use select {{ Ui::StripComponentPreview::USES[:front].keys }}
+    def default(use: :partner_level)
+      render(Ui::StripComponent.new(**USES[:front].fetch(use.to_sym))) { "Gold Partners" }
     end
 
-    # An agenda start time while its slots run: marked as the current time, the strip turns to the brand colour.
+    # Two agenda start times: the second runs now, so it turns from the secondary to the brand colour.
     def current_time
-      render(Ui::StripComponent.new(variant: :secondary, padding: :heading, aria: { current: "time" })) { "13:30" }
+      render_with_template
     end
   end
 end

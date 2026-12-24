@@ -4,23 +4,18 @@ module Ui
   # @logical_path molecules
   # @display theme admin
   #
-  # Route tabs on ui-sdk Tabs: each tab links to the same page with another view in the panel below.
+  # Route tabs on ui-sdk Tabs: each tab links to the same page with another view in the panel below. Each is a Tab, which only shows here.
   # The agenda editor switches days with them, and an edit page the locale of its record.
   #
   # - Level: Molecule
   # - Kind: Navigation
   # - Used in: app/views/admin/agendas/show.html.erb
   class TabsComponentPreview < ViewComponent::Preview
-    # Three days with the second selected.
+    # Three days, one selected.
+    # @param selected select { choices: [1, 2, 3] }
     # @param panel text
-    def default(panel: "第二天的議程")
-      render_with_template(locals: { panel: })
-    end
-
-    # The days in the front theme, as a shared part shows in each theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/tabs_component_preview/default", locals: { panel: "第二天的議程" })
+    def default(selected: 2, panel: "這一天的議程")
+      render_with_template(locals: { selected: selected.to_i, panel: })
     end
 
     # Tabs without a panel, heading a view the page renders itself: the locale a record is edited in.

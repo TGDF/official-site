@@ -4,11 +4,11 @@
     <% table.with_column { "顯示名稱" } %>
     <% table.with_column { "日期" } %>
     <% table.with_column { "地點" } %>
-    <%= render Ui::TableRowComponent.new do %>
+    <%= render Ui::TableRowComponent.new(disabled:) do %>
       <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "62695905" } %>
       <%= render(Ui::TableCellComponent.new) { "Day 1" } %>
       <%= render(Ui::TableCellComponent.new(variant: :muted)) { "2026-07-16" } %>
-      <%= render(Ui::TableCellComponent.new(variant:)) { "國際會議廳" } %>
+      <%= render(Ui::TableCellComponent.new(variant: cell)) { "國際會議廳" } %>
     <% end %>
   <% end %>
 <% end %>

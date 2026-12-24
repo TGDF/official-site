@@ -15,10 +15,11 @@ module Ui
       render_with_template
     end
 
-    # The front's bar, with a line of text standing in for its navigation.
+    # The front's bar, which its navigation fills. It has no rule or height of its own and stays at the top while the page scrolls.
     # @display theme front
     def plain
-      render(Ui::TopbarComponent.new(variant: :plain)) { "TGDF" }
+      render_with_template(template: "ui/nav_item_component_preview/navigation",
+                           locals: { primary: { "講者" => :current, "議程" => "/agenda" } })
     end
   end
 end

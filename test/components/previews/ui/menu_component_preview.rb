@@ -5,6 +5,8 @@ module Ui
   # @display theme admin
   # Actions or links from a button, on ui-sdk Menu: the account menu at the end of the topbar, or the site
   # switcher filling the sidebar header. Each scenario renders the menu inside the frame it is used in.
+  # Its entries are MenuItems, which only show here: a site or a page, the current one marked, a link to
+  # every site, and signing out, which submits a form.
   #
   # - Level: Molecule
   # - Kind: Navigation
@@ -26,12 +28,6 @@ module Ui
     # @param open toggle
     def items_only(open: true)
       render_with_template(locals: { open: })
-    end
-
-    # The account menu in the front theme, as a shared part shows in each theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/menu_component_preview/default", locals: { align: :end, width: :fit, open: true })
     end
   end
 end

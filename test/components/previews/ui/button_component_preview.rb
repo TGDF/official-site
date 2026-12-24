@@ -12,17 +12,36 @@ module Ui
   #   the admin sign-in button, `app/components/news_item_component.html.erb` (read more), and the
   #   ticket, plan and streaming cards (`pass_component`, `plan_component`, `streaming_track_component`)
   class ButtonComponentPreview < ViewComponent::Preview
-    # A `<button>` on each axis; the admin uses primary and outline at md, ghost at sm, primary at lg
-    # spanning the sign-in form, and destructive for the alert dialog's confirm.
-    # On the front's primary strip the primary button turns white; see the call to action scenario.
-    # @param variant select {{ DesignSystem.registry.values(:button, :variant) }}
-    # @param size select {{ DesignSystem.registry.values(:button, :size) }}
-    # @param shape select {{ DesignSystem.registry.values(:button, :shape) }}
+    # The buttons each site draws, named by what they are for.
+    USES = {
+      admin: {
+        save: { variant: :primary, size: :md, shape: :control }, sign_in: { variant: :primary, size: :lg, shape: :control },
+        cancel: { variant: :outline, size: :md, shape: :control }, confirm_delete: { variant: :destructive, size: :md, shape: :control },
+        row_action: { variant: :ghost, size: :sm, shape: :control }, row_delete: { variant: :ghost_destructive, size: :sm, shape: :control },
+        colour_preset: { variant: :outline, size: :sm, shape: :control }, secondary_action: { variant: :ghost, size: :md, shape: :control },
+        sidebar_toggle: { variant: :ghost, size: :lg, shape: :control }
+      },
+      front: {
+        header_action: { variant: :primary, size: :md, shape: :control }, header_menu: { variant: :outline, size: :sm, shape: :control },
+        read_more: { variant: :primary, size: :inline, shape: :square }, buy_ticket: { variant: :primary, size: :xl, shape: :pill }
+      }
+    }.freeze
+
+    # Each button the admin draws, by what it is for.
+    # @display theme admin
+    # @param use select {{ Ui::ButtonComponentPreview::USES[:admin].keys }}
     # @param text text
-    def default(variant: :primary, size: :md, shape: :control, text: "儲存")
-      render(Ui::ButtonComponent.new(variant: variant.to_sym, size: size.to_sym, shape: shape.to_sym)) { text }
+    def default(use: :save, text: "儲存")
+      render(Ui::ButtonComponent.new(**USES[:admin].fetch(use.to_sym))) { text }
     end
 
+    # Each button the front draws, by what it is for; the call to action scenario shows buying a ticket on its strip.
+    # @display theme front
+    # @param use select {{ Ui::ButtonComponentPreview::USES[:front].keys }}
+    # @param text text
+    def front(use: :header_action, text: "立即購票")
+      render(Ui::ButtonComponent.new(**USES[:front].fetch(use.to_sym), href: "#")) { text }
+    end
 
     # A form's submit and its cancel link side by side, the same height and weight.
     # @display theme admin
@@ -46,17 +65,11 @@ module Ui
     # @display max_width 400px
     # @display theme admin
     def block
-      render(Ui::ButtonComponent.new(type: "submit", size: :lg, class: "w-full")) { "登入" }
+      render(Ui::ButtonComponent.new(type: "submit", **USES[:admin][:sign_in], class: "w-full")) { "登入" }
     end
 
-    # The read more link under a news summary: inline at body size, square.
-    # @display theme front
-    def read_more
-      render_with_template
-    end
-
-    # The front's call to action at the foot of a ticket, plan or streaming card on the primary
-    # strip: primary, which the strip's inverse scope turns white, xl and pill.
+    # The front's call to action at the foot of a ticket, plan or streaming card on the brand
+    # strip, whose inverse scope turns it white.
     # @display theme front
     def call_to_action
       render_with_template

@@ -24,5 +24,12 @@ module Ui
     def front(variant: :inline)
       render_with_template(locals: { variant: variant.to_sym })
     end
+
+    # One link in two places: the primary colour on the page, the strip's foreground on the brand strip.
+    # A link never picks a colour; it takes the one its place gives, and the admin's primary is blue.
+    # @display theme front
+    def on_strip
+      render_with_template
+    end
   end
 end

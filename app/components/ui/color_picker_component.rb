@@ -59,7 +59,7 @@ module Ui
 
     def input
       tag.ui_color_picker_input(class: look(:color_picker, :value)) do
-        tag.input(type: "text", id: @html.fetch(:id) { field_id(@object_name, @method) }, class: look(:input, kind: :line))
+        tag.input(type: "text", id: @html.fetch(:id) { field_id(@object_name, @method) }, class: look(:input))
       end
     end
   end

@@ -4,7 +4,7 @@ module Ui
   # @logical_path organisms
   # @display theme admin
   # A data table listing records in an admin index surface, with header cells for its columns and one
-  # row per record. A table wider than its surface scrolls sideways inside it.
+  # row per record. Its TableRow, TableCell and TableHeaderCell only show here. A table wider than its surface scrolls sideways inside it.
   #
   # - Level: Organism
   # - Kind: Tables
@@ -13,6 +13,14 @@ module Ui
     # The administrators: a long email and a deactivated, dimmed record.
     def default
       render_with_template
+    end
+
+    # A record's values in the variant chosen for the place, beside its emphasised number and muted date;
+    # the row dims once the record is disabled.
+    # @param cell select {{ DesignSystem.registry.values(:table_cell, :variant) }}
+    # @param disabled toggle
+    def cells(cell: :default, disabled: false)
+      render_with_template(locals: { cell: cell.to_sym, disabled: })
     end
 
     # The news: a long Chinese title that wraps inside its column.

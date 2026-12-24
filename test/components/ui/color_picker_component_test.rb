@@ -15,7 +15,7 @@ module Ui
 
       input = page.find("ui-color-picker-input > input#site_theme_brand[type=text]")[:class].split
 
-      assert_empty registry.look(:input, kind: :line).split - input
+      assert_empty registry.look(:input).split - input
     end
 
     test "opens an area and a hue slider from a named swatch, in a floating card" do

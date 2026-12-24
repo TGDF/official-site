@@ -309,23 +309,13 @@
       }
     },
     "input": {
-      "base": "w-full rounded-control border-hairline border-input px-snug text-body placeholder:text-subtle-foreground focus:border-ring focus:ring-ring focus-visible:border-transparent @focus @disabled @invalid",
-      "variants": {
-        "kind": {
-          "line": "h-control-md py-tight",
-          "area": "py-related"
-        }
-      },
-      "defaults": {
-        "kind": "line"
-      }
+      "base": "w-full rounded-control border-hairline border-input h-control-md px-snug py-tight text-body placeholder:text-subtle-foreground focus:border-ring focus:ring-ring focus-visible:border-transparent @focus @disabled @invalid"
     },
     "select": {
       "slots": {
         "trigger": [
           {
-            "ref": "input",
-            "kind": "line"
+            "ref": "input"
           },
           "flex items-center justify-between gap-related bg-background text-left cursor-pointer data-placeholder:text-muted-foreground"
         ],
@@ -441,16 +431,17 @@
           "secondary": "bg-secondary text-secondary-foreground"
         },
         "padding": {
-          "none": null,
           "heading": "px-part py-related",
           "part": "py-part",
           "section": "py-section"
         }
       },
       "defaults": {
-        "variant": "brand",
-        "padding": "none"
-      }
+        "variant": "brand"
+      },
+      "required": [
+        "padding"
+      ]
     },
     "topbar": {
       "variants": {
@@ -792,18 +783,19 @@
         "room": [
           {
             "ref": "strip",
-            "variant": "secondary"
+            "variant": "secondary",
+            "padding": "heading"
           },
           {
             "ref": "text",
             "tone": "inherit",
             "align": "center"
           },
-          "py-related hidden lg:block"
+          "hidden lg:block"
         ],
         "time": "hidden lg:block py-part pr-part",
         "section": "flex flex-col gap-related lg:contents scroll-mt-site-header",
-        "start": "sticky top-site-header z-raised flex items-baseline gap-related px-gutter py-related lg:hidden",
+        "start": "sticky top-site-header z-raised flex items-baseline gap-related lg:hidden",
         "now": "hidden in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header",
         "filter": "self-center max-w-full overflow-x-auto",

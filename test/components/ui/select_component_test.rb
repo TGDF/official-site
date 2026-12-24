@@ -16,7 +16,7 @@ module Ui
 
       trigger = page.find("ui-select-trigger > button#agenda_language[type=button]")[:class].split
 
-      assert_empty registry.look(:input, kind: :line).split - trigger
+      assert_empty registry.look(:input).split - trigger
     end
 
     test "draws its popup as a floating card and each choice as a menu item" do

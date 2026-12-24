@@ -8,21 +8,19 @@ module Ui
       render_inline(InputComponent.new(object_name: :room, method: :name, object: Room.new(name: "R0")))
 
       assert_selector "input#room_name[name='room[name]'][value=R0]"
-      assert_equal look(:input, kind: :line), page.find("input")[:class]
+      assert_equal look(:input), page.find("input")[:class]
       assert_no_selector "[object]"
     end
 
-    test "gives every helper the same box, one line tall except the text area" do
-      boxes = %i[text_field date_field time_field number_field password_field text_area].to_h do |as|
+    test "gives every helper the same box, one line tall" do
+      boxes = %i[text_field date_field time_field number_field password_field].to_h do |as|
         render_inline(InputComponent.new(object_name: :room, method: :name, as:))
-        [ as, page.first("input, textarea")[:class].split ]
+        [ as, page.first("input")[:class].split ]
       end
 
-      assert_equal 1, boxes.except(:text_area).values.uniq.size
-      assert_equal look(:input, kind: :line).split, boxes[:date_field]
-      assert_equal look(:input, kind: :area).split, boxes[:text_area]
+      assert_equal 1, boxes.values.uniq.size
+      assert_equal look(:input).split, boxes[:date_field]
       assert_includes boxes[:date_field], "h-control-md"
-      assert_not_includes boxes[:text_area], "h-control-md"
     end
 
     test "passes a type to the native element" do
