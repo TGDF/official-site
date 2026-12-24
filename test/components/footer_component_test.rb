@@ -13,7 +13,7 @@ class FooterComponentTest < ViewComponent::TestCase
   test "places itself below the page with the shell's footer margin" do
     render_inline(FooterComponent.new)
 
-    assert_equal look(:text, tone: :subtle, align: :center, class: look(:shell, :footer)).split.sort, page.find("footer")[:class].split.sort
+    assert_equal look(:text, align: :center, class: look(:shell, :footer)).split.sort, page.find("footer")[:class].split.sort
   end
 
   private

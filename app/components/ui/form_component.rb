@@ -33,8 +33,8 @@ module Ui
       include LooksHelper
 
       def call
-        tag.footer(class: look(:stack, gap: :part)) do
-          render(Ui::SeparatorComponent.new) + tag.div(content, class: look(:row, gap: :snug, wrap: true, justify: :end))
+        tag.footer(class: look(:stack, gap: 4)) do
+          render(Ui::SeparatorComponent.new) + tag.div(content, class: look(:row, gap: 3, wrap: true, justify: :end))
         end
       end
     end
@@ -51,8 +51,8 @@ module Ui
       end
 
       def call
-        tag.section(class: look(:stack, gap: :cluster)) do
-          safe_join([ tag.div(class: look(:stack, gap: :related)) do
+        tag.section(class: look(:stack, gap: 6)) do
+          safe_join([ tag.div(class: look(:stack, gap: 2)) do
                         render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title } +
                           render(Ui::TextComponent.new(role: :body, tag: :p)) { @description }
                       end,
@@ -77,7 +77,7 @@ module Ui
     # such as Action Text's editor tag.
     def call
       html = @options.fetch(:html, {})
-      view_context.form_with(**@options, builder: Ui::FormBuilder, html: html.merge(class: look(:stack, gap: :cluster, class: html[:class]))) do |builder|
+      view_context.form_with(**@options, builder: Ui::FormBuilder, html: html.merge(class: look(:stack, gap: 6, class: html[:class]))) do |builder|
         view_context.capture(builder, &@form)
       end
     end

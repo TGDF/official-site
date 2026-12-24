@@ -20,7 +20,7 @@ module Ui
     test "sets the weight on text in the page's own colour" do
       render_inline(TextComponent.new(tone: :inherit, role: :label, weight: :strong)) { "TGDF" }
 
-      assert_selector "span.text-label.font-strong:not([class*=foreground])"
+      assert_selector "span.text-label.font-semibold:not([class*=foreground])"
     end
 
     test "labels a field at the label role and hints at the caption role" do

@@ -13,14 +13,14 @@ module Ui
     # The surfaces each site draws: a record or a form, the page's sidebar, a slot, a card, a mark on an image.
     USES = {
       admin: {
-        list: { variant: :raised, shape: :surface, padding: :lg }, form: { variant: :raised, shape: :surface, padding: :xl },
-        session: { variant: :raised, shape: :surface, padding: :compact }, sidebar: { variant: :flat, shape: :square, padding: :none },
-        breadcrumb: { variant: :muted, shape: :square, padding: :md }, agenda_room: { variant: :muted, shape: :surface, padding: :sm },
-        agenda_tray: { variant: :dashed, shape: :surface, padding: :sm }, agenda_hint: { variant: :dashed, shape: :surface, padding: :compact }
+        list: { variant: :raised, shape: :rounded, padding: :lg }, form: { variant: :raised, shape: :rounded, padding: :xl },
+        session: { variant: :raised, shape: :rounded, padding: :compact }, sidebar: { variant: :flat, shape: :square, padding: :none },
+        breadcrumb: { variant: :muted, shape: :square, padding: :md }, agenda_room: { variant: :muted, shape: :rounded, padding: :sm },
+        agenda_tray: { variant: :dashed, shape: :rounded, padding: :sm }, agenda_hint: { variant: :dashed, shape: :rounded, padding: :compact }
       },
       front: {
-        agenda_slot: { variant: :muted, shape: :square, padding: :md }, record_card: { variant: :outline, shape: :surface, padding: :none },
-        partner_card: { variant: :outline, shape: :surface, padding: :lg }, plan_card: { variant: :outline_strong, shape: :square, padding: :xl },
+        agenda_slot: { variant: :muted, shape: :square, padding: :md }, record_card: { variant: :outline, shape: :rounded, padding: :none },
+        partner_card: { variant: :outline, shape: :rounded, padding: :lg }, plan_card: { variant: :outline_strong, shape: :square, padding: :xl },
         news_date: { variant: :highlight, shape: :square, padding: :md }
       }
     }.freeze

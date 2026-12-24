@@ -91,7 +91,7 @@ module Agenda
 
       session, title = [ "閉幕", "午休" ].map { page.find("agenda-slot a h3", text: _1)[:class] }
       assert_equal title, session
-      assert_no_selector "agenda-slot .bg-card"
+      assert_no_selector "agenda-slot .bg-background"
     end
 
     test "shows a long slot's speakers, language and tags as the front does, inside one link to its form" do

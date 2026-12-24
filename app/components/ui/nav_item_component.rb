@@ -3,8 +3,8 @@
 module Ui
   # One entry of a navigation, optionally with its icon, marked aria-current when it leads to the
   # current page. Without `current:` the current request decides from the path. An entry is quiet
-  # until hovered or current; a call to action beside it is a Button. Each theme sizes the entry: the site header's roomy text entries, the admin
-  # sidebar's dense ones beside their icon.
+  # until hovered or current; a call to action beside it is a Button. Text entries fill the site
+  # header's menu and close up once it is a row; entries beside their icon stand in the sidebar.
   class NavItemComponent < ViewComponent::Base
     include NavbarHelper
     include LooksHelper

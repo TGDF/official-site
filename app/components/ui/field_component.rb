@@ -21,7 +21,7 @@ module Ui
     end
 
     def call
-      tag.ui_field(invalid: @errors.any? || nil, class: look(:stack, gap: :related, class: "min-w-0")) do
+      tag.ui_field(invalid: @errors.any? || nil, class: look(:stack, gap: 2, class: "min-w-0")) do
         safe_join([ control_and_label, hint, *errors ].compact)
       end
     end
@@ -32,7 +32,7 @@ module Ui
       label = (tag.ui_field_label(@label, "as-child": true) if @label)
       return safe_join([ label, content ].compact) unless @row
 
-      tag.div(safe_join([ content, label ].compact), class: look(:row, gap: :related, align: :center))
+      tag.div(safe_join([ content, label ].compact), class: look(:row, gap: 2, align: :center))
     end
 
     def hint

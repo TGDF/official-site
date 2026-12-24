@@ -44,7 +44,7 @@ module Ui
 
       @template.tag.ui_checkbox_group(@template.safe_join(boxes), name: field_name(method, multiple: true),
                                                                   "default-value": checked.join(",").presence,
-                                                                  class: @template.look(:stack, gap: :related))
+                                                                  class: @template.look(:stack, gap: 2))
     end
 
     # A colour picker starting from the attribute's colour, else `default`: a picker always holds one.

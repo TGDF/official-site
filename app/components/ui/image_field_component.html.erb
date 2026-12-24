@@ -1,4 +1,4 @@
-<%= tag.div(class: look(:stack, gap: :related, align: :start)) do %>
+<%= tag.div(class: look(:stack, gap: 2, align: :start)) do %>
   <%= content %>
   <% if attached? %>
     <%= render Ui::ImageComponent.new(record: @record, field: @field, variant: @variant) %>

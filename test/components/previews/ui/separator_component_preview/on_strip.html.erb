@@ -1,5 +1,5 @@
 <%= render Ui::StripComponent.new(padding: :part) do %>
-  <div class="<%= look(:container) %> <%= look(:stack, gap: :part) %>">
+  <div class="<%= look(:container) %> <%= look(:stack, gap: 4) %>">
     <%= render(Ui::HeadingComponent.new(level: 2, role: :headline)) { "廖元瑜 的議程" } %>
     <%= render Ui::SeparatorComponent.new(variant: :inherit) %>
   </div>

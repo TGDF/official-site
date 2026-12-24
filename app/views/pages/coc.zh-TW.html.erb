@@ -1,6 +1,6 @@
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_section(tag: :section, id: "coc", rhythm: :page) do %>
-    <article class="<%= look(:stack, gap: :part) %>">
+    <article class="<%= look(:stack, gap: 4) %>">
       <header>
         <%= render Ui::HeadingComponent.new(level: 1, role: :headline) do %>台北遊戲開發者論壇<%= render(Ui::TextComponent.new(tone: :primary)) { "活動守則" } %><% end %>
       </header>

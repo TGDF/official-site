@@ -1,4 +1,4 @@
-<%= tag.div(**@html, class: look(:stack, gap: :part, class: look(:container, gutter: :none, class: @html[:class])),
+<%= tag.div(**@html, class: look(:stack, gap: 4, class: look(:container, gutter: :none, class: @html[:class])),
                      data: { controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
   <%= render Ui::HeadingComponent.new(level: 2, role: :title, align: :center) do %>
     <%= @day.label %>
@@ -16,7 +16,7 @@
   <%= tag.div(class: look(:agenda_day, :grid), style: grid_style, data: { agenda_filter_target: "grid" }) do %>
     <% @rooms.each.with_index(2) do |room, column| %>
       <%= tag.div(class: look(:agenda_day, :room), style: "grid-row: 1; grid-column: #{column}", data: { room: room.id, agenda_filter_target: "room" }) do %>
-        <%= render(Ui::TextComponent.new(tone: :inherit, weight: :emphasis)) { room.name } %>
+        <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong)) { room.name } %>
       <% end %>
     <% end %>
     <% boundaries.each_cons(2) do |from, to| %>
@@ -27,7 +27,7 @@
       <%= tag.div(class: look(:agenda_day, :section), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
         <%= render Ui::StripComponent.new(variant: :secondary, padding: :heading, class: look(:agenda_day, :start),
                                          data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
-          <%= render(Ui::TextComponent.new(role: :body, tone: :inherit, weight: :emphasis, tag: :time, datetime: clock(starting.first.starts_at))) { clock(starting.first.starts_at) } %>
+          <%= render(Ui::TextComponent.new(role: :body, tone: :inherit, weight: :strong, tag: :time, datetime: clock(starting.first.starts_at))) { clock(starting.first.starts_at) } %>
           <%= render(Ui::TextComponent.new(role: :label, tone: :inherit, class: look(:agenda_day, :now))) { t(".now") } %>
         <% end %>
         <% starting.each do |slot| %>

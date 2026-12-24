@@ -58,7 +58,7 @@ module Agenda
     # An empty slot is a place on an edged surface; a filled one sits on its muted surface, square when
     # it shows its details and rounded when compact.
     def surface
-      Ui::SurfaceComponent.new(variant: empty? ? :outline : :muted, shape: detailed? ? :square : :surface,
+      Ui::SurfaceComponent.new(variant: empty? ? :outline : :muted, shape: detailed? ? :square : :rounded,
                             padding: compact? ? :compact : :md, interactions: @interactions, tag: @tag, **@html,
                             data: { **@html.fetch(:data, {}), **states }, class: look(:agenda_slot, class: @html[:class]))
     end

@@ -7,12 +7,12 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
     @theme inline {
       --color-primary: var(--theme-primary);
       --color-border: var(--theme-border);
-      --spacing-part: 1rem;
-      --radius-control: 0.375rem;
+      --spacing-4: 1rem;
+      --radius-md: 0.375rem;
       --text-body: var(--text-base);
       --text-body--line-height: 1.5;
-      --font-weight-strong: 600;
-      --border-width-hairline: 1px;
+      --font-weight-semibold: 600;
+      --border-width-thin: 1px;
     }
     @utility duration-base {
     }
@@ -26,12 +26,12 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
   end
 
   test "builds a look from its base, the chosen values and the defaults" do
-    looks = registry("button" => { "base" => "flex", "variants" => { "size" => { "sm" => "p-part", "md" => "text-body" },
+    looks = registry("button" => { "base" => "flex", "variants" => { "size" => { "sm" => "p-4", "md" => "text-body" },
                                                                      "tone" => { "plain" => nil, "brand" => "text-primary" } },
                                    "defaults" => { "size" => "md" } })
 
     assert_equal "flex text-body", looks.look(:button)
-    assert_equal "flex p-part text-primary", looks.look(:button, size: :sm, tone: :brand)
+    assert_equal "flex p-4 text-primary", looks.look(:button, size: :sm, tone: :brand)
   end
 
   test "refuses a name, slot, axis or value nobody declared" do
@@ -52,36 +52,36 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
 
   test "keys a default by another axis" do
     looks = registry("card" => { "variants" => { "variant" => { "raised" => nil, "flat" => nil },
-                                                 "shape" => { "round" => "rounded-control", "square" => "border-border" } },
+                                                 "shape" => { "round" => "rounded-md", "square" => "border-border" } },
                                  "defaults" => { "variant" => "raised", "shape" => { "by" => "variant", "round" => [ "raised" ], "else" => "square" } } })
 
-    assert_equal "rounded-control", looks.look(:card)
+    assert_equal "rounded-md", looks.look(:card)
     assert_equal "border-border", looks.look(:card, variant: :flat)
-    assert_equal "rounded-control", looks.look(:card, variant: :flat, shape: :round)
+    assert_equal "rounded-md", looks.look(:card, variant: :flat, shape: :round)
   end
 
   test "adds a value to each slot it names, and builds a slot from another look" do
     looks = registry("text" => { "variants" => { "tone" => { "brand" => "text-primary" } } },
                      "alert" => { "base" => "flex", "slots" => { "message" => [ { "ref" => "text", "tone" => "brand" }, "truncate" ] },
-                                  "variants" => { "kind" => { "info" => { "root" => "border-border", "message" => "font-strong" } } } })
+                                  "variants" => { "kind" => { "info" => { "root" => "border-border", "message" => "font-semibold" } } } })
 
     assert_equal "flex border-border", looks.look(:alert, kind: :info)
-    assert_equal "text-primary truncate font-strong", looks.look(:alert, :message, kind: :info)
+    assert_equal "text-primary truncate font-semibold", looks.look(:alert, :message, kind: :info)
   end
 
   test "takes a list for a multiple axis and applies compound rules" do
     looks = registry("card" => { "variants" => { "with" => { "hover" => "hover:border-primary", "focus" => "@ring" }, "size" => { "sm" => nil } },
-                                 "multiple" => [ "with" ], "compound" => [ { "when" => { "with" => "focus", "size" => "sm" }, "class" => "p-part" } ] },
+                                 "multiple" => [ "with" ], "compound" => [ { "when" => { "with" => "focus", "size" => "sm" }, "class" => "p-4" } ] },
                      fragments: { "ring" => "focus-visible:border-primary" })
 
-    assert_equal "hover:border-primary focus-visible:border-primary p-part", looks.look(:card, with: %i[hover focus], size: :sm)
+    assert_equal "hover:border-primary focus-visible:border-primary p-4", looks.look(:card, with: %i[hover focus], size: :sm)
     assert_raises(DesignSystem::Look::Error) { looks.look(:card, size: %i[sm sm]) }
   end
 
   test "fails to load a look written with a raw value" do
-    error = assert_raises(DesignSystem::Registry::Error) { registry("box" => { "base" => "flex p-4 rounded-[3px]" }) }
+    error = assert_raises(DesignSystem::Registry::Error) { registry("box" => { "base" => "flex p-5 rounded-[3px]" }) }
 
-    assert_includes error.message, "box.base: `p-4`"
+    assert_includes error.message, "box.base: `p-5`"
     assert_includes error.message, "box.base: `rounded-[3px]`"
   end
 
@@ -94,10 +94,10 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
   end
 
   test "passes classes another look built, and lists an axis's values" do
-    looks = registry("box" => { "base" => "flex", "variants" => { "gap" => { "part" => "gap-part" } } })
+    looks = registry("box" => { "base" => "flex", "variants" => { "gap" => { "4" => "gap-4" } } })
 
-    assert_equal "flex flex gap-part", looks.look(:box, extra: looks.look(:box, gap: :part))
-    assert_equal %i[part], looks.values(:box, :gap)
+    assert_equal "flex flex gap-4", looks.look(:box, extra: looks.look(:box, gap: 4))
+    assert_equal %i[4], looks.values(:box, :gap)
   end
 
   test "refuses a token that rewrites a layout class" do

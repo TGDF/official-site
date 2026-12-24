@@ -31,7 +31,7 @@ module Ui
       render_inline(DialogComponent.new(title: "編輯時段", close: "關閉"))
 
       assert_selector "ui-dialog[default-open][data-controller=dialog][data-action='openchangecomplete->dialog#discard']", visible: :all
-      assert_selector "ui-dialog > ui-dialog-backdrop[hidden].bg-scrim + ui-dialog-content[hidden].bg-popover.shadow-modal", visible: :all
+      assert_selector "ui-dialog > ui-dialog-backdrop[hidden].bg-scrim + ui-dialog-content[hidden].bg-background.shadow-floating", visible: :all
     end
   end
 end

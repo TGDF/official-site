@@ -5,7 +5,7 @@
     <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
   <% end %>
   <% if @blocks.any? %>
-    <% page.with_section(width: :full, rhythm: :blocks, class: look(:stack, gap: :showcase)) do %>
+    <% page.with_section(width: :full, rhythm: :showcase, class: look(:stack, gap: 4)) do %>
       <%= render BlockComponent.with_collection(@blocks) %>
     <% end %>
   <% end %>

@@ -11,8 +11,8 @@ module Templates
       end
 
       assert_selector "h1", text: "議程編輯"
-      assert_selector ".rounded-surface ui-toolbar[aria-label='日期']"
-      assert_selector ".rounded-surface", text: "Editor"
+      assert_selector ".rounded-md ui-toolbar[aria-label='日期']"
+      assert_selector ".rounded-md", text: "Editor"
     end
 
     test "shows the empty state in place of the editor" do

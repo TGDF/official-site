@@ -2,11 +2,11 @@
   <%= tag.ui_dialog_backdrop(hidden: true, class: look(:dialog, :backdrop)) %>
   <%= tag.ui_dialog_content(hidden: true, class: look(:dialog, :panel)) do %>
     <div class="<%= look(:dialog, :body) %>">
-      <div class="<%= look(:row, gap: :part, align: :start, justify: :between) %>">
+      <div class="<%= look(:row, gap: 4, align: :start, justify: :between) %>">
         <ui-dialog-title>
           <%= render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title } %>
         </ui-dialog-title>
-        <div class="<%= look(:row, gap: :tight, align: :center) %>">
+        <div class="<%= look(:row, gap: 1, align: :center) %>">
           <% actions.each do |action| %>
             <%= action %>
           <% end %>

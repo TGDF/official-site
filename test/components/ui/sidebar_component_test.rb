@@ -19,7 +19,7 @@ module Ui
 
       assert_selector "ui-collapsible-trigger button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]"
       assert_equal look(:sidebar, :toggle), classes(page.find("ui-collapsible-trigger"))
-      assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-card + hr[aria-orientation=vertical]"
+      assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-background + hr[aria-orientation=vertical]"
       assert_selector "aside > div > div + hr", visible: :all
       assert_selector "aside > div", text: "Site"
       assert_selector "aside > nav[aria-label='側邊選單']", text: "Nav"

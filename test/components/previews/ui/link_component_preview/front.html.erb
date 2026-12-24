@@ -7,6 +7,6 @@
   <% end %>
 <% else %>
   <%= render(Ui::LinkComponent.new(href: "#", variant:, class: "inline-flex")) do %>
-    <span class="<%= look(:row, gap: :related, align: :baseline) %>"><%= render Ui::IconComponent.new(name: "users", size: :inline) %>團隊網站</span>
+    <span class="<%= look(:row, gap: 2, align: :baseline) %>"><%= render Ui::IconComponent.new(name: "users", size: :inline) %>團隊網站</span>
   <% end %>
 <% end %>

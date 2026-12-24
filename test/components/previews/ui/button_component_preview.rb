@@ -15,15 +15,15 @@ module Ui
     # The buttons each site draws, named by what they are for.
     USES = {
       admin: {
-        save: { variant: :primary, size: :md, shape: :control }, sign_in: { variant: :primary, size: :lg, shape: :control },
-        cancel: { variant: :outline, size: :md, shape: :control }, confirm_delete: { variant: :destructive, size: :md, shape: :control },
-        row_action: { variant: :ghost, size: :sm, shape: :control }, row_delete: { variant: :ghost_destructive, size: :sm, shape: :control },
-        colour_preset: { variant: :outline, size: :sm, shape: :control }, secondary_action: { variant: :ghost, size: :md, shape: :control },
-        sidebar_toggle: { variant: :ghost, size: :lg, shape: :control }
+        save: { variant: :primary, size: :md, shape: :rounded }, sign_in: { variant: :primary, size: :lg, shape: :rounded },
+        cancel: { variant: :outline, size: :md, shape: :rounded }, confirm_delete: { variant: :destructive, size: :md, shape: :rounded },
+        row_action: { variant: :ghost, size: :sm, shape: :rounded }, row_delete: { variant: :ghost_destructive, size: :sm, shape: :rounded },
+        colour_preset: { variant: :outline, size: :sm, shape: :rounded }, secondary_action: { variant: :ghost, size: :md, shape: :rounded },
+        sidebar_toggle: { variant: :ghost, size: :lg, shape: :rounded }
       },
       front: {
-        header_action: { variant: :primary, size: :md, shape: :control }, header_menu: { variant: :outline, size: :sm, shape: :control },
-        read_more: { variant: :primary, size: :inline, shape: :square }, buy_ticket: { variant: :primary, size: :xl, shape: :pill }
+        header_action: { variant: :primary, size: :md, shape: :rounded }, header_menu: { variant: :outline, size: :sm, shape: :rounded },
+        read_more: { variant: :primary, size: :inline, shape: :square }, buy_ticket: { variant: :primary, size: :xl }
       }
     }.freeze
 

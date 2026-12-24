@@ -1,7 +1,7 @@
 <%= tag.div(class: look(:form_page, layout: @layout)) do %>
   <% if centered? %>
     <%= render Ui::SurfaceComponent.new(padding: :xl) do %>
-      <div class="<%= look(:stack, gap: :cluster) %>">
+      <div class="<%= look(:stack, gap: 6) %>">
         <div class="<%= look(:text, tone: :inherit, align: :center) %>"><%= header %></div>
         <%= content %>
         <% if secondary_action? %>

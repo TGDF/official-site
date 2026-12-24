@@ -2,7 +2,7 @@
 <%# locals: (model:, rows:, source_sites:, source_site:, failed_copy:, source_url:, url:, levels: nil) %>
 <% ids = :"#{model.model_name.singular}_ids" %>
 <%= render Templates::FormComponent.new(title: t('admin.shared.copy_title', model: model.model_name.human), description: t('admin.shared.copy_description')) do %>
-  <div class="<%= look(:stack, gap: :cluster) %>">
+  <div class="<%= look(:stack, gap: 6) %>">
     <%= render 'admin/shared/source_site_form', url: source_url, source_sites:, source_site: %>
     <% if source_site %>
       <%= render(Ui::HeadingComponent.new(level: 2, role: :title)) { source_site.name } %>

@@ -39,7 +39,7 @@ module Ui
     test "draws its panel as a floating card lined up with the trigger's edge" do
       render_menu(align: :start)
 
-      assert_selector "ui-menu-content.bg-popover.shadow-floating[align=start][side-offset='8']", visible: :all
+      assert_selector "ui-menu-content.bg-background.shadow-floating[align=start][side-offset='8']", visible: :all
     end
 
     test "labels its items with the header" do

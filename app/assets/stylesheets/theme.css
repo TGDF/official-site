@@ -14,52 +14,31 @@
 
 /*
  * The tokens (docs/design-system.md#tokens). Every look in config/design_system.json is written with
- * these utilities only. A token reads a `--theme-*` slot that each theme sets, so `bg-primary` or
- * `text-title` follows the theme of the page; a fixed token has one value.
+ * these utilities only. A token whose value a palette, a tone or a region changes reads a `--theme-*`
+ * slot; any other token has one value on every page.
  */
 @theme inline {
   --color-background: var(--theme-background);
   --color-foreground: var(--theme-foreground);
-  --color-card: var(--theme-card);
-  --color-popover: var(--theme-popover);
   --color-primary: var(--theme-primary);
   --color-primary-foreground: var(--theme-primary-foreground);
   --color-primary-hover: var(--theme-primary-hover);
   --color-link-hover: var(--theme-link-hover);
-  --color-strip: var(--theme-brand);
-  --color-strip-foreground: var(--theme-on-brand);
   --color-secondary: var(--theme-secondary);
   --color-secondary-foreground: var(--theme-secondary-foreground);
   --color-muted: var(--theme-muted);
   --color-muted-foreground: var(--theme-muted-foreground);
-  --color-subtle-foreground: var(--theme-subtle-foreground);
-  --color-track: var(--color-gray-200);
-  --color-track-foreground: var(--color-gray-600);
-  --color-accent: var(--theme-accent);
-  --color-accent-foreground: var(--theme-accent-foreground);
-  --color-selected: var(--theme-selected);
-  --color-selected-foreground: var(--theme-selected-foreground);
-  --color-nav-item-hover: var(--theme-nav-item-hover);
-  --color-nav-item-hover-foreground: var(--theme-nav-item-hover-foreground);
   --color-border: var(--theme-border);
-  --color-input: var(--theme-input);
-  --color-ring: var(--theme-ring);
-  --color-destructive: var(--theme-destructive);
-  --color-destructive-foreground: var(--theme-destructive-foreground);
-  --color-destructive-hover: var(--theme-destructive-hover);
-  --color-destructive-muted: var(--theme-destructive-muted);
-  --color-destructive-muted-foreground: var(--theme-destructive-muted-foreground);
-  --color-success: var(--theme-success);
-  --color-success-muted: var(--theme-success-muted);
-  --color-success-muted-foreground: var(--theme-success-muted-foreground);
-  --color-warning: var(--theme-warning);
-  --color-warning-muted: var(--theme-warning-muted);
-  --color-warning-muted-foreground: var(--theme-warning-muted-foreground);
-  --color-info: var(--theme-info);
-  --color-info-foreground: var(--theme-info-foreground);
-  --color-info-muted: var(--theme-info-muted);
-  --color-info-muted-foreground: var(--theme-info-muted-foreground);
-  --color-scrim: var(--theme-scrim);
+  --color-track: var(--color-gray-200);
+  --color-selected: color-mix(in oklab, var(--theme-brand) 8%, var(--color-white));
+  --color-destructive: var(--color-red-600);
+  --color-destructive-foreground: var(--color-white);
+  --color-destructive-hover: var(--color-red-700);
+  --color-success: var(--color-green-500);
+  --color-warning: var(--color-yellow-500);
+  --color-info: var(--color-blue-500);
+  --color-info-foreground: var(--color-white);
+  --color-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
 
   --text-display: var(--text-4xl);
   --text-display--line-height: var(--text-4xl--line-height);
@@ -96,26 +75,17 @@
   --text-icon-lg: 1.25rem;
   --text-icon-lg--line-height: 1.25rem;
 
-  --font-weight-emphasis: var(--font-weight-medium);
-  --font-weight-strong: var(--font-weight-semibold);
+  --font-weight-semibold: 600;
   --font-body: var(--theme-font-body);
 
-  --spacing-hairline: 1px;
-  --spacing-tight: 0.25rem;
-  --spacing-related: 0.5rem;
-  --spacing-snug: 0.75rem;
-  --spacing-part: 1rem;
-  --spacing-cluster: 1.5rem;
-  --spacing-region: 2rem;
-  --spacing-section: 4rem;
-  --spacing-gutter: var(--theme-spacing-gutter);
-  --spacing-showcase: var(--theme-spacing-showcase);
-  --spacing-agenda-top: var(--theme-spacing-agenda-top);
-  --spacing-footer-top: 3rem;
-  --spacing-button-gap: var(--theme-spacing-button-gap);
-  --spacing-nav-item-inline: var(--theme-spacing-nav-item-inline);
-  --spacing-nav-item-inline-row: var(--theme-spacing-nav-item-inline-row);
-  --spacing-nav-item-block: var(--theme-spacing-nav-item-block);
+  --spacing-px: 1px;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-16: 4rem;
   --spacing-agenda-hour: 4rem;
   --spacing-agenda-room-min: 8rem;
   --spacing-agenda-row: 0.75rem;
@@ -135,7 +105,7 @@
   --spacing-topbar: 4rem;
   /* The front header holds the site logo, as tall as its variant (ImageVariants::SITE_LOGO). */
   --spacing-site-logo: 3.75rem;
-  --spacing-site-header: calc(var(--spacing-site-logo) + 2 * var(--spacing-related));
+  --spacing-site-header: calc(var(--spacing-site-logo) + 2 * var(--spacing-2));
   --spacing-panel-narrow: 14rem;
   --spacing-panel: 16rem;
   --spacing-media: 25%;
@@ -147,27 +117,20 @@
   --container-dialog-narrow: 28rem;
   --container-toast: 24rem;
 
-  --radius-badge: var(--radius-sm);
-  --radius-control: var(--radius-md);
-  --radius-surface: var(--theme-radius-surface);
-  --radius-nav-item: var(--theme-radius-surface);
-  --radius-pill: calc(infinity * 1px);
-  --radius-square: 0;
+  --radius-md: 0.375rem;
 
-  --border-width-hairline: 1px;
-  --border-width-strong: 2px;
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
 
   --shadow-raised: var(--shadow-xs);
   --shadow-floating: var(--shadow-lg);
-  --shadow-modal: var(--shadow-lg);
 
   --z-index-raised: 10;
-  --z-index-sticky: var(--theme-z-index-sticky);
+  --z-index-sticky: 20;
   --z-index-overlay: 50;
 
   --opacity-inactive: 50%;
-  --ring-width-focus: 2px;
-  --ring-width-mark: 2px;
+  --ring-width-thick: 2px;
   --ease-base: var(--ease-in-out);
 }
 
@@ -187,50 +150,27 @@
   transition-duration: var(--motion-duration);
 }
 
-[data-theme="front"] {
-  --theme-font-body: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --theme-brand: var(--color-red-500);
-  --theme-on-brand: var(--color-white);
-  --theme-brand-hover: var(--color-red-600);
+/* What every page starts from. A palette sets the brand and secondary slots only. */
+[data-theme] {
   --theme-background: var(--color-white);
   --theme-foreground: var(--color-black);
-  --theme-card: var(--color-white);
-  --theme-popover: var(--color-white);
   --theme-primary: var(--theme-brand);
   --theme-primary-foreground: var(--theme-on-brand);
   --theme-primary-hover: var(--theme-brand-hover);
+  --theme-muted: var(--color-gray-50);
+  --theme-muted-foreground: var(--color-gray-600);
+  --theme-border: var(--color-gray-300);
+}
+
+/* The palettes: the front's own, which a year may replace, and the admin's. */
+[data-theme="front"] {
+  --theme-brand: var(--color-red-500);
+  --theme-on-brand: var(--color-white);
+  --theme-brand-hover: var(--color-red-600);
   --theme-link-hover: var(--color-red-700);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
-  --theme-muted: var(--color-gray-50);
-  --theme-muted-foreground: var(--color-gray-500);
-  --theme-subtle-foreground: var(--color-gray-400);
-  --theme-accent: var(--color-gray-50);
-  --theme-accent-foreground: var(--color-black);
-  /* The front marks the current page by its colour alone. */
-  --theme-selected: transparent;
-  --theme-selected-foreground: var(--theme-brand);
-  --theme-nav-item-hover: var(--color-gray-100);
-  --theme-nav-item-hover-foreground: var(--theme-accent-foreground);
-  --theme-border: var(--color-gray-300);
-  --theme-input: var(--color-gray-300);
-  --theme-ring: var(--theme-brand);
-  --theme-destructive: var(--color-red-600);
-  --theme-destructive-foreground: var(--color-white);
-  --theme-destructive-hover: var(--color-red-700);
-  --theme-destructive-muted: var(--color-red-50);
-  --theme-destructive-muted-foreground: var(--color-red-800);
-  --theme-success: var(--color-green-500);
-  --theme-success-muted: var(--color-green-50);
-  --theme-success-muted-foreground: var(--color-green-800);
-  --theme-warning: var(--color-yellow-500);
-  --theme-warning-muted: var(--color-yellow-50);
-  --theme-warning-muted-foreground: var(--color-yellow-800);
-  --theme-info: var(--color-blue-500);
-  --theme-info-foreground: var(--color-white);
-  --theme-info-muted: var(--color-blue-50);
-  --theme-info-muted-foreground: var(--color-blue-800);
-  --theme-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --theme-font-body: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --theme-text-headline: var(--text-3xl);
   --theme-text-headline-leading: var(--text-3xl--line-height);
   --theme-text-title: var(--text-2xl);
@@ -242,60 +182,16 @@
   --theme-text-nav-item: var(--text-base);
   --theme-text-nav-item-leading: var(--text-base--line-height);
   --theme-text-nav-item-weight: var(--font-weight-normal);
-  --theme-spacing-gutter: 1rem;
-  --theme-spacing-showcase: 1.25rem;
-  --theme-spacing-agenda-top: 2.5rem;
-  --theme-spacing-button-gap: 0.25rem;
-  --theme-spacing-nav-item-inline: 1rem;
-  --theme-spacing-nav-item-inline-row: 0.5rem;
-  --theme-spacing-nav-item-block: 0.5rem;
-  --theme-radius-surface: var(--radius-sm);
-  --theme-z-index-sticky: 50;
 }
 
 [data-theme="admin"] {
-  --theme-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --theme-brand: var(--color-blue-600);
   --theme-on-brand: var(--color-white);
   --theme-brand-hover: var(--color-blue-700);
-  --theme-background: var(--color-gray-50);
-  --theme-foreground: var(--color-gray-900);
-  --theme-card: var(--color-white);
-  --theme-popover: var(--color-white);
-  --theme-primary: var(--theme-brand);
-  --theme-primary-foreground: var(--theme-on-brand);
-  --theme-primary-hover: var(--theme-brand-hover);
   --theme-link-hover: var(--color-blue-800);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
-  --theme-muted: var(--color-gray-100);
-  --theme-muted-foreground: var(--color-gray-500);
-  --theme-subtle-foreground: var(--color-gray-400);
-  --theme-accent: var(--color-gray-100);
-  --theme-accent-foreground: var(--color-gray-900);
-  --theme-selected: var(--color-blue-50);
-  --theme-selected-foreground: var(--color-blue-700);
-  --theme-nav-item-hover: var(--theme-accent);
-  --theme-nav-item-hover-foreground: var(--theme-accent-foreground);
-  --theme-border: var(--color-gray-200);
-  --theme-input: var(--color-gray-300);
-  --theme-ring: var(--color-blue-500);
-  --theme-destructive: var(--color-red-600);
-  --theme-destructive-foreground: var(--color-white);
-  --theme-destructive-hover: var(--color-red-700);
-  --theme-destructive-muted: var(--color-red-50);
-  --theme-destructive-muted-foreground: var(--color-red-800);
-  --theme-success: var(--color-green-500);
-  --theme-success-muted: var(--color-green-50);
-  --theme-success-muted-foreground: var(--color-green-800);
-  --theme-warning: var(--color-yellow-500);
-  --theme-warning-muted: var(--color-yellow-50);
-  --theme-warning-muted-foreground: var(--color-yellow-800);
-  --theme-info: var(--color-blue-500);
-  --theme-info-foreground: var(--color-white);
-  --theme-info-muted: var(--color-blue-50);
-  --theme-info-muted-foreground: var(--color-blue-800);
-  --theme-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
+  --theme-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
   --theme-text-headline: var(--text-xl);
   --theme-text-headline-leading: var(--text-xl--line-height);
   --theme-text-title: var(--text-base);
@@ -307,30 +203,43 @@
   --theme-text-nav-item: var(--text-sm);
   --theme-text-nav-item-leading: var(--text-sm--line-height);
   --theme-text-nav-item-weight: var(--font-weight-medium);
-  --theme-spacing-gutter: 1.5rem;
-  --theme-spacing-showcase: 1rem;
-  --theme-spacing-agenda-top: 2rem;
-  --theme-spacing-button-gap: 0.5rem;
-  --theme-spacing-nav-item-inline: 0.75rem;
-  --theme-spacing-nav-item-inline-row: 0.75rem;
-  --theme-spacing-nav-item-block: 0.375rem;
-  --theme-radius-surface: var(--radius-md);
-  --theme-z-index-sticky: 20;
 }
 
 /*
- * On the strip (`bg-strip`, which keeps the brand) the brand and its foreground trade places, so every atom keeps its default
- * look: a primary button turns white, text and rules follow the strip's foreground.
+ * A tone gives one region its own colours, so every atom in it keeps its default look. On a strip the
+ * brand is the background and trades places with its foreground: a primary button turns white, text
+ * and rules follow the strip's foreground.
  */
 [data-tone="inverse"] {
+  --theme-background: var(--theme-brand);
+  --theme-foreground: var(--theme-on-brand);
   --theme-primary: var(--theme-on-brand);
   --theme-primary-foreground: var(--theme-brand);
   --theme-primary-hover: var(--theme-on-brand);
-  --theme-foreground: var(--theme-on-brand);
+  --theme-muted: var(--theme-brand-hover);
   --theme-muted-foreground: var(--theme-on-brand);
   --theme-border: var(--theme-on-brand);
-  --theme-muted: var(--theme-brand-hover);
-  --theme-ring: var(--theme-on-brand);
+}
+
+/* A status tints its region's quiet surface and text from its one colour. */
+[data-tone="destructive"] {
+  --theme-muted: color-mix(in oklab, var(--color-destructive) 7%, var(--color-white));
+  --theme-muted-foreground: color-mix(in oklab, var(--color-destructive) 62%, var(--color-black));
+}
+
+[data-tone="success"] {
+  --theme-muted: color-mix(in oklab, var(--color-success) 7%, var(--color-white));
+  --theme-muted-foreground: color-mix(in oklab, var(--color-success) 62%, var(--color-black));
+}
+
+[data-tone="warning"] {
+  --theme-muted: color-mix(in oklab, var(--color-warning) 7%, var(--color-white));
+  --theme-muted-foreground: color-mix(in oklab, var(--color-warning) 62%, var(--color-black));
+}
+
+[data-tone="info"] {
+  --theme-muted: color-mix(in oklab, var(--color-info) 7%, var(--color-white));
+  --theme-muted-foreground: color-mix(in oklab, var(--color-info) 62%, var(--color-black));
 }
 
 /* Each theme paints the page it names; layouts set no colour of their own. */

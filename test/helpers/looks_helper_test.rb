@@ -4,7 +4,7 @@ require "test_helper"
 
 class LooksHelperTest < ActionView::TestCase
   test "names a look and adds the caller's layout" do
-    assert_equal "#{DesignSystem.registry.look(:stack, gap: :part)} lg:hidden", look(:stack, gap: :part, class: "lg:hidden")
+    assert_equal "#{DesignSystem.registry.look(:stack, gap: 4)} lg:hidden", look(:stack, gap: 4, class: "lg:hidden")
   end
 
   test "refuses a look written by the caller" do

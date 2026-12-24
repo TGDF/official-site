@@ -21,7 +21,7 @@ module Templates
         page.with_sessions(title: "Aotoki 的議程", id: "sessions") { "Talk" }
       end
 
-      assert_selector "section#sessions.bg-strip h2 + hr + div", text: "Talk"
+      assert_selector "section#sessions.bg-background h2 + hr + div", text: "Talk"
       assert_selector "section#sessions h2", text: "Aotoki 的議程"
     end
 

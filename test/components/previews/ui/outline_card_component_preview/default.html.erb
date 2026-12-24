@@ -3,7 +3,7 @@
     <%= render Ui::OutlineCardComponent.new(title:, level: 3, centered:) do |card| %>
       <p class="grow">Body of the card</p>
       <% card.with_action do %>
-        <%= render(Ui::ButtonComponent.new(size: :xl, shape: :pill, href: "#")) { "Buy now" } %>
+        <%= render(Ui::ButtonComponent.new(size: :xl, href: "#")) { "Buy now" } %>
       <% end %>
     <% end %>
   </div>

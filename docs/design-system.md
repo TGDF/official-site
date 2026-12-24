@@ -1,6 +1,6 @@
 # Design System
 
-The front site and the admin share one design system: one token vocabulary, one registry of looks and one set of components. No component belongs to a site. Where the sites must differ, a theme gives a different value.
+The front site and the admin share one design system: one token vocabulary, one registry of looks and one set of components. No component belongs to a site. Where the sites must differ, a palette gives a different colour.
 
 | Site part | Shells | Theme |
 |---|---|---|
@@ -86,7 +86,7 @@ A level is recorded in the catalogue and in its preview's notes, not in a folder
 
 ## Tokens
 
-A token names a design value, and `theme.css` holds only tokens: `@theme inline` variables and the scopes that set them, as shadcn/ui does ([theming](https://ui.shadcn.com/docs/theming)). Tailwind turns each token into utilities, such as `bg-card` or `gap-part`.
+A token names a design value, and `theme.css` holds only tokens: `@theme inline` variables and the scopes that set them, as shadcn/ui does ([theming](https://ui.shadcn.com/docs/theming)). Tailwind turns each token into utilities, such as `bg-muted` or `gap-4`.
 
 ```
 ┌─────────────┐ picked by ┌────────────────┐ read by ┌───────────┐ makes ┌─────────────┐
@@ -95,7 +95,7 @@ A token names a design value, and `theme.css` holds only tokens: `@theme inline`
 ```
 
 - (a) Tailwind's colours and scales.
-- (b) `--theme-*`, set per `data-theme`. A fixed token, such as `--spacing-part`, has one value and no slot.
+- (b) `--theme-*`, for a value that a palette or a tone changes. A fixed token, such as `--spacing-4`, has one value and no slot.
 
 `@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base` and two utilities.
 
@@ -106,12 +106,12 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Group | Namespace | Example |
 |---|---|---|
 | Colour | `--color-*` | `bg-primary`, `text-muted-foreground` |
-| Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-title`, `font-strong` |
-| Spacing | `--spacing-*` | `gap-related`, `px-gutter`, `h-control-md` |
+| Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-title`, `font-semibold` |
+| Spacing | `--spacing-*` | `gap-2`, `px-4`, `h-control-md` |
 | Width | `--container-*` | `max-w-dialog` |
-| Shape | `--radius-*`, `--border-width-*` | `rounded-surface`, `border-hairline` |
+| Shape | `--radius-*`, `--border-width-*` | `rounded-md`, `border-thin` |
 | Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
-| State | `--opacity-*`, `--ring-width-*` | `opacity-inactive`, `ring-focus` |
+| State | `--opacity-*`, `--ring-width-*` | `opacity-inactive`, `ring-thick` |
 | Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
 
 Tailwind has no namespace for durations, so `duration-base` is an `@utility` reading `--motion-duration`, which is `0ms` under `prefers-reduced-motion`. `prose-theme` is the other utility: it points the typography plugin's colours at the theme slots.
@@ -122,42 +122,44 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 
 | Role | Use |
 |---|---|
-| `background`, `foreground` | The page and its text |
-| `card`, `popover` | A surface resting on the page, or floating above it |
-| `primary`, `strip` | The main action; the full-width brand strip |
-| `secondary`, `muted`, `accent` | A filled, a quiet, and a hovered surface |
-| `selected` | The current or selected item |
-| `border`, `input`, `ring` | Edges, form fields and focus |
-| `destructive`, `success`, `warning`, `info` | Status, with `-muted` for its quiet surface |
+| `background`, `foreground` | The page, every panel on it, and their text |
+| `primary` | The main action, the focus ring and the brand strip |
+| `secondary`, `muted`, `track` | A filled, a quiet or hovered, and a recessed surface |
+| `selected` | The current or selected item, a tint of the brand |
+| `border` | Every edge and rule |
+| `destructive`, `success`, `warning`, `info` | Status |
 | `scrim` | The shade behind a dialog |
 
-A state colour is a role of its own: `primary-hover`, `link-hover`, `destructive-hover`, `nav-item-hover` and `subtle-foreground`. Each theme picks its value from the palette, and markup never adds an opacity modifier such as `/90`.
+A state is the role with its suffix, as `primary-hover` or `link-hover`. Markup never adds an opacity modifier such as `/90`. A panel stands out by its edge and shadow, not by a fill of its own.
 
 ### Spacing Steps
 
-Spacing tokens name a distance by what it separates, never by its size.
+Spacing is a scale of seven steps, numbered in Tailwind's units of 4px. The registry takes no other step, so every distance is one of these.
 
-| Token | Size | Separates |
+| Step | Size | Usually separates |
 |---|---|---|
-| `hairline` | 1px | A one-pixel edge |
-| `tight`, `related` | 4px, 8px | Lines inside a part; an icon and its text |
-| `snug`, `part` | 12px, 16px | Inside a control; parts of a molecule |
-| `cluster`, `region` | 24px, 32px | Molecules; regions of a page |
-| `section` | 64px | Sections of a front page |
-| `gutter`, `showcase` | Per theme | The page's edge; a front showcase |
+| `px` | 1px | A one-pixel edge |
+| `1`, `2` | 4px, 8px | Lines inside a part; an icon and its text |
+| `3`, `4` | 12px, 16px | Inside a control; parts of a molecule, the page's edge |
+| `6`, `8` | 24px, 32px | Molecules; regions of a page |
+| `16` | 64px | Sections of a front page |
 
-A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. It is added only when that part needs it. `--spacing-site-header` is the front header's height, its logo's plus padding, so a part can stick below the header.
+A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. `--spacing-site-header` is the front header's height, its logo's plus padding, so a part can stick below the header.
 
 ### Token Names
 
-A token name must not make Tailwind reread a layout class. `--spacing-block` would turn `inline-block` from a display into an inline size. The registry refuses to load while a layout class it holds is also a token utility.
+A token's name is a combination its namespace allows. The registry file's `tokens` lists the words and the combinations, so a new role brings its suffixes and an unlisted word is refused.
 
-```text
-config/design_system.json:
-button.slots.form: a token also makes `inline-block`; rename the token
-```
+| Namespace | Combination | Example |
+|---|---|---|
+| Colour | role, role-`foreground`, role-`hover` | `primary-hover` |
+| Text | category, category-size | `heading-lg` |
+| Font weight, radius | A weight; a size | `semibold`, `md` |
+| Border and ring width | A thickness | `thin` |
+| Shadow | A level | `floating` |
+| Spacing | A step | `4` |
 
-Pick a name no layout class ends in, such as `cluster` instead of `block`.
+`pending` lists the names older than the rule; it only shrinks. A token that nothing uses is refused too. So is one that makes Tailwind reread a layout class: `--spacing-block` would turn `inline-block` into a size.
 
 ### Surfaces
 
@@ -165,11 +167,11 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 
 | Panel | Look | Fill, elevation |
 |---|---|---|
-| Panel on the page | `surface` `raised` | `card`, `shadow-raised` |
-| Menu, popover, carried copy | `overlay` `floating` | `popover`, `shadow-floating` |
-| Dialog | `overlay` `modal` | `popover`, `shadow-modal` |
+| Panel on the page | `surface` `raised` | `background`, `shadow-raised` |
+| Menu, popover, carried copy | `overlay` `floating` | `background`, `shadow-floating` |
+| Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
-| Sidebar | `surface` `flat` | `card`, flat |
+| Sidebar | `surface` `flat` | `background`, flat |
 | Agenda slot, breadcrumb | `surface` `muted` | `muted`, flat |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
@@ -189,27 +191,27 @@ An image's box comes from its variant in `ImageVariants`, so every size an image
 
 ## Themes
 
-A theme sets every `--theme-*` slot for one site. Both themes set the same names, so any part renders in either, and the sites differ by value only.
+A theme is a palette: the six colours a year may change. The admin is one more palette, so any part renders the same on either site and only the brand differs.
 
 ```css
 [data-theme="front"] { --theme-brand: var(--color-red-500); }
 [data-theme="admin"] { --theme-brand: var(--color-blue-600); }
 ```
 
-Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
+`[data-theme]` sets every other slot once for both. Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
 
 ### Tone Scope
 
-`[data-tone="inverse"]` trades the brand and its foreground inside one region, so every atom there keeps its default look in the region's colours.
+A `data-tone` gives one region its own colours, so every atom in it keeps its default look.
 
-| Slot | Inside the scope |
-|---|---|
-| `primary`, `primary-hover` | The brand's foreground |
-| `primary-foreground` | The brand |
-| `foreground`, `muted-foreground`, `border`, `ring` | The brand's foreground |
-| `muted` | The brand's hover colour |
+| Tone | Slot | Inside the scope |
+|---|---|---|
+| `inverse` | `background`, `primary-foreground` | The brand |
+| `inverse` | `foreground`, `muted-foreground`, `border`, `primary` | The brand's foreground |
+| `inverse` | `muted` | The brand's hover colour |
+| `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
 
-The `Strip` atom sets the scope, so a primary button on the strip turns white and rich text follows through `prose-theme`. A part used by only one site, such as the sidebar, stays neutral and takes its look from the theme.
+The `Strip` atom sets `inverse`, so a primary button on the strip turns white and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each.
 
 ### Site Palette
 
@@ -254,7 +256,7 @@ An entry has a root slot and named slots. Each axis adds classes to the root, or
 "button": {
   "base": "items-center gap-button-gap @focus @disabled",
   "slots": { "form": "inline-block" },
-  "variants": { "size": { "sm": "inline-flex h-control-sm px-snug text-label" } },
+  "variants": { "size": { "sm": "inline-flex h-control-sm px-3 text-label" } },
   "defaults": { "size": "md", "shape": { "by": "variant", "surface": ["raised"], "else": "square" } },
   "multiple": ["interactions"],
   "required": ["role"],
@@ -300,7 +302,7 @@ Running now rings a surface, turns a strip to the brand colour and tones text pr
 `LooksHelper#look` asks the registry for an entry's slot at the chosen axes. A caller adds its own classes through `class:`, and those may only be layout.
 
 ```erb
-<div class="<%= look(:stack, gap: :cluster) %>">
+<div class="<%= look(:stack, gap: 6) %>">
 <%= tag.div(class: look(:surface, variant: :muted, padding: :md, class: "hidden lg:block")) %>
 ```
 
@@ -319,10 +321,10 @@ Running now rings a surface, turns a strip to the brand colour and tones text pr
 | Kind | Example | Written in |
 |---|---|---|
 | Layout | `flex`, `hidden`, `col-(--column)`, `m-auto` | Anywhere |
-| Token | `bg-card`, `gap-part`, `rounded-control` | The registry |
+| Token | `bg-muted`, `gap-4`, `rounded-md` | The registry |
 | Look keyword | `truncate`, `border-dashed`, `-translate-y-1/2` | The registry |
 | Vendor | `fa`, `fa-*`, `prose` | The registry |
-| Raw | `bg-blue-600`, `w-[20px]`, `p-4` | Nowhere |
+| Raw | `bg-blue-600`, `w-[20px]`, `p-5` | Nowhere |
 
 Layout arranges without a value: display, position, flex and grid, sizing keywords, interactivity and accessibility. A margin other than `m-auto` or `m-0` is placement, so it comes from an entry.
 
@@ -431,16 +433,16 @@ A view writes no margin and no look. Markup repeated on two or more views belong
 
 | `width:` | Places the section |
 |---|---|
-| `contained` | In the page's container, inside the gutter |
-| `inset` | Inset by the gutter, with the container inside |
+| `contained` | In the page's container |
+| `inset` | Inset from the page's edge, with the container inside |
 | `full` | Across the full width, such as a strip or a slider |
 
 | `rhythm:` | Spaces it by |
 |---|---|
 | `none` | Nothing |
-| `page`, `section` | `region` or `section` above and below |
-| `showcase`, `blocks` | The theme's `showcase` step |
-| `days` | Each child at the agenda's top and region |
+| `page`, `section` | Step `8` or `16` above and below |
+| `showcase` | Step `4` above and below |
+| `days` | Step `8` above and below each child |
 
 An empty section takes its margin away with it.
 
@@ -631,7 +633,7 @@ A scheduled session is part of its slot, and only an unscheduled one is carried,
 
 | Moment | Shows |
 |---|---|
-| Carrying | A dashed place, and a `popover` copy following the pointer |
+| Carrying | A dashed place, and a `floating` copy following the pointer |
 | Escape | The part back in its place |
 | A save | The editor refreshed |
 | A refused change | Its form, with the reason |
@@ -712,6 +714,7 @@ Lookbook runs at `/lookbook` in development.
 | A hand-written class is layout | Herb rule `design-system-layout-only`, RuboCop `DesignSystem/LayoutOnly` |
 | Every registry class is a token, keyword, vendor class or layout | Registry loading, `DesignSystem::RegistryTest` |
 | No token rewrites a layout class | Registry loading, `DesignSystem::RegistryTest` |
+| Every token has an allowed name and a use | `DesignSystem::TokenNamesTest` |
 | `theme.css` holds tokens only | `DesignSystem::StylesheetTest` |
 | Translations hold text only | `DesignSystem::TranslationsTest` |
 | Every source adds no look the registry lacks | `DesignSystem::BuildTest` |

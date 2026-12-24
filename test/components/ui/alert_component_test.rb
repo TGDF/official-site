@@ -8,34 +8,34 @@ module Ui
       render_inline(AlertComponent.for_flash("alert", "Failed"))
 
       assert_selector "[role=alert][aria-live=assertive]", text: "Failed"
-      assert_equal look(:alert, variant: :destructive), classes(page.find("[role=alert]"))
+      assert_equal look(:alert), classes(page.find("[role=alert][data-tone=destructive]"))
     end
 
     test "announces other flashes politely" do
       render_inline(AlertComponent.for_flash("unknown", "Note"))
 
       assert_selector "[role=alert][aria-live=polite]", text: "Note"
-      assert_equal look(:alert, variant: :info), classes(page.find("[role=alert]"))
+      assert_equal look(:alert), classes(page.find("[role=alert][data-tone=info]"))
     end
 
     test "shows the status's icon beside its message" do
       render_inline(AlertComponent.for_flash("warning", "Check"))
 
       assert_selector "[role=alert] i.fa-exclamation-triangle + span", text: "Check"
-      assert_equal look(:alert, :message, variant: :warning), classes(page.find("span", text: "Check"))
+      assert_equal look(:alert, :message), classes(page.find("span", text: "Check"))
     end
 
     test "floats over the page" do
       render_inline(AlertComponent.for_flash("notice", "Saved", mode: :floating))
 
-      assert_equal look(:alert, variant: :success, mode: :floating), classes(page.find("[role=alert]", text: "Saved"))
+      assert_equal look(:alert, mode: :floating), classes(page.find("[role=alert][data-tone=success]", text: "Saved"))
     end
 
     test "lists what it reports under the message and stays until it is fixed" do
       render_inline(AlertComponent.new(variant: :destructive, message: "2 errors")) { "<ul><li>Name is blank</li></ul>".html_safe }
 
       assert_selector "[role=alert] li", text: "Name is blank"
-      assert_equal look(:alert, :content, variant: :destructive), classes(page.find("div:has(> ul)"))
+      assert_equal look(:alert, :content), classes(page.find("div:has(> ul)"))
       assert_no_selector "button"
     end
 

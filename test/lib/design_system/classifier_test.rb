@@ -9,12 +9,12 @@ class DesignSystem::ClassifierTest < ActiveSupport::TestCase
     {
       "lg:flex" => :layout, "hidden" => :layout, "min-w-0" => :layout, "grid-cols-3" => :layout, "sr-only" => :layout,
       "group/menu" => :layout, "h-(--embed-height)" => :layout, "cursor-pointer" => :layout, "mx-auto" => :layout,
-      "text-primary" => :token, "hover:bg-primary-hover" => :token, "p-part" => :token, "-mb-hairline" => :token,
-      "text-icon-md!" => :token, "rounded-surface" => :token, "z-overlay" => :token, "border-b-hairline" => :token,
-      "font-strong" => :token, "duration-base" => :token, "max-w-dialog" => :token, "scroll-mt-site-header" => :token,
+      "text-primary" => :token, "hover:bg-primary-hover" => :token, "p-4" => :token, "-mb-px" => :token,
+      "text-icon-md!" => :token, "rounded-md" => :token, "z-overlay" => :token, "border-b-thin" => :token,
+      "font-semibold" => :token, "duration-base" => :token, "max-w-dialog" => :token, "scroll-mt-site-header" => :token,
       "truncate" => :keyword, "text-center" => :keyword, "-translate-y-1/2" => :keyword,
       "fa-calendar" => :vendor, "prose" => :vendor,
-      "p-4" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-md" => :raw, "w-1/3" => :raw
+      "p-5" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-lg" => :raw, "w-1/3" => :raw
     }.each { |name, kind| assert_equal kind, @classifier.kind(name), name }
   end
 

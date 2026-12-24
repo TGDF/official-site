@@ -19,7 +19,7 @@ module Ui
     test "draws the item ui-sdk highlights" do
       render_inline(MenuItemComponent.new(href: "/sites/1")) { "2026" }
 
-      assert_selector "a.data-highlighted\\:bg-accent.focus-visible\\:ring-ring"
+      assert_selector "a.data-highlighted\\:bg-muted.focus-visible\\:ring-primary"
       assert_equal DesignSystem.registry.look(:menu_item), page.find("a")[:class]
     end
 
@@ -35,7 +35,7 @@ module Ui
         page.find("a")[:class].split
       end
 
-      assert_equal %w[text-foreground data-highlighted:text-accent-foreground], default - link
+      assert_equal %w[text-foreground data-highlighted:text-foreground], default - link
       assert_equal %w[text-primary data-highlighted:text-link-hover], link - default
     end
   end

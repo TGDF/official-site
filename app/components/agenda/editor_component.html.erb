@@ -1,4 +1,4 @@
-<%= tag.agenda_editor(class: look(:stack, gap: :part), scale: DEFAULT_SCALE, "first-minute": first_minute, "last-minute": last_minute, step: STEP,
+<%= tag.agenda_editor(class: look(:stack, gap: 4), scale: DEFAULT_SCALE, "first-minute": first_minute, "last-minute": last_minute, step: STEP,
                       data: { controller: "agenda-editor",
                               action: "sessionmove->agenda-editor#placeSession slotchange->agenda-editor#moveSlot slotdraw->agenda-editor#drawSlot roommove->agenda-editor#moveRoom",
                               agenda_editor_day_value: @day.id, agenda_editor_new_slot_url_value: new_admin_slot_path, agenda_editor_frame_value: FRAME }) do %>
@@ -8,10 +8,10 @@
     <% end %>
   <% end %>
   <%= writer %>
-  <div class="<%= look(:row, gap: :part, align: :start) %>">
+  <div class="<%= look(:row, gap: 4, align: :start) %>">
     <%= tag.agenda_tray(class: look(:agenda_editor, :tray), aria: { label: t(".unscheduled") }, data: { list: "tray" }) do %>
       <%= render(Ui::HeadingComponent.new(level: 3, role: :title)) { t(".unscheduled") } %>
-      <%= render(Ui::TextComponent.new(tone: :inherit, role: :caption, weight: :emphasis, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, role: :caption, weight: :strong, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
       <% @unscheduled.each do |session| %>
         <%= session_item(session) %>
       <% end %>

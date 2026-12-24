@@ -20,7 +20,7 @@ module Ui
     test "rules down in the border colour and says so" do
       render_inline(SeparatorComponent.new(variant: :dashed, orientation: :vertical))
 
-      assert_selector "hr.border-dashed.border-border.border-l-hairline[aria-orientation=vertical]"
+      assert_selector "hr.border-dashed.border-border.border-l-thin[aria-orientation=vertical]"
     end
 
     test "takes the caller's layout" do

@@ -50,40 +50,80 @@
       "prose"
     ]
   },
+  "tokens": {
+    "parts": {
+      "role": [
+        "background", "foreground", "muted", "track", "border", "primary",
+        "secondary", "selected", "link", "scrim", "destructive", "success",
+        "warning", "info"
+      ],
+      "on": "foreground",
+      "state": "hover",
+      "category": ["heading", "body"],
+      "size": ["sm", "md", "lg"],
+      "weight": ["regular", "medium", "semibold", "bold"],
+      "thickness": ["thin", "thick"],
+      "level": ["raised", "floating"],
+      "step": ["px", "1", "2", "3", "4", "6", "8", "16"]
+    },
+    "names": {
+      "color": ["role", "role-on", "role-state"],
+      "text": ["category", "category-size"],
+      "font-weight": ["weight"],
+      "spacing": ["step"],
+      "radius": ["size"],
+      "border-width": ["thickness"],
+      "ring-width": ["thickness"],
+      "shadow": ["level"]
+    },
+    "pending": {
+      "text": [
+        "display", "headline", "title", "subtitle", "teaser-title", "slot-title",
+        "label", "caption", "nav-item", "icon-sm", "icon-md", "icon-lg"
+      ],
+      "spacing": [
+        "agenda-hour", "agenda-room-min", "agenda-row", "resize-handle", "badge", "control-sm",
+        "control-md", "control-lg", "color-area", "color-track", "icon-sm", "icon-md",
+        "icon-lg", "avatar", "cell-min", "embed-min", "topbar", "site-logo",
+        "site-header", "panel-narrow", "panel", "media", "news-thumbnail", "article-main",
+        "article-aside"
+      ]
+    }
+  },
   "fragments": {
-    "focus": "focus-visible:outline-none focus-visible:ring-focus focus-visible:ring-ring",
+    "focus": "focus-visible:outline-none focus-visible:ring-thick focus-visible:ring-primary",
     "disabled": "disabled:pointer-events-none disabled:opacity-inactive",
     "invalid": "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
-    "hover": "hover:bg-accent hover:text-accent-foreground",
+    "hover": "hover:bg-muted hover:text-foreground",
     "quiet": "hover:text-foreground",
-    "highlighted": "data-highlighted:bg-accent data-highlighted:text-accent-foreground",
-    "selected": "aria-selected:bg-selected aria-selected:text-selected-foreground",
-    "current": "aria-current:bg-selected aria-current:text-selected-foreground",
-    "carried": "cursor-grab touch-none select-none data-dragging:border-dashed data-dragging:opacity-inactive data-drag-preview:bg-popover data-drag-preview:shadow-floating",
+    "highlighted": "data-highlighted:bg-muted data-highlighted:text-foreground",
+    "selected": "aria-selected:bg-selected aria-selected:text-primary-hover",
+    "current": "aria-current:bg-selected aria-current:text-primary-hover",
+    "carried": "cursor-grab touch-none select-none data-dragging:border-dashed data-dragging:opacity-inactive data-drag-preview:bg-background data-drag-preview:shadow-floating",
     "moved": "data-dragging:z-raised data-dragging:shadow-floating data-resizing:z-raised data-resizing:shadow-floating",
     "reordered": "cursor-grab touch-none data-dragging:relative data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing",
     "resized": "touch-none data-resizing:absolute data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing",
-    "drop_target": "data-active:border-primary data-active:bg-accent data-active:text-accent-foreground",
-    "empty": "data-empty:border-hairline data-empty:border-dashed data-empty:border-border",
-    "current_time": "aria-[current=time]:ring-mark aria-[current=time]:ring-primary"
+    "drop_target": "data-active:border-primary data-active:bg-muted data-active:text-foreground",
+    "empty": "data-empty:border-thin data-empty:border-dashed data-empty:border-border",
+    "current_time": "aria-[current=time]:ring-thick aria-[current=time]:ring-primary"
   },
   "looks": {
     "color_picker": {
       "slots": {
-        "root": "flex items-center gap-related",
-        "trigger": "shrink-0 size-control-md rounded-control border-hairline border-input p-tight cursor-pointer @focus",
-        "swatch": "block size-full rounded-control bg-(--color-picker-color)",
+        "root": "flex items-center gap-2",
+        "trigger": "shrink-0 size-control-md rounded-md border-thin border-border p-1 cursor-pointer @focus",
+        "swatch": "block size-full rounded-md bg-(--color-picker-color)",
         "value": "min-w-0 flex-1",
         "content": [
           {
             "ref": "overlay",
             "level": "floating"
           },
-          "p-tight z-overlay flex w-panel flex-col gap-related"
+          "p-1 z-overlay flex w-panel flex-col gap-2"
         ],
-        "area": "relative block h-color-area w-full rounded-control bg-(image:--color-area-background)",
-        "slider": "relative block h-color-track w-full rounded-control bg-(image:--color-slider-background)",
-        "thumb": "block size-icon-md -translate-1/2 rounded-full border-hairline border-background shadow-raised bg-(--color-picker-color) @focus"
+        "area": "relative block h-color-area w-full rounded-md bg-(image:--color-area-background)",
+        "slider": "relative block h-color-track w-full rounded-md bg-(image:--color-slider-background)",
+        "thumb": "block size-icon-md -translate-1/2 rounded-full border-thin border-background shadow-raised bg-(--color-picker-color) @focus"
       }
     },
     "heading": {
@@ -131,15 +171,13 @@
         },
         "tone": {
           "muted": "text-muted-foreground",
-          "subtle": "text-subtle-foreground",
           "inherit": null,
           "primary": "text-primary",
           "destructive": "text-destructive"
         },
         "weight": {
           "normal": null,
-          "emphasis": "font-emphasis",
-          "strong": "font-strong"
+          "strong": "font-semibold"
         },
         "align": {
           "inherit": null,
@@ -177,7 +215,7 @@
           "underline": "hover:underline",
           "emphasis": "hover:text-link-hover",
           "inline": "underline hover:text-link-hover",
-          "image": "inline-block rounded-surface"
+          "image": "inline-block rounded-md"
         }
       },
       "defaults": {
@@ -185,7 +223,7 @@
       }
     },
     "badge": {
-      "base": "inline-flex h-badge items-center rounded-badge px-related text-caption whitespace-nowrap",
+      "base": "inline-flex h-badge items-center rounded-md px-2 text-caption whitespace-nowrap",
       "variants": {
         "variant": {
           "primary": "bg-primary text-primary-foreground",
@@ -239,7 +277,7 @@
       "variants": {
         "kind": {
           "video": "aspect-video min-h-embed-min w-full border-0",
-          "form": "h-(--embed-height) w-hairline min-w-full border-0"
+          "form": "h-(--embed-height) w-px min-w-full border-0"
         }
       },
       "required": [
@@ -247,15 +285,15 @@
       ]
     },
     "avatar": {
-      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-pill",
+      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-full",
       "slots": {
         "image": "block size-full object-cover"
       }
     },
     "site_mark": {
-      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-pill bg-primary",
+      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary",
       "slots": {
-        "dot": "block size-icon-sm rounded-pill bg-primary-foreground"
+        "dot": "block size-icon-sm rounded-full bg-primary-foreground"
       }
     },
     "separator": {
@@ -267,7 +305,7 @@
         },
         "orientation": {
           "horizontal": null,
-          "vertical": "h-full border-t-0 border-l-hairline"
+          "vertical": "h-full border-t-0 border-l-thin"
         }
       },
       "defaults": {
@@ -276,39 +314,38 @@
       }
     },
     "button": {
-      "base": "items-center justify-center gap-button-gap cursor-pointer @focus @disabled",
+      "base": "items-center justify-center gap-2 cursor-pointer @focus @disabled",
       "slots": {
         "form": "inline-block"
       },
       "variants": {
         "variant": {
           "primary": "bg-primary text-primary-foreground hover:bg-primary-hover",
-          "outline": "border-hairline border-input text-muted-foreground hover:bg-accent",
+          "outline": "border-thin border-border text-muted-foreground hover:bg-muted",
           "ghost": "text-muted-foreground hover:bg-muted",
           "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
-          "ghost_destructive": "text-destructive hover:bg-destructive-muted"
+          "ghost_destructive": "text-destructive hover:bg-muted"
         },
         "size": {
-          "sm": "inline-flex h-control-sm whitespace-nowrap px-snug text-label",
-          "md": "inline-flex h-control-md whitespace-nowrap px-part text-label",
-          "lg": "inline-flex h-control-lg whitespace-nowrap px-part text-label",
-          "xl": "inline-block px-region py-snug",
-          "inline": "inline px-part py-related"
+          "sm": "inline-flex h-control-sm whitespace-nowrap px-3 text-label",
+          "md": "inline-flex h-control-md whitespace-nowrap px-4 text-label",
+          "lg": "inline-flex h-control-lg whitespace-nowrap px-4 text-label",
+          "xl": "inline-block px-8 py-3",
+          "inline": "inline px-4 py-2"
         },
         "shape": {
-          "control": "rounded-control",
-          "pill": "rounded-pill",
-          "square": "rounded-square"
+          "rounded": "rounded-md",
+          "square": null
         }
       },
       "defaults": {
         "variant": "primary",
         "size": "md",
-        "shape": "control"
+        "shape": "rounded"
       }
     },
     "input": {
-      "base": "w-full rounded-control border-hairline border-input h-control-md px-snug py-tight text-body placeholder:text-subtle-foreground focus:border-ring focus:ring-ring focus-visible:border-transparent @focus @disabled @invalid"
+      "base": "w-full rounded-md border-thin border-border h-control-md px-3 py-1 text-body placeholder:text-muted-foreground focus:border-primary focus:ring-primary focus-visible:border-transparent @focus @disabled @invalid"
     },
     "select": {
       "slots": {
@@ -316,7 +353,7 @@
           {
             "ref": "input"
           },
-          "flex items-center justify-between gap-related bg-background text-left cursor-pointer data-placeholder:text-muted-foreground"
+          "flex items-center justify-between gap-2 bg-background text-left cursor-pointer data-placeholder:text-muted-foreground"
         ],
         "value": "truncate",
         "content": [
@@ -324,7 +361,7 @@
             "ref": "overlay",
             "level": "floating"
           },
-          "p-tight z-overlay max-h-(--available-height) min-w-(--anchor-width) overflow-auto"
+          "p-1 z-overlay max-h-(--available-height) min-w-(--anchor-width) overflow-auto"
         ],
         "item": [
           {
@@ -336,7 +373,7 @@
       }
     },
     "checkbox": {
-      "base": "inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center rounded-control border-hairline border-input bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary @focus @disabled @invalid",
+      "base": "inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center rounded-md border-thin border-border bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary @focus @disabled @invalid",
       "slots": {
         "indicator": "group hidden data-checked:inline-flex data-indeterminate:inline-flex",
         "check": "contents group-data-indeterminate:hidden",
@@ -344,7 +381,7 @@
       }
     },
     "file_input": {
-      "base": "flex flex-wrap items-center gap-snug",
+      "base": "flex flex-wrap items-center gap-3",
       "slots": {
         "trigger": [
           {
@@ -361,25 +398,25 @@
       "base": "break-words @empty @current_time",
       "variants": {
         "variant": {
-          "raised": "border-hairline border-border bg-card shadow-raised",
-          "flat": "bg-card",
+          "raised": "border-thin border-border bg-background shadow-raised",
+          "flat": "bg-background",
           "muted": "bg-muted text-foreground",
-          "outline": "border-hairline border-border",
-          "outline_strong": "border-strong border-border",
-          "dashed": "border-hairline border-dashed border-border",
+          "outline": "border-thin border-border",
+          "outline_strong": "border-thick border-border",
+          "dashed": "border-thin border-dashed border-border",
           "highlight": "bg-background text-primary"
         },
         "shape": {
-          "surface": "rounded-surface",
-          "square": "rounded-square"
+          "rounded": "rounded-md",
+          "square": null
         },
         "padding": {
           "none": null,
-          "compact": "px-related py-tight",
-          "sm": "p-related",
-          "md": "p-part",
-          "lg": "p-cluster",
-          "xl": "p-region"
+          "compact": "px-2 py-1",
+          "sm": "p-2",
+          "md": "p-4",
+          "lg": "p-6",
+          "xl": "p-8"
         },
         "interactions": {
           "selectable": "@hover @selected @focus",
@@ -396,7 +433,7 @@
         "variant": "raised",
         "shape": {
           "by": "variant",
-          "surface": [
+          "rounded": [
             "raised",
             "outline",
             "dashed"
@@ -416,23 +453,22 @@
       "base": "break-words",
       "variants": {
         "level": {
-          "floating": "rounded-surface border-hairline border-border bg-popover text-foreground shadow-floating",
-          "modal": "rounded-surface border-hairline border-border bg-popover text-foreground shadow-modal",
+          "floating": "rounded-md border-thin border-border bg-background text-foreground shadow-floating",
           "scrim": "bg-scrim"
         }
       }
     },
     "strip": {
-      "base": "break-words aria-[current=time]:bg-strip aria-[current=time]:text-strip-foreground",
+      "base": "break-words aria-[current=time]:bg-background aria-[current=time]:text-foreground",
       "variants": {
         "variant": {
-          "brand": "bg-strip text-strip-foreground",
+          "brand": "bg-background text-foreground",
           "secondary": "bg-secondary text-secondary-foreground"
         },
         "padding": {
-          "heading": "px-part py-related",
-          "part": "py-part",
-          "section": "py-section"
+          "heading": "px-4 py-2",
+          "part": "py-4",
+          "section": "py-16"
         }
       },
       "defaults": {
@@ -445,7 +481,7 @@
     "topbar": {
       "variants": {
         "variant": {
-          "bar": "flex h-topbar items-center justify-end gap-part border-b-hairline border-border bg-card px-cluster",
+          "bar": "flex h-topbar items-center justify-end gap-4 border-b-thin border-border bg-background px-6",
           "plain": "sticky top-0 z-sticky bg-background"
         }
       },
@@ -454,55 +490,32 @@
       }
     },
     "alert": {
-      "base": "flex items-center justify-between gap-snug rounded-surface border-hairline border-border p-part",
+      "base": "flex items-center justify-between gap-3 rounded-md border-thin border-border p-4 bg-muted text-muted-foreground",
       "slots": {
-        "column": "flex min-w-0 flex-col gap-related",
-        "row": "flex min-w-0 items-center gap-related",
-        "message": "min-w-0 break-words text-body font-emphasis",
+        "column": "flex min-w-0 flex-col gap-2",
+        "row": "flex min-w-0 items-center gap-2",
+        "message": "min-w-0 break-words text-body font-semibold",
         "content": "text-body",
-        "list": "grid list-inside list-disc gap-tight"
+        "list": "grid list-inside list-disc gap-1"
       },
       "variants": {
-        "variant": {
-          "destructive": {
-            "root": "bg-destructive-muted",
-            "message": "text-destructive-muted-foreground",
-            "content": "text-destructive-muted-foreground"
-          },
-          "success": {
-            "root": "bg-success-muted",
-            "message": "text-success-muted-foreground",
-            "content": "text-success-muted-foreground"
-          },
-          "warning": {
-            "root": "bg-warning-muted",
-            "message": "text-warning-muted-foreground",
-            "content": "text-warning-muted-foreground"
-          },
-          "info": {
-            "root": "bg-info-muted",
-            "message": "text-info-muted-foreground",
-            "content": "text-info-muted-foreground"
-          }
-        },
         "mode": {
           "inline": null,
           "floating": {
-            "root": "fixed inset-x-part top-part z-overlay mx-auto max-w-dialog-narrow shadow-floating"
+            "root": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-dialog-narrow shadow-floating"
           }
         }
       },
       "defaults": {
-        "variant": "info",
         "mode": "inline"
       }
     },
     "nav_item": {
-      "base": "rounded-nav-item px-nav-item-inline py-nav-item-block xl:px-nav-item-inline-row text-nav-item @focus text-muted-foreground hover:bg-nav-item-hover hover:text-nav-item-hover-foreground @current",
+      "base": "rounded-md py-2 text-nav-item @focus text-muted-foreground hover:bg-muted hover:text-foreground @current",
       "variants": {
         "content": {
-          "text": "inline-block",
-          "icon": "inline-flex items-center gap-related"
+          "text": "inline-block px-3 xl:px-2",
+          "icon": "inline-flex items-center gap-2 px-3"
         }
       },
       "defaults": {
@@ -510,14 +523,14 @@
       }
     },
     "tab": {
-      "base": "-mb-hairline inline-flex items-center whitespace-nowrap border-b-strong border-transparent px-snug py-related text-label text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
+      "base": "-mb-px inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-label text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
     },
     "menu_item": {
-      "base": "flex w-full h-control-sm items-center gap-related rounded-control px-snug text-left text-body @current @focus",
+      "base": "flex w-full h-control-sm items-center gap-2 rounded-md px-3 text-left text-body @current @focus",
       "variants": {
         "variant": {
           "default": "text-foreground @highlighted",
-          "link": "text-primary data-highlighted:bg-accent data-highlighted:text-link-hover"
+          "link": "text-primary data-highlighted:bg-muted data-highlighted:text-link-hover"
         }
       },
       "defaults": {
@@ -525,39 +538,38 @@
       }
     },
     "segment": {
-      "base": "inline-flex h-control-md items-center gap-tight rounded-surface bg-track p-tight",
+      "base": "inline-flex h-control-md items-center gap-1 rounded-md bg-track p-1",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-control px-snug py-tight text-label text-track-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
+        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-label text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
       }
     },
     "table_row": {
-      "base": "border-b-hairline border-border data-disabled:text-subtle-foreground"
+      "base": "border-b-thin border-border data-disabled:text-muted-foreground"
     },
     "table_cell": {
-      "base": "min-w-cell-min px-part py-snug text-body",
+      "base": "min-w-cell-min px-4 py-3 text-body",
       "variants": {
         "variant": {
           "default": null,
-          "emphasis": "font-emphasis",
+          "emphasis": "font-semibold",
           "muted": "text-muted-foreground"
         }
       }
     },
     "table_header_cell": {
-      "base": "whitespace-nowrap px-part py-snug text-left text-label text-muted-foreground"
+      "base": "whitespace-nowrap px-4 py-3 text-left text-label text-muted-foreground"
     },
     "stack": {
       "base": "flex flex-col",
       "variants": {
         "gap": {
-          "tight": "gap-tight",
-          "related": "gap-related",
-          "snug": "gap-snug",
-          "part": "gap-part",
-          "cluster": "gap-cluster",
-          "region": "gap-region",
-          "section": "gap-section",
-          "showcase": "gap-showcase"
+          "1": "gap-1",
+          "2": "gap-2",
+          "3": "gap-3",
+          "4": "gap-4",
+          "6": "gap-6",
+          "8": "gap-8",
+          "16": "gap-16"
         },
         "align": {
           "stretch": null,
@@ -570,14 +582,13 @@
       "base": "flex",
       "variants": {
         "gap": {
-          "tight": "gap-tight",
-          "related": "gap-related",
-          "snug": "gap-snug",
-          "part": "gap-part",
-          "cluster": "gap-cluster",
-          "region": "gap-region",
-          "section": "gap-section",
-          "showcase": "gap-showcase"
+          "1": "gap-1",
+          "2": "gap-2",
+          "3": "gap-3",
+          "4": "gap-4",
+          "6": "gap-6",
+          "8": "gap-8",
+          "16": "gap-16"
         },
         "align": {
           "center": "items-center",
@@ -599,14 +610,13 @@
       "base": "grid",
       "variants": {
         "gap": {
-          "tight": "gap-tight",
-          "related": "gap-related",
-          "snug": "gap-snug",
-          "part": "gap-part",
-          "cluster": "gap-cluster",
-          "region": "gap-region",
-          "section": "gap-section",
-          "showcase": "gap-showcase"
+          "1": "gap-1",
+          "2": "gap-2",
+          "3": "gap-3",
+          "4": "gap-4",
+          "6": "gap-6",
+          "8": "gap-8",
+          "16": "gap-16"
         }
       }
     },
@@ -614,7 +624,7 @@
       "base": "container mx-auto",
       "variants": {
         "gutter": {
-          "page": "px-gutter",
+          "page": "px-4",
           "none": null
         }
       },
@@ -634,11 +644,11 @@
         "panel": [
           {
             "ref": "overlay",
-            "level": "modal"
+            "level": "floating"
           },
-          "p-cluster fixed inset-0 m-auto h-fit w-full"
+          "p-6 fixed inset-0 m-auto h-fit w-full"
         ],
-        "body": "flex flex-col gap-cluster"
+        "body": "flex flex-col gap-6"
       },
       "variants": {
         "width": {
@@ -656,22 +666,22 @@
     },
     "sidebar": {
       "slots": {
-        "toggle": "fixed top-snug left-snug z-sticky lg:hidden",
+        "toggle": "fixed top-3 left-3 z-sticky lg:hidden",
         "panel": "fixed top-topbar bottom-0 left-0 z-raised hidden w-panel lg:static lg:flex lg:h-screen lg:shrink-0 group-data-open/sidebar:flex",
         "header": "flex h-topbar shrink-0 flex-col",
-        "header_row": "flex min-h-0 flex-1 items-center px-part py-snug",
-        "nav": "flex min-h-0 flex-1 flex-col gap-part overflow-x-hidden overflow-y-auto p-snug",
-        "group_items": "hidden flex-col gap-tight pl-cluster group-data-open/disclosure:flex",
+        "header_row": "flex min-h-0 flex-1 items-center px-4 py-3",
+        "nav": "flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3",
+        "group_items": "hidden flex-col gap-1 pl-6 group-data-open/disclosure:flex",
         "section_label": [
           {
             "ref": "text",
             "role": "caption",
-            "weight": "emphasis"
+            "weight": "strong"
           },
-          "px-snug py-tight"
+          "px-3 py-1"
         ],
-        "footer": "flex shrink-0 flex-col gap-tight p-snug",
-        "footer_item": "flex h-control-sm items-center gap-related px-snug"
+        "footer": "flex shrink-0 flex-col gap-1 p-3",
+        "footer_item": "flex h-control-sm items-center gap-2 px-3"
       }
     },
     "menu": {
@@ -681,7 +691,7 @@
             "ref": "overlay",
             "level": "floating"
           },
-          "py-tight min-w-panel-narrow"
+          "py-1 min-w-panel-narrow"
         ],
         "header": [
           {
@@ -689,26 +699,26 @@
             "role": "caption",
             "flow": "truncate"
           },
-          "block max-w-panel px-snug py-related"
+          "block max-w-panel px-3 py-2"
         ],
         "separator": [
           {
             "ref": "separator"
           },
-          "my-tight"
+          "my-1"
         ]
       }
     },
     "toast": {
       "slots": {
-        "region": "fixed top-part right-part left-part z-overlay ml-auto max-w-toast",
-        "item": "block pb-related",
+        "region": "fixed top-4 right-4 left-4 z-overlay ml-auto max-w-toast",
+        "item": "block pb-2",
         "card": [
           {
             "ref": "overlay",
             "level": "floating"
           },
-          "p-part flex items-center gap-snug"
+          "p-4 flex items-center gap-3"
         ]
       }
     },
@@ -723,14 +733,14 @@
               "drop_target"
             ]
           },
-          "sticky top-part flex max-h-screen w-panel-narrow shrink-0 flex-col gap-related overflow-y-auto group"
+          "sticky top-4 flex max-h-screen w-panel-narrow shrink-0 flex-col gap-2 overflow-y-auto group"
         ],
-        "room_column": "col-(--column) row-start-1 flex items-center mx-hairline mb-related gap-tight",
+        "room_column": "col-(--column) row-start-1 flex items-center mx-px mb-2 gap-1",
         "room": [
           {
             "ref": "surface",
             "variant": "muted",
-            "shape": "surface",
+            "shape": "rounded",
             "padding": "sm",
             "interactions": [
               "reorderable",
@@ -745,8 +755,8 @@
           },
           "min-w-0 flex-1"
         ],
-        "add_room": "mx-hairline mb-related",
-        "hour": "self-start -translate-y-1/2 pr-snug",
+        "add_room": "mx-px mb-2",
+        "hour": "self-start -translate-y-1/2 pr-3",
         "hint": [
           {
             "ref": "surface",
@@ -756,12 +766,12 @@
               "drop_target"
             ]
           },
-          "pointer-events-none col-(--column) row-(--row) m-hairline"
+          "pointer-events-none col-(--column) row-(--row) m-px"
         ],
-        "hold": "flex-1 min-h-part",
+        "hold": "flex-1 min-h-4",
         "edge_x": "absolute inset-y-0 w-resize-handle",
         "edge_y": "absolute inset-x-0 bottom-0 h-resize-handle",
-        "slot": "relative overflow-hidden col-(--column) row-(--row) m-hairline",
+        "slot": "relative overflow-hidden col-(--column) row-(--row) m-px",
         "session": [
           {
             "ref": "surface",
@@ -778,7 +788,7 @@
     },
     "agenda_day": {
       "slots": {
-        "grid": "flex flex-col gap-related lg:grid lg:gap-tight",
+        "grid": "flex flex-col gap-2 lg:grid lg:gap-1",
         "room": [
           {
             "ref": "strip",
@@ -792,13 +802,13 @@
           },
           "hidden lg:block"
         ],
-        "time": "hidden lg:block py-part pr-part",
-        "section": "flex flex-col gap-related lg:contents scroll-mt-site-header",
-        "start": "sticky top-site-header z-raised flex items-baseline gap-related lg:hidden",
+        "time": "hidden lg:block py-4 pr-4",
+        "section": "flex flex-col gap-2 lg:contents scroll-mt-site-header",
+        "start": "sticky top-site-header z-raised flex items-baseline gap-2 lg:hidden",
         "now": "hidden in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header",
         "filter": "self-center max-w-full overflow-x-auto",
-        "jump": "fixed bottom-part right-gutter z-raised"
+        "jump": "fixed bottom-4 right-4 z-raised"
       }
     },
     "agenda_slot": {
@@ -808,7 +818,7 @@
           "tone": "inherit",
           "align": "center"
         },
-        "flex flex-col gap-tight"
+        "flex flex-col gap-1"
       ],
       "slots": {
         "line": [
@@ -817,11 +827,11 @@
             "tone": "inherit",
             "align": "start"
           },
-          "flex min-w-0 items-baseline gap-related"
+          "flex min-w-0 items-baseline gap-2"
         ],
-        "lines": "flex flex-col gap-tight",
-        "place": "flex flex-wrap items-center justify-center gap-related",
-        "tags": "flex flex-wrap justify-center gap-tight"
+        "lines": "flex flex-col gap-1",
+        "place": "flex flex-wrap items-center justify-center gap-2",
+        "tags": "flex flex-wrap justify-center gap-1"
       }
     },
     "news_thumbnail": {
@@ -838,22 +848,22 @@
             "tone": "inherit",
             "align": "center"
           },
-          "absolute top-part right-part"
+          "absolute top-4 right-4"
         ]
       }
     },
     "news_item": {
       "slots": {
-        "list": "flex flex-col gap-part lg:flex-row lg:gap-cluster",
+        "list": "flex flex-col gap-4 lg:flex-row lg:gap-6",
         "thumbnail": "lg:w-news-thumbnail",
-        "aside": "flex gap-related",
+        "aside": "flex gap-2",
         "list_body": [
           {
             "ref": "text",
             "tone": "inherit",
             "flow": "wrap"
           },
-          "flex min-w-0 flex-1 flex-col gap-part"
+          "flex min-w-0 flex-1 flex-col gap-4"
         ],
         "aside_body": [
           {
@@ -861,13 +871,13 @@
             "tone": "inherit",
             "flow": "wrap"
           },
-          "flex min-w-0 flex-1 flex-col gap-tight"
+          "flex min-w-0 flex-1 flex-col gap-1"
         ]
       }
     },
     "partner_item": {
       "slots": {
-        "body": "flex flex-col gap-part lg:flex-row",
+        "body": "flex flex-col gap-4 lg:flex-row",
         "media": "flex lg:w-media",
         "details": [
           {
@@ -875,7 +885,7 @@
             "tone": "inherit",
             "flow": "wrap"
           },
-          "flex min-w-0 flex-1 flex-col gap-related"
+          "flex min-w-0 flex-1 flex-col gap-2"
         ]
       }
     },
@@ -887,19 +897,19 @@
             "tone": "inherit",
             "align": "center"
           },
-          "flex flex-col gap-tight p-part"
+          "flex flex-col gap-1 p-4"
         ]
       }
     },
     "session_item": {
       "slots": {
-        "title": "my-related",
-        "description": "my-part"
+        "title": "my-2",
+        "description": "my-4"
       }
     },
     "game": {
       "slots": {
-        "body": "flex flex-col gap-part p-part",
+        "body": "flex flex-col gap-4 p-4",
         "team": [
           {
             "ref": "text",
@@ -908,12 +918,12 @@
           },
           "min-w-0 grow"
         ],
-        "label": "inline-flex items-baseline gap-related"
+        "label": "inline-flex items-baseline gap-2"
       }
     },
     "navigation": {
       "slots": {
-        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-part px-gutter py-related",
+        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-4 px-4 py-2",
         "logo": "flex h-site-logo items-center"
       }
     },
@@ -932,19 +942,19 @@
             "tone": "inherit",
             "align": "center"
           },
-          "container mx-auto my-region"
+          "container mx-auto my-8"
         ],
-        "prose_body": "container mx-auto px-gutter my-region"
+        "prose_body": "container mx-auto px-4 my-8"
       }
     },
     "breadcrumb": {
       "slots": {
-        "list": "flex flex-wrap gap-x-related",
+        "list": "flex flex-wrap gap-x-2",
         "separator": [
           {
             "ref": "text"
           },
-          "ml-related inline-block"
+          "ml-2 inline-block"
         ]
       }
     },
@@ -953,7 +963,7 @@
         "body": [
           {
             "ref": "stack",
-            "gap": "cluster"
+            "gap": "6"
           },
           "h-full"
         ],
@@ -989,7 +999,7 @@
       "base": [
         {
           "ref": "stack",
-          "gap": "related"
+          "gap": "2"
         },
         {
           "ref": "text",
@@ -1031,7 +1041,7 @@
           "tone": "inherit",
           "flow": "nowrap"
         },
-        "-mx-snug flex items-center gap-tight"
+        "-mx-3 flex items-center gap-1"
       ]
     },
     "empty_state": {
@@ -1041,33 +1051,33 @@
           "tone": "inherit",
           "align": "center"
         },
-        "flex flex-col items-center gap-part p-cluster"
+        "flex flex-col items-center gap-4 p-6"
       ]
     },
     "form": {
       "slots": {
-        "body": "grid gap-x-cluster gap-y-part"
+        "body": "grid gap-x-6 gap-y-4"
       }
     },
     "proposal_form": {
       "slots": {
-        "body": "container mx-auto px-gutter py-region"
+        "body": "container mx-auto px-4 py-8"
       }
     },
     "shell": {
       "slots": {
-        "footer": "mt-footer-top mb-part px-gutter",
-        "admin_main": "flex-1 overflow-auto overscroll-contain p-gutter"
+        "footer": "mt-8 mb-4 px-4",
+        "admin_main": "flex-1 overflow-auto overscroll-contain p-4"
       }
     },
     "landing": {
       "variants": {
         "width": {
           "contained": {
-            "root": "container mx-auto px-gutter"
+            "root": "container mx-auto px-4"
           },
           "inset": {
-            "root": "mx-gutter",
+            "root": "mx-4",
             "inner": "container mx-auto"
           },
           "full": null
@@ -1075,19 +1085,16 @@
         "rhythm": {
           "none": null,
           "page": {
-            "root": "my-region"
+            "root": "my-8"
           },
           "section": {
-            "root": "my-section"
+            "root": "my-16"
           },
           "showcase": {
-            "root": "mt-showcase mb-part"
-          },
-          "blocks": {
-            "root": "my-showcase"
+            "root": "my-4"
           },
           "days": {
-            "root": "*:mt-agenda-top *:mb-region"
+            "root": "*:my-8"
           }
         }
       },
@@ -1100,33 +1107,33 @@
       }
     },
     "article": {
-      "base": "container mx-auto my-region flex flex-col gap-region px-gutter lg:flex-row",
+      "base": "container mx-auto my-8 flex flex-col gap-8 px-4 lg:flex-row",
       "slots": {
         "main": "lg:basis-article-main",
-        "aside": "flex flex-col gap-cluster lg:basis-article-aside",
-        "related_list": "flex flex-col gap-part pb-related"
+        "aside": "flex flex-col gap-6 lg:basis-article-aside",
+        "related_list": "flex flex-col gap-4 pb-2"
       }
     },
     "profile": {
-      "base": "container mx-auto my-region px-gutter",
+      "base": "container mx-auto my-8 px-4",
       "slots": {
-        "row": "flex flex-col lg:flex-row lg:gap-region",
+        "row": "flex flex-col lg:flex-row lg:gap-8",
         "media": "lg:w-media",
         "main": "flex-1",
-        "name": "my-related",
-        "description": "my-part",
-        "sessions": "my-section",
-        "sessions_inner": "container mx-auto px-gutter",
-        "sessions_title": "my-part",
-        "sessions_rule": "mb-cluster",
-        "sessions_list": "flex flex-col gap-part"
+        "name": "my-2",
+        "description": "my-4",
+        "sessions": "my-16",
+        "sessions_inner": "container mx-auto px-4",
+        "sessions_title": "my-4",
+        "sessions_rule": "mb-6",
+        "sessions_list": "flex flex-col gap-4"
       }
     },
     "form_page": {
       "variants": {
         "layout": {
-          "page": "flex flex-col gap-cluster",
-          "centered": "mx-auto flex w-full max-w-dialog-narrow flex-col gap-cluster p-gutter"
+          "page": "flex flex-col gap-6",
+          "centered": "mx-auto flex w-full max-w-dialog-narrow flex-col gap-6 p-4"
         }
       },
       "defaults": {

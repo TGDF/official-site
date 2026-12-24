@@ -11,16 +11,16 @@ module Templates
       end
 
       assert_selector "h1", text: "編輯標籤"
-      assert_selector "div:has(> h1) ~ div.rounded-surface", text: "Form"
-      assert_no_selector ".rounded-surface", text: "EN"
+      assert_selector "div:has(> h1) ~ div.rounded-md", text: "Form"
+      assert_no_selector ".rounded-md", text: "EN"
     end
 
     test "centres the title inside a narrow card" do
       render_inline(FormComponent.new(title: "TGDF", description: "使用通行金鑰", layout: :centered)) { "Form" }
 
-      assert_selector "div.max-w-dialog-narrow .rounded-surface .text-center h1", text: "TGDF"
+      assert_selector "div.max-w-dialog-narrow .rounded-md .text-center h1", text: "TGDF"
       assert_selector "h1 + p.text-caption", text: "使用通行金鑰"
-      assert_selector ".rounded-surface", text: "Form"
+      assert_selector ".rounded-md", text: "Form"
     end
 
     test "centres a secondary action under the form" do
@@ -29,7 +29,7 @@ module Templates
         "Form"
       end
 
-      assert_selector ".rounded-surface div.justify-center", text: "取消"
+      assert_selector ".rounded-md div.justify-center", text: "取消"
     end
   end
 end

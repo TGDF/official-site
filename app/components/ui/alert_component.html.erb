@@ -1,4 +1,4 @@
-<%= tag.div(class: part(:root), role: "alert", aria: { live: @status[:live] }) do %>
+<%= tag.div(class: part(:root), role: "alert", aria: { live: @status[:live] }, data: { tone: @variant }) do %>
   <div class="<%= part(:column) %>">
     <div class="<%= part(:row) %>">
       <%= render Ui::IconComponent.new(name: @status[:icon], size: :lg, tone: @variant) %>

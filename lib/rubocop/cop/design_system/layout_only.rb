@@ -14,7 +14,7 @@ module RuboCop
       #
       # @example
       #   # bad
-      #   tag.div(class: "rounded-surface bg-muted p-part")
+      #   tag.div(class: "rounded-md bg-muted p-4")
       #
       #   # good
       #   tag.div(class: look(:surface, variant: :muted, padding: :md, class: "hidden lg:block"))

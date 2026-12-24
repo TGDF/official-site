@@ -14,7 +14,7 @@ module Ui
     test "rounds its focus ring to the image it wraps" do
       render_inline(LinkComponent.new(href: "/", variant: :image)) { "Logo" }
 
-      assert_selector "a.inline-block.rounded-surface", text: "Logo"
+      assert_selector "a.inline-block.rounded-md", text: "Logo"
     end
 
     test "keeps the caller's layout and attributes" do
@@ -33,7 +33,7 @@ module Ui
       %i[underline emphasis inline image].each do |variant|
         render_inline(LinkComponent.new(href: "/", variant:)) { "Go" }
 
-        assert_selector "a.text-primary.focus-visible\\:ring-focus"
+        assert_selector "a.text-primary.focus-visible\\:ring-thick"
       end
     end
 

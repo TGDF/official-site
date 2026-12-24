@@ -32,25 +32,25 @@ module Ui
     end
 
     test "draws the registry's button for its axes" do
-      render_inline(ButtonComponent.new(variant: :ghost, size: :sm, shape: :pill, href: "/")) { "Go" }
+      render_inline(ButtonComponent.new(variant: :ghost, size: :sm, shape: :square, href: "/")) { "Go" }
 
-      assert_equal look(:button, variant: :ghost, size: :sm, shape: :pill), page.find("a")[:class]
+      assert_equal look(:button, variant: :ghost, size: :sm, shape: :square), page.find("a")[:class]
     end
 
     test "defaults to a primary md control" do
       render_inline(ButtonComponent.new) { "Go" }
 
-      assert_selector "button.bg-primary.h-control-md.rounded-control.text-label"
+      assert_selector "button.bg-primary.h-control-md.rounded-md.text-label"
     end
 
     test "the front's read more and call to action take the surrounding type" do
       render_inline(ButtonComponent.new(size: :inline, shape: :square, href: "/")) { "Read more" }
 
-      assert_selector "a.inline.rounded-square:not(.text-label)"
+      assert_selector "a.inline:not(.rounded-md):not(.text-label)"
 
-      render_inline(ButtonComponent.new(size: :xl, shape: :pill, href: "/")) { "Buy" }
+      render_inline(ButtonComponent.new(size: :xl, href: "/")) { "Buy" }
 
-      assert_selector "a.inline-block.rounded-pill:not(.text-label)"
+      assert_selector "a.inline-block.rounded-md:not(.text-label)"
     end
 
     test "takes layout from its caller and refuses a look" do

@@ -4,7 +4,7 @@ module Ui
   # A video, a stream or a form from another site, in a frame across its container. A video keeps
   # its 16:9 ratio; a form is as tall as its content, which the embedded page reports through the
   # `--embed-height` property, starting from `height:` in pixels. As it grows to its content, a form
-  # never scrolls inside its frame, and its hairline width stretched to the container keeps iOS
+  # never scrolls inside its frame, and its one-pixel width stretched to the container keeps iOS
   # Safari from widening the frame to the form's own width.
   class EmbedComponent < ViewComponent::Base
     include LooksHelper

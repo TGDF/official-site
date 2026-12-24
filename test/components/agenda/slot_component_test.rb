@@ -30,7 +30,7 @@ module Agenda
 
       render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))
 
-      assert_equal look(:surface, variant: :muted, shape: :surface, padding: :compact, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+      assert_equal look(:surface, variant: :muted, shape: :rounded, padding: :compact, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
     end
 
     test "draws what its interactions let the person do" do

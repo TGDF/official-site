@@ -2,7 +2,7 @@
 
 module DesignSystem
   # The tokens a stylesheet declares, read the way Tailwind reads `@theme`: a variable in a
-  # namespace (`--spacing-part`) makes the utilities of that namespace (`p-part`, `gap-part`), and
+  # namespace (`--spacing-4`) makes the utilities of that namespace (`p-4`, `gap-4`), and
   # an `@utility` rule makes its own name.
   class Tokens
     NAMESPACES = %w[color text font-weight font spacing container radius shadow z-index opacity border-width ring-width ease].freeze
@@ -28,7 +28,7 @@ module DesignSystem
     def self.parse(css)
       names = NAMESPACES.to_h do |namespace|
         declared = css.scan(/^\s*--#{namespace}-([a-z0-9-]+?):/).flatten.reject { it.include?("--") }
-        # `--font-weight-strong` is not the font `weight-strong`.
+        # `--font-weight-semibold` is not the font `weight-semibold`.
         declared = declared.reject { |name| NAMESPACES.any? { "#{namespace}-#{name}".start_with?("#{it}-") && it.length > namespace.length } }
         [ namespace, declared.to_set ]
       end
@@ -43,12 +43,13 @@ module DesignSystem
     end
 
     # Whether a bare utility (no variant, no `!`, no leading `-`) is made from a token.
-    def utility?(bare)
-      return true if @utilities.include?(bare)
+    def utility?(bare) = @utilities.include?(bare) || behind(bare).any?
 
-      UTILITIES.any? do |pattern, namespaces|
+    # The tokens a bare utility reads, as `spacing-4` behind `gap-4`.
+    def behind(bare)
+      UTILITIES.flat_map do |pattern, namespaces|
         value = pattern.match(bare)&.[](1)
-        value && namespaces.any? { @names.fetch(it).include?(value) }
+        value ? namespaces.select { @names.fetch(it).include?(value) }.map { "#{it}-#{value}" } : []
       end
     end
   end

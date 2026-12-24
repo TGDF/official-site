@@ -8,7 +8,7 @@ module Ui
   class ButtonComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :primary, size: :md, shape: :control, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
+    def initialize(variant: :primary, size: :md, shape: :rounded, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
       super()
       @variant = variant
       @size = size

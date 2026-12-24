@@ -15,7 +15,7 @@ module Ui
       %i[primary info].each do |variant|
         render_inline(BadgeComponent.new(variant:)) { "Tag" }
 
-        assert_selector "span.inline-flex.h-badge.rounded-badge.text-caption.whitespace-nowrap"
+        assert_selector "span.inline-flex.h-badge.rounded-md.text-caption.whitespace-nowrap"
       end
     end
 

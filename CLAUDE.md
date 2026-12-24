@@ -143,7 +143,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 
 | Item | Where |
 |---|---|
-| Tokens | `app/assets/stylesheets/theme.css` (tokens only, theme slots per `data-theme`) |
+| Tokens | `app/assets/stylesheets/theme.css` (tokens only, a palette per `data-theme`) |
 | Looks | `config/design_system.json`, which Tailwind scans as a source |
 | Build | `pnpm build:css`, or `pnpm build:css --watch` |
 

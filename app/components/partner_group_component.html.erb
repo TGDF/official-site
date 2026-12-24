@@ -1,4 +1,4 @@
-<section class="<%= look(:stack, gap: :part) %>">
+<section class="<%= look(:stack, gap: 4) %>">
   <%= render Ui::StripComponent.new(padding: :heading) do %>
     <%= render(Ui::HeadingComponent.new(level: 2, role: :none)) { name } %>
   <% end %>

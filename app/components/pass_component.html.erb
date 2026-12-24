@@ -1,5 +1,5 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name) do |card| %>
-  <div class="<%= look(:stack, gap: :cluster, class: "grow") %>">
+  <div class="<%= look(:stack, gap: 6, class: "grow") %>">
     <div>
       <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong, tag: :p)) { "NTD $#{current_price}" } %>
       <p><%= t("ticket.description.#{@plan}") %></p>
@@ -17,6 +17,6 @@
     <% end %>
   </div>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(size: :xl, shape: :pill, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
+    <%= render(Ui::ButtonComponent.new(size: :xl, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
   <% end %>
 <% end %>

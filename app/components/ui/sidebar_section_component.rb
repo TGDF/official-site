@@ -12,7 +12,7 @@ module Ui
     end
 
     def call
-      tag.div(class: look(:stack, gap: :tight)) do
+      tag.div(class: look(:stack, gap: 1)) do
         tag.div(@label, class: look(:sidebar, :section_label)) + content
       end
     end

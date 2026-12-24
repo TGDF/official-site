@@ -21,7 +21,7 @@
       <%= render(Ui::HeadingComponent.new(level: @heading_level, role: :teaser_title, tone: :primary)) do %>
         <%= render(Ui::LinkComponent.new(href: url_for(@news), variant: :emphasis)) { @news.title } %>
       <% end %>
-      <div class="<%= look(:row, gap: :related, align: :baseline) %>">
+      <div class="<%= look(:row, gap: 2, align: :baseline) %>">
         <%= render Ui::IconComponent.new(name: "calendar", size: :inline) %>
         <%= render(Ui::TextComponent.new(tone: :inherit, tag: :time, datetime: created_at.iso8601)) { l created_at, format: :short } %>
       </div>

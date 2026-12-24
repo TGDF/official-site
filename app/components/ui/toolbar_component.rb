@@ -18,7 +18,7 @@ module Ui
     end
 
     def call
-      tag.ui_toolbar(safe_join(items), class: look(:row, gap: :related, align: :center, wrap: true), aria: { label: @label })
+      tag.ui_toolbar(safe_join(items), class: look(:row, gap: 2, align: :center, wrap: true), aria: { label: @label })
     end
   end
 end

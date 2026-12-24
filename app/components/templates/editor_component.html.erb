@@ -1,10 +1,10 @@
-<div class="<%= look(:stack, gap: :cluster) %>">
+<div class="<%= look(:stack, gap: 6) %>">
   <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
   <% if empty_state? %>
     <%= empty_state %>
   <% else %>
     <%= render Ui::SurfaceComponent.new do %>
-      <div class="<%= look(:stack, gap: :cluster) %>">
+      <div class="<%= look(:stack, gap: 6) %>">
         <%= toolbar %>
         <%= content %>
       </div>

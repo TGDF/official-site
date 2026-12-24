@@ -11,14 +11,14 @@ module Ui
         end
       end
 
-      assert_selector "form.flex.flex-col.gap-cluster[action='/tags'] > div.grid ui-field input[name='tag[name]']"
+      assert_selector "form.flex.flex-col.gap-6[action='/tags'] > div.grid ui-field input[name='tag[name]']"
       assert_selector "form > footer button[type=submit]"
     end
 
     test "keeps the layout the page gives the form" do
       render_in_view_context { render(Ui::FormComponent.new(model: Tag.new, url: "/tags", html: { id: "tag", class: "w-full" })) { "" } }
 
-      assert_selector "form#tag.gap-cluster.w-full"
+      assert_selector "form#tag.gap-6.w-full"
     end
 
     test "spaces the fields with one gap" do

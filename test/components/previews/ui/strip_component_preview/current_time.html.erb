@@ -1,4 +1,4 @@
-<div class="<%= look(:stack, gap: :related) %>">
+<div class="<%= look(:stack, gap: 2) %>">
   <%= render(Ui::StripComponent.new(variant: :secondary, padding: :heading)) { "13:00" } %>
   <%= render(Ui::StripComponent.new(variant: :secondary, padding: :heading, aria: { current: "time" })) { "13:30（進行中）" } %>
 </div>

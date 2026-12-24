@@ -1,7 +1,7 @@
 <% sentence = capture do %>
   <p>請來信 <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", variant: :inline)) { "coc-help@tgdf.tw" } %>。</p>
 <% end %>
-<div class="<%= look(:stack, gap: :related) %>">
+<div class="<%= look(:stack, gap: 2) %>">
   <%= sentence %>
   <%= render(Ui::StripComponent.new(padding: :heading)) { sentence } %>
 </div>

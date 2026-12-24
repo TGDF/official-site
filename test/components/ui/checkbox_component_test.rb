@@ -36,7 +36,7 @@ module Ui
       render_inline(CheckboxComponent.new(object_name: :menu_item, method: :visible))
 
       assert_equal DesignSystem.registry.look(:checkbox), page.find("ui-checkbox")[:class]
-      assert_selector "ui-checkbox.data-checked\\:bg-primary.focus-visible\\:ring-ring.aria-invalid\\:border-destructive"
+      assert_selector "ui-checkbox.data-checked\\:bg-primary.focus-visible\\:ring-primary.aria-invalid\\:border-destructive"
       assert_equal DesignSystem.registry.look(:checkbox, :indicator), page.find("ui-checkbox-indicator", visible: :all)[:class]
     end
   end

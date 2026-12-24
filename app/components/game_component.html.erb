@@ -1,8 +1,8 @@
 <%= render Ui::SurfaceComponent.new(variant: :outline, tag: :article) do %>
   <%= thumbnail_image %>
   <div class="<%= look(:game, :body) %>">
-    <header class="<%= look(:stack, gap: :part) %>">
-      <div class="<%= look(:row, gap: :part) %>">
+    <header class="<%= look(:stack, gap: 4) %>">
+      <div class="<%= look(:row, gap: 4) %>">
         <%= tag.div(class: look(:game, :team), **test_id("game-team")) do %>
           <%= link_with_icon(website, @game.team, "users") %>
         <% end %>
