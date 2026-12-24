@@ -31,6 +31,7 @@
   --color-border: var(--theme-border);
   --color-track: var(--color-gray-200);
   --color-selected: color-mix(in oklab, var(--theme-brand) 8%, var(--color-white));
+  --color-selected-foreground: var(--theme-brand-hover);
   --color-destructive: var(--color-red-600);
   --color-destructive-foreground: var(--color-white);
   --color-destructive-hover: var(--color-red-700);
@@ -63,6 +64,7 @@
   --font-weight-semibold: 600;
   --font-body: 'IBM Plex Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
+  --spacing-gutter: var(--theme-gutter);
   --spacing-px: 1px;
   --spacing-1: 0.25rem;
   --spacing-2: 0.5rem;
@@ -145,6 +147,7 @@
   --theme-muted: var(--color-gray-50);
   --theme-muted-foreground: var(--color-gray-600);
   --theme-border: var(--color-gray-300);
+  --theme-gutter: 1rem;
 
   --theme-text-heading-lg: 2.25rem;
   --theme-text-heading-lg-leading: 2.75rem;
@@ -173,7 +176,7 @@
   --theme-text-body-sm-leading: 1.25rem;
 }
 
-/* The palettes: the front's own, which a year may replace, and the admin's. */
+/* The palettes: the front's own, which a year may replace, and the admin's, whose page has a wider edge. */
 [data-theme="front"] {
   --theme-brand: var(--color-red-500);
   --theme-on-brand: var(--color-white);
@@ -190,6 +193,7 @@
   --theme-link-hover: var(--color-blue-800);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
+  --theme-gutter: 1.5rem;
 }
 
 /*

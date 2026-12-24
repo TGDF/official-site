@@ -125,7 +125,7 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 | `background`, `foreground` | The page, every panel on it, and their text |
 | `primary` | The main action, the focus ring and the brand strip |
 | `secondary`, `muted`, `track` | A filled, a quiet or hovered, and a recessed surface |
-| `selected` | The current or selected item, a tint of the brand |
+| `selected` | The current or selected item, a tint of the brand, and its text |
 | `border` | Every edge and rule |
 | `destructive`, `success`, `warning`, `info` | Status |
 | `scrim` | The shade behind a dialog |
@@ -158,7 +158,7 @@ Spacing is a scale of seven steps, numbered in Tailwind's units of 4px. The regi
 | `6`, `8` | 24px, 32px | Molecules; regions of a page |
 | `16` | 64px | Sections of a front page |
 
-A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. `--spacing-site-header` is the front header's height, its logo's plus padding, so a part can stick below the header.
+A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. `--spacing-gutter` is the edge of the page, 16px on the front and 24px in the admin, so every part at that edge moves together. `--spacing-site-header` is the front header's height, its logo's plus padding, so a part can stick below the header.
 
 ### Token Names
 
@@ -171,7 +171,9 @@ A token's name is a combination its namespace allows. The registry file's `token
 | Font weight, radius | A weight; a size | `semibold`, `md` |
 | Border and ring width | A thickness | `thin` |
 | Shadow | A level | `floating` |
-| Spacing | A step | `4` |
+| Spacing | A step, or the page's edge | `4`, `gutter` |
+
+A value gets a name of its own when changing it must change other parts too, even if it equals another today: `gutter` is not `4`, and `selected-foreground` is not `primary-hover`. Ask this before merging or removing a name, since the check sees how a name is written, not what it decides.
 
 `pending` lists the names older than the rule; it only shrinks. A token that nothing uses is refused too. So is one that makes Tailwind reread a layout class: `--spacing-block` would turn `inline-block` into a size.
 

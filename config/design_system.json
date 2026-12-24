@@ -64,13 +64,14 @@
       "weight": ["regular", "medium", "semibold", "bold"],
       "thickness": ["thin", "thick"],
       "level": ["raised", "floating"],
-      "step": ["px", "1", "2", "3", "4", "6", "8", "16"]
+      "step": ["px", "1", "2", "3", "4", "6", "8", "16"],
+      "edge": "gutter"
     },
     "names": {
       "color": ["role", "role-on", "role-state"],
       "text": ["category", "category-size"],
       "font-weight": ["weight"],
-      "spacing": ["step"],
+      "spacing": ["step", "edge"],
       "radius": ["size"],
       "border-width": ["thickness"],
       "ring-width": ["thickness"],
@@ -96,8 +97,8 @@
     "hover": "hover:bg-muted hover:text-foreground",
     "quiet": "hover:text-foreground",
     "highlighted": "data-highlighted:bg-muted data-highlighted:text-foreground",
-    "selected": "aria-selected:bg-selected aria-selected:text-primary-hover",
-    "current": "aria-current:bg-selected aria-current:text-primary-hover",
+    "selected": "aria-selected:bg-selected aria-selected:text-selected-foreground",
+    "current": "aria-current:bg-selected aria-current:text-selected-foreground",
     "carried": "cursor-grab touch-none select-none data-dragging:border-dashed data-dragging:opacity-inactive data-drag-preview:bg-background data-drag-preview:shadow-floating",
     "moved": "data-dragging:z-raised data-dragging:shadow-floating data-resizing:z-raised data-resizing:shadow-floating",
     "reordered": "cursor-grab touch-none data-dragging:relative data-dragging:translate-x-(--drag-x) data-dragging:cursor-grabbing",
@@ -469,7 +470,7 @@
     "topbar": {
       "variants": {
         "variant": {
-          "bar": "flex h-topbar items-center justify-end gap-4 border-b-thin border-border bg-background px-6",
+          "bar": "flex h-topbar items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter",
           "plain": "sticky top-0 z-sticky bg-background"
         }
       },
@@ -612,7 +613,7 @@
       "base": "container mx-auto",
       "variants": {
         "gutter": {
-          "page": "px-4",
+          "page": "px-gutter",
           "none": null
         }
       },
@@ -796,7 +797,7 @@
         "now": "hidden in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header",
         "filter": "self-center max-w-full overflow-x-auto",
-        "jump": "fixed bottom-4 right-4 z-raised"
+        "jump": "fixed bottom-4 right-gutter z-raised"
       }
     },
     "agenda_slot": {
@@ -911,7 +912,7 @@
     },
     "navigation": {
       "slots": {
-        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-4 px-4 py-2",
+        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-4 px-gutter py-2",
         "logo": "flex h-site-logo items-center"
       }
     },
@@ -932,7 +933,7 @@
           },
           "container mx-auto my-8"
         ],
-        "prose_body": "container mx-auto px-4 my-8"
+        "prose_body": "container mx-auto px-gutter my-8"
       }
     },
     "breadcrumb": {
@@ -1049,23 +1050,23 @@
     },
     "proposal_form": {
       "slots": {
-        "body": "container mx-auto px-4 py-8"
+        "body": "container mx-auto px-gutter py-8"
       }
     },
     "shell": {
       "slots": {
-        "footer": "mt-8 mb-4 px-4",
-        "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-6"
+        "footer": "mt-8 mb-4 px-gutter",
+        "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-gutter"
       }
     },
     "landing": {
       "variants": {
         "width": {
           "contained": {
-            "root": "container mx-auto px-4"
+            "root": "container mx-auto px-gutter"
           },
           "inset": {
-            "root": "mx-4",
+            "root": "mx-gutter",
             "inner": "container mx-auto"
           },
           "full": null
@@ -1095,7 +1096,7 @@
       }
     },
     "article": {
-      "base": "container mx-auto my-8 flex flex-col gap-8 px-4 lg:flex-row",
+      "base": "container mx-auto my-8 flex flex-col gap-8 px-gutter lg:flex-row",
       "slots": {
         "main": "lg:basis-article-main",
         "aside": "flex flex-col gap-6 lg:basis-article-aside",
@@ -1103,7 +1104,7 @@
       }
     },
     "profile": {
-      "base": "container mx-auto my-8 px-4",
+      "base": "container mx-auto my-8 px-gutter",
       "slots": {
         "row": "flex flex-col lg:flex-row lg:gap-8",
         "media": "lg:w-media",
@@ -1111,7 +1112,7 @@
         "name": "my-2",
         "description": "my-4",
         "sessions": "my-16",
-        "sessions_inner": "container mx-auto px-4",
+        "sessions_inner": "container mx-auto px-gutter",
         "sessions_title": "my-4",
         "sessions_rule": "mb-6",
         "sessions_list": "flex flex-col gap-4"
