@@ -12,10 +12,13 @@ module Ui
   # - Used in: the night market's Twitch block (`block_component`), the call for proposals
   #   (`proposal_form_component`) and the indie space form (`indie_spaces/index`)
   class EmbedComponentPreview < ViewComponent::Preview
+    # Stands in for the other site's page, so the frame's box can be seen.
+    PAGE = "data:text/html,<body style='background:lightgray;font-family:sans-serif'>Embedded page"
+
     # A stream at 16:9, or a form at its starting height.
     # @param kind select {{ DesignSystem.registry.values(:embed, :kind) }}
     def default(kind: :video)
-      render(Ui::EmbedComponent.new(src: "about:blank", title: "Twitch tgdf", kind: kind.to_sym, height: 539))
+      render(Ui::EmbedComponent.new(src: PAGE, title: "Twitch tgdf", kind: kind.to_sym, height: 539))
     end
   end
 end

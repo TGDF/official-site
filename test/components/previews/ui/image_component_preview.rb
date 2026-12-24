@@ -23,6 +23,7 @@ module Ui
     end
 
     # A banner across its container, as the slider and the home page's about image.
+    # @display theme front
     def banner
       render(Ui::ImageComponent.new(record: with_image(Slider.new, :image), field: :image, variant: :large, width: :full))
     end
