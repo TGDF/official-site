@@ -456,16 +456,7 @@
       }
     },
     "nav_item": {
-      "base": "rounded-md py-2 text-body @focus text-muted-foreground hover:bg-muted hover:text-foreground @current",
-      "variants": {
-        "content": {
-          "text": "inline-block px-3 xl:px-2",
-          "icon": "inline-flex items-center gap-2 px-3 text-start"
-        }
-      },
-      "defaults": {
-        "content": "text"
-      }
+      "base": "inline-flex items-center gap-2 rounded-md px-3 py-2 text-body @focus text-muted-foreground hover:bg-muted hover:text-foreground @current"
     },
     "tab": {
       "base": "-mb-px inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-body-sm font-semibold text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
@@ -494,11 +485,18 @@
     "table_cell": {
       "base": "min-w-16 px-4 py-3 text-body",
       "variants": {
-        "variant": {
-          "default": null,
-          "emphasis": "font-semibold",
+        "weight": {
+          "normal": null,
+          "strong": "font-semibold"
+        },
+        "tone": {
+          "inherit": null,
           "muted": "text-muted-foreground"
         }
+      },
+      "defaults": {
+        "weight": "normal",
+        "tone": "inherit"
       }
     },
     "table_header_cell": {
@@ -753,17 +751,21 @@
       }
     },
     "news_item": {
+      "base": "flex flex-col gap-4 lg:flex-row lg:gap-6",
       "slots": {
-        "list": "flex flex-col gap-4 lg:flex-row lg:gap-6",
         "thumbnail": "lg:w-1/3",
-        "aside": "flex gap-2",
-        "list_body": "flex min-w-0 flex-1 flex-col gap-4 break-words",
-        "aside_body": "flex min-w-0 flex-1 flex-col gap-1 break-words"
+        "body": "flex min-w-0 flex-1 flex-col gap-4 break-words"
+      }
+    },
+    "news_teaser": {
+      "base": "flex gap-2",
+      "slots": {
+        "body": "flex min-w-0 flex-1 flex-col gap-1 break-words"
       }
     },
     "partner_item": {
+      "base": "flex flex-col gap-4 lg:flex-row",
       "slots": {
-        "body": "flex flex-col gap-4 lg:flex-row",
         "media": "flex lg:w-1/4",
         "details": "flex min-w-0 flex-1 flex-col gap-2 break-words"
       }
@@ -814,26 +816,10 @@
     "outline_card": {
       "slots": {
         "body": [
-          {
-            "ref": "stack",
-            "gap": "6"
-          },
+          { "ref": "stack", "gap": "6" },
           "h-full"
         ],
-        "action": "mt-auto"
-      },
-      "variants": {
-        "centered": {
-          "true": {
-            "body": "text-center"
-          },
-          "false": {
-            "action": "text-center"
-          }
-        }
-      },
-      "defaults": {
-        "centered": "true"
+        "action": "mt-auto text-center"
       }
     },
     "page_header": {

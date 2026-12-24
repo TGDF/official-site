@@ -1,4 +1,4 @@
-<%= render Ui::OutlineCardComponent.new(level: 3, title: name, centered: false) do |card| %>
+<%= render Ui::OutlineCardComponent.new(level: 3, title: name) do |card| %>
   <% if @plan.content.present? %>
     <%= render Ui::ProseComponent.new(class: "grow") do %>
       <%= @plan.content %>

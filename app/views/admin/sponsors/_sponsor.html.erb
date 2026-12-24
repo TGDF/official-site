@@ -1,7 +1,7 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { sponsor.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { sponsor.name } %>
-  <%= render(Ui::TableCellComponent.new(variant: :muted)) { sponsor.level.name } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { sponsor.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { sponsor.name } %>
+  <%= render(Ui::TableCellComponent.new(tone: :muted)) { sponsor.level.name } %>
   <%= render(Ui::TableCellComponent.new) { sponsor.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>

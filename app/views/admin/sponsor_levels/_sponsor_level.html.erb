@@ -1,6 +1,6 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { sponsor_level.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { sponsor_level.name } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { sponsor_level.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { sponsor_level.name } %>
   <%= render(Ui::TableCellComponent.new) { sponsor_level.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>

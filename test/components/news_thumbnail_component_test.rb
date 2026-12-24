@@ -33,21 +33,9 @@ class NewsThumbnailComponentTest < ViewComponent::TestCase
     assert_selector "time", text: "31"
   end
 
-  test "hides the month when the size is small square" do
-    render_thumbnail(size: :small_square)
-
-    assert_no_selector "time", text: "Aug"
-  end
-
-  test "hides the day when the size is small square" do
-    render_thumbnail(size: :small_square)
-
-    assert_no_selector "time", text: "31"
-  end
-
   private
 
-  def render_thumbnail(**options)
-    with_request_url("/") { render_inline(NewsThumbnailComponent.new(news: @news, **options)) }
+  def render_thumbnail
+    with_request_url("/") { render_inline(NewsThumbnailComponent.new(news: @news)) }
   end
 end

@@ -3,8 +3,7 @@
 module Ui
   # One entry of a navigation, optionally with its icon, marked aria-current when it leads to the
   # current page. Without `current:` the current request decides from the path. An entry is quiet
-  # until hovered or current; a call to action beside it is a Button. Text entries fill the site
-  # header's menu and close up once it is a row; entries beside their icon stand in the sidebar.
+  # until hovered or current; a call to action beside it is a Button.
   class NavItemComponent < ViewComponent::Base
     include NavbarHelper
     include LooksHelper
@@ -20,7 +19,7 @@ module Ui
     end
 
     def call
-      link_to(@path, class: look(:nav_item, content: @icon ? :icon : :text), target: @target,
+      link_to(@path, class: look(:nav_item), target: @target,
                      aria: { current: current? ? "page" : nil }) { label }
     end
 

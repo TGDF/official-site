@@ -1,5 +1,5 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: name) do |card| %>
-  <div class="<%= look(:stack, gap: 6, class: "grow") %>">
+  <div class="<%= look(:stack, gap: 6, class: "grow text-center") %>">
     <div>
       <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong, tag: :p)) { "NTD $#{current_price}" } %>
       <p><%= t("ticket.description.#{@plan}") %></p>

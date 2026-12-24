@@ -6,8 +6,8 @@
     <% table.with_column { "停用時間" } %>
     <% table.with_column { "操作" } %>
     <%= render Ui::TableRowComponent.new do %>
-      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "1" } %>
-      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "admin@example.com" } %>
+      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "1" } %>
+      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "admin@example.com" } %>
       <%= render(Ui::TableCellComponent.new) { "是" } %>
       <%= render(Ui::TableCellComponent.new) { "" } %>
       <%= render Ui::TableCellComponent.new do %>
@@ -17,8 +17,8 @@
       <% end %>
     <% end %>
     <%= render Ui::TableRowComponent.new(disabled: true) do %>
-      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "2" } %>
-      <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { "a-very-long-administrator-address@tgdf-example.org" } %>
+      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "2" } %>
+      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "a-very-long-administrator-address@tgdf-example.org" } %>
       <%= render(Ui::TableCellComponent.new) { "否" } %>
       <%= render(Ui::TableCellComponent.new) { "12月03日 16:04" } %>
       <%= render Ui::TableCellComponent.new do %>

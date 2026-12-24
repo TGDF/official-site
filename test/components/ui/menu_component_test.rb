@@ -70,7 +70,7 @@ module Ui
     end
 
     test "fills its frame only when full" do
-      render_menu(width: :fit)
+      render_menu(width: :auto)
 
       assert_selector "ui-menu.inline-block > ui-menu-trigger > button:not(.w-full)"
 

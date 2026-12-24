@@ -1,5 +1,5 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { tag.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { tag.id.to_s } %>
   <%= render(Ui::TableCellComponent.new) { tag.name } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>

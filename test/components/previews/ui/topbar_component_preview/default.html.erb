@@ -1,5 +1,5 @@
 <%= render Ui::TopbarComponent.new do %>
-  <%= render Ui::MenuComponent.new(label: "帳號", width: :fit) do |menu| %>
+  <%= render Ui::MenuComponent.new(label: "帳號", width: :auto) do |menu| %>
     <% menu.with_trigger(avatar: ->(size) { AdminUser.new(email: "admin@example.com").avatar(size:) }) %>
     <% menu.with_header { "admin@example.com" } %>
     <% menu.with_footer_item(href: "#") { "個人資料" } %>

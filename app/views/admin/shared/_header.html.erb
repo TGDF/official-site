@@ -1,5 +1,5 @@
 <%= render Ui::TopbarComponent.new do %>
-  <%= render Ui::MenuComponent.new(label: t('.account'), width: :fit) do |menu| %>
+  <%= render Ui::MenuComponent.new(label: t('.account'), width: :auto) do |menu| %>
     <% menu.with_trigger(avatar: ->(size) { current_admin_user.avatar(size:) }) %>
     <% menu.with_header { current_admin_user.email } %>
     <% menu.with_footer_item(href: admin_passkeys_path) { WebauthnCredential.model_name.human } %>

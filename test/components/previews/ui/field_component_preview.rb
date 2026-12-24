@@ -11,20 +11,20 @@ module Ui
   class FieldComponentPreview < ViewComponent::Preview
     # A field with a hint under its control, or a checkbox before its label.
     # @param hint text
-    # @param layout select [stack, check]
-    def default(hint: "顯示於議程表", layout: :stack)
-      render_with_template(locals: { record: layout.to_sym == :check ? MenuItem.new : Room.new, hint:, layout: layout.to_sym })
+    # @param orientation select {{ Ui::FieldComponent::ORIENTATIONS.keys }}
+    def default(hint: "顯示於議程表", orientation: :vertical)
+      render_with_template(locals: { record: orientation.to_sym == :horizontal ? MenuItem.new : Room.new, hint:, orientation: orientation.to_sym })
     end
 
     # A field with only its label and control.
     def without_hint
-      render_with_template(template: "ui/field_component_preview/default", locals: { record: Room.new, hint: nil, layout: :stack })
+      render_with_template(template: "ui/field_component_preview/default", locals: { record: Room.new, hint: nil, orientation: :vertical })
     end
 
     # A field whose attribute failed validation: its control is marked invalid and the error shows under it.
     def invalid
       render_with_template(template: "ui/field_component_preview/default",
-                           locals: { record: Room.new.tap(&:validate), hint: nil, layout: :stack })
+                           locals: { record: Room.new.tap(&:validate), hint: nil, orientation: :vertical })
     end
   end
 end

@@ -19,7 +19,7 @@ module Ui
     # @param open toggle
     def default(align: :end, open: true)
       align = align.to_sym
-      render_with_template(locals: { align:, width: align == :start ? :full : :fit, open: })
+      render_with_template(locals: { align:, width: align == :start ? :full : :auto, open: })
     end
 
     # The site switcher for an editor who is not a super admin: items alone, without the footer.

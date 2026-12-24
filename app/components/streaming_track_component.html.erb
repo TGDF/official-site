@@ -1,5 +1,5 @@
 <%= render Ui::OutlineCardComponent.new(level: 3, title: t("streaming.track_#{@track}.title")) do |card| %>
-  <ul class="grow">
+  <ul class="grow text-center">
     <li><%= t("streaming.track_#{@track}.description") %></li>
   </ul>
   <% card.with_action do %>

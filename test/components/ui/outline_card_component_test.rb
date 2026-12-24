@@ -10,22 +10,15 @@ module Ui
       assert_equal (look(:surface, variant: :outline, padding: :xl) + [ "w-full" ]).sort, classes(page.find("article"))
     end
 
-    test "centres the title, body and action" do
+    test "centres the title and the action, and leaves the body to align itself" do
       render_inline(OutlineCardComponent.new(title: "Pass", level: 3)) do |card|
         card.with_action { "Buy" }
         "Body"
       end
 
-      assert_equal look(:outline_card, :body, centered: true), classes(page.find("article > div"))
-      assert_selector "article > div > h3.text-heading-sm", text: "Pass"
-      assert_equal look(:outline_card, :action, centered: true), classes(page.find("article > div > div", text: "Buy"))
-    end
-
-    test "centres only the title and action of a left-aligned card" do
-      render_inline(OutlineCardComponent.new(title: "Plan", level: 3, centered: false)) { |card| card.with_action { "Go" } }
-
-      assert_equal look(:outline_card, :body, centered: false), classes(page.find("article > div"))
-      assert_equal look(:outline_card, :action, centered: false), classes(page.find("article > div > div", text: "Go"))
+      assert_equal look(:outline_card, :body), classes(page.find("article > div:not(.text-center)"))
+      assert_selector "article > div > h3.text-heading-sm.text-center", text: "Pass"
+      assert_equal look(:outline_card, :action), classes(page.find("article > div > div.text-center", text: "Buy"))
     end
 
     test "leaves out the action foot without an action" do

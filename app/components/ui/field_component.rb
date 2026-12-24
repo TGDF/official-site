@@ -3,21 +3,21 @@
 module Ui
   # A form field: the ui-sdk Field around its label, the control as content, an optional hint and
   # the server's error messages, one gap apart. The Field ties the label, hint and errors to the
-  # control; errors set its `invalid`, which marks the control aria-invalid. A `:check` layout puts
+  # control; errors set its `invalid`, which marks the control aria-invalid. A horizontal field puts
   # the control before its label on one line, as a checkbox reads.
   class FieldComponent < ViewComponent::Base
     include LooksHelper
 
-    # Where the label sits: above the control, or after it on one row.
-    LAYOUTS = { stack: false, check: true }.freeze
+    # Whether the control sits beside its label, by orientation.
+    ORIENTATIONS = { vertical: false, horizontal: true }.freeze
 
     # The label is a rendered native <label> (the form builder's `label`), which the Field binds as its own.
-    def initialize(label: nil, hint: nil, errors: [], layout: :stack)
+    def initialize(label: nil, hint: nil, errors: [], orientation: :vertical)
       super()
       @label = label
       @hint = hint
       @errors = errors
-      @row = LAYOUTS.fetch(layout)
+      @row = ORIENTATIONS.fetch(orientation)
     end
 
     def call

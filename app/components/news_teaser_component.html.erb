@@ -1,0 +1,14 @@
+<article class="<%= look(:news_teaser) %>">
+  <div class="shrink-0">
+    <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: :small_square) %>
+  </div>
+  <div class="<%= look(:news_teaser, :body) %>">
+    <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, tone: :primary)) do %>
+      <%= render(Ui::LinkComponent.new(href: url_for(@news), underline: :none)) { @news.title } %>
+    <% end %>
+    <div class="<%= look(:row, gap: 2, align: :baseline) %>">
+      <%= render Ui::IconComponent.new(name: "calendar", size: :inline) %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, tag: :time, datetime: created_at.iso8601)) { l created_at, format: :short } %>
+    </div>
+  </div>
+</article>

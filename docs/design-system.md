@@ -484,7 +484,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 26 | Yes |
-| Molecule | 16 general, 11 domain | No |
+| Molecule | 16 general, 13 domain | No |
 | Organism | 16 | No |
 | Template | 6 | No |
 
@@ -543,10 +543,10 @@ A domain molecule draws one record, the same way on both sites.
 |---|---|
 | `Agenda::Slot` | A slot in the agenda: time, room badge, title, speakers, language badge, tags |
 | `SessionItem` | A speaker's session: time, title, language and translation, description |
-| `NewsItem` | A news entry, in a list or beside an article |
+| `NewsItem`, `NewsTeaser` | A news entry in a list; one offered beside an article |
 | `NewsThumbnail` | A news picture with its date |
 | `SpeakerItem` | A speaker's picture, name and title |
-| `PartnerItem` | A partner's logo, alone or with its description |
+| `PartnerItem`, `PartnerLogo` | A partner with its description; its logo alone |
 | `Game` | A game: picture, team, video and description |
 | `Pass`, `Plan`, `StreamingTrack` | An offer in an `OutlineCard` |
 | `Block` | Rich text or a stream player |

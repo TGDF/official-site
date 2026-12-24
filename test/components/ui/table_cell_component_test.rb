@@ -4,11 +4,11 @@ require "test_helper"
 
 module Ui
   class TableCellComponentTest < ViewComponent::TestCase
-    test "draws the value's prominence" do
-      %i[default emphasis muted].each do |variant|
-        render_inline(TableCellComponent.new(variant:)) { "1" }
+    test "draws the value at its weight and tone" do
+      [ {}, { weight: :strong }, { tone: :muted } ].each do |axes|
+        render_inline(TableCellComponent.new(**axes)) { "1" }
 
-        assert_equal look(:table_cell, variant:), classes(page.find("td"))
+        assert_equal look(:table_cell, **axes), classes(page.find("td"))
       end
     end
 

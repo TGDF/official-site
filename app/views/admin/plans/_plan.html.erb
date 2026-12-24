@@ -1,6 +1,6 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { plan.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { plan.name } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { plan.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { plan.name } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_plan_path(plan))) { t('admin.shared.edit') } %>

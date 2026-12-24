@@ -1,10 +1,5 @@
-<% cache [I18n.locale, @layout, @item] do %>
-<% if logo? %>
-  <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "inline-block") do %>
-    <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
-  <% end %>
-<% else %>
-  <%= render Ui::SurfaceComponent.new(variant: :outline, padding: :lg, tag: :article, class: look(:partner_item, :body)) do %>
+<% cache [I18n.locale, @item] do %>
+  <%= render Ui::SurfaceComponent.new(variant: :outline, padding: :lg, tag: :article, class: look(:partner_item)) do %>
     <div class="<%= look(:partner_item, :media) %>">
       <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "inline-block") do %>
         <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
@@ -21,5 +16,4 @@
       <% end %>
     </div>
   <% end %>
-<% end %>
 <% end %>

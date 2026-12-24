@@ -7,12 +7,12 @@
     <% table.with_column { t('admin.shared.actions') } %>
     <% @passkeys.each do |passkey| %>
       <%= render Ui::TableRowComponent.new do %>
-        <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { passkey.name } %>
+        <%= render(Ui::TableCellComponent.new(weight: :strong)) { passkey.name } %>
         <%= render(Ui::TableCellComponent.new) { l(passkey.created_at, format: :short) } %>
         <% if passkey.last_used_at %>
           <%= render(Ui::TableCellComponent.new) { l(passkey.last_used_at, format: :short) } %>
         <% else %>
-          <%= render(Ui::TableCellComponent.new(variant: :muted)) { '—' } %>
+          <%= render(Ui::TableCellComponent.new(tone: :muted)) { '—' } %>
         <% end %>
         <%= render Ui::TableCellComponent.new do %>
           <%= render Ui::RowActionsComponent.new do %>

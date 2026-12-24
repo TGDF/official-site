@@ -1,6 +1,6 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { site.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { site.name } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { site.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { site.name } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render(Ui::LinkComponent.new(href: root_url(host: site.domain), target: '_blank')) { site.domain } %>
   <% end %>

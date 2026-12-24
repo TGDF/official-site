@@ -14,7 +14,7 @@ module Ui
       assert_selector "ui-collapsible[default-open][data-open] > ui-collapsible-trigger > button[aria-expanded=true][aria-controls=news-submenu]"
       assert_selector "ui-collapsible-panel#news-submenu a[aria-current=page]", text: "List"
       assert_selector "#news-submenu a:not([aria-current])", text: "New"
-      assert_empty DesignSystem.registry.look(:nav_item, content: :icon).split - page.find("button")[:class].split
+      assert_empty DesignSystem.registry.look(:nav_item).split - page.find("button")[:class].split
     end
 
     test "marks the item a caller names current" do

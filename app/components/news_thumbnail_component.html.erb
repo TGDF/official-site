@@ -1,9 +1,7 @@
 <%= tag.div(**frame_attributes) do %>
-  <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: @size, width: image_width) %>
-  <% if calendar_visible? %>
-    <%= tag.time(datetime: created_at.iso8601, class: look(:news_thumbnail, :date)) do %>
-      <%= created_at.day %><br>
-      <%= created_at.strftime('%b') %>
-    <% end %>
+  <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: :medium, width: :full) %>
+  <%= tag.time(datetime: created_at.iso8601, class: look(:news_thumbnail, :date)) do %>
+    <%= created_at.day %><br>
+    <%= created_at.strftime('%b') %>
   <% end %>
 <% end %>

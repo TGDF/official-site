@@ -3,17 +3,18 @@
 module Ui
   # A table body cell holding one value of a record. Its value wraps, but never narrower than a
   # few characters, so a narrow table scrolls instead of breaking Chinese text one glyph per line.
-  # The variant names how prominent the value is.
+  # Its `weight:` and `tone:` are a Text's.
   class TableCellComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :default)
+    def initialize(weight: :normal, tone: :inherit)
       super()
-      @variant = variant
+      @weight = weight
+      @tone = tone
     end
 
     def call
-      tag.td(content, class: look(:table_cell, variant: @variant))
+      tag.td(content, class: look(:table_cell, weight: @weight, tone: @tone))
     end
   end
 end

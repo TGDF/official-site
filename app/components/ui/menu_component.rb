@@ -6,7 +6,7 @@ module Ui
   # Button showing who or what the menu is about, the panel a floating surface, each entry a MenuItem. A header labels the items, such as
   # the signed-in account, and a rule sets the footer items apart from those above them; the
   # registry's `menu` places the three. `width:` says whether the trigger is as wide as its content
-  # (fit) or fills the frame it sits in (full).
+  # (auto) or fills the frame it sits in (full).
   class MenuComponent < ViewComponent::Base
     include LooksHelper
 

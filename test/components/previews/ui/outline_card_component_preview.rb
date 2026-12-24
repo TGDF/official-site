@@ -10,11 +10,10 @@ module Ui
   # - Used in: app/components/pass_component.html.erb, app/components/plan_component.html.erb,
   #   app/components/streaming_track_component.html.erb
   class OutlineCardComponentPreview < ViewComponent::Preview
-    # A card with its action, centred or with only the title and action centred.
+    # A card with its action; the title and the action are centred, and the body aligns itself.
     # @param title text
-    # @param centered toggle
-    def default(title: "一般票", centered: true)
-      render_with_template(locals: { title:, centered: })
+    def default(title: "一般票")
+      render_with_template(locals: { title: })
     end
   end
 end

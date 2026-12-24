@@ -1,6 +1,6 @@
 <%= render Ui::TableRowComponent.new(disabled: user.deactivated?) do %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { user.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { user.email } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { user.id.to_s } %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { user.email } %>
   <%= render(Ui::TableCellComponent.new) { t(user.super_admin? ? 'admin.shared.yes' : 'admin.shared.no') } %>
   <%= render(Ui::TableCellComponent.new) { (l(user.deactivated_at, format: :short) if user.deactivated?).to_s } %>
   <%= render Ui::TableCellComponent.new do %>

@@ -72,7 +72,7 @@ module Ui
 
     # A checkbox followed by its label.
     def check_box_field(method, **options)
-      @template.render(Ui::FieldComponent.new(label: label(method), errors: errors_on(method), layout: :check)) { check_box(method, options) }
+      @template.render(Ui::FieldComponent.new(label: label(method), errors: errors_on(method), orientation: :horizontal)) { check_box(method, options) }
     end
 
     # A file input for an image, with the attached image at `variant` and its remove checkbox.
@@ -120,7 +120,7 @@ module Ui
     def check_box_item(method, value, text, checked)
       id = field_id(method, value)
       box = check_box(method, { id:, checked:, multiple: true, group: true }, value, nil)
-      @template.render(Ui::FieldComponent.new(layout: :check)) { box + label(method, text, for: id) }
+      @template.render(Ui::FieldComponent.new(orientation: :horizontal)) { box + label(method, text, for: id) }
     end
   end
 end

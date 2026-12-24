@@ -1,6 +1,6 @@
 <%= render Ui::SurfaceComponent.new do %>
   <%= form_with model: record, url: "#", builder: Ui::FormBuilder do |f| %>
-    <% if layout == :check %>
+    <% if orientation == :horizontal %>
       <%= f.check_box_field :visible %>
     <% else %>
       <%= f.field(:name, hint:) { f.text_field :name } %>

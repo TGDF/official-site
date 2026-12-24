@@ -25,8 +25,8 @@ module Ui
       assert_text "is too short"
     end
 
-    test "puts the control before its label on one row in the check layout" do
-      render_inline(FieldComponent.new(label: label, layout: :check)) { ActionController::Base.helpers.tag.span("Box") }
+    test "puts the control before its label on one row when horizontal" do
+      render_inline(FieldComponent.new(label: label, orientation: :horizontal)) { ActionController::Base.helpers.tag.span("Box") }
 
       assert_selector "ui-field > div.flex.items-center.gap-2 > span + ui-field-label > label"
     end

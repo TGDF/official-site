@@ -37,14 +37,14 @@ module Ui
     test "draws a text entry as a link" do
       render_nav_item
 
-      assert_equal look(:nav_item, content: :text), link_class
+      assert_equal look(:nav_item), link_class
     end
 
     test "draws its icon before its name in a row" do
       render_nav_item(icon: "list")
 
       assert_selector "a > i.fa-list + span", text: "Home"
-      assert_equal look(:nav_item, content: :icon), link_class
+      assert_equal look(:nav_item), link_class
     end
 
     test "renders nothing when hidden" do
