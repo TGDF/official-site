@@ -1,10 +1,8 @@
 <%= tag.ui_collapsible(class: look(:stack, gap: 1, class: "group/disclosure"), "default-open": open? || nil, data: { open: open? || nil }) do %>
   <ui-collapsible-trigger class="block">
-    <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, class: "w-full", aria: { expanded: open?.to_s, controls: @id }) do %>
-      <span class="<%= look(:row, gap: 2, align: :center, class: "flex-1") %>">
-        <%= render Ui::IconComponent.new(name: @icon) %>
-        <span><%= @label %></span>
-      </span>
+    <%= tag.button(type: "button", class: look(:nav_item, content: :icon, class: "w-full cursor-pointer"), aria: { expanded: open?.to_s, controls: @id }) do %>
+      <%= render Ui::IconComponent.new(name: @icon) %>
+      <span class="flex-1"><%= @label %></span>
       <%= render Ui::IconComponent.new(name: "caret-down", turn: :on_open) %>
     <% end %>
   </ui-collapsible-trigger>

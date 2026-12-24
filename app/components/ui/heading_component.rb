@@ -1,16 +1,16 @@
 # frozen_string_literal: true
 
 module Ui
-  # A heading at a type role; the caller places it, names its level in the page outline and
-  # chooses the role, which sets its size, line height and weight (the `heading` look). A visually
+  # A heading, sized by what it names: a page (`lg`), a part of the page (`md`) or one record
+  # (`sm`). The caller places it and names its level in the page outline. A visually
   # hidden heading gives a page with no visible title its place in the outline.
   class HeadingComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(level:, role:, tone: :inherit, visibility: :visible, align: :inherit, flow: :normal, **html)
+    def initialize(level:, size:, tone: :inherit, visibility: :visible, align: :inherit, flow: :normal, **html)
       super()
       @level = level
-      @axes = { role:, tone:, visibility:, align:, flow: }
+      @axes = { size:, tone:, visibility:, align:, flow: }
       @html = html
     end
 

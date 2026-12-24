@@ -5,7 +5,7 @@
   <div class="<%= look(:stack, gap: 6) %>">
     <%= render 'admin/shared/source_site_form', url: source_url, source_sites:, source_site: %>
     <% if source_site %>
-      <%= render(Ui::HeadingComponent.new(level: 2, role: :title)) { source_site.name } %>
+      <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { source_site.name } %>
       <%= render Ui::FormComponent.new(url:) do |f| %>
         <%= render Ui::FormErrorsComponent.new(failed_copy) if failed_copy %>
         <%= hidden_field_tag :source_site_id, source_site.id %>

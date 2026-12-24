@@ -1,5 +1,5 @@
 <article>
-  <%= render(Ui::HeadingComponent.new(level: 3, role: :subtitle, class: look(:session_item, :title))) { @session.subject } %>
+  <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:session_item, :title))) { @session.subject } %>
   <div>
     <%= render Ui::IconComponent.new(name: "clock-o", size: :inline) %>
     <%= period %>

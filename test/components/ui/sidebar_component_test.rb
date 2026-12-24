@@ -23,7 +23,7 @@ module Ui
       assert_selector "aside > div > div + hr", visible: :all
       assert_selector "aside > div", text: "Site"
       assert_selector "aside > nav[aria-label='側邊選單']", text: "Nav"
-      assert_selector "aside > hr + div > div.text-caption > i.fa-info-circle + span", text: "Version"
+      assert_selector "aside > hr + div > div.text-body-sm > i.fa-info-circle + span", text: "Version"
     end
 
     test "leaves out the header and footer it is not given" do

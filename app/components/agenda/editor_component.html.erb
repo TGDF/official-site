@@ -10,8 +10,8 @@
   <%= writer %>
   <div class="<%= look(:row, gap: 4, align: :start) %>">
     <%= tag.agenda_tray(class: look(:agenda_editor, :tray), aria: { label: t(".unscheduled") }, data: { list: "tray" }) do %>
-      <%= render(Ui::HeadingComponent.new(level: 3, role: :title)) { t(".unscheduled") } %>
-      <%= render(Ui::TextComponent.new(tone: :inherit, role: :caption, weight: :strong, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
+      <%= render(Ui::HeadingComponent.new(level: 3, size: :md)) { t(".unscheduled") } %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, size: :sm, weight: :strong, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
       <% @unscheduled.each do |session| %>
         <%= session_item(session) %>
       <% end %>
@@ -25,7 +25,7 @@
           <% @rooms.each.with_index(2) do |room, column| %>
             <%= tag.div(class: look(:agenda_editor, :room_column), style: "--column: #{column}", data: { room_column: true }) do %>
               <%= tag.agenda_room(class: look(:agenda_editor, :room), value: room.id, data: { position_url: admin_room_position_path(room) }) do %>
-                <%= render(Ui::TextComponent.new(tone: :inherit, role: :label)) { room.name } %>
+                <%= render(Ui::TextComponent.new(tone: :inherit, size: :sm, weight: :strong)) { room.name } %>
               <% end %>
               <%= render Ui::ButtonComponent.new(href: edit_admin_room_path(room), variant: :ghost, size: :sm, icon: "pencil",
                                                  aria: { label: t(".edit_room", name: room.name) }, data: { turbo_frame: FRAME }) %>
@@ -36,7 +36,7 @@
                                            aria: { label: t(".new_room") }, data: { turbo_frame: FRAME }, style: "grid-row: 1; grid-column: #{@rooms.size + 2}") %>
 
         <% hours.each do |hour| %>
-          <%= render(Ui::TextComponent.new(role: :caption, align: :right, tag: :div, class: look(:agenda_editor, :hour), style: hour_style(hour))) { clock(hour) } %>
+          <%= render(Ui::TextComponent.new(size: :sm, align: :right, tag: :div, class: look(:agenda_editor, :hour), style: hour_style(hour))) { clock(hour) } %>
         <% end %>
         <% marks.each do |mark| %>
           <%= render Ui::SeparatorComponent.new(variant: mark % 60 == 0 ? :solid : :dashed, hidden: mark % DEFAULT_SCALE != 0, style: line_style(mark),
@@ -47,7 +47,7 @@
           <%= tag.agenda_lane(value: room.id, aria: { label: room.name }, data: { list: "lane:#{room.id}" }, style: lane_style(column), class: "flex cursor-crosshair flex-col") %>
         <% end %>
         <%= tag.agenda_hint(class: look(:agenda_editor, :hint), hidden: true, data: { active: "" }) do %>
-          <%= render Ui::TextComponent.new(tone: :inherit, role: :caption) %>
+          <%= render Ui::TextComponent.new(tone: :inherit, size: :sm) %>
         <% end %>
 
         <% @slots.each do |slot| %>

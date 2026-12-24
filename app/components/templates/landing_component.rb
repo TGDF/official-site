@@ -33,7 +33,7 @@ module Templates
     end
 
     def call
-      heading = render(Ui::HeadingComponent.new(level: 1, role: :headline, visibility: :visually_hidden)) { @title } if @title
+      heading = render(Ui::HeadingComponent.new(level: 1, size: :lg, visibility: :visually_hidden)) { @title } if @title
       safe_join([ heading, *sections ].compact)
     end
   end

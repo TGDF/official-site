@@ -17,7 +17,7 @@ module Ui
       end
 
       assert_equal look(:outline_card, :body, centered: true), classes(page.find("article > div"))
-      assert_selector "article > div > h3.text-headline", text: "Pass"
+      assert_selector "article > div > h3.text-heading-sm", text: "Pass"
       assert_equal look(:outline_card, :action, centered: true), classes(page.find("article > div > div", text: "Buy"))
     end
 

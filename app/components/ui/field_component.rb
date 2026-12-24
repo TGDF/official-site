@@ -38,12 +38,12 @@ module Ui
     def hint
       return unless @hint
 
-      tag.ui_field_description(render(Ui::TextComponent.new(role: :caption, tag: :p)) { @hint }, "as-child": true)
+      tag.ui_field_description(render(Ui::TextComponent.new(size: :sm, tag: :p)) { @hint }, "as-child": true)
     end
 
     def errors
       @errors.map do |message|
-        tag.ui_field_error(render(Ui::TextComponent.new(tone: :destructive, role: :caption, tag: :p)) { message },
+        tag.ui_field_error(render(Ui::TextComponent.new(tone: :destructive, size: :sm, tag: :p)) { message },
                            match: "true", "as-child": true)
       end
     end

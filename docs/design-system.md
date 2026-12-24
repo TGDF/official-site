@@ -106,7 +106,7 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Group | Namespace | Example |
 |---|---|---|
 | Colour | `--color-*` | `bg-primary`, `text-muted-foreground` |
-| Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-title`, `font-semibold` |
+| Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-heading-md`, `font-semibold` |
 | Spacing | `--spacing-*` | `gap-2`, `px-4`, `h-control-md` |
 | Width | `--container-*` | `max-w-dialog` |
 | Shape | `--radius-*`, `--border-width-*` | `rounded-md`, `border-thin` |
@@ -131,6 +131,20 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 | `scrim` | The shade behind a dialog |
 
 A state is the role with its suffix, as `primary-hover` or `link-hover`. Markup never adds an opacity modifier such as `/90`. A panel stands out by its edge and shadow, not by a fill of its own.
+
+### Text Sizes
+
+Five sizes name what the text is, and the region decides how large that is. `data-density="compact"` marks a region where a person works through many small parts: the whole admin, and an agenda day. Every other region is `comfortable`, set for reading.
+
+| Token | Names | Comfortable | Compact |
+|---|---|---|---|
+| `heading-lg` | The page | 36px / 44px | 20px / 28px |
+| `heading-md` | A part of the page | 28px / 36px | 16px / 24px |
+| `heading-sm` | One record in a list | 20px / 28px | 14px / 20px |
+| `body` | Text | 16px / 24px | 14px / 20px |
+| `body-sm` | A label, hint or badge | 14px / 20px | 14px / 20px |
+
+The typeface is IBM Plex Sans TC at two weights, 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
 
 ### Spacing Steps
 
@@ -463,8 +477,8 @@ Each atom is one part a person sees or uses, so it is the only component that na
 
 | Atom | ui-sdk part | Use |
 |---|---|---|
-| `Heading` | — | Names a page or a section at a type role |
-| `Text` | — | Text at a type role and tone, a label or a hint |
+| `Heading` | — | Names a page, a part of it or one record |
+| `Text` | — | Text at a size and tone, a label or a hint |
 | `Prose` | — | Rich text from the editor |
 | `Link` | Native `<a>` | Goes to another page |
 | `Badge` | — | A short label on a record |

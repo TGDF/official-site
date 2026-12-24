@@ -3,7 +3,7 @@
     <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full) %>
   <% end %>
   <div class="<%= look(:speaker_item, :body) %>">
-    <%= render Ui::HeadingComponent.new(level: 2, role: :subtitle, tone: :primary) do %>
+    <%= render Ui::HeadingComponent.new(level: 2, size: :sm, tone: :primary) do %>
       <%= render(Ui::LinkComponent.new(href: @speaker, variant: :emphasis)) { @speaker.name } %>
     <% end %>
     <% if @speaker.title.present? %>

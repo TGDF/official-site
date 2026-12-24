@@ -1,7 +1,7 @@
 <%= tag.article(**@html, class: look(:stack, gap: 4, class: @html[:class])) do %>
   <%= render NewsThumbnailComponent.new(news: @news) %>
   <div class="<%= look(:stack, gap: 2) %>">
-    <%= render(Ui::HeadingComponent.new(level: 1, role: :headline, tone: :primary)) { @news.title } %>
+    <%= render(Ui::HeadingComponent.new(level: 1, size: :lg, tone: :primary)) { @news.title } %>
     <%= render Ui::ProseComponent.new do %>
       <%= @news.content %>
     <% end %>

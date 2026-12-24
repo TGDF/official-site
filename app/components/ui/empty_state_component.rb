@@ -17,7 +17,7 @@ module Ui
     def call
       render(Ui::SurfaceComponent.new(variant: :outline, **@html, data: { **@html.fetch(:data, {}), empty: "" })) do
         tag.div(class: look(:empty_state)) do
-          safe_join([ render(Ui::TextComponent.new(role: :body, tag: :p)) { content }, action ].compact)
+          safe_join([ render(Ui::TextComponent.new(size: :md, tag: :p)) { content }, action ].compact)
         end
       end
     end

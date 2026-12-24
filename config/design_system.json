@@ -78,8 +78,7 @@
     },
     "pending": {
       "text": [
-        "display", "headline", "title", "subtitle", "teaser-title", "slot-title",
-        "label", "caption", "nav-item", "icon-sm", "icon-md", "icon-lg"
+        "icon-sm", "icon-md", "icon-lg"
       ],
       "spacing": [
         "agenda-hour", "agenda-room-min", "agenda-row", "resize-handle", "badge", "control-sm",
@@ -128,14 +127,11 @@
     },
     "heading": {
       "variants": {
-        "role": {
-          "display": "text-display antialiased",
-          "headline": "text-headline",
-          "title": "text-title",
-          "subtitle": "text-subtitle",
-          "teaser_title": "text-teaser-title",
-          "slot_title": "text-slot-title",
-          "none": null
+        "size": {
+          "lg": "text-heading-lg",
+          "md": "text-heading-md",
+          "sm": "text-heading-sm",
+          "inherit": null
         },
         "tone": {
           "inherit": null,
@@ -156,18 +152,16 @@
         }
       },
       "required": [
-        "role"
+        "size"
       ]
     },
     "text": {
       "base": "aria-[current=time]:text-primary",
       "variants": {
-        "role": {
-          "none": null,
-          "body": "text-body",
-          "label": "text-label",
-          "caption": "text-caption",
-          "subtitle": "text-subtitle"
+        "size": {
+          "inherit": null,
+          "md": "text-body",
+          "sm": "text-body-sm"
         },
         "tone": {
           "muted": "text-muted-foreground",
@@ -223,7 +217,7 @@
       }
     },
     "badge": {
-      "base": "inline-flex h-badge items-center rounded-md px-2 text-caption whitespace-nowrap",
+      "base": "inline-flex h-badge items-center rounded-md px-2 text-body-sm whitespace-nowrap",
       "variants": {
         "variant": {
           "primary": "bg-primary text-primary-foreground",
@@ -314,7 +308,7 @@
       }
     },
     "button": {
-      "base": "items-center justify-center gap-2 cursor-pointer @focus @disabled",
+      "base": "items-center justify-center gap-2 cursor-pointer @focus @disabled font-semibold",
       "slots": {
         "form": "inline-block"
       },
@@ -327,9 +321,9 @@
           "ghost_destructive": "text-destructive hover:bg-muted"
         },
         "size": {
-          "sm": "inline-flex h-control-sm whitespace-nowrap px-3 text-label",
-          "md": "inline-flex h-control-md whitespace-nowrap px-4 text-label",
-          "lg": "inline-flex h-control-lg whitespace-nowrap px-4 text-label",
+          "sm": "inline-flex h-control-sm whitespace-nowrap px-3 text-body-sm",
+          "md": "inline-flex h-control-md whitespace-nowrap px-4 text-body-sm",
+          "lg": "inline-flex h-control-lg whitespace-nowrap px-4 text-body-sm",
           "xl": "inline-block px-8 py-3",
           "inline": "inline px-4 py-2"
         },
@@ -511,11 +505,11 @@
       }
     },
     "nav_item": {
-      "base": "rounded-md py-2 text-nav-item @focus text-muted-foreground hover:bg-muted hover:text-foreground @current",
+      "base": "rounded-md py-2 text-body @focus text-muted-foreground hover:bg-muted hover:text-foreground @current",
       "variants": {
         "content": {
           "text": "inline-block px-3 xl:px-2",
-          "icon": "inline-flex items-center gap-2 px-3"
+          "icon": "inline-flex items-center gap-2 px-3 text-start"
         }
       },
       "defaults": {
@@ -523,7 +517,7 @@
       }
     },
     "tab": {
-      "base": "-mb-px inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-label text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
+      "base": "-mb-px inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-body-sm font-semibold text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
     },
     "menu_item": {
       "base": "flex w-full h-control-sm items-center gap-2 rounded-md px-3 text-left text-body @current @focus",
@@ -540,7 +534,7 @@
     "segment": {
       "base": "inline-flex h-control-md items-center gap-1 rounded-md bg-track p-1",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-label text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
+        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-body-sm font-semibold text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
       }
     },
     "table_row": {
@@ -557,7 +551,7 @@
       }
     },
     "table_header_cell": {
-      "base": "whitespace-nowrap px-4 py-3 text-left text-label text-muted-foreground"
+      "base": "whitespace-nowrap px-4 py-3 text-left text-body-sm font-semibold text-muted-foreground"
     },
     "stack": {
       "base": "flex flex-col",
@@ -675,7 +669,7 @@
         "section_label": [
           {
             "ref": "text",
-            "role": "caption",
+            "size": "sm",
             "weight": "strong"
           },
           "px-3 py-1"
@@ -696,7 +690,7 @@
         "header": [
           {
             "ref": "text",
-            "role": "caption",
+            "size": "sm",
             "flow": "truncate"
           },
           "block max-w-panel px-3 py-2"
@@ -1016,7 +1010,7 @@
             "description": [
               {
                 "ref": "text",
-                "role": "body"
+                "size": "md"
               }
             ]
           },
@@ -1024,7 +1018,7 @@
             "description": [
               {
                 "ref": "text",
-                "role": "caption"
+                "size": "sm"
               }
             ]
           }

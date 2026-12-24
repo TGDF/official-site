@@ -1,5 +1,5 @@
 <% period = capture do %>
-  <%= render(Ui::TextComponent.new(role: :caption, tag: :p, class: ("shrink-0" if compact?))) do %>
+  <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: ("shrink-0" if compact?))) do %>
     <% if headed? %>
       <%= tag.span(ending, class: "lg:hidden") %><%= tag.span(@period, class: "hidden lg:inline") %>
     <% else %>
@@ -19,7 +19,7 @@
 <% end %>
 <% heading = capture do %>
   <% unless empty? %>
-    <%= render Ui::HeadingComponent.new(level: 3, role: :slot_title, tone: speakers.any? ? :inherit : :primary, flow: compact? ? :truncate : :normal, class: ("min-w-0" if compact?)) do %>
+    <%= render Ui::HeadingComponent.new(level: 3, size: :sm, tone: speakers.any? ? :inherit : :primary, flow: compact? ? :truncate : :normal, class: ("min-w-0" if compact?)) do %>
       <% if href %>
         <%= render(Ui::LinkComponent.new(href:, variant: :emphasis)) { @slot.heading } %>
       <% else %>
@@ -39,7 +39,7 @@
   <% end %>
   <% if detailed? %>
     <% if speakers.any? %>
-      <%= render Ui::TextComponent.new(role: :body, tone: :inherit, tag: :p) do %>
+      <%= render Ui::TextComponent.new(size: :md, tone: :inherit, tag: :p) do %>
         <% if @link %>
           <%= speakers.map(&:name).join(", ") %>
         <% else %>

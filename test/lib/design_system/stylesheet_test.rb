@@ -6,7 +6,7 @@ require "test_helper"
 # registry, so CSS gives the tokens their values and nothing else.
 class DesignSystem::StylesheetTest < ActiveSupport::TestCase
   STATEMENTS = /\A@(?:import|plugin|source|custom-variant)\s/
-  SCOPES = /\A(?:@theme inline|:root|\[data-theme(?:="[a-z]+")?\]|\[data-tone="[a-z]+"\])\z/
+  SCOPES = /\A(?:@theme inline|:root|\[data-theme(?:="[a-z]+")?\]|\[data-(?:tone|density)="[a-z]+"\])\z/
   UTILITIES = %w[duration-base prose-theme].freeze
   # Markup the app does not render: rich text arrives wrapped in .trix-content.
   CONTENT = [ ".prose > .trix-content > :first-child", ".prose > .trix-content > :last-child" ].freeze

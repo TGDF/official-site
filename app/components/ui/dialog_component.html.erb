@@ -4,7 +4,7 @@
     <div class="<%= look(:dialog, :body) %>">
       <div class="<%= look(:row, gap: 4, align: :start, justify: :between) %>">
         <ui-dialog-title>
-          <%= render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title } %>
+          <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { @title } %>
         </ui-dialog-title>
         <div class="<%= look(:row, gap: 1, align: :center) %>">
           <% actions.each do |action| %>

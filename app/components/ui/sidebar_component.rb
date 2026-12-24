@@ -20,7 +20,7 @@ module Ui
       end
 
       def call
-        render(Ui::TextComponent.new(tag: :div, role: :caption, class: look(:sidebar, :footer_item))) do
+        render(Ui::TextComponent.new(tag: :div, size: :sm, class: look(:sidebar, :footer_item))) do
           safe_join([ render(Ui::IconComponent.new(name: @icon)), tag.span(content) ])
         end
       end

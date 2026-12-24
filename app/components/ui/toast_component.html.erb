@@ -6,7 +6,7 @@
           <% ICONS.each do |type, variant| %>
             <%= icon(type, variant) %>
           <% end %>
-          <%= render Ui::TextComponent.new(tag: "ui-toast-title", role: :body, tone: :inherit, weight: :strong, class: "min-w-0 flex-1") %>
+          <%= render Ui::TextComponent.new(tag: "ui-toast-title", size: :md, tone: :inherit, weight: :strong, class: "min-w-0 flex-1") %>
           <ui-toast-close>
             <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "times", aria: { label: t(".dismiss") }) %>
           </ui-toast-close>

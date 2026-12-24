@@ -11,7 +11,7 @@
       <% end %>
     </div>
     <div class="<%= look(:partner_item, :details) %>">
-      <%= render Ui::HeadingComponent.new(level: 3, role: :subtitle) do %>
+      <%= render Ui::HeadingComponent.new(level: 3, size: :sm) do %>
         <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
       <% end %>
       <% if description.present? %>

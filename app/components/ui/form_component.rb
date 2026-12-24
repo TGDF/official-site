@@ -53,8 +53,8 @@ module Ui
       def call
         tag.section(class: look(:stack, gap: 6)) do
           safe_join([ tag.div(class: look(:stack, gap: 2)) do
-                        render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title } +
-                          render(Ui::TextComponent.new(role: :body, tag: :p)) { @description }
+                        render(Ui::HeadingComponent.new(level: 2, size: :md)) { @title } +
+                          render(Ui::TextComponent.new(size: :md, tag: :p)) { @description }
                       end,
                       content ])
         end

@@ -49,7 +49,7 @@ module Ui
         menu.with_footer_item(href: "/sign_out") { "Sign out" }
       end
 
-      assert_selector "ui-menu-group > ui-menu-group-label .text-caption", text: "admin@example.com", visible: :all
+      assert_selector "ui-menu-group > ui-menu-group-label .text-body-sm", text: "admin@example.com", visible: :all
     end
 
     test "separates footer items only from the items above them" do

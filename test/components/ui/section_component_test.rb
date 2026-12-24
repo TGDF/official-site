@@ -9,7 +9,7 @@ module Ui
 
       assert_equal look(:section), classes(page.find("section#news"))
       assert_equal look(:section, :heading_row), classes(page.find("section > div:has(> h2)"))
-      assert_equal "最新消息", page.find("h2.text-display").text
+      assert_equal "最新消息", page.find("h2.text-heading-md").text
       assert_equal look(:text, tone: :primary), classes(page.find("h2 span", text: "消息"))
       assert_text "List"
     end

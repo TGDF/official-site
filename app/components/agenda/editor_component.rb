@@ -69,7 +69,7 @@ module Agenda
     # up from the keyboard it shows as selected.
     def session_item(session)
       tag.agenda_session(id: dom_id(session), value: session.id, class: look(:agenda_editor, :session)) do
-        render(Ui::TextComponent.new(tone: :inherit, role: :caption)) { session.subject }
+        render(Ui::TextComponent.new(tone: :inherit, size: :sm)) { session.subject }
       end
     end
 

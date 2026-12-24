@@ -3,7 +3,7 @@
   <article class="<%= look(:news_item, :list) %>">
     <%= render NewsThumbnailComponent.new(news: @news, class: look(:news_item, :thumbnail)) %>
     <div class="<%= look(:news_item, :list_body) %>">
-      <%= render(Ui::HeadingComponent.new(level: @heading_level, role: :headline, tone: :primary)) do %>
+      <%= render(Ui::HeadingComponent.new(level: @heading_level, size: :sm, tone: :primary)) do %>
         <%= render(Ui::LinkComponent.new(href: url_for(@news), variant: :emphasis)) { @news.title } %>
       <% end %>
       <%= render Ui::SeparatorComponent.new(variant: :inherit) %>
@@ -18,7 +18,7 @@
   <article class="<%= look(:news_item, :aside) %>">
     <%= render NewsThumbnailComponent.new(news: @news, size: :small_square, class: "shrink-0") %>
     <div class="<%= look(:news_item, :aside_body) %>">
-      <%= render(Ui::HeadingComponent.new(level: @heading_level, role: :teaser_title, tone: :primary)) do %>
+      <%= render(Ui::HeadingComponent.new(level: @heading_level, size: :sm, tone: :primary)) do %>
         <%= render(Ui::LinkComponent.new(href: url_for(@news), variant: :emphasis)) { @news.title } %>
       <% end %>
       <div class="<%= look(:row, gap: 2, align: :baseline) %>">

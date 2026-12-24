@@ -12,25 +12,25 @@ module Ui
     end
 
     test "takes a tone, a role and a tag" do
-      render_inline(TextComponent.new(tone: :primary, role: :body, tag: :p)) { "Producer" }
+      render_inline(TextComponent.new(tone: :primary, size: :md, tag: :p)) { "Producer" }
 
       assert_selector "p.text-primary.text-body"
     end
 
     test "sets the weight on text in the page's own colour" do
-      render_inline(TextComponent.new(tone: :inherit, role: :label, weight: :strong)) { "TGDF" }
+      render_inline(TextComponent.new(tone: :inherit, size: :sm, weight: :strong)) { "TGDF" }
 
-      assert_selector "span.text-label.font-semibold:not([class*=foreground])"
+      assert_selector "span.text-body-sm.font-semibold:not([class*=foreground])"
     end
 
     test "labels a field at the label role and hints at the caption role" do
-      render_inline(TextComponent.new(tag: :label, role: :label, tone: :inherit, for: "room_name")) { "Name" }
+      render_inline(TextComponent.new(tag: :label, size: :sm, weight: :strong, tone: :inherit, for: "room_name")) { "Name" }
 
-      assert_selector "label[for=room_name].text-label:not([class*=foreground])", text: "Name"
+      assert_selector "label[for=room_name].text-body-sm.font-semibold:not([class*=foreground])", text: "Name"
 
-      render_inline(TextComponent.new(tag: :p, role: :caption)) { "Leave blank to keep" }
+      render_inline(TextComponent.new(tag: :p, size: :sm)) { "Leave blank to keep" }
 
-      assert_selector "p.text-caption.text-muted-foreground", text: "Leave blank to keep"
+      assert_selector "p.text-body-sm.text-muted-foreground", text: "Leave blank to keep"
     end
 
     test "aligns and flows the text, with the caller's layout" do

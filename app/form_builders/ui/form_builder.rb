@@ -13,7 +13,7 @@ module Ui
     # A field's label is text at the label role, in the page's own colour.
     def label(method, text = nil, options = {}, &)
       text, options = nil, text if text.is_a?(Hash)
-      super(method, text, options.merge(class: @template.look(:text, role: :label, tone: :inherit, class: options[:class])), &)
+      super(method, text, options.merge(class: @template.look(:text, size: :sm, weight: :strong, tone: :inherit, class: options[:class])), &)
     end
 
     def select(method, choices = nil, options = {}, html_options = {})

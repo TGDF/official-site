@@ -2,29 +2,29 @@
 
 module Ui
   # @logical_path atoms
-  # A heading at a type role; the caller places it, names its level in the page outline and
-  # chooses the role. A visually hidden heading gives a page with no visible title its place in the
+  # A heading, sized by what it names: a page (`lg`), a part of the page (`md`) or one record
+  # (`sm`). A visually hidden heading gives a page with no visible title its place in the
   # outline.
   #
   # - Level: Atom
   # - Kind: Text
-  # - Used in: `app/components/ui/section_component.rb` (`display`), `app/components/ui/page_header_component.rb`
-  #   (`headline`), `app/components/news_article_component.html.erb`, `app/components/game_component.html.erb`, and 9 more
+  # - Used in: `app/components/ui/section_component.rb` (`md`), `app/components/ui/page_header_component.rb`
+  #   (`lg`), `app/components/news_article_component.html.erb`, `app/components/game_component.html.erb`, and 9 more
   class HeadingComponentPreview < ViewComponent::Preview
-    # The headings each site draws, by what they name. A role is a size; the level is the page's outline.
+    # The headings each site draws, by what they name. The level is the page's outline.
     USES = {
       admin: {
-        page: { level: 1, role: :headline }, dialog: { level: 2, role: :title },
-        compact_slot: { level: 3, role: :slot_title, tone: :primary, flow: :truncate }
+        page: { level: 1, size: :lg }, dialog: { level: 2, size: :md },
+        compact_slot: { level: 3, size: :sm, tone: :primary, flow: :truncate }
       },
       front: {
-        home_section: { level: 2, role: :display }, news_title: { level: 1, role: :headline, tone: :primary },
-        agenda_day: { level: 2, role: :title, align: :center }, person: { level: 1, role: :title },
-        game: { level: 2, role: :title, tone: :primary, flow: :wrap }, partner: { level: 3, role: :subtitle },
-        speaker: { level: 2, role: :subtitle, tone: :primary }, news_teaser: { level: 2, role: :teaser_title, tone: :primary },
-        agenda_slot: { level: 3, role: :slot_title, tone: :primary, flow: :normal },
-        partner_level: { level: 2, role: :none, tone: :inherit, align: :inherit },
-        hidden_page_title: { level: 1, role: :headline, visibility: :visually_hidden }, plan: { level: 3, role: :headline, visibility: :visible }
+        home_section: { level: 2, size: :md }, news_title: { level: 1, size: :lg, tone: :primary },
+        agenda_day: { level: 2, size: :md, align: :center }, person: { level: 1, size: :lg },
+        game: { level: 2, size: :sm, tone: :primary, flow: :wrap }, partner: { level: 3, size: :sm },
+        speaker: { level: 2, size: :sm, tone: :primary }, news_teaser: { level: 2, size: :sm, tone: :primary },
+        agenda_slot: { level: 3, size: :sm, tone: :primary, flow: :normal },
+        partner_level: { level: 2, size: :inherit, tone: :inherit, align: :inherit },
+        hidden_page_title: { level: 1, size: :lg, visibility: :visually_hidden }, plan: { level: 3, size: :sm, visibility: :visible }
       }
     }.freeze
 

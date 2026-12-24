@@ -40,34 +40,19 @@
   --color-info-foreground: var(--color-white);
   --color-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
 
-  --text-display: var(--text-4xl);
-  --text-display--line-height: var(--text-4xl--line-height);
-  --text-display--font-weight: var(--font-weight-semibold);
-  --text-headline: var(--theme-text-headline);
-  --text-headline--line-height: var(--theme-text-headline-leading);
-  --text-headline--font-weight: var(--font-weight-semibold);
-  --text-title: var(--theme-text-title);
-  --text-title--line-height: var(--theme-text-title-leading);
-  --text-title--font-weight: var(--font-weight-semibold);
-  --text-subtitle: var(--theme-text-subtitle);
-  --text-subtitle--line-height: var(--theme-text-subtitle-leading);
-  --text-subtitle--font-weight: var(--font-weight-semibold);
-  --text-teaser-title: var(--text-lg);
-  --text-teaser-title--line-height: var(--text-lg--line-height);
-  --text-teaser-title--font-weight: var(--font-weight-semibold);
-  --text-slot-title: var(--text-base);
-  --text-slot-title--line-height: var(--text-base--line-height);
-  --text-slot-title--font-weight: var(--font-weight-semibold);
+  --text-heading-lg: var(--theme-text-heading-lg);
+  --text-heading-lg--line-height: var(--theme-text-heading-lg-leading);
+  --text-heading-lg--font-weight: var(--font-weight-semibold);
+  --text-heading-md: var(--theme-text-heading-md);
+  --text-heading-md--line-height: var(--theme-text-heading-md-leading);
+  --text-heading-md--font-weight: var(--font-weight-semibold);
+  --text-heading-sm: var(--theme-text-heading-sm);
+  --text-heading-sm--line-height: var(--theme-text-heading-sm-leading);
+  --text-heading-sm--font-weight: var(--font-weight-semibold);
   --text-body: var(--theme-text-body);
   --text-body--line-height: var(--theme-text-body-leading);
-  --text-label: var(--text-sm);
-  --text-label--line-height: var(--text-sm--line-height);
-  --text-label--font-weight: var(--font-weight-medium);
-  --text-caption: var(--text-sm);
-  --text-caption--line-height: var(--text-sm--line-height);
-  --text-nav-item: var(--theme-text-nav-item);
-  --text-nav-item--line-height: var(--theme-text-nav-item-leading);
-  --text-nav-item--font-weight: var(--theme-text-nav-item-weight);
+  --text-body-sm: var(--theme-text-body-sm);
+  --text-body-sm--line-height: var(--theme-text-body-sm-leading);
   --text-icon-sm: 0.875rem;
   --text-icon-sm--line-height: 0.875rem;
   --text-icon-md: 1rem;
@@ -76,7 +61,7 @@
   --text-icon-lg--line-height: 1.25rem;
 
   --font-weight-semibold: 600;
-  --font-body: var(--theme-font-body);
+  --font-body: 'IBM Plex Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 
   --spacing-px: 1px;
   --spacing-1: 0.25rem;
@@ -150,7 +135,7 @@
   transition-duration: var(--motion-duration);
 }
 
-/* What every page starts from. A palette sets the brand and secondary slots only. */
+/* What every page starts from: the fixed slots and the reading text sizes. */
 [data-theme] {
   --theme-background: var(--color-white);
   --theme-foreground: var(--color-black);
@@ -160,6 +145,32 @@
   --theme-muted: var(--color-gray-50);
   --theme-muted-foreground: var(--color-gray-600);
   --theme-border: var(--color-gray-300);
+
+  --theme-text-heading-lg: 2.25rem;
+  --theme-text-heading-lg-leading: 2.75rem;
+  --theme-text-heading-md: 1.75rem;
+  --theme-text-heading-md-leading: 2.25rem;
+  --theme-text-heading-sm: 1.25rem;
+  --theme-text-heading-sm-leading: 1.75rem;
+  --theme-text-body: 1rem;
+  --theme-text-body-leading: 1.5rem;
+  --theme-text-body-sm: 0.875rem;
+  --theme-text-body-sm-leading: 1.25rem;
+}
+
+/* Text keeps its names and changes size with its region: reading size by default, compact where a
+   person works through many small parts, as in the admin and on the agenda. */
+[data-density="compact"] {
+  --theme-text-heading-lg: 1.25rem;
+  --theme-text-heading-lg-leading: 1.75rem;
+  --theme-text-heading-md: 1rem;
+  --theme-text-heading-md-leading: 1.5rem;
+  --theme-text-heading-sm: 0.875rem;
+  --theme-text-heading-sm-leading: 1.25rem;
+  --theme-text-body: 0.875rem;
+  --theme-text-body-leading: 1.25rem;
+  --theme-text-body-sm: 0.875rem;
+  --theme-text-body-sm-leading: 1.25rem;
 }
 
 /* The palettes: the front's own, which a year may replace, and the admin's. */
@@ -170,18 +181,6 @@
   --theme-link-hover: var(--color-red-700);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
-  --theme-font-body: 'Noto Sans TC', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --theme-text-headline: var(--text-3xl);
-  --theme-text-headline-leading: var(--text-3xl--line-height);
-  --theme-text-title: var(--text-2xl);
-  --theme-text-title-leading: var(--text-2xl--line-height);
-  --theme-text-subtitle: var(--text-xl);
-  --theme-text-subtitle-leading: var(--text-xl--line-height);
-  --theme-text-body: var(--text-base);
-  --theme-text-body-leading: var(--text-base--line-height);
-  --theme-text-nav-item: var(--text-base);
-  --theme-text-nav-item-leading: var(--text-base--line-height);
-  --theme-text-nav-item-weight: var(--font-weight-normal);
 }
 
 [data-theme="admin"] {
@@ -191,18 +190,6 @@
   --theme-link-hover: var(--color-blue-800);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
-  --theme-font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
-  --theme-text-headline: var(--text-xl);
-  --theme-text-headline-leading: var(--text-xl--line-height);
-  --theme-text-title: var(--text-base);
-  --theme-text-title-leading: var(--text-base--line-height);
-  --theme-text-subtitle: var(--text-base);
-  --theme-text-subtitle-leading: var(--text-base--line-height);
-  --theme-text-body: var(--text-sm);
-  --theme-text-body-leading: var(--text-sm--line-height);
-  --theme-text-nav-item: var(--text-sm);
-  --theme-text-nav-item-leading: var(--text-sm--line-height);
-  --theme-text-nav-item-weight: var(--font-weight-medium);
 }
 
 /*
@@ -245,7 +232,11 @@
 /* Each theme paints the page it names; layouts set no colour of their own. */
 @layer base {
   [data-theme] {
-    @apply bg-background font-body text-foreground;
+    @apply bg-background font-body text-body text-foreground;
+  }
+
+  [data-density] {
+    @apply text-body;
   }
 
   [data-theme="admin"] {

@@ -16,7 +16,7 @@ module Ui
 
     def call
       tag.div(class: look(:page_header)) do
-        safe_join([ render(Ui::HeadingComponent.new(level: 1, role: :headline)) { @title },
+        safe_join([ render(Ui::HeadingComponent.new(level: 1, size: :lg)) { @title },
                     (tag.p(@description, class: look(:page_header, :description, context: @context)) if @description) ].compact)
       end
     end

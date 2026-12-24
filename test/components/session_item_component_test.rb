@@ -10,7 +10,7 @@ class SessionItemComponentTest < ViewComponent::TestCase
   test "titles the session at the page's subtitle size" do
     render_inline(SessionItemComponent.new(session: @session))
 
-    assert_empty look(:heading, role: :subtitle).split - page.find("article h3", text: "開幕演講")[:class].split
+    assert_empty look(:heading, size: :sm).split - page.find("article h3", text: "開幕演講")[:class].split
   end
 
   test "runs at its day and time, or TBA before it has a slot" do

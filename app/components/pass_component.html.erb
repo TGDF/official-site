@@ -11,7 +11,7 @@
       <% end %>
     </ul>
     <% if @site.ticket_early_bird_due_to.present? %>
-      <%= render(Ui::TextComponent.new(tone: :inherit, role: :caption, tag: :p)) do %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, size: :sm, tag: :p)) do %>
         <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
       <% end %>
     <% end %>

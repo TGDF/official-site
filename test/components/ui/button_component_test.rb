@@ -40,17 +40,17 @@ module Ui
     test "defaults to a primary md control" do
       render_inline(ButtonComponent.new) { "Go" }
 
-      assert_selector "button.bg-primary.h-control-md.rounded-md.text-label"
+      assert_selector "button.bg-primary.h-control-md.rounded-md.text-body-sm.font-semibold"
     end
 
     test "the front's read more and call to action take the surrounding type" do
       render_inline(ButtonComponent.new(size: :inline, shape: :square, href: "/")) { "Read more" }
 
-      assert_selector "a.inline:not(.rounded-md):not(.text-label)"
+      assert_selector "a.inline:not(.rounded-md):not(.text-body-sm)"
 
       render_inline(ButtonComponent.new(size: :xl, href: "/")) { "Buy" }
 
-      assert_selector "a.inline-block.rounded-md:not(.text-label)"
+      assert_selector "a.inline-block.rounded-md:not(.text-body-sm)"
     end
 
     test "takes layout from its caller and refuses a look" do

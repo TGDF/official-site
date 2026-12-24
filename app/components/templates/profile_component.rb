@@ -20,7 +20,7 @@ module Templates
       def call
         render(Ui::StripComponent.new(tag: :section, padding: :part, **@html, class: look(:profile, :sessions))) do
           tag.div(class: look(:profile, :sessions_inner)) do
-            safe_join([ render(Ui::HeadingComponent.new(level: 2, role: :headline, class: look(:profile, :sessions_title))) { @title },
+            safe_join([ render(Ui::HeadingComponent.new(level: 2, size: :md, class: look(:profile, :sessions_title))) { @title },
                         render(Ui::SeparatorComponent.new(variant: :inherit, class: look(:profile, :sessions_rule))),
                         tag.div(content, class: look(:profile, :sessions_list)) ])
           end

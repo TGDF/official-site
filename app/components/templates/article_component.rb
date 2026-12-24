@@ -17,7 +17,7 @@ module Templates
       end
 
       def call
-        heading = render(Ui::HeadingComponent.new(level: 2, role: :title)) { @title }
+        heading = render(Ui::HeadingComponent.new(level: 2, size: :md)) { @title }
         return heading if content.blank?
 
         heading + tag.div(content, class: look(:article, :related_list))
