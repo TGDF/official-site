@@ -1,6 +1,6 @@
 <%= tag.div(class: look(:form_page, layout: @layout)) do %>
   <% if centered? %>
-    <%= render Ui::CardComponent.new(padding: :region) do %>
+    <%= render Ui::SurfaceComponent.new(padding: :region) do %>
       <div class="<%= look(:stack, gap: :cluster) %>">
         <div class="<%= look(:text, tone: :inherit, align: :center) %>"><%= header %></div>
         <%= content %>
@@ -12,6 +12,6 @@
   <% else %>
     <%= header %>
     <%= tabs %>
-    <%= render(Ui::CardComponent.new) { content } %>
+    <%= render(Ui::SurfaceComponent.new) { content } %>
   <% end %>
 <% end %>

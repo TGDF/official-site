@@ -23,7 +23,7 @@ class DesignSystemLayoutOnlyTest < ActiveSupport::TestCase
 
   test "accepts layout and a look named through the registry" do
     assert_empty offenses(%(tag.div(class: "relative flex min-w-0 items-center sr-only h-(--embed-height)")))
-    assert_empty offenses(%(tag.div(class: look(:card, variant: :muted, class: "hidden"))))
+    assert_empty offenses(%(tag.div(class: look(:surface, variant: :muted, class: "hidden"))))
   end
 
   private

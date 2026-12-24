@@ -4,7 +4,7 @@ module Ui
   # A colour for one attribute: the ui-sdk Color Picker, a swatch that opens a saturation and
   # brightness square and a hue slider, beside a text input that reads any CSS colour. It submits
   # the colour as a hex. A picker always holds a colour, so `value:` is the one it starts from. Its parts are the registry's `color_picker` slots: the
-  # input draws as an input, the popup as a floating card.
+  # input draws as an input, the popup as a floating surface.
   class ColorPickerComponent < ViewComponent::Base
     include LooksHelper
 

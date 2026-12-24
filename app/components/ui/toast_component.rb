@@ -2,7 +2,7 @@
 
 module Ui
   # The page's flash messages as ui-sdk Toasts in the top corner of the screen. Each toast is a
-  # floating card (the registry's `toast.card`) holding the status's icon, the message and a dismiss
+  # floating surface (the registry's `toast.card`) holding the status's icon, the message and a dismiss
   # Button. A notice leaves by itself after a while; any other message stays until it is dismissed.
   # Errors are announced at once, the rest politely. The toast controller hands the messages to the region and keeps the
   # icon of each toast's status.

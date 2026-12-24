@@ -15,7 +15,7 @@ module DesignSystem
   #     "compound": [{ "when": { "size": "xl" }, "class": "..." }]
   #   }
   #
-  # A part is a string or a list of strings and references ({ "ref": "card", "variant": "floating" }),
+  # A part is a string or a list of strings and references ({ "ref": "surface", "variant": "floating" }),
   # so a slot can be another look with something added.
   class Look
     Error = Class.new(ArgumentError)

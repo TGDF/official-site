@@ -5,7 +5,7 @@
     <% end %>
   <% end %>
   <%= tag.ui_collapsible_panel(id: "admin-sidebar", class: look(:sidebar, :panel)) do %>
-    <%= render Ui::CardComponent.new(variant: :flat, tag: :aside, class: "flex min-w-0 flex-1 flex-col") do %>
+    <%= render Ui::SurfaceComponent.new(variant: :flat, tag: :aside, class: "flex min-w-0 flex-1 flex-col") do %>
       <% if header? %>
         <div class="<%= look(:sidebar, :header) %>">
           <div class="<%= look(:sidebar, :header_row) %>">

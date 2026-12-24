@@ -23,7 +23,7 @@ module Ui
       render_inline(SelectComponent.new(object_name: :agenda, method: :language, choices: %w[ZH EN]))
 
       assert_equal registry.look(:select, :content), page.find("ui-select-content", visible: :all)[:class]
-      assert_empty registry.look(:card, variant: :floating).split - page.find("ui-select-content", visible: :all)[:class].split
+      assert_empty registry.look(:surface, variant: :floating).split - page.find("ui-select-content", visible: :all)[:class].split
       assert_empty registry.look(:menu_item).split - page.first("ui-select-item", visible: :all)[:class].split
     end
 

@@ -1,4 +1,4 @@
-<%= render Ui::CardComponent.new(variant: :outline_strong, padding: :region, tag: :article, **@html) do %>
+<%= render Ui::SurfaceComponent.new(variant: :outline_strong, padding: :region, tag: :article, **@html) do %>
   <div class="<%= look(:outline_card, :body, centered: @centered) %>">
     <%= render(Ui::HeadingComponent.new(level: @level, role: :headline, **title_axes)) { @title } %>
     <%= content %>

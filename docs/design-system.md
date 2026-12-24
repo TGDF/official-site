@@ -161,11 +161,11 @@ Pick a name no layout class ends in, such as `cluster` instead of `block`.
 
 ### Surfaces
 
-A panel is a surface role at an elevation, drawn by the `Card` atom's `variant:`. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
+A panel is a surface role at an elevation, drawn by the `Surface` atom's `variant:`. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
 
 | Panel | Variant | Surface, elevation |
 |---|---|---|
-| Card on the page | `raised` | `card`, `shadow-raised` |
+| Panel on the page | `raised` | `card`, `shadow-raised` |
 | Menu, popover, carried copy | `floating` | `popover`, `shadow-floating` |
 | Dialog | `modal` | `popover`, `shadow-modal` |
 | Dialog backdrop | `scrim` | `scrim`, flat |
@@ -261,7 +261,7 @@ An entry has a root slot and named slots. Each axis adds classes to the root, or
 }
 ```
 
-A part may be a string, or a list mixing strings and references such as `{ "ref": "card", "variant": "floating" }`. A slot then reuses another entry and adds to it. A default may be keyed by another axis, as the card's shape follows its variant.
+A part may be a string, or a list mixing strings and references such as `{ "ref": "surface", "variant": "floating" }`. A slot then reuses another entry and adds to it. A default may be keyed by another axis, as the surface's shape follows its variant.
 
 ### Entry Kinds
 
@@ -269,7 +269,7 @@ An atom's entry holds its look: colour, type, shape and state. Every entry above
 
 | Kind | Entries | Asked by |
 |---|---|---|
-| Atom look | `button`, `card`, `text`, `heading` | The atom |
+| Atom look | `button`, `surface`, `text`, `heading` | The atom |
 | Arrangement | `stack`, `row`, `grid`, `container` | Any level above atoms |
 | Composite placement | `sidebar`, `dialog`, `agenda_editor` | Its composite |
 | Page placement | `landing`, `article`, `profile`, `form_page` | Its template |
@@ -292,7 +292,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
 
-Running now rings a card, turns a band to the brand colour and tones text primary. The card's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now rings a surface, turns a band to the brand colour and tones text primary. The surface's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
@@ -300,7 +300,7 @@ Running now rings a card, turns a band to the brand colour and tones text primar
 
 ```erb
 <div class="<%= look(:stack, gap: :cluster) %>">
-<%= tag.div(class: look(:card, variant: :muted, padding: :part, class: "hidden lg:block")) %>
+<%= tag.div(class: look(:surface, variant: :muted, padding: :part, class: "hidden lg:block")) %>
 ```
 
 | Argument | Takes |
@@ -369,7 +369,7 @@ A part's box comes from its content or its arguments, so it looks the same in an
 | Frame atom | Gap between children, its padding, overflow | Where it sits |
 | Image | Width and height of its variant | Scaling down in a narrow container |
 
-A frame atom, such as a card, wraps the content it is given and spaces it with `gap`. A caller places a part through `class:`, with layout or with a placement entry it asked the registry for.
+A frame atom, such as a surface, wraps the content it is given and spaces it with `gap`. A caller places a part through `class:`, with layout or with a placement entry it asked the registry for.
 
 ## Composites
 
@@ -474,7 +474,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Input` | Input, Textarea, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
-| `Card`, `Band`, `Topbar` | — | A surface, the brand or secondary strip, the top bar |
+| `Surface`, `Band`, `Topbar` | — | The bare ground a card or panel is built on, the brand or secondary strip, the top bar |
 | `Alert` | — | Announces a status |
 
 `NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
@@ -541,8 +541,8 @@ Each template is one kind of page, shared by both sites.
 
 | Template | Holds | Views |
 |---|---|---|
-| `List` | `PageHeader`, a `Table` in a `Card` | Admin indexes |
-| `Form` | `PageHeader`, a `Form` in a `Card`, a secondary action | Admin new and edit, sign-in |
+| `List` | `PageHeader`, a `Table` in a `Surface` | Admin indexes |
+| `Form` | `PageHeader`, a `Form` in a `Surface`, a secondary action | Admin new and edit, sign-in |
 | `Editor` | `PageHeader`, one editing organism | The agenda editor |
 | `Article` | An article beside related entries | A news article |
 | `Profile` | A person, then their sessions on the band | A speaker |

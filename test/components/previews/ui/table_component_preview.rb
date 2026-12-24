@@ -3,8 +3,8 @@
 module Ui
   # @logical_path organisms
   # @display theme admin
-  # A data table listing records in an admin index card, with header cells for its columns and one
-  # row per record. A table wider than its card scrolls sideways inside the card.
+  # A data table listing records in an admin index surface, with header cells for its columns and one
+  # row per record. A table wider than its surface scrolls sideways inside it.
   #
   # - Level: Organism
   # - Kind: Tables

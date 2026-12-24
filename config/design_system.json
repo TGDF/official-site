@@ -76,7 +76,7 @@
         "value": "min-w-0 flex-1",
         "content": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "floating",
             "padding": "tight"
           },
@@ -335,7 +335,7 @@
         "value": "truncate",
         "content": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "floating",
             "padding": "tight"
           },
@@ -372,7 +372,7 @@
         "file_name": "text-body text-muted-foreground"
       }
     },
-    "card": {
+    "surface": {
       "base": "break-words @empty @current_time",
       "variants": {
         "variant": {
@@ -649,14 +649,14 @@
       "slots": {
         "backdrop": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "scrim"
           },
           "fixed inset-0 size-full"
         ],
         "panel": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "modal",
             "padding": "cluster"
           },
@@ -702,7 +702,7 @@
       "slots": {
         "panel": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "floating",
             "padding": "y_tight"
           },
@@ -730,7 +730,7 @@
         "item": "block pb-related",
         "card": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "floating",
             "padding": "part"
           },
@@ -742,7 +742,7 @@
       "slots": {
         "tray": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "dashed",
             "padding": "related",
             "interactions": [
@@ -754,7 +754,7 @@
         "room_column": "col-(--column) row-start-1 flex items-center mx-hairline mb-related gap-tight",
         "room": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "muted",
             "shape": "surface",
             "padding": "related",
@@ -775,7 +775,7 @@
         "hour": "self-start -translate-y-1/2 pr-snug",
         "hint": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "dashed",
             "padding": "compact",
             "interactions": [
@@ -790,7 +790,7 @@
         "slot": "relative overflow-hidden col-(--column) row-(--row) m-hairline",
         "session": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "raised",
             "padding": "compact",
             "interactions": [
@@ -807,7 +807,7 @@
         "grid": "flex flex-col gap-related lg:grid lg:gap-tight",
         "room": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "secondary",
             "padding": "y_related"
           },
@@ -854,7 +854,7 @@
       "slots": {
         "date": [
           {
-            "ref": "card",
+            "ref": "surface",
             "variant": "highlight",
             "padding": "part"
           },

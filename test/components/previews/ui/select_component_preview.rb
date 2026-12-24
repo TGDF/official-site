@@ -3,7 +3,7 @@
 module Ui
   # @logical_path atoms
   # A select for one attribute of an admin form, from choices or from records, in the admin
-  # form's card: the ui-sdk Select, whose trigger is as tall as an input.
+  # form's surface: the ui-sdk Select, whose trigger is as tall as an input.
   #
   # - Level: Atom
   # - Kind: Form controls

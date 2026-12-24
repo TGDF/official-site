@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # The bar across the top of a page. A bar lines its content up at its end over a card surface
+  # The bar across the top of a page. A bar lines its content up at its end over a raised fill
   # ruled off from the page; a plain bar takes the page's own surface and leaves its layout to the
   # caller. A sticky bar stays at the top as the page scrolls.
   class TopbarComponent < ViewComponent::Base

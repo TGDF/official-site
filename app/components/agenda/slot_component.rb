@@ -15,7 +15,7 @@ module Agenda
   #
   # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
   # link its time and heading become, so a press on it opens the slot's form and its speakers stay
-  # plain text, `interactions:` what the card lets the person do with it, and its content, such as
+  # plain text, `interactions:` what the surface lets the person do with it, and its content, such as
   # the editor's handles, follows the slot's own parts.
   class SlotComponent < ViewComponent::Base
     include LooksHelper
@@ -55,10 +55,10 @@ module Agenda
       @session.translated? ? "#{@session.language} → #{@session.translated_language}" : @session.language
     end
 
-    # An empty slot is a place on an edged card; a filled one sits on its muted surface, square when
+    # An empty slot is a place on an edged surface; a filled one sits on its muted surface, square when
     # it shows its details and rounded when compact.
-    def card
-      Ui::CardComponent.new(variant: empty? ? :outline : :muted, shape: detailed? ? :square : :surface,
+    def surface
+      Ui::SurfaceComponent.new(variant: empty? ? :outline : :muted, shape: detailed? ? :square : :surface,
                             padding: compact? ? :compact : :part, interactions: @interactions, tag: @tag, **@html,
                             data: { **@html.fetch(:data, {}), **states }, class: look(:agenda_slot, class: @html[:class]))
     end

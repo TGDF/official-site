@@ -4,7 +4,7 @@ require "test_helper"
 
 module Templates
   class EditorComponentTest < ViewComponent::TestCase
-    test "titles the page with its h1 and puts the toolbar above the editor on a card" do
+    test "titles the page with its h1 and puts the toolbar above the editor on a surface" do
       render_inline(EditorComponent.new(title: "議程編輯")) do |page|
         page.with_toolbar(label: "日期") { |toolbar| toolbar.with_item_link(href: "/days/new") { "新增日期" } }
         "Editor"

@@ -2,8 +2,8 @@
 
 module Templates
   # A page holding one Form, given as content. On a page, the title is the page's h1, the
-  # switch between the record's locales sits above the card, and the form rests on the card.
-  # Centred, as the sign-in, the title is centred inside a narrow card above the form, its hint a caption,
+  # switch between the record's locales sits above the surface the form rests on.
+  # Centred, as the sign-in, the title is centred inside a narrow surface above the form, its hint a caption,
   # and a secondary action, such as a way back, is centred under the form.
   class FormComponent < ViewComponent::Base
     include LooksHelper

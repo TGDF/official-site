@@ -1,4 +1,4 @@
-<%= render Ui::CardComponent.new do %>
+<%= render Ui::SurfaceComponent.new do %>
   <%= render Ui::ImageFieldComponent.new(record: slider, field: :image, variant: :thumb) do |field| %>
     <% field.with_remove do %>
       <%= render Ui::FieldComponent.new(layout: :check) do %>

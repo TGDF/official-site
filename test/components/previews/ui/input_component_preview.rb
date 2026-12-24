@@ -2,7 +2,7 @@
 
 module Ui
   # @logical_path atoms
-  # A text-like control for one attribute of an admin form, in the admin form's card.
+  # A text-like control for one attribute of an admin form, in the admin form's surface.
   #
   # - Level: Atom
   # - Kind: Form controls

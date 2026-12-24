@@ -7,7 +7,7 @@ module Ui
   # record's value, else the blank choice, else the first — so the value it sends wins. A multiple
   # select sends Rails' empty value first, so clearing every choice still clears the attribute.
   # Its parts are the registry's `select` slots: the trigger draws as an input, the popup as a
-  # floating card and each choice as a menu item.
+  # floating surface and each choice as a menu item.
   class SelectComponent < ViewComponent::Base
     include LooksHelper
 

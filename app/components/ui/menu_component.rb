@@ -3,7 +3,7 @@
 module Ui
   # Actions or links from a button: the ui-sdk Menu, which opens its panel in the top layer and
   # moves through its items with the arrow keys, typeahead and Escape. The trigger is a ghost
-  # Button showing who or what the menu is about, the panel a floating card, each entry a MenuItem. A header labels the items, such as
+  # Button showing who or what the menu is about, the panel a floating surface, each entry a MenuItem. A header labels the items, such as
   # the signed-in account, and a rule sets the footer items apart from those above them; the
   # registry's `menu` places the three. `width:` says whether the trigger is as wide as its content
   # (fit) or fills the frame it sits in (full).

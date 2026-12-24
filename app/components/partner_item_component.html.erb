@@ -4,7 +4,7 @@
     <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
   <% end %>
 <% else %>
-  <%= render Ui::CardComponent.new(variant: :outline, padding: :cluster, tag: :article, class: look(:partner_item, :body)) do %>
+  <%= render Ui::SurfaceComponent.new(variant: :outline, padding: :cluster, tag: :article, class: look(:partner_item, :body)) do %>
     <div class="<%= look(:partner_item, :media) %>">
       <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
         <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>

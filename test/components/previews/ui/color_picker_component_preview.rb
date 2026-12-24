@@ -2,7 +2,7 @@
 
 module Ui
   # @logical_path atoms
-  # A colour for one attribute of an admin form, in the admin form's card: the ui-sdk Color
+  # A colour for one attribute of an admin form, in the admin form's surface: the ui-sdk Color
   # Picker, a swatch opening a saturation and brightness square and a hue slider beside an input that
   # reads any CSS colour.
   #

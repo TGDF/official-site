@@ -26,11 +26,11 @@ module Agenda
     test "draws a detailed slot as a square muted card and a compact one as a rounded, closer one" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息")))
 
-      assert_equal look(:card, variant: :muted, shape: :square, padding: :part, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+      assert_equal look(:surface, variant: :muted, shape: :square, padding: :part, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
 
       render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))
 
-      assert_equal look(:card, variant: :muted, shape: :surface, padding: :compact, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+      assert_equal look(:surface, variant: :muted, shape: :surface, padding: :compact, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
     end
 
     test "draws what its interactions let the person do" do

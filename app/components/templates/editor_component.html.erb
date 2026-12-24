@@ -3,7 +3,7 @@
   <% if empty_state? %>
     <%= empty_state %>
   <% else %>
-    <%= render Ui::CardComponent.new do %>
+    <%= render Ui::SurfaceComponent.new do %>
       <div class="<%= look(:stack, gap: :cluster) %>">
         <%= toolbar %>
         <%= content %>
