@@ -2,8 +2,8 @@
 
 module Ui
   # @logical_path atoms
-  # A button, or a link that looks like one; with a method it submits a form. Colour, size and
-  # shape are separate axes, so changing one leaves the others' classes alone.
+  # A button, or a link that looks like one; with a method it submits a form. Colour and
+  # size are separate axes, so changing one leaves the other's classes alone.
   #
   # - Level: Atom
   # - Kind: Actions
@@ -15,15 +15,15 @@ module Ui
     # The buttons each site draws, named by what they are for.
     USES = {
       admin: {
-        save: { variant: :primary, size: :md, shape: :rounded }, sign_in: { variant: :primary, size: :lg, shape: :rounded },
-        cancel: { variant: :outline, size: :md, shape: :rounded }, confirm_delete: { variant: :destructive, size: :md, shape: :rounded },
-        row_action: { variant: :ghost, size: :sm, shape: :rounded }, row_delete: { variant: :ghost_destructive, size: :sm, shape: :rounded },
-        colour_preset: { variant: :outline, size: :sm, shape: :rounded }, secondary_action: { variant: :ghost, size: :md, shape: :rounded },
-        sidebar_toggle: { variant: :ghost, size: :lg, shape: :rounded }
+        save: { variant: :primary, size: :md }, sign_in: { variant: :primary, size: :lg },
+        cancel: { variant: :outline, size: :md }, confirm_delete: { variant: :destructive, size: :md },
+        row_action: { variant: :ghost, size: :sm }, row_delete: { variant: :ghost_destructive, size: :sm },
+        colour_preset: { variant: :outline, size: :sm }, secondary_action: { variant: :ghost, size: :md },
+        sidebar_toggle: { variant: :ghost, size: :lg }
       },
       front: {
-        header_action: { variant: :primary, size: :md, shape: :rounded }, header_menu: { variant: :outline, size: :sm, shape: :rounded },
-        read_more: { variant: :primary, size: :inline, shape: :square }, buy_ticket: { variant: :primary, size: :xl }
+        header_action: { variant: :primary, size: :md }, header_menu: { variant: :outline, size: :sm },
+        read_more: { variant: :primary, size: :md }, buy_ticket: { variant: :primary, size: :xl }
       }
     }.freeze
 

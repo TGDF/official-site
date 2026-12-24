@@ -9,7 +9,7 @@
       <%= render Ui::SeparatorComponent.new(variant: :inherit) %>
       <%= render(Ui::ProseComponent.new) { excerpt } %>
       <p>
-        <%= render(Ui::ButtonComponent.new(size: :inline, shape: :square, href: url_for(@news))) { t('.read_more') } %>
+        <%= render(Ui::ButtonComponent.new(href: url_for(@news))) { t('.read_more') } %>
       </p>
     </div>
   </article>

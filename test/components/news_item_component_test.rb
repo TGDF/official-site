@@ -26,7 +26,7 @@ class NewsItemComponentTest < ViewComponent::TestCase
   test "draws read more as an inline square button" do
     render_item(create_news(title: "報名即將開始"))
 
-    assert_equal look(:button, size: :inline, shape: :square), classes(page.find_link("了解更多"))
+    assert_equal look(:button), classes(page.find_link("了解更多"))
   end
 
   test "renders the content as HTML in a list" do

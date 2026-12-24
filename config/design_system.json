@@ -308,7 +308,7 @@
       }
     },
     "button": {
-      "base": "items-center justify-center gap-2 cursor-pointer @focus @disabled font-semibold",
+      "base": "items-center justify-center gap-2 cursor-pointer @focus @disabled rounded-md font-semibold",
       "slots": {
         "form": "inline-block"
       },
@@ -324,18 +324,12 @@
           "sm": "inline-flex h-control-sm whitespace-nowrap px-3 text-body-sm",
           "md": "inline-flex h-control-md whitespace-nowrap px-4 text-body-sm",
           "lg": "inline-flex h-control-lg whitespace-nowrap px-4 text-body-sm",
-          "xl": "inline-block px-8 py-3",
-          "inline": "inline px-4 py-2"
-        },
-        "shape": {
-          "rounded": "rounded-md",
-          "square": null
+          "xl": "inline-block px-8 py-3"
         }
       },
       "defaults": {
         "variant": "primary",
-        "size": "md",
-        "shape": "rounded"
+        "size": "md"
       }
     },
     "input": {

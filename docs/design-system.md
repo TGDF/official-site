@@ -371,7 +371,7 @@ States use Tailwind's attribute variants, such as `aria-selected:` and `data-ope
 Each argument that picks a look is one axis of the atom's entry, and the atom passes it to `look` unchanged.
 
 ```ruby
-look(:button, variant: @variant, size: @size, shape: @shape, class: @html[:class])
+look(:button, variant: @variant, size: @size, class: @html[:class])
 ```
 
 An axis sets only its own properties, so switching one axis never moves another. A variant names a difference of meaning within one theme, such as `primary` and `outline`. It never names a site, since a site's look is a theme value. A state is an attribute, never a variant.
