@@ -4,37 +4,19 @@ require "test_helper"
 
 module Ui
   class SurfaceComponentTest < ViewComponent::TestCase
-    test "rests a raised card on the page, padded" do
+    test "rests on the page as a raised card, unpadded unless the caller pads it" do
       render_inline(SurfaceComponent.new) { "Body" }
+      assert_equal look_classes(:surface, variant: :raised, padding: :none), classes_of("div")
 
-      assert_equal look_classes(:surface, variant: :raised, shape: :rounded, padding: :lg), classes_of("div")
-    end
-
-    test "takes the shape and padding of its variant unless the caller names them" do
-      render_inline(SurfaceComponent.new(variant: :muted)) { "Track" }
-      assert_equal look_classes(:surface, variant: :muted, shape: :square, padding: :none), classes_of("div")
-
-      render_inline(SurfaceComponent.new(variant: :muted, shape: :rounded, padding: :sm)) { "Track" }
-      assert_equal look_classes(:surface, variant: :muted, shape: :rounded, padding: :sm), classes_of("div")
-    end
-
-    test "sets a highlight off the image behind it" do
-      render_inline(SurfaceComponent.new(variant: :highlight, tag: :time)) { "5 Dec" }
-
-      assert_equal look_classes(:surface, variant: :highlight), classes_of("time")
+      render_inline(SurfaceComponent.new(variant: :muted, padding: :sm)) { "Track" }
+      assert_equal look_classes(:surface, variant: :muted, padding: :sm), classes_of("div")
     end
 
     test "adds the caller's layout and refuses a look" do
-      render_inline(SurfaceComponent.new(variant: :flat, tag: :aside, class: "flex min-w-0")) { "Sidebar" }
+      render_inline(SurfaceComponent.new(tag: :aside, class: "flex min-w-0")) { "Sidebar" }
       assert_selector "aside.flex.min-w-0.bg-background", text: "Sidebar"
 
       assert_raises(DesignSystem::Registry::Error) { render_inline(SurfaceComponent.new(class: "p-6")) { "Body" } }
-    end
-
-    test "draws what the person may do with it" do
-      render_inline(SurfaceComponent.new(variant: :raised, padding: :compact, interactions: %i[selectable draggable], tag: "agenda-session")) { "開幕" }
-
-      assert_equal look_classes(:surface, variant: :raised, padding: :compact, interactions: %i[selectable draggable]), classes_of("agenda-session")
     end
 
     test "keeps its attributes" do

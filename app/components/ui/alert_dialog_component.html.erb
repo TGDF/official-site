@@ -10,7 +10,7 @@
           <%= render(Ui::ButtonComponent.new(variant: :outline)) { @cancel } %>
         </ui-alert-dialog-close>
         <ui-alert-dialog-close value="confirm">
-          <%= render(Ui::ButtonComponent.new(variant: :destructive, data: { confirm_dialog_target: "confirm" })) { @confirm } %>
+          <%= render(Ui::ButtonComponent.new(tone: :destructive, data: { confirm_dialog_target: "confirm" })) { @confirm } %>
         </ui-alert-dialog-close>
       </div>
     </div>

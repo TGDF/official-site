@@ -8,7 +8,7 @@
         All attendees, speakers, sponsors and volunteers at our conference are required to agree with the following code of conduct. Organizers will enforce this code throughout the event. We expect cooperation from all participants to help ensure a safe environment for everybody.
       </p>
       <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { "Need Help?" } %>
-      <p>Please send an email to <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", variant: :inline)) { "coc-help@tgdf.tw" } %> for reporting CoC violations, clarifications or suggestions.</p>
+      <p>Please send an email to <%= render(Ui::LinkComponent.new(href: "mailto:coc-help@tgdf.tw", underline: :always)) { "coc-help@tgdf.tw" } %> for reporting CoC violations, clarifications or suggestions.</p>
 
       <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { "Code of Conduct" } %>
       <p>Harassment includes offensive verbal comments related to gender, gender identity and expression, age, sexual orientation, disability, physical appearance, body size, race, ethnicity, religion (or lack thereof), political views, personal preferences or technology choices, excessive sexual images in public spaces, deliberate intimidation, stalking, harassing photography or recording, sustained disruption of talks or other events, inappropriate physical contact, and unwelcomed sexual attention.</p>
@@ -33,7 +33,7 @@
       <p>Official photography and recording will take place. By attending, you understand that your image may be captured and published for promotional or reporting purposes.</p>
 
       <footer>
-        <p>This CoC is adapted from <%= render(Ui::LinkComponent.new(href: "http://confcodeofconduct.com/", variant: :inline, target: "_blank")) { "http://confcodeofconduct.com/" } %> under a Creative Commons Attribution 3.0 Unported License.</p>
+        <p>This CoC is adapted from <%= render(Ui::LinkComponent.new(href: "http://confcodeofconduct.com/", underline: :always, target: "_blank")) { "http://confcodeofconduct.com/" } %> under a Creative Commons Attribution 3.0 Unported License.</p>
       </footer>
     </article>
   <% end %>

@@ -1,4 +1,4 @@
 <div class="<%= look(:stack, gap: 2) %>">
-  <%= render(Ui::StripComponent.new(variant: :secondary, padding: :heading)) { "13:00" } %>
-  <%= render(Ui::StripComponent.new(variant: :secondary, padding: :heading, aria: { current: "time" })) { "13:30（進行中）" } %>
+  <%= render(Ui::StripComponent.new(tone: :secondary, size: :sm)) { tag.div("13:00", class: look(:container)) } %>
+  <%= render(Ui::StripComponent.new(tone: :secondary, size: :sm, aria: { current: "time" })) { tag.div("13:30（進行中）", class: look(:container)) } %>
 </div>

@@ -1,6 +1,6 @@
 <section class="<%= look(:stack, gap: 4) %>">
-  <%= render Ui::StripComponent.new(padding: :heading) do %>
-    <%= render(Ui::HeadingComponent.new(level: 2, size: :inherit)) { name } %>
+  <%= render Ui::StripComponent.new(size: :sm) do %>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: :sm, class: look(:partner_group, :name))) { name } %>
   <% end %>
   <%= render PartnerItemComponent.with_collection(items) %>
 </section>

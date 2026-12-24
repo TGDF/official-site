@@ -24,7 +24,7 @@ module Ui
     def crumb(link)
       return render(Ui::TextComponent.new(aria: { current: "page" })) { link.text } if link.current?
 
-      render(Ui::LinkComponent.new(href: link.url, variant: :emphasis)) { link.text }
+      render(Ui::LinkComponent.new(href: link.url, underline: :none)) { link.text }
     end
 
     def separator

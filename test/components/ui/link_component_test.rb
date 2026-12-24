@@ -12,28 +12,28 @@ module Ui
     end
 
     test "rounds its focus ring to the image it wraps" do
-      render_inline(LinkComponent.new(href: "/", variant: :image)) { "Logo" }
+      render_inline(LinkComponent.new(href: "/", underline: :none, class: "inline-block")) { "Logo" }
 
       assert_selector "a.inline-block.rounded-md", text: "Logo"
     end
 
     test "keeps the caller's layout and attributes" do
-      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, class: "w-full", target: "_blank")) { "Mail" }
+      render_inline(LinkComponent.new(href: "mailto:a@b.c", underline: :none, class: "w-full", target: "_blank")) { "Mail" }
 
       assert_selector "a.w-full.hover\\:text-link-hover[target=_blank]", text: "Mail"
     end
 
-    test "underlines an inline link" do
-      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :inline)) { "Mail" }
+    test "underlines a link inside a sentence" do
+      render_inline(LinkComponent.new(href: "mailto:a@b.c", underline: :always)) { "Mail" }
 
       assert_selector "a.underline.text-primary", text: "Mail"
     end
 
-    test "every variant shares the colour and keyboard focus" do
-      %i[underline emphasis inline image].each do |variant|
-        render_inline(LinkComponent.new(href: "/", variant:)) { "Go" }
+    test "every link shares the colour, at rest and under the pointer, and keyboard focus" do
+      %i[hover always none].each do |underline|
+        render_inline(LinkComponent.new(href: "/", underline:)) { "Go" }
 
-        assert_selector "a.text-primary.focus-visible\\:ring-thick"
+        assert_selector "a.text-primary.hover\\:text-link-hover.focus-visible\\:ring-thick"
       end
     end
 

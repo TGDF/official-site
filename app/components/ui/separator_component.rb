@@ -7,15 +7,16 @@ module Ui
   class SeparatorComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :solid, orientation: :horizontal, **html)
+    def initialize(variant: :solid, tone: :default, orientation: :horizontal, **html)
       super()
       @variant = variant
+      @tone = tone
       @orientation = orientation
       @html = html
     end
 
     def call
-      tag.hr(**@html, class: look(:separator, variant: @variant, orientation: @orientation, class: @html[:class]).presence,
+      tag.hr(**@html, class: look(:separator, variant: @variant, tone: @tone, orientation: @orientation, class: @html[:class]).presence,
                       aria: { orientation: (@orientation if @orientation == :vertical) }.compact.presence)
     end
   end

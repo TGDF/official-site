@@ -15,16 +15,10 @@ module Ui
       assert_raises(ArgumentError) { HeadingComponent.new(level: 1) }
     end
 
-    test "takes the primary tone, an alignment and a flow" do
-      render_inline(HeadingComponent.new(level: 3, size: :sm, tone: :primary, align: :center, flow: :truncate)) { "Game" }
+    test "takes the primary tone, and its alignment from the caller" do
+      render_inline(HeadingComponent.new(level: 3, size: :sm, tone: :primary, class: "text-center truncate")) { "Game" }
 
       assert_selector "h3.text-heading-sm.text-primary.text-center.truncate"
-    end
-
-    test "keeps a visually hidden heading in the outline" do
-      render_inline(HeadingComponent.new(level: 1, size: :lg, visibility: :visually_hidden)) { "Agenda" }
-
-      assert_selector "h1.sr-only", text: "Agenda", visible: :all
     end
 
     test "takes only layout from the caller" do

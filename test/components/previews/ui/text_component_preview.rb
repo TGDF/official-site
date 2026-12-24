@@ -10,36 +10,13 @@ module Ui
   # - Used in: `app/components/agenda/slot_component.html.erb`, `app/components/agenda/editor_component.html.erb`,
   #   `app/components/footer_component.rb`, `app/components/speaker_item_component.html.erb`, and 7 more
   class TextComponentPreview < ViewComponent::Preview
-    # A muted caption, as a session's time on the agenda.
+    # A line of text at each tone, size and weight; without a size it takes the one around it.
     # @param tone select {{ DesignSystem.registry.values(:text, :tone) }}
     # @param size select {{ DesignSystem.registry.values(:text, :size) }}
     # @param weight select {{ DesignSystem.registry.values(:text, :weight) }}
-    # @param align select {{ DesignSystem.registry.values(:text, :align) }}
-    # @param flow select {{ DesignSystem.registry.values(:text, :flow) }}
     # @param text text
-    def default(tone: :muted, size: :sm, weight: :normal, align: :inherit, flow: :normal, text: "10:00 - 10:40")
-      render(Ui::TextComponent.new(tone: tone.to_sym, size: size.to_sym, weight: weight.to_sym,
-                                   align: align.to_sym, flow: flow.to_sym, tag: :p)) { text }
-    end
-
-    # The site name at the top of the admin sidebar, in the page's own tone.
-    def site_name
-      render(Ui::TextComponent.new(tone: :inherit, size: :sm, weight: :strong, flow: :truncate, class: "block")) { "2026 台北遊戲開發者論壇" }
-    end
-
-    # The hint under the admin sign-in title.
-    def page_hint
-      render(Ui::TextComponent.new(size: :md, tag: :p)) { "輸入信箱及密碼進入管理後台" }
-    end
-
-    # A form field's label: text at the label role, in the page's own colour.
-    def field_label
-      render(Ui::TextComponent.new(tag: :label, size: :sm, weight: :strong, tone: :inherit)) { "場地名稱" }
-    end
-
-    # A form field's hint under its control.
-    def field_hint
-      render(Ui::TextComponent.new(tag: :p, size: :sm)) { "留空則保留目前的圖片" }
+    def default(tone: :muted, size: :sm, weight: :normal, text: "10:00 - 10:40")
+      render(Ui::TextComponent.new(tone: tone.to_sym, size: size.to_sym, weight: weight.to_sym, tag: :p)) { text }
     end
   end
 end

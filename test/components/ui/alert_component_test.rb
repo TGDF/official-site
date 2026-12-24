@@ -25,14 +25,8 @@ module Ui
       assert_equal look(:alert, :message), classes(page.find("span", text: "Check"))
     end
 
-    test "floats over the page" do
-      render_inline(AlertComponent.for_flash("notice", "Saved", mode: :floating))
-
-      assert_equal look(:alert, mode: :floating), classes(page.find("[role=alert][data-tone=success]", text: "Saved"))
-    end
-
     test "lists what it reports under the message and stays until it is fixed" do
-      render_inline(AlertComponent.new(variant: :destructive, message: "2 errors")) { "<ul><li>Name is blank</li></ul>".html_safe }
+      render_inline(AlertComponent.new(tone: :destructive, message: "2 errors")) { "<ul><li>Name is blank</li></ul>".html_safe }
 
       assert_selector "[role=alert] li", text: "Name is blank"
       assert_equal look(:alert, :content), classes(page.find("div:has(> ul)"))

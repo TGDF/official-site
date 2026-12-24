@@ -2,7 +2,7 @@
 
 module DesignSystem
   # Sorts a class into what may write it. Layout (arrangement without a value: display, position,
-  # flex and grid, sizing keywords, interactivity, accessibility) may be written anywhere. A look
+  # flex and grid, sizing keywords, text flow, interactivity, accessibility) may be written anywhere. A look
   # (a token utility, a look keyword, a vendor class) may be written only in the registry. Anything
   # else, a raw scale step or an arbitrary value, belongs nowhere outside the stylesheet's tokens.
   class Classifier

@@ -2,15 +2,16 @@
 
 module Ui
   # A button or a link that looks like one. With `method:` it submits through `button_to`.
-  # Its look is the registry's `button` (config/design_system.json), two independent axes:
-  # colour by meaning (`variant:`), box and type (`size:`). On the primary
+  # Its look is the registry's `button` (config/design_system.json), three independent axes:
+  # how prominent it is (`variant:`), its colour (`tone:`) and its box (`size:`). On the primary
   # strip the inverse tone scope turns the primary button white, so it needs no variant of its own.
   class ButtonComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :primary, size: :md, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
+    def initialize(variant: :primary, tone: :default, size: :md, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
       super()
       @variant = variant
+      @tone = tone
       @size = size
       @href = href
       @method = method
@@ -39,7 +40,7 @@ module Ui
     end
 
     def attributes(data: {})
-      @html.merge(class: look(:button, variant: @variant, size: @size, class: @html[:class]),
+      @html.merge(class: look(:button, variant: @variant, tone: @tone, size: @size, class: @html[:class]),
                   data: data.merge(@html.fetch(:data, {})))
     end
 

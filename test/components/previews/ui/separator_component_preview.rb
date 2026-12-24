@@ -11,12 +11,12 @@ module Ui
   # - Used in: `app/components/news_item_component.html.erb`, `app/views/speakers/show.html.erb`,
   #   `app/components/agenda/editor_component.html.erb`
   class SeparatorComponentPreview < ViewComponent::Preview
-    # A line between two parts: solid or dashed in the border colour, as in the agenda editor's grid, or in the
-    # text's own colour, as under a news item's title.
+    # A line between two parts: solid or dashed, in the border colour or in the text's own.
     # @param variant select {{ DesignSystem.registry.values(:separator, :variant) }}
+    # @param tone select {{ DesignSystem.registry.values(:separator, :tone) }}
     # @param orientation select {{ DesignSystem.registry.values(:separator, :orientation) }}
-    def default(variant: :solid, orientation: :horizontal)
-      render_with_template(locals: { variant: variant.to_sym, orientation: orientation.to_sym })
+    def default(variant: :solid, tone: :default, orientation: :horizontal)
+      render_with_template(locals: { variant: variant.to_sym, tone: tone.to_sym, orientation: orientation.to_sym })
     end
 
     # A rule under the sessions heading on the primary strip of a speaker's page.

@@ -38,21 +38,15 @@ module Ui
     end
 
     test "draws the registry's button for its axes" do
-      render_inline(ButtonComponent.new(variant: :ghost, size: :sm, href: "/")) { "Go" }
+      render_inline(ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, href: "/")) { "Go" }
 
-      assert_equal look(:button, variant: :ghost, size: :sm), page.find("a")[:class]
+      assert_equal look(:button, variant: :ghost, tone: :destructive, size: :sm), page.find("a")[:class]
     end
 
     test "defaults to a primary md control" do
       render_inline(ButtonComponent.new) { "Go" }
 
       assert_selector "button.bg-primary.h-control-md.rounded-md.text-body-sm.font-semibold"
-    end
-
-    test "the front's call to action takes the surrounding type" do
-      render_inline(ButtonComponent.new(size: :xl, href: "/")) { "Buy" }
-
-      assert_selector "a.inline-block.rounded-md:not(.text-body-sm)"
     end
 
     test "takes layout from its caller and refuses a look" do

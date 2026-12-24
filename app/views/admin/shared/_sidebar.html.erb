@@ -6,7 +6,7 @@
       <% menu.with_item(href: admin_root_url(host: site.domain), current: site == current_site) { site.name } %>
     <% end %>
     <% if current_admin_user.super_admin? %>
-      <% menu.with_footer_item(href: admin_sites_url(host: Settings.site.default_domain), variant: :link) { t('admin.shared.sidebar.view_all_sites') } %>
+      <% menu.with_footer_item(href: admin_sites_url(host: Settings.site.default_domain), tone: :primary) { t('admin.shared.sidebar.view_all_sites') } %>
     <% end %>
   <% end %>
 <% end %>

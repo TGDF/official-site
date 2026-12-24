@@ -1,8 +1,8 @@
-<%= render Ui::TopbarComponent.new(variant: :plain) do %>
+<header class="<%= look(:navigation, :header) %>">
   <nav id="main-menu">
     <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
-      <%= render Ui::LinkComponent.new(href: root_path, variant: :image) do %>
+      <%= render Ui::LinkComponent.new(href: root_path, underline: :none, class: "inline-block") do %>
         <%= tag.span(class: look(:navigation, :logo)) do %>
           <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
         <% end %>
@@ -28,4 +28,4 @@
       <% end %>
     <% end %>
   </nav>
-<% end %>
+</header>

@@ -10,7 +10,7 @@
 <% placed = capture do %>
   <% if @rooms && detailed? %>
     <%= tag.div(class: look(:agenda_slot, :place)) do %>
-      <%= render(Ui::BadgeComponent.new(variant: :secondary, class: "lg:hidden", **test_id("slot-rooms"))) { @rooms } %>
+      <%= render(Ui::BadgeComponent.new(tone: :secondary, class: "lg:hidden", **test_id("slot-rooms"))) { @rooms } %>
       <%= period %>
     <% end %>
   <% else %>
@@ -19,9 +19,9 @@
 <% end %>
 <% heading = capture do %>
   <% unless empty? %>
-    <%= render Ui::HeadingComponent.new(level: 3, size: :sm, tone: speakers.any? ? :inherit : :primary, flow: compact? ? :truncate : :normal, class: ("min-w-0" if compact?)) do %>
+    <%= render Ui::HeadingComponent.new(level: 3, size: :sm, tone: speakers.any? ? :inherit : :primary, class: ("min-w-0 truncate" if compact?)) do %>
       <% if href %>
-        <%= render(Ui::LinkComponent.new(href:, variant: :emphasis)) { @slot.heading } %>
+        <%= render(Ui::LinkComponent.new(href:, underline: :none)) { @slot.heading } %>
       <% else %>
         <%= @slot.heading %>
       <% end %>
@@ -44,13 +44,13 @@
           <%= speakers.map(&:name).join(", ") %>
         <% else %>
           <% speakers.each_with_index do |speaker, index| %>
-            <%= render(Ui::LinkComponent.new(href: speaker, variant: :emphasis)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
+            <%= render(Ui::LinkComponent.new(href: speaker, underline: :none)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
           <% end %>
         <% end %>
       <% end %>
     <% end %>
     <% if @session&.language.present? %>
-      <p><%= render(Ui::BadgeComponent.new(variant: :info)) { language } %></p>
+      <p><%= render(Ui::BadgeComponent.new(tone: :info)) { language } %></p>
     <% end %>
     <% if tags.any? %>
       <p class="<%= look(:agenda_slot, :tags) %>">

@@ -8,7 +8,7 @@ module Ui
   class ImageComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(record:, field:, variant:, alt: "", width: :variant, **html)
+    def initialize(record:, field:, variant:, alt: "", width: :auto, **html)
       super()
       @record = record
       @field = field

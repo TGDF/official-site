@@ -79,7 +79,7 @@ module Agenda
       render(Agenda::SlotComponent.new(slot:, compact_below: COMPACT_BELOW, tag: "agenda-slot",
                                        link: { href: edit_admin_slot_path(slot), draggable: false, data: { turbo_frame: FRAME } },
                                        id: dom_id(slot), value: slot.id, session: slot.session_id, **slot_place(slot), style: area(slot),
-                                       data: { update_url: admin_slot_path(slot) }, interactions: [ :resizable ],
+                                       data: { update_url: admin_slot_path(slot) },
                                        class: look(:agenda_editor, :slot)), &)
     end
 

@@ -15,12 +15,11 @@ module Agenda
   #
   # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
   # link its time and heading become, so a press on it opens the slot's form and its speakers stay
-  # plain text, `interactions:` what the surface lets the person do with it, and its content, such as
-  # the editor's handles, follows the slot's own parts.
+  # plain text, and its content, such as the editor's handles, follows the slot's own parts.
   class SlotComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(slot:, rooms: nil, headed: false, compact_below: nil, tag: :article, link: nil, interactions: [], **html)
+    def initialize(slot:, rooms: nil, headed: false, compact_below: nil, tag: :article, link: nil, **html)
       super()
       @slot = slot
       @session = slot.session
@@ -30,7 +29,6 @@ module Agenda
       @compact_below = compact_below
       @tag = tag
       @link = link
-      @interactions = interactions
       @html = html
     end
 
@@ -55,15 +53,13 @@ module Agenda
       @session.translated? ? "#{@session.language} → #{@session.translated_language}" : @session.language
     end
 
-    # An empty slot is a place on an edged surface; a filled one sits on its muted surface, square when
-    # it shows its details and rounded when compact.
+    # An empty slot is a place on an edged surface; a filled one sits on its muted surface.
     def surface
-      Ui::SurfaceComponent.new(variant: empty? ? :outline : :muted, shape: detailed? ? :square : :rounded,
-                            padding: compact? ? :compact : :md, interactions: @interactions, tag: @tag, **@html,
+      Ui::SurfaceComponent.new(variant: empty? ? :outline : :muted, padding: compact? ? :xs : :md, tag: @tag, **@html,
                             data: { **@html.fetch(:data, {}), **states }, class: look(:agenda_slot, class: @html[:class]))
     end
 
-    def link = Ui::LinkComponent.new(**@link, variant: :emphasis, class: line)
+    def link = Ui::LinkComponent.new(**@link, underline: :none, class: line)
 
     # A compact slot keeps its time and heading on one line, so a short slot still names its session.
     def line = look(:agenda_slot, compact? ? :line : :lines)

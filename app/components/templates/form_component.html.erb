@@ -2,7 +2,7 @@
   <% if centered? %>
     <%= render Ui::SurfaceComponent.new(padding: :xl) do %>
       <div class="<%= look(:stack, gap: 6) %>">
-        <div class="<%= look(:text, tone: :inherit, align: :center) %>"><%= header %></div>
+        <div class="text-center"><%= header %></div>
         <%= content %>
         <% if secondary_action? %>
           <div class="flex justify-center"><%= secondary_action %></div>
@@ -12,6 +12,6 @@
   <% else %>
     <%= header %>
     <%= tabs %>
-    <%= render(Ui::SurfaceComponent.new) { content } %>
+    <%= render(Ui::SurfaceComponent.new(padding: :lg)) { content } %>
   <% end %>
 <% end %>

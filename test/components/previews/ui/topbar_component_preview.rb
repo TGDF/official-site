@@ -1,23 +1,16 @@
 # frozen_string_literal: true
 
 module Ui
-  # @logical_path atoms
-  # The bar across the top of a page: a bar holds the account menu at its end; a plain bar takes the
-  # page's surface, stays at the top and holds the site's navigation.
+  # @logical_path organisms
+  # The bar across the top of an admin page, with its content lined up at its end.
   #
-  # - Level: Atom
+  # - Level: Organism
   # - Kind: Frames
-  # - Used in: app/views/admin/shared/_header.html.erb, app/components/navigation_component.html.erb
+  # - Used in: app/views/admin/shared/_header.html.erb
   class TopbarComponentPreview < ViewComponent::Preview
-    # The bar with the account menu at its end, as the admin header fills it.
-    def bar
+    # The bar with the account menu at its end.
+    def default
       render_with_template
-    end
-
-    # A plain bar, which the site's navigation fills. It has no rule or height of its own and stays at the top while the page scrolls.
-    def plain
-      render_with_template(template: "ui/nav_item_component_preview/navigation",
-                           locals: { primary: { "講者" => :current, "議程" => "/agenda" } })
     end
   end
 end

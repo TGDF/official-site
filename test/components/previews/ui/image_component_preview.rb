@@ -16,20 +16,10 @@ module Ui
   class ImageComponentPreview < ViewComponent::Preview
     include PreviewImages
 
-    # A speaker avatar at the 270px variant; full width stretches it across its frame, as banners do.
+    # A speaker avatar at the 270px variant; full width stretches it across its frame.
     # @param width select {{ DesignSystem.registry.values(:image, :width) }}
-    def default(width: :variant)
+    def default(width: :auto)
       render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym))
-    end
-
-    # A banner across its container, as the slider and the home page's about image.
-    def banner
-      render(Ui::ImageComponent.new(record: with_image(Slider.new, :image), field: :image, variant: :large, width: :full))
-    end
-
-    # A slider's preview in the admin's table, at its own 144x64 variant.
-    def preview
-      render(Ui::ImageComponent.new(record: with_image(Slider.new, :image), field: :image, variant: :preview))
     end
   end
 end

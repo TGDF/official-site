@@ -2,15 +2,15 @@
 
 module Ui
   # A heading, sized by what it names: a page (`lg`), a part of the page (`md`) or one record
-  # (`sm`). The caller places it and names its level in the page outline. A visually
-  # hidden heading gives a page with no visible title its place in the outline.
+  # (`sm`). The caller names its level in the page outline, and places, aligns or hides it
+  # through `class:`.
   class HeadingComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(level:, size:, tone: :inherit, visibility: :visible, align: :inherit, flow: :normal, **html)
+    def initialize(level:, size:, tone: :inherit, **html)
       super()
       @level = level
-      @axes = { size:, tone:, visibility:, align:, flow: }
+      @axes = { size:, tone: }
       @html = html
     end
 

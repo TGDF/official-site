@@ -17,6 +17,6 @@
     <% end %>
   </div>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(size: :xl, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
+    <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
   <% end %>
 <% end %>

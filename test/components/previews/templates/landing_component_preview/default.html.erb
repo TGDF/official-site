@@ -5,8 +5,8 @@
     <% end %>
   <% end %>
   <% page.with_section(width:, rhythm:) do %>
-    <%= render(Ui::StripComponent.new(padding: :section)) do %>
-      <%= render(Ui::TextComponent.new(tone: :inherit, size: :md, align: :center, tag: :p)) { t("sponsors.index.description") } %>
+    <%= render(Ui::StripComponent.new(size: :lg)) do %>
+      <%= render(Ui::TextComponent.new(tone: :inherit, size: :md, tag: :p, class: "text-center")) { t("sponsors.index.description") } %>
     <% end %>
   <% end %>
 <% end %>

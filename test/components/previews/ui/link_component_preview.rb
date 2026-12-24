@@ -1,29 +1,22 @@
 # frozen_string_literal: true
 
-require_relative "../preview_images"
-
 module Ui
   # @logical_path atoms
-  # A text link in the primary colour; the variant says how it shows itself as a link.
+  # A text link in the primary colour, darker under the pointer; `underline` says when it is underlined.
   #
   # - Level: Atom
   # - Kind: Text
-  # - Used in: admin table rows (`underline`: news, agendas, sites, menu items, indie space and
-  #   night market games), front game card labels (`underline`), names and titles that change colour on
-  #   hover (`emphasis`: partner items, speaker cards, news items, agenda subjects and speakers), and the
-  #   code of conduct pages (`inline`)
+  # - Used in: table rows and card labels (`hover`), sentences (`always`), names, titles and pictures (`none`)
   class LinkComponentPreview < ViewComponent::Preview
-    include PreviewImages
-
-    # A record's name in a table row or a card's label, underlined on hover; a name that changes colour on hover;
-    # a link inside a sentence; or a linked picture.
-    # @param variant select {{ DesignSystem.registry.values(:link, :variant) }}
-    def default(variant: :underline)
-      render_with_template(locals: { variant: variant.to_sym, partner: with_image(Sponsor.new, :logo) })
+    # A link underlined under the pointer, always, or never.
+    # @param underline select {{ DesignSystem.registry.values(:link, :underline) }}
+    # @param text text
+    def default(underline: :hover, text: "團隊網站")
+      render(Ui::LinkComponent.new(href: "#", underline: underline.to_sym)) { text }
     end
 
     # One link in two places: the primary colour on the page, the strip's foreground on the brand strip.
-    # A link never picks a colour; it takes the one its place gives, and the admin's primary is blue.
+    # A link never picks a colour; it takes the one its place gives.
     def on_strip
       render_with_template
     end

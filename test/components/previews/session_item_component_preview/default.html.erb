@@ -1,4 +1,4 @@
-<%= render Ui::StripComponent.new(padding: :part) do %>
+<%= render Ui::StripComponent.new(size: :md) do %>
   <div class="<%= look(:container) %>">
     <%= render SessionItemComponent.with_collection(sessions) %>
   </div>

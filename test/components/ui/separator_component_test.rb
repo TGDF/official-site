@@ -12,7 +12,7 @@ module Ui
     end
 
     test "rules in the text colour around it" do
-      render_inline(SeparatorComponent.new(variant: :inherit))
+      render_inline(SeparatorComponent.new(tone: :inherit))
 
       assert_selector "hr:not([class])"
     end

@@ -12,13 +12,12 @@ module Ui
   #   the admin sidebar toggle (`lg`), the admin header and site switcher carets (`inline`, `muted`),
   #   game links, news dates and speaker session times (`inline`), and the navigation toggle (`inline`)
   class IconComponentPreview < ViewComponent::Preview
-    # An icon by itself, at each size and tone. It sits in an open group, where `on_open` turns it over.
+    # An icon by itself, at each size and tone.
     # @param name text
     # @param size select {{ DesignSystem.registry.values(:icon, :size) }}
     # @param tone select {{ DesignSystem.registry.values(:icon, :tone) }}
-    # @param turn select {{ DesignSystem.registry.values(:icon, :turn) }}
-    def default(name: "edit", size: :md, tone: :inherit, turn: :none)
-      render_with_template(locals: { name:, size: size.to_sym, tone: tone.to_sym, turn: turn.to_sym })
+    def default(name: "edit", size: :md, tone: :inherit)
+      render(Ui::IconComponent.new(name:, size: size.to_sym, tone: tone.to_sym))
     end
 
     # An icon at the text's own size, as before a news date.

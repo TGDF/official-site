@@ -9,7 +9,7 @@
   <% end %>
 <% end %>
 <% if on_strip %>
-  <%= render(Ui::StripComponent.new(padding: :part)) { tag.div(prose, class: look(:container)) } %>
+  <%= render(Ui::StripComponent.new(size: :md)) { tag.div(prose, class: look(:container)) } %>
 <% else %>
   <%= prose %>
 <% end %>

@@ -3,15 +3,14 @@
 module Ui
   # A Font Awesome 4 icon, hidden from assistive technology; the text beside it names it.
   # A size sets a square box and draws the glyph at the box's height, centred in it; `inline` leaves
-  # the glyph at the surrounding font size. `turn: :on_open` turns it over while the
-  # `group/disclosure` around it is open.
+  # the glyph at the surrounding font size.
   class IconComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(name:, size: :md, tone: :inherit, turn: :none, **html)
+    def initialize(name:, size: :md, tone: :inherit, **html)
       super()
       @name = name
-      @axes = { size:, tone:, turn: }
+      @axes = { size:, tone: }
       @html = html
     end
 

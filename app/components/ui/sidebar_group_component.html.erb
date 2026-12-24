@@ -3,7 +3,7 @@
     <%= tag.button(type: "button", class: look(:nav_item, content: :icon, class: "w-full cursor-pointer"), aria: { expanded: open?.to_s, controls: @id }) do %>
       <%= render Ui::IconComponent.new(name: @icon) %>
       <span class="flex-1"><%= @label %></span>
-      <%= render Ui::IconComponent.new(name: "caret-down", turn: :on_open) %>
+      <%= render Ui::IconComponent.new(name: "caret-down", class: look(:sidebar, :group_caret)) %>
     <% end %>
   </ui-collapsible-trigger>
   <%= tag.ui_collapsible_panel(id: @id, class: look(:sidebar, :group_items)) do %>

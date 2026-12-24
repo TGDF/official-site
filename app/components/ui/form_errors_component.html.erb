@@ -1,4 +1,4 @@
-<%= render Ui::AlertComponent.new(variant: :destructive,
+<%= render Ui::AlertComponent.new(tone: :destructive,
                                   message: t("errors.template.header", count: @record.errors.count, model: @record.model_name.human)) do %>
   <ul class="<%= look(:alert, :list) %>">
     <% @record.errors.full_messages.each do |message| %>

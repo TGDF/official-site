@@ -23,20 +23,14 @@ module Agenda
       assert_selector "article span.lg\\:hidden", text: "R1"
     end
 
-    test "draws a detailed slot as a square muted card and a compact one as a rounded, closer one" do
+    test "draws a detailed slot as a muted card and a compact one as a closer one" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息")))
 
-      assert_equal look(:surface, variant: :muted, shape: :square, padding: :md, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+      assert_equal look(:surface, variant: :muted, padding: :md, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
 
       render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))
 
-      assert_equal look(:surface, variant: :muted, shape: :rounded, padding: :compact, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
-    end
-
-    test "draws what its interactions let the person do" do
-      render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息"), interactions: [ :resizable ]))
-
-      assert_includes classes(page.find("article")), "data-resizing:absolute"
+      assert_equal look(:surface, variant: :muted, padding: :xs, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
     end
 
     test "shows a break's title without a link" do

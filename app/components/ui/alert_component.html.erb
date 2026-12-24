@@ -1,7 +1,7 @@
-<%= tag.div(class: part(:root), role: "alert", aria: { live: @status[:live] }, data: { tone: @variant }) do %>
+<%= tag.div(class: part(:root), role: "alert", aria: { live: @status[:live] }, data: { tone: @tone }) do %>
   <div class="<%= part(:column) %>">
     <div class="<%= part(:row) %>">
-      <%= render Ui::IconComponent.new(name: @status[:icon], size: :lg, tone: @variant) %>
+      <%= render Ui::IconComponent.new(name: @status[:icon], size: :lg, tone: @tone) %>
       <span class="<%= part(:message) %>"><%= @message %></span>
     </div>
     <% if content? %>

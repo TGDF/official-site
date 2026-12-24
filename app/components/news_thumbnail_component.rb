@@ -19,7 +19,7 @@ class NewsThumbnailComponent < ViewComponent::Base
   end
 
   def image_width
-    calendar_visible? ? :full : :variant
+    calendar_visible? ? :full : :auto
   end
 
   def frame_attributes

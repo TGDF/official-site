@@ -1,6 +1,6 @@
 <%= tag.div(**@html, class: look(:stack, gap: 4, class: look(:container, gutter: :none, class: @html[:class])),
                      data: { density: "compact", controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
-  <%= render Ui::HeadingComponent.new(level: 2, size: :md, align: :center) do %>
+  <%= render Ui::HeadingComponent.new(level: 2, size: :md, class: "text-center") do %>
     <%= @day.label %>
     <%= render(Ui::TextComponent.new(size: :sm, class: "block")) { @day.date.to_s } %>
   <% end %>
@@ -25,7 +25,7 @@
     <% end %>
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
       <%= tag.div(class: look(:agenda_day, :section), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
-        <%= render Ui::StripComponent.new(variant: :secondary, padding: :heading, class: look(:agenda_day, :start),
+        <%= render Ui::StripComponent.new(tone: :secondary, size: :sm, class: look(:agenda_day, :start),
                                          data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
           <%= render(Ui::TextComponent.new(size: :md, tone: :inherit, weight: :strong, tag: :time, datetime: clock(starting.first.starts_at))) { clock(starting.first.starts_at) } %>
           <%= render(Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, class: look(:agenda_day, :now))) { t(".now") } %>

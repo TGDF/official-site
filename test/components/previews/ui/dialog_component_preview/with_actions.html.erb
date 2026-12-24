@@ -3,7 +3,7 @@
     <%= render Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "copy", title: duplicate, aria: { label: duplicate }) %>
   <% end %>
   <% dialog.with_action do %>
-    <%= render Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: "trash", title: destroy, aria: { label: destroy }) %>
+    <%= render Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: "trash", title: destroy, aria: { label: destroy }) %>
   <% end %>
   時段的表單在這裡
 <% end %>

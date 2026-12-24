@@ -36,7 +36,7 @@
                                            aria: { label: t(".new_room") }, data: { turbo_frame: FRAME }, style: "grid-row: 1; grid-column: #{@rooms.size + 2}") %>
 
         <% hours.each do |hour| %>
-          <%= render(Ui::TextComponent.new(size: :sm, align: :right, tag: :div, class: look(:agenda_editor, :hour), style: hour_style(hour))) { clock(hour) } %>
+          <%= render(Ui::TextComponent.new(size: :sm, tag: :div, class: look(:agenda_editor, :hour), style: hour_style(hour))) { clock(hour) } %>
         <% end %>
         <% marks.each do |mark| %>
           <%= render Ui::SeparatorComponent.new(variant: mark % 60 == 0 ? :solid : :dashed, hidden: mark % DEFAULT_SCALE != 0, style: line_style(mark),

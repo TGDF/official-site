@@ -14,16 +14,10 @@
       "(?:m|mx|my|ms|me|mt|mr|mb|ml)-(?:auto|0)",
       "(?:w|h|size|min-w|min-h|max-w|max-h|top|right|bottom|left|inset(?:-[xy])?|col|row|grid-cols|grid-rows|basis)-\\(--[a-z0-9-]+\\)",
       "cursor-[a-z-]+|select-(?:none|text|all|auto)|touch-(?:none|auto|manipulation|pan-[xy])|pointer-events-(?:none|auto)|resize(?:-[xy]|-none)?|scroll-smooth|scrollbar-(?:none|thin|auto)",
+      "text-(?:left|start|center|right)|truncate|whitespace-nowrap|break-words",
       "sr-only|not-sr-only|(?:group|peer)(?:/[a-z-]+)?"
     ],
     "keywords": [
-      "text-left",
-      "text-start",
-      "text-center",
-      "text-right",
-      "truncate",
-      "whitespace-nowrap",
-      "break-words",
       "list-inside",
       "list-disc",
       "underline",
@@ -126,25 +120,11 @@
         "size": {
           "lg": "text-heading-lg",
           "md": "text-heading-md",
-          "sm": "text-heading-sm",
-          "inherit": null
+          "sm": "text-heading-sm"
         },
         "tone": {
           "inherit": null,
           "primary": "text-primary"
-        },
-        "visibility": {
-          "visible": null,
-          "visually_hidden": "sr-only"
-        },
-        "align": {
-          "inherit": null,
-          "center": "text-center"
-        },
-        "flow": {
-          "normal": null,
-          "wrap": "break-words",
-          "truncate": "truncate"
         }
       },
       "required": [
@@ -168,18 +148,6 @@
         "weight": {
           "normal": null,
           "strong": "font-semibold"
-        },
-        "align": {
-          "inherit": null,
-          "start": "text-start",
-          "center": "text-center",
-          "right": "text-right"
-        },
-        "flow": {
-          "normal": null,
-          "wrap": "break-words",
-          "nowrap": "whitespace-nowrap",
-          "truncate": "truncate"
         }
       },
       "defaults": {
@@ -199,30 +167,29 @@
       }
     },
     "link": {
-      "base": "text-primary @focus",
+      "base": "rounded-md text-primary hover:text-link-hover @focus",
       "variants": {
-        "variant": {
-          "underline": "hover:underline",
-          "emphasis": "hover:text-link-hover",
-          "inline": "underline hover:text-link-hover",
-          "image": "inline-block rounded-md"
+        "underline": {
+          "hover": "hover:underline",
+          "always": "underline",
+          "none": null
         }
       },
       "defaults": {
-        "variant": "underline"
+        "underline": "hover"
       }
     },
     "badge": {
       "base": "inline-flex h-6 items-center rounded-md px-2 text-body-sm whitespace-nowrap",
       "variants": {
-        "variant": {
+        "tone": {
           "primary": "bg-primary text-primary-foreground",
           "secondary": "bg-secondary text-secondary-foreground",
           "info": "bg-info text-info-foreground"
         }
       },
       "defaults": {
-        "variant": "primary"
+        "tone": "primary"
       }
     },
     "icon": {
@@ -240,10 +207,6 @@
           "success": "text-success",
           "warning": "text-warning",
           "info": "text-info"
-        },
-        "turn": {
-          "none": null,
-          "on_open": "transition-transform duration-base ease-base group-data-open/disclosure:rotate-180"
         }
       },
       "defaults": {
@@ -254,12 +217,12 @@
       "base": "block h-auto",
       "variants": {
         "width": {
-          "variant": "max-w-full",
+          "auto": "max-w-full",
           "full": "w-full"
         }
       },
       "defaults": {
-        "width": "variant"
+        "width": "auto"
       }
     },
     "embed": {
@@ -288,8 +251,11 @@
     "separator": {
       "variants": {
         "variant": {
-          "solid": "border-border",
-          "dashed": "border-dashed border-border",
+          "solid": null,
+          "dashed": "border-dashed"
+        },
+        "tone": {
+          "default": "border-border",
           "inherit": null
         },
         "orientation": {
@@ -299,33 +265,80 @@
       },
       "defaults": {
         "variant": "solid",
+        "tone": "default",
         "orientation": "horizontal"
       }
     },
     "button": {
-      "base": "items-center justify-center gap-2 cursor-pointer @focus @disabled rounded-md font-semibold",
+      "base": "inline-flex items-center justify-center gap-2 cursor-pointer @focus @disabled rounded-md font-semibold whitespace-nowrap text-body-sm",
       "slots": {
         "form": "inline-block"
       },
       "variants": {
         "variant": {
-          "primary": "bg-primary text-primary-foreground hover:bg-primary-hover",
-          "outline": "border-thin border-border text-muted-foreground hover:bg-muted",
-          "ghost": "text-muted-foreground hover:bg-muted",
-          "destructive": "bg-destructive text-destructive-foreground hover:bg-destructive-hover",
-          "ghost_destructive": "text-destructive hover:bg-muted"
+          "primary": null,
+          "outline": "border-thin border-border hover:bg-muted",
+          "ghost": "hover:bg-muted"
+        },
+        "tone": {
+          "default": null,
+          "destructive": null
         },
         "size": {
-          "sm": "inline-flex h-control-sm whitespace-nowrap px-3 text-body-sm",
-          "md": "inline-flex h-control-md whitespace-nowrap px-4 text-body-sm",
-          "lg": "inline-flex h-control-lg whitespace-nowrap px-4 text-body-sm",
-          "xl": "inline-block px-8 py-3"
+          "sm": "h-control-sm px-3",
+          "md": "h-control-md px-4",
+          "lg": "h-control-lg px-4"
         }
       },
       "defaults": {
         "variant": "primary",
+        "tone": "default",
         "size": "md"
-      }
+      },
+      "compound": [
+        {
+          "when": {
+            "variant": "primary",
+            "tone": "default"
+          },
+          "class": "bg-primary text-primary-foreground hover:bg-primary-hover"
+        },
+        {
+          "when": {
+            "variant": "primary",
+            "tone": "destructive"
+          },
+          "class": "bg-destructive text-destructive-foreground hover:bg-destructive-hover"
+        },
+        {
+          "when": {
+            "variant": "outline",
+            "tone": "default"
+          },
+          "class": "text-muted-foreground"
+        },
+        {
+          "when": {
+            "variant": "outline",
+            "tone": "destructive"
+          },
+          "class": "text-destructive"
+        },
+        {
+          "when": {
+            "variant": "ghost",
+            "tone": "default"
+          },
+          "class": "text-muted-foreground"
+        },
+        {
+          "when": {
+            "variant": "ghost",
+            "tone": "destructive"
+          },
+          "class": "text-destructive"
+        }
+      ]
     },
     "input": {
       "base": "w-full rounded-md border-thin border-border h-control-md px-3 py-1 text-body placeholder:text-muted-foreground focus:border-primary focus:ring-primary focus-visible:border-transparent @focus @disabled @invalid"
@@ -378,58 +391,25 @@
       }
     },
     "surface": {
-      "base": "break-words @empty @current_time",
+      "base": "break-words rounded-md @empty @current_time",
       "variants": {
         "variant": {
           "raised": "border-thin border-border bg-background shadow-raised",
-          "flat": "bg-background",
-          "muted": "bg-muted text-foreground",
           "outline": "border-thin border-border",
-          "outline_strong": "border-thick border-border",
-          "dashed": "border-thin border-dashed border-border",
-          "highlight": "bg-background text-primary"
-        },
-        "shape": {
-          "rounded": "rounded-md",
-          "square": null
+          "muted": "bg-muted text-foreground"
         },
         "padding": {
           "none": null,
-          "compact": "px-2 py-1",
+          "xs": "p-1",
           "sm": "p-2",
           "md": "p-4",
           "lg": "p-6",
           "xl": "p-8"
-        },
-        "interactions": {
-          "selectable": "@hover @selected @focus",
-          "draggable": "@carried",
-          "reorderable": "@reordered @moved",
-          "resizable": "@resized @moved",
-          "drop_target": "@drop_target"
         }
       },
-      "multiple": [
-        "interactions"
-      ],
       "defaults": {
         "variant": "raised",
-        "shape": {
-          "by": "variant",
-          "rounded": [
-            "raised",
-            "outline",
-            "dashed"
-          ],
-          "else": "square"
-        },
-        "padding": {
-          "by": "variant",
-          "lg": [
-            "raised"
-          ],
-          "else": "none"
-        }
+        "padding": "none"
       }
     },
     "overlay": {
@@ -444,33 +424,26 @@
     "strip": {
       "base": "break-words aria-[current=time]:bg-background aria-[current=time]:text-foreground",
       "variants": {
-        "variant": {
+        "tone": {
           "brand": "bg-background text-foreground",
-          "secondary": "bg-secondary text-secondary-foreground"
+          "secondary": "bg-secondary text-secondary-foreground",
+          "muted": "bg-muted text-foreground"
         },
-        "padding": {
-          "heading": "px-4 py-2",
-          "part": "py-4",
-          "section": "py-16"
+        "size": {
+          "sm": "py-2",
+          "md": "py-4",
+          "lg": "py-16"
         }
       },
       "defaults": {
-        "variant": "brand"
+        "tone": "brand"
       },
       "required": [
-        "padding"
+        "size"
       ]
     },
     "topbar": {
-      "variants": {
-        "variant": {
-          "bar": "flex h-topbar-height items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter",
-          "plain": "sticky top-0 z-sticky bg-background"
-        }
-      },
-      "defaults": {
-        "variant": "bar"
-      }
+      "base": "flex h-topbar-height items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter"
     },
     "alert": {
       "base": "flex items-center justify-between gap-3 rounded-md border-thin border-border p-4 bg-muted text-muted-foreground",
@@ -480,17 +453,6 @@
         "message": "min-w-0 break-words text-body font-semibold",
         "content": "text-body",
         "list": "grid list-inside list-disc gap-1"
-      },
-      "variants": {
-        "mode": {
-          "inline": null,
-          "floating": {
-            "root": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md shadow-floating"
-          }
-        }
-      },
-      "defaults": {
-        "mode": "inline"
       }
     },
     "nav_item": {
@@ -511,13 +473,13 @@
     "menu_item": {
       "base": "flex w-full h-control-sm items-center gap-2 rounded-md px-3 text-left text-body @current @focus",
       "variants": {
-        "variant": {
+        "tone": {
           "default": "text-foreground @highlighted",
-          "link": "text-primary data-highlighted:bg-muted data-highlighted:text-link-hover"
+          "primary": "text-primary data-highlighted:bg-muted data-highlighted:text-link-hover"
         }
       },
       "defaults": {
-        "variant": "default"
+        "tone": "default"
       }
     },
     "segment": {
@@ -651,10 +613,12 @@
       "slots": {
         "toggle": "fixed top-3 left-3 z-sticky lg:hidden",
         "panel": "fixed top-topbar-height bottom-0 left-0 z-raised hidden w-2xs lg:static lg:flex lg:h-screen lg:shrink-0 group-data-open/sidebar:flex",
+        "frame": "flex min-w-0 flex-1 flex-col bg-background break-words",
         "header": "flex h-topbar-height shrink-0 flex-col",
         "header_row": "flex min-h-0 flex-1 items-center px-4 py-3",
         "nav": "flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3",
         "group_items": "hidden flex-col gap-1 pl-6 group-data-open/disclosure:flex",
+        "group_caret": "transition-transform duration-base ease-base group-data-open/disclosure:rotate-180",
         "section_label": [
           {
             "ref": "text",
@@ -679,10 +643,9 @@
         "header": [
           {
             "ref": "text",
-            "size": "sm",
-            "flow": "truncate"
+            "size": "sm"
           },
-          "block max-w-3xs px-3 py-2"
+          "block max-w-3xs px-3 py-2 truncate"
         ],
         "separator": [
           {
@@ -710,62 +673,41 @@
         "tray": [
           {
             "ref": "surface",
-            "variant": "dashed",
-            "padding": "sm",
-            "interactions": [
-              "drop_target"
-            ]
+            "variant": "outline",
+            "padding": "sm"
           },
-          "sticky top-4 flex max-h-screen w-3xs shrink-0 flex-col gap-2 overflow-y-auto group"
+          "border-dashed @drop_target sticky top-4 flex max-h-screen w-3xs shrink-0 flex-col gap-2 overflow-y-auto group"
         ],
         "room_column": "col-(--column) row-start-1 flex items-center mx-px mb-2 gap-1",
         "room": [
           {
             "ref": "surface",
             "variant": "muted",
-            "shape": "rounded",
-            "padding": "sm",
-            "interactions": [
-              "reorderable",
-              "selectable"
-            ]
+            "padding": "sm"
           },
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "align": "center",
-            "flow": "truncate"
-          },
-          "min-w-0 flex-1"
+          "min-w-0 flex-1 truncate text-center @reordered @moved @hover @selected @focus"
         ],
         "add_room": "mx-px mb-2",
-        "hour": "self-start -translate-y-1/2 pr-3",
+        "hour": "self-start -translate-y-1/2 pr-3 text-right",
         "hint": [
           {
             "ref": "surface",
-            "variant": "dashed",
-            "padding": "compact",
-            "interactions": [
-              "drop_target"
-            ]
+            "variant": "outline",
+            "padding": "xs"
           },
-          "pointer-events-none col-(--column) row-(--row) m-px"
+          "border-dashed @drop_target pointer-events-none col-(--column) row-(--row) m-px"
         ],
         "hold": "flex-1 min-h-4",
         "edge_x": "absolute inset-y-0 w-2",
         "edge_y": "absolute inset-x-0 bottom-0 h-2",
-        "slot": "relative overflow-hidden col-(--column) row-(--row) m-px",
+        "slot": "relative overflow-hidden col-(--column) row-(--row) m-px @resized @moved",
         "session": [
           {
             "ref": "surface",
             "variant": "raised",
-            "padding": "compact",
-            "interactions": [
-              "selectable",
-              "draggable"
-            ]
+            "padding": "xs"
           },
-          "block"
+          "block @hover @selected @focus @carried"
         ]
       }
     },
@@ -775,19 +717,14 @@
         "room": [
           {
             "ref": "strip",
-            "variant": "secondary",
-            "padding": "heading"
+            "tone": "secondary",
+            "size": "sm"
           },
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "align": "center"
-          },
-          "hidden lg:block"
+          "hidden px-4 text-center lg:block"
         ],
         "time": "hidden lg:block py-4 pr-4",
         "section": "flex flex-col gap-2 lg:contents scroll-mt-site-header-height",
-        "start": "sticky top-site-header-height z-raised flex items-baseline gap-2 lg:hidden",
+        "start": "sticky top-site-header-height z-raised flex items-baseline gap-2 lg:hidden px-4",
         "now": "hidden in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header-height",
         "filter": "self-center max-w-full overflow-x-auto",
@@ -798,20 +735,12 @@
       "base": [
         {
           "ref": "text",
-          "tone": "inherit",
-          "align": "center"
+          "tone": "inherit"
         },
-        "flex flex-col gap-1"
+        "flex flex-col gap-1 text-center"
       ],
       "slots": {
-        "line": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "align": "start"
-          },
-          "flex min-w-0 items-baseline gap-2"
-        ],
+        "line": "flex min-w-0 items-baseline gap-2 text-start",
         "lines": "flex flex-col gap-1",
         "place": "flex flex-wrap items-center justify-center gap-2",
         "tags": "flex flex-wrap justify-center gap-1"
@@ -820,19 +749,7 @@
     "news_thumbnail": {
       "base": "relative",
       "slots": {
-        "date": [
-          {
-            "ref": "surface",
-            "variant": "highlight",
-            "padding": "md"
-          },
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "align": "center"
-          },
-          "absolute top-4 right-4"
-        ]
+        "date": "absolute top-4 right-4 bg-background p-4 text-center break-words text-primary"
       }
     },
     "news_item": {
@@ -840,48 +757,20 @@
         "list": "flex flex-col gap-4 lg:flex-row lg:gap-6",
         "thumbnail": "lg:w-1/3",
         "aside": "flex gap-2",
-        "list_body": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "flow": "wrap"
-          },
-          "flex min-w-0 flex-1 flex-col gap-4"
-        ],
-        "aside_body": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "flow": "wrap"
-          },
-          "flex min-w-0 flex-1 flex-col gap-1"
-        ]
+        "list_body": "flex min-w-0 flex-1 flex-col gap-4 break-words",
+        "aside_body": "flex min-w-0 flex-1 flex-col gap-1 break-words"
       }
     },
     "partner_item": {
       "slots": {
         "body": "flex flex-col gap-4 lg:flex-row",
         "media": "flex lg:w-1/4",
-        "details": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "flow": "wrap"
-          },
-          "flex min-w-0 flex-1 flex-col gap-2"
-        ]
+        "details": "flex min-w-0 flex-1 flex-col gap-2 break-words"
       }
     },
     "speaker_item": {
       "slots": {
-        "body": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "align": "center"
-          },
-          "flex flex-col gap-1 p-4"
-        ]
+        "body": "flex flex-col gap-1 p-4 text-center"
       }
     },
     "session_item": {
@@ -893,46 +782,27 @@
     "game": {
       "slots": {
         "body": "flex flex-col gap-4 p-4",
-        "team": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "flow": "wrap"
-          },
-          "min-w-0 grow"
-        ],
+        "team": "min-w-0 grow break-words",
         "label": "inline-flex items-baseline gap-2"
       }
     },
     "navigation": {
       "slots": {
+        "header": "sticky top-0 z-sticky bg-background",
         "bar": "group/menu flex flex-wrap items-center justify-between gap-x-4 px-gutter py-2",
         "logo": "flex h-site-logo-height items-center"
       }
     },
     "section": {
-      "base": [
-        {
-          "ref": "text",
-          "tone": "inherit",
-          "flow": "wrap"
-        }
-      ],
+      "base": "break-words",
       "slots": {
-        "heading_row": [
-          {
-            "ref": "text",
-            "tone": "inherit",
-            "align": "center"
-          },
-          "container mx-auto my-8"
-        ],
+        "heading_row": "container mx-auto my-8 text-center",
         "prose_body": "container mx-auto px-gutter my-8"
       }
     },
     "breadcrumb": {
       "slots": {
-        "list": "flex flex-wrap gap-x-2",
+        "list": "flex flex-wrap gap-x-2 px-4",
         "separator": [
           {
             "ref": "text"
@@ -955,22 +825,10 @@
       "variants": {
         "centered": {
           "true": {
-            "body": [
-              {
-                "ref": "text",
-                "tone": "inherit",
-                "align": "center"
-              }
-            ]
+            "body": "text-center"
           },
           "false": {
-            "action": [
-              {
-                "ref": "text",
-                "tone": "inherit",
-                "align": "center"
-              }
-            ]
+            "action": "text-center"
           }
         }
       },
@@ -984,11 +842,7 @@
           "ref": "stack",
           "gap": "2"
         },
-        {
-          "ref": "text",
-          "tone": "inherit",
-          "flow": "wrap"
-        }
+        "break-words"
       ],
       "slots": {
         "description": null
@@ -1018,24 +872,10 @@
       }
     },
     "row_actions": {
-      "base": [
-        {
-          "ref": "text",
-          "tone": "inherit",
-          "flow": "nowrap"
-        },
-        "-mx-3 flex items-center gap-1"
-      ]
+      "base": "-mx-3 flex items-center gap-1 whitespace-nowrap"
     },
     "empty_state": {
-      "base": [
-        {
-          "ref": "text",
-          "tone": "inherit",
-          "align": "center"
-        },
-        "flex flex-col items-center gap-4 p-6"
-      ]
+      "base": "flex flex-col items-center gap-4 p-6 text-center"
     },
     "form": {
       "slots": {
@@ -1049,8 +889,9 @@
     },
     "shell": {
       "slots": {
-        "footer": "mt-8 mb-4 px-gutter",
-        "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-gutter"
+        "footer": "mt-8 mb-4 px-gutter text-center",
+        "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-gutter",
+        "login_notice": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md rounded-md shadow-floating"
       }
     },
     "landing": {
@@ -1121,6 +962,11 @@
       },
       "defaults": {
         "layout": "page"
+      }
+    },
+    "partner_group": {
+      "slots": {
+        "name": "px-4"
       }
     }
   }

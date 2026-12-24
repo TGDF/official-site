@@ -19,7 +19,7 @@ class GameComponent < ViewComponent::Base
     return image if website.blank?
 
     tag.div(class: "flex") do
-      render(Ui::LinkComponent.new(href: website, variant: :image, target: "_blank", rel: "noopener", class: "w-full")) { image }
+      render(Ui::LinkComponent.new(href: website, underline: :none, target: "_blank", rel: "noopener", class: "inline-block w-full")) { image }
     end
   end
 

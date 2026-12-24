@@ -4,7 +4,7 @@
   <% end %>
   <div class="<%= look(:speaker_item, :body) %>">
     <%= render Ui::HeadingComponent.new(level: 2, size: :sm, tone: :primary) do %>
-      <%= render(Ui::LinkComponent.new(href: @speaker, variant: :emphasis)) { @speaker.name } %>
+      <%= render(Ui::LinkComponent.new(href: @speaker, underline: :none)) { @speaker.name } %>
     <% end %>
     <% if @speaker.title.present? %>
       <%= render(Ui::TextComponent.new) { @speaker.title } %>

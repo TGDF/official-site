@@ -3,8 +3,8 @@
     <template>
       <%= tag.ui_toast(class: look(:toast, :item)) do %>
         <%= tag.div(class: look(:toast, :card)) do %>
-          <% ICONS.each do |type, variant| %>
-            <%= icon(type, variant) %>
+          <% ICONS.each do |type, tone| %>
+            <%= icon(type, tone) %>
           <% end %>
           <%= render Ui::TextComponent.new(tag: "ui-toast-title", size: :md, tone: :inherit, weight: :strong, class: "min-w-0 flex-1") %>
           <ui-toast-close>

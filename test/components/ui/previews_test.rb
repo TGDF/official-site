@@ -70,14 +70,12 @@ module Ui
       next unless component
 
       axes(component).each do |axis, values|
-        # A value has a choice in a scenario's select, a scenario of its own name, or a use listed in USES.
+        # A value has a choice in a scenario's select, or a scenario of its own name.
         test "#{preview.name} shows every #{axis}" do
           scenarios = preview.public_instance_methods(false)
           offered = scenarios.flat_map { |scenario| self.class.choices(preview, source, scenario)[axis.to_s]&.call.to_a }
 
-          used = preview.const_defined?(:USES) ? preview::USES.values.pluck(axis) : []
-
-          assert_empty values.map(&:to_s) - (offered + scenarios + used).map(&:to_s)
+          assert_empty values.map(&:to_s) - (offered + scenarios).map(&:to_s)
         end
       end
     end

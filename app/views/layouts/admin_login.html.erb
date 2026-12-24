@@ -15,7 +15,7 @@
   </head>
   <body data-theme="admin" data-density="compact" class="flex min-h-screen items-center justify-center">
     <% flash.each do |type, message| %>
-      <%= render Ui::AlertComponent.for_flash(type, message, mode: :floating) %>
+      <div class="<%= look(:shell, :login_notice) %>"><%= render Ui::AlertComponent.for_flash(type, message) %></div>
     <% end %>
 
     <%= yield %>

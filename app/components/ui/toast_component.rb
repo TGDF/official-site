@@ -9,7 +9,7 @@ module Ui
   class ToastComponent < ViewComponent::Base
     include LooksHelper
 
-    # A flash type's ui-sdk toast type, and the Alert variant whose icon shows it.
+    # A flash type's ui-sdk toast type, and the Alert tone whose icon shows it.
     TYPES = { "notice" => :success, "alert" => :error, "warning" => :warning }.freeze
     ICONS = { success: :success, error: :destructive, warning: :warning, info: :info }.freeze
     TIMED = %i[success].freeze
@@ -29,8 +29,8 @@ module Ui
     end
 
     # The icon of one status, which the toast controller keeps on a toast of that type only.
-    def icon(type, variant)
-      tag.span(render(Ui::IconComponent.new(name: Ui::AlertComponent::STATUSES.fetch(variant)[:icon], size: :lg, tone: variant)),
+    def icon(type, tone)
+      tag.span(render(Ui::IconComponent.new(name: Ui::AlertComponent::STATUSES.fetch(tone)[:icon], size: :lg, tone:)),
                class: "contents", data: { toast_type: type })
     end
   end

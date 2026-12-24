@@ -29,10 +29,10 @@ module Ui
       assert_equal "fa fa-clock-o", page.find("i", visible: :all)[:class]
     end
 
-    test "takes a tone, a turn and the caller's layout" do
-      render_inline(IconComponent.new(name: "caret-down", tone: :muted, turn: :on_open, class: "ml-auto shrink-0"))
+    test "takes a tone and the caller's layout" do
+      render_inline(IconComponent.new(name: "caret-down", tone: :muted, class: "ml-auto shrink-0"))
 
-      assert_selector "i.fa-caret-down.text-muted-foreground.group-data-open\\/disclosure\\:rotate-180.ml-auto.shrink-0", visible: :all
+      assert_selector "i.fa-caret-down.text-muted-foreground.ml-auto.shrink-0", visible: :all
     end
 
     private

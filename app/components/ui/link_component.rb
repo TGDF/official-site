@@ -1,20 +1,20 @@
 # frozen_string_literal: true
 
 module Ui
-  # A link in the primary colour. A variant says how it shows itself as a link; an image link
-  # rounds its focus ring to the image's corners.
+  # A link in the primary colour. `underline:` says when it is underlined: on hover, always
+  # as inside a sentence, or never as on a name or an image.
   class LinkComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(href:, variant: :underline, **html)
+    def initialize(href:, underline: :hover, **html)
       super()
       @href = href
-      @variant = variant
+      @underline = underline
       @html = html
     end
 
     def call
-      link_to(content, @href, **@html, class: look(:link, variant: @variant, class: @html[:class]))
+      link_to(content, @href, **@html, class: look(:link, underline: @underline, class: @html[:class]))
     end
   end
 end

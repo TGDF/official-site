@@ -8,9 +8,7 @@ module DesignSystem
   #     "slots": { "form": "inline-block" },                 other parts
   #     "variants": { "size": { "sm": "h-control-sm",        a value adds to the root slot,
   #                             "xl": { "root": "...", "form": "..." } } },   or to each slot it names
-  #     "defaults": { "size": "md",                          a value,
-  #                   "shape": { "by": "variant", "surface": ["raised"], "else": "square" } },   or one keyed by another axis
-  #     "multiple": ["interactions"],                        axes that take a list of values
+  #     "defaults": { "size": "md" },
   #     "required": ["role"],                                axes a caller must choose
   #     "compound": [{ "when": { "size": "xl" }, "class": "..." }]
   #   }
@@ -38,10 +36,10 @@ module DesignSystem
       values = resolve(chosen.transform_keys(&:to_s))
       parts = [ slot == "root" ? @spec["base"] : nil, @spec.dig("slots", slot) ]
       values.each do |axis, value|
-        Array(value).each { parts << for_slot(axes.fetch(axis).fetch(value_key(it)), slot) }
+        parts << for_slot(axes.fetch(axis).fetch(value.to_s), slot)
       end
       @spec.fetch("compound", []).each do |rule|
-        next unless rule.fetch("when").all? { |axis, value| Array(values[axis]).map { value_key(it) }.include?(value_key(value)) }
+        next unless rule.fetch("when").all? { |axis, value| values[axis].to_s == value.to_s }
 
         parts << rule["class"] if rule.fetch("slot", "root") == slot
       end
@@ -63,34 +61,14 @@ module DesignSystem
     def resolve(chosen)
       chosen.each do |axis, value|
         raise Error, "#{@name} has no axis `#{axis}`" unless axes.key?(axis)
-
-        list = Array(value)
-        raise Error, "#{@name}.#{axis} takes one value" if list.size > 1 && !multiple?(axis)
-
-        list.each do |item|
-          raise Error, "#{@name}.#{axis} has no value `#{item}`" unless axes.fetch(axis).key?(value_key(item))
-        end
+        raise Error, "#{@name}.#{axis} has no value `#{value}`" unless axes.fetch(axis).key?(value.to_s)
       end
-      defaults = @spec.fetch("defaults", {}).filter_map do |axis, default|
-        [ axis, default_for(default, chosen) ] unless chosen.key?(axis)
-      end
-      values = defaults.to_h.merge(chosen)
+      values = @spec.fetch("defaults", {}).merge(chosen)
       missing = @spec.fetch("required", []) - values.keys
       raise Error, "#{@name} needs #{missing.join(', ')}" if missing.any?
 
       values
     end
-
-    def default_for(default, chosen)
-      return default unless default.is_a?(Hash)
-
-      by = default.fetch("by")
-      key = value_key(chosen.fetch(by) { default_for(@spec.dig("defaults", by), chosen) })
-      default.find { |value, keys| value != "by" && value != "else" && Array(keys).include?(key) }&.first || default.fetch("else")
-    end
-
-    def multiple?(axis) = @spec.fetch("multiple", []).include?(axis)
-    def value_key(value) = value.to_s
 
     def for_slot(part, slot)
       return part.fetch(slot, nil) if part.is_a?(Hash)

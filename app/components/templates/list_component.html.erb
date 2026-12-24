@@ -12,7 +12,7 @@
   <% if empty_state? %>
     <%= empty_state %>
   <% else %>
-    <%= render Ui::SurfaceComponent.new do %>
+    <%= render Ui::SurfaceComponent.new(padding: :lg) do %>
       <%= table %>
     <% end %>
   <% end %>

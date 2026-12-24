@@ -189,12 +189,14 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Menu, popover, carried copy | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
-| Sidebar | `surface` `flat` | `background`, flat |
+| Record card, ticket card | `surface` `outline` | None, a `border` edge |
+| Sidebar | `sidebar` `frame` | `background`, flat |
 | Admin page ground | `shell` | `muted`, flat; its panels stand out as `background` |
-| Agenda slot, breadcrumb | `surface` `muted` | `muted`, flat |
+| Agenda slot | `surface` `muted` | `muted`, flat |
+| Breadcrumb | `strip` `muted` | `muted`, flat |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
-`outline`, `outline_strong`, `dashed` and `highlight` frame a record, a part on the strip, a gathering place or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
+Every surface is rounded and takes one padding on all sides, `xs` to `xl`. A strip crosses the page, so it is square and its `size:` is only the space above and below; its content keeps its own space at the sides. A ground only one part has, such as the sidebar's, is written in that part's entry.
 
 ### Size
 
@@ -277,15 +279,14 @@ An entry has a root slot and named slots. Each axis adds classes to the root, or
 "button": {
   "base": "items-center gap-button-gap @focus @disabled",
   "slots": { "form": "inline-block" },
-  "variants": { "size": { "sm": "inline-flex h-control-sm px-3 text-label" } },
-  "defaults": { "size": "md", "shape": { "by": "variant", "surface": ["raised"], "else": "square" } },
-  "multiple": ["interactions"],
-  "required": ["role"],
-  "compound": [{ "when": { "size": "xl" }, "class": "..." }]
+  "variants": { "size": { "sm": "h-control-sm px-3" }, "tone": { "default": null } },
+  "defaults": { "size": "md" },
+  "required": ["variant"],
+  "compound": [{ "when": { "variant": "ghost", "tone": "destructive" }, "class": "text-destructive" }]
 }
 ```
 
-A part may be a string, or a list mixing strings and references such as `{ "ref": "surface", "variant": "muted" }`. A slot then reuses another entry and adds to it. A default may be keyed by another axis, as the surface's shape follows its variant.
+A part may be a string, or a list mixing strings and references such as `{ "ref": "surface", "variant": "muted" }`. A slot then reuses another entry and adds to it. A compound rule colours one combination of axes, as a button's colour follows both how prominent it is and its tone.
 
 ### Entry Kinds
 
@@ -316,7 +317,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
 
-Running now rings a surface, turns a strip to the brand colour and tones text primary. The surface's `interactions:` axis names what a person may do with it, and each value expands the fragments that draw it. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now rings a surface, turns a strip to the brand colour and tones text primary. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
@@ -347,7 +348,7 @@ Running now rings a surface, turns a strip to the brand colour and tones text pr
 | Vendor | `fa`, `fa-*`, `prose` | The registry |
 | Raw | `bg-blue-600`, `w-[20px]`, `p-5` | Nowhere |
 
-Layout arranges without a value: display, position, flex and grid, sizing keywords, interactivity and accessibility. A margin other than `m-auto` or `m-0` is placement, so it comes from an entry.
+Layout arranges without a value: display, position, flex and grid, sizing keywords, text alignment and wrapping, interactivity and accessibility. A margin other than `m-auto` or `m-0` is placement, so it comes from an entry.
 
 ### Registry Loading
 
@@ -378,10 +379,19 @@ States use Tailwind's attribute variants, such as `aria-selected:` and `data-ope
 Each argument that picks a look is one axis of the atom's entry, and the atom passes it to `look` unchanged.
 
 ```ruby
-look(:button, variant: @variant, size: @size, class: @html[:class])
+look(:button, variant: @variant, tone: @tone, size: @size, class: @html[:class])
 ```
 
-An axis sets only its own properties, so switching one axis never moves another. A variant names a difference of meaning within one theme, such as `primary` and `outline`. It never names a site, since a site's look is a theme value. A state is an attribute, never a variant.
+An axis describes one aspect of the part itself, and the same aspect has the same name on every part.
+
+| Axis | Says | Values |
+|---|---|---|
+| `tone` | Its colour | `primary`, `muted`, `destructive` |
+| `variant` | How prominent it is, or how its edge is drawn | `primary`, `outline`, `ghost`; `solid`, `dashed` |
+| `size`, `padding` | A step of one scale | `sm`, `md`, `lg` |
+| `weight`, `underline`, `width` | That property | `strong`, `always`, `full` |
+
+Every value of an axis sets the same properties on one scale; one that does not is brought onto the scale. A value never names a use or a site. A state is an attribute, never a value. Where a part sits, aligns, wraps or hides is layout its caller adds.
 
 ### Atom Box
 
@@ -474,8 +484,8 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 26 | Yes |
-| Molecule | 15 general, 11 domain | No |
-| Organism | 15 | No |
+| Molecule | 16 general, 11 domain | No |
+| Organism | 16 | No |
 | Template | 6 | No |
 
 ### Atom Catalogue
@@ -499,8 +509,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
-| `Surface`, `Strip`, `Topbar` | — | The bare ground a card or panel is built on, the brand or secondary strip, the top bar |
-| `Alert` | — | Announces a status |
+| `Surface`, `Strip` | — | The bare ground a card or panel is built on; the brand, secondary or muted strip across the page |
 
 `NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
 
@@ -511,6 +520,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | Molecule | ui-sdk component | Use |
 |---|---|---|
 | `Field`, `ImageField` | Field, File Input | A control with its label, hint and error; an upload |
+| `Alert` | — | A status that stays until it is fixed |
 | `FormErrors` | — | A record's errors above its form |
 | `PageHeader` | — | A page's title and description |
 | `OutlineCard` | — | A titled card with an action at its foot |
@@ -548,6 +558,7 @@ Each organism is one section of a page, built from the molecules above.
 | Organism | ui-sdk component | Use |
 |---|---|---|
 | `Navigation` | Collapsible | The front site's header |
+| `Topbar` | — | The bar across the top of an admin page |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot |
 | `Section` | — | A titled section of a front page; `highlight:` tones part of its title primary |
@@ -703,19 +714,18 @@ A test finds an element through `data-testid`, never through a look class. `test
 
 ## Previews
 
-Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A part that exists only inside another, as a `TableCell`, `MenuItem`, `Segment` or `Tab`, shows on that one's preview. Previews build unsaved records, so they show the same page in development and in tests.
+Every component, domain components included, has a Lookbook preview under `test/components/previews/`, mirroring its namespace. A part that exists only inside another, as a `NavItem`, `TableCell`, `MenuItem`, `Segment` or `Tab`, shows on that one's preview. Previews build unsaved records, so they show the same page in development and in tests.
 
 | Part of a preview | Shows in Lookbook |
 |---|---|
 | Comment above the class and each scenario | Notes: its level and where it is used |
 | `@logical_path` | Its level's group: atoms, molecules, organisms, templates |
 | `@param` for each axis | Params that switch every value |
-| `USES`, for an atom of several axes | The combinations the site draws, one per look, picked by what they are for |
 | `@display theme` | The site a domain component belongs to; a shared part has none |
 | `@display max_width` | The width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 
-A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone; a value only one site uses may be a scenario of its own name instead. A scenario shows combinations the app uses, and opens a state through the component's own argument. The two sites are two palettes of one system, so a shared part has no scenario for a site: the toolbar switches its theme.
+A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone; a value only one site uses may be a scenario of its own name instead. An atom's preview offers its own axes and states only; where it is used shows on the previews of the parts above it. A scenario opens a state through the component's own argument. The two sites are two palettes of one system, so a shared part has no scenario for a site: the toolbar switches its theme.
 
 ### Files
 

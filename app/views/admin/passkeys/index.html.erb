@@ -18,7 +18,7 @@
           <%= render Ui::RowActionsComponent.new do %>
             <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_passkey_path(passkey))) { t('admin.shared.edit') } %>
             <% unless @passkeys.one? %>
-              <%= render(Ui::ButtonComponent.new(variant: :ghost_destructive, size: :sm, icon: 'trash', href: admin_user_passkey_path(passkey), method: :delete, confirm: t('.destroy_confirm'))) { t('admin.shared.destroy') } %>
+              <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: 'trash', href: admin_user_passkey_path(passkey), method: :delete, confirm: t('.destroy_confirm'))) { t('admin.shared.destroy') } %>
             <% end %>
           <% end %>
         <% end %>

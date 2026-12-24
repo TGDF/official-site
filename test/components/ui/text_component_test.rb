@@ -33,12 +33,6 @@ module Ui
       assert_selector "p.text-body-sm.text-muted-foreground", text: "Leave blank to keep"
     end
 
-    test "aligns and flows the text, with the caller's layout" do
-      render_inline(TextComponent.new(align: :right, flow: :truncate, class: "block")) { "10:00" }
-
-      assert_selector "span.text-right.truncate.block"
-    end
-
     private
 
     # The classes the registry gives a look, as the component asks for them.

@@ -6,14 +6,14 @@ module Ui
   class BadgeComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :primary, **html)
+    def initialize(tone: :primary, **html)
       super()
-      @variant = variant
+      @tone = tone
       @html = html
     end
 
     def call
-      tag.span(content, **@html, class: look(:badge, variant: @variant, class: @html[:class]))
+      tag.span(content, **@html, class: look(:badge, tone: @tone, class: @html[:class]))
     end
   end
 end

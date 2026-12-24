@@ -12,7 +12,7 @@ class DesignSystem::ClassifierTest < ActiveSupport::TestCase
       "text-primary" => :token, "hover:bg-primary-hover" => :token, "p-4" => :token, "-mb-px" => :token,
       "text-icon-md!" => :token, "rounded-md" => :token, "z-overlay" => :token, "border-b-thin" => :token,
       "font-semibold" => :token, "duration-base" => :token, "max-w-lg" => :token, "scroll-mt-site-header-height" => :token,
-      "truncate" => :keyword, "text-center" => :keyword, "-translate-y-1/2" => :keyword,
+      "truncate" => :layout, "text-center" => :layout, "border-dashed" => :keyword, "underline" => :keyword, "-translate-y-1/2" => :keyword,
       "fa-calendar" => :vendor, "prose" => :vendor,
       "p-5" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-lg" => :raw, "w-1/5" => :raw
     }.each { |name, kind| assert_equal kind, @classifier.kind(name), name }

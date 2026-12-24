@@ -4,10 +4,10 @@ require "test_helper"
 
 module Ui
   class OutlineCardComponentTest < ViewComponent::TestCase
-    test "frames the card with a strong outline, padded, and keeps the caller's layout" do
+    test "frames the card with an outline, padded, and keeps the caller's layout" do
       render_inline(OutlineCardComponent.new(title: "Pass", level: 3, class: "w-full")) { "Body" }
 
-      assert_equal (look(:surface, variant: :outline_strong, padding: :xl) + [ "w-full" ]).sort, classes(page.find("article"))
+      assert_equal (look(:surface, variant: :outline, padding: :xl) + [ "w-full" ]).sort, classes(page.find("article"))
     end
 
     test "centres the title, body and action" do

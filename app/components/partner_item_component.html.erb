@@ -1,18 +1,18 @@
 <% cache [I18n.locale, @layout, @item] do %>
 <% if logo? %>
-  <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
+  <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "inline-block") do %>
     <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
   <% end %>
 <% else %>
   <%= render Ui::SurfaceComponent.new(variant: :outline, padding: :lg, tag: :article, class: look(:partner_item, :body)) do %>
     <div class="<%= look(:partner_item, :media) %>">
-      <%= render Ui::LinkComponent.new(href: url, variant: :image, target: "_blank") do %>
+      <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "inline-block") do %>
         <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
       <% end %>
     </div>
     <div class="<%= look(:partner_item, :details) %>">
       <%= render Ui::HeadingComponent.new(level: 3, size: :sm) do %>
-        <%= render(Ui::LinkComponent.new(href: url, variant: :emphasis, target: "_blank")) { name } %>
+        <%= render(Ui::LinkComponent.new(href: url, underline: :none, target: "_blank")) { name } %>
       <% end %>
       <% if description.present? %>
         <%= render Ui::ProseComponent.new do %>

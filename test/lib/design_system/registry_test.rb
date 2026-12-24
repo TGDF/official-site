@@ -50,16 +50,6 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
     assert_equal "text-body", looks.look(:heading, role: :body)
   end
 
-  test "keys a default by another axis" do
-    looks = registry("card" => { "variants" => { "variant" => { "raised" => nil, "flat" => nil },
-                                                 "shape" => { "round" => "rounded-md", "square" => "border-border" } },
-                                 "defaults" => { "variant" => "raised", "shape" => { "by" => "variant", "round" => [ "raised" ], "else" => "square" } } })
-
-    assert_equal "rounded-md", looks.look(:card)
-    assert_equal "border-border", looks.look(:card, variant: :flat)
-    assert_equal "rounded-md", looks.look(:card, variant: :flat, shape: :round)
-  end
-
   test "adds a value to each slot it names, and builds a slot from another look" do
     looks = registry("text" => { "variants" => { "tone" => { "brand" => "text-primary" } } },
                      "alert" => { "base" => "flex", "slots" => { "message" => [ { "ref" => "text", "tone" => "brand" }, "truncate" ] },
@@ -69,13 +59,13 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
     assert_equal "text-primary truncate font-semibold", looks.look(:alert, :message, kind: :info)
   end
 
-  test "takes a list for a multiple axis and applies compound rules" do
-    looks = registry("card" => { "variants" => { "with" => { "hover" => "hover:border-primary", "focus" => "@ring" }, "size" => { "sm" => nil } },
-                                 "multiple" => [ "with" ], "compound" => [ { "when" => { "with" => "focus", "size" => "sm" }, "class" => "p-4" } ] },
+  test "applies a compound rule when every axis it names matches" do
+    looks = registry("card" => { "variants" => { "tone" => { "plain" => nil, "brand" => nil }, "size" => { "sm" => nil } },
+                                 "compound" => [ { "when" => { "tone" => "brand", "size" => "sm" }, "class" => "@ring p-4" } ] },
                      fragments: { "ring" => "focus-visible:border-primary" })
 
-    assert_equal "hover:border-primary focus-visible:border-primary p-4", looks.look(:card, with: %i[hover focus], size: :sm)
-    assert_raises(DesignSystem::Look::Error) { looks.look(:card, size: %i[sm sm]) }
+    assert_equal "focus-visible:border-primary p-4", looks.look(:card, tone: :brand, size: :sm)
+    assert_empty looks.look(:card, tone: :plain, size: :sm)
   end
 
   test "fails to load a look written with a raw value" do
@@ -108,6 +98,19 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
       DesignSystem::Registry.new({ "classes" => classes, "fragments" => {}, "looks" => { "link" => { "base" => "inline-block" } } }, tokens, strict: true)
     end
     assert_includes error.message, "`inline-block`"
+  end
+
+  # A size or a padding is one scale, so a value that also sets something else belongs to another axis.
+  test "every step of a scale sets the same properties" do
+    looks = JSON.parse(Rails.root.join(DesignSystem::Registry::CONFIG).read).fetch("looks")
+
+    looks.each do |name, spec|
+      spec.fetch("variants", {}).slice("size", "padding").each do |axis, values|
+        steps = values.compact.transform_values { |classes| classes.split.map { it[/\A[a-z]+/] }.sort }
+
+        assert_operator steps.values.uniq.size, :<=, 1, "#{name}.#{axis}: #{steps}"
+      end
+    end
   end
 
   test "loads the project's registry" do
