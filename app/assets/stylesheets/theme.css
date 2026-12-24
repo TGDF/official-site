@@ -79,9 +79,6 @@
   --text-slot-title: var(--text-base);
   --text-slot-title--line-height: var(--text-base--line-height);
   --text-slot-title--font-weight: var(--font-weight-semibold);
-  --text-game-title: var(--text-2xl);
-  --text-game-title--line-height: var(--text-2xl--line-height);
-  --text-game-title--font-weight: var(--font-weight-bold);
   --text-body: var(--theme-text-body);
   --text-body--line-height: var(--theme-text-body-leading);
   --text-label: var(--text-sm);

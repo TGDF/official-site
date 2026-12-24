@@ -20,7 +20,7 @@ module Ui
       front: {
         home_section: { level: 2, role: :display }, news_title: { level: 1, role: :headline, tone: :primary },
         agenda_day: { level: 2, role: :title, align: :center }, person: { level: 1, role: :title },
-        game: { level: 2, role: :game_title, tone: :primary, flow: :wrap }, partner: { level: 3, role: :subtitle },
+        game: { level: 2, role: :title, tone: :primary, flow: :wrap }, partner: { level: 3, role: :subtitle },
         speaker: { level: 2, role: :subtitle, tone: :primary }, news_teaser: { level: 2, role: :teaser_title, tone: :primary },
         agenda_slot: { level: 3, role: :slot_title, tone: :primary, flow: :normal },
         partner_level: { level: 2, role: :none, tone: :inherit, align: :inherit },

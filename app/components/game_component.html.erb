@@ -10,7 +10,7 @@
           <%= link_with_icon(video, t(".view_video"), "video-camera") %>
         <% end %>
       </div>
-      <%= render(Ui::HeadingComponent.new(level: 2, role: :game_title, tone: :primary, flow: :wrap, **test_id("game-name"))) { name } %>
+      <%= render(Ui::HeadingComponent.new(level: 2, role: :title, tone: :primary, flow: :wrap, **test_id("game-name"))) { name } %>
     </header>
     <% if description.present? %>
       <%= render Ui::ProseComponent.new(**test_id("game-description")) do %>
