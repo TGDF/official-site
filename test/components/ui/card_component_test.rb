@@ -4,28 +4,6 @@ require "test_helper"
 
 module Ui
   class CardComponentTest < ViewComponent::TestCase
-    test "shows its title and description above the content" do
-      render_inline(CardComponent.new(title: "Rooms", description: "Manage every room")) { "Body" }
-
-      assert_look "h2", :card, :title, text: "Rooms"
-      assert_look "h2 + p", :card, :description, text: "Manage every room"
-      assert_text "Body"
-    end
-
-    test "leaves out the header without a title" do
-      render_inline(CardComponent.new) { "Body" }
-
-      assert_no_selector "h2"
-      assert_no_selector "div > div"
-    end
-
-    test "keeps its title without padding" do
-      render_inline(CardComponent.new(title: "Rooms", padding: :none)) { "Body" }
-
-      assert_look "div:has(> div > h2)", :card, :body
-      assert_equal look_classes(:card, padding: :none), classes_of("div:has(> div > div > h2)")
-    end
-
     test "rests a raised card on the page, padded" do
       render_inline(CardComponent.new) { "Body" }
 
@@ -69,10 +47,5 @@ module Ui
 
     def classes_of(selector) = page.find(selector, visible: :all)[:class].split.sort
     def look_classes(*, **) = DesignSystem.registry.look(*, **).split.sort
-
-    def assert_look(selector, *, text: nil, **)
-      assert_selector selector, text:, visible: :all
-      assert_empty look_classes(*, **) - classes_of(selector)
-    end
   end
 end

@@ -40,7 +40,6 @@
   --color-nav-item-hover: var(--theme-nav-item-hover);
   --color-nav-item-hover-foreground: var(--theme-nav-item-hover-foreground);
   --color-border: var(--theme-border);
-  --color-border-subtle: var(--theme-border-subtle);
   --color-input: var(--theme-input);
   --color-ring: var(--theme-ring);
   --color-destructive: var(--theme-destructive);
@@ -213,7 +212,6 @@
   --theme-nav-item-hover: transparent;
   --theme-nav-item-hover-foreground: var(--theme-primary);
   --theme-border: var(--color-gray-300);
-  --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--theme-brand);
   --theme-destructive: var(--color-red-600);
@@ -284,7 +282,6 @@
   --theme-nav-item-hover: var(--theme-accent);
   --theme-nav-item-hover-foreground: var(--theme-accent-foreground);
   --theme-border: var(--color-gray-200);
-  --theme-border-subtle: var(--color-gray-200);
   --theme-input: var(--color-gray-300);
   --theme-ring: var(--color-blue-500);
   --theme-destructive: var(--color-red-600);

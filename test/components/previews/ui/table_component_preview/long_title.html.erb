@@ -1,4 +1,4 @@
-<%= render Ui::CardComponent.new(title: "最新消息", description: "管理所有最新消息") do %>
+<%= render Ui::CardComponent.new do %>
   <%= render Ui::TableComponent.new do |table| %>
     <% table.with_column { "#" } %>
     <% table.with_column { "標題" } %>

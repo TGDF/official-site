@@ -2,7 +2,7 @@
 
 module Ui
   # @logical_path atoms
-  # Every panel: a surface role at an elevation. A raised card rests on the page and may hold a title;
+  # Every panel: a surface role at an elevation. A raised card rests on the page;
   # a floating panel is a menu or a popover, a modal one a dialog, a flat one the sidebar and a muted
   # one a track or an agenda slot. Outline and dashed frames edge a record or a place gathering items.
   # A place with nothing in it yet is the `data-empty` state, not a variant; what the person may do
@@ -10,17 +10,16 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Frames
-  # - Used in: admin index and form pages (raised, with a title), sign-in (raised, padding block),
+  # - Used in: admin index and form pages (raised), sign-in (raised, padding region),
   #   `agenda/editor_component` (dashed tray, muted rooms, raised or empty slots), `agenda/slot_component` (muted),
   #   `agenda/day_component` (secondary), `game_component`, `partner_item_component`,
   #   `speaker_item_component` (outline), `news_thumbnail_component` (highlight), `outline_card_component` (outline_strong)
   class CardComponentPreview < ViewComponent::Preview
-    # A raised card under a title and its description, as an admin index page shows it. The sign-in
-    # page pads its card more widely.
+    # A raised card, as an admin index page holds its table. The sign-in page pads its card more widely.
     # @param padding select {{ DesignSystem.registry.values(:card, :padding) }}
     # @display theme admin
     def default(padding: :cluster)
-      render(Ui::CardComponent.new(title: "議程", description: "管理所有議程", padding: padding.to_sym)) { "Content" }
+      render(Ui::CardComponent.new(padding: padding.to_sym)) { "Content" }
     end
 
     # Each panel on its own surface and elevation, padded by its content as a menu or a record is.
@@ -61,7 +60,7 @@ module Ui
 
     # A word longer than the card breaks inside the frame instead of running past it.
     def long_word
-      render(Ui::CardComponent.new(title: "Sponsor")) { "https://example.com/#{"a" * 160}" }
+      render(Ui::CardComponent.new) { "https://example.com/#{"a" * 160}" }
     end
   end
 end

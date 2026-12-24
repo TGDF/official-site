@@ -374,21 +374,6 @@
     },
     "card": {
       "base": "break-words @empty @current_time",
-      "slots": {
-        "body": "flex flex-col gap-cluster",
-        "title": [
-          {
-            "ref": "heading",
-            "role": "subtitle"
-          }
-        ],
-        "description": [
-          {
-            "ref": "text",
-            "role": "body"
-          }
-        ]
-      },
       "variants": {
         "variant": {
           "raised": "border-hairline border-border bg-card shadow-raised",
@@ -397,7 +382,6 @@
           "flat": "bg-card",
           "muted": "bg-muted text-foreground",
           "outline": "border-hairline border-border",
-          "outline_subtle": "border-hairline border-border-subtle",
           "outline_strong": "border-strong border-border",
           "dashed": "border-hairline border-dashed border-border",
           "secondary": "bg-secondary text-secondary-foreground",
@@ -412,7 +396,6 @@
           "none": null,
           "tight": "p-tight",
           "related": "p-related",
-          "snug": "p-snug",
           "part": "p-part",
           "cluster": "p-cluster",
           "region": "p-region",
@@ -440,7 +423,6 @@
             "floating",
             "modal",
             "outline",
-            "outline_subtle",
             "dashed"
           ],
           "else": "square"

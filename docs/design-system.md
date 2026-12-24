@@ -131,7 +131,7 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 | `destructive`, `success`, `warning`, `info` | Status, with `-muted` for its quiet surface |
 | `scrim` | The shade behind a dialog |
 
-A state colour is a role of its own: `primary-hover`, `link-hover`, `destructive-hover`, `nav-item-hover`, `subtle-foreground` and `border-subtle`. Each theme picks its value from the palette, and markup never adds an opacity modifier such as `/90`.
+A state colour is a role of its own: `primary-hover`, `link-hover`, `destructive-hover`, `nav-item-hover` and `subtle-foreground`. Each theme picks its value from the palette, and markup never adds an opacity modifier such as `/90`.
 
 ### Spacing Steps
 
@@ -172,7 +172,7 @@ A panel is a surface role at an elevation, drawn by the `Card` atom's `variant:`
 | Sidebar | `flat` | `card`, flat |
 | Tab or segment track, agenda slot | `muted` | `muted`, flat |
 
-`outline`, `outline_strong`, `outline_subtle`, `dashed`, `secondary` and `highlight` frame a record, a part on the band, a gathering place or a mark on an image.
+`outline`, `outline_strong`, `dashed`, `secondary` and `highlight` frame a record, a part on the band, a gathering place or a mark on an image.
 
 ### Size
 
