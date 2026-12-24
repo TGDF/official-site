@@ -15,9 +15,9 @@ module Ui
       assert_selector "ui-segmented-control[aria-label='時間刻度'][name=scale][default-value='15']"
     end
 
-    test "draws each option as a Segment on a muted track" do
-      assert_selector "ui-segmented-control.bg-muted > ui-segmented-control-item[value='5']", text: "5 分"
-      assert_selector "ui-segmented-control.bg-muted > ui-segmented-control-item[value='15']", text: "15 分"
+    test "draws each option as a Segment on its track" do
+      assert_selector "ui-segmented-control.bg-track > ui-segmented-control-item[value='5']", text: "5 分"
+      assert_selector "ui-segmented-control.bg-track > ui-segmented-control-item[value='15']", text: "15 分"
     end
 
     test "draws the registry's segment track" do

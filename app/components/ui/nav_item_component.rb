@@ -2,27 +2,25 @@
 
 module Ui
   # One entry of a navigation, optionally with its icon, marked aria-current when it leads to the
-  # current page. Without `current:` the current request decides from the path. A link entry is
-  # quiet until hovered or current; an action entry, such as buying a ticket, stands out as a call
-  # to action. Each theme sizes the entry: the site header's roomy text entries, the admin
+  # current page. Without `current:` the current request decides from the path. An entry is quiet
+  # until hovered or current; a call to action beside it is a Button. Each theme sizes the entry: the site header's roomy text entries, the admin
   # sidebar's dense ones beside their icon.
   class NavItemComponent < ViewComponent::Base
     include NavbarHelper
     include LooksHelper
 
-    def initialize(path:, name: nil, icon: nil, current: nil, target: nil, variant: :link, visible: true)
+    def initialize(path:, name: nil, icon: nil, current: nil, target: nil, visible: true)
       super()
       @name = name
       @path = path
       @icon = icon
       @current = current
       @target = target
-      @variant = variant
       @visible = visible
     end
 
     def call
-      link_to(@path, class: look(:nav_item, variant: @variant, content: @icon ? :icon : :text), target: @target,
+      link_to(@path, class: look(:nav_item, content: @icon ? :icon : :text), target: @target,
                      aria: { current: current? ? "page" : nil }) { label }
     end
 

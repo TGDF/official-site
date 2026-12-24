@@ -16,13 +16,13 @@
             <li><%= item %></li>
           <% end %>
         </ul>
-        <ul class="<%= look(:stack, gap: :related, class: "ml-auto xl:flex-row") %>">
+        <ul class="<%= look(:stack, gap: :related, class: "ml-auto xl:flex-row xl:items-center") %>">
           <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale)) %></li>
           <% secondary_items.map(&:to_s).compact_blank.each do |button| %>
             <li><%= button %></li>
           <% end %>
           <% calls_to_action.each do |key, url| %>
-            <li><%= render Ui::NavItemComponent.new(name: t(".#{key}"), path: url, target: "_blank", variant: :action) %></li>
+            <li><%= render(Ui::ButtonComponent.new(href: url, target: "_blank")) { t(".#{key}") } %></li>
           <% end %>
         </ul>
       <% end %>

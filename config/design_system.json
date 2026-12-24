@@ -186,7 +186,7 @@
       }
     },
     "badge": {
-      "base": "inline rounded-surface px-tight text-caption whitespace-nowrap",
+      "base": "inline-flex h-badge items-center rounded-badge px-related text-caption whitespace-nowrap",
       "variants": {
         "variant": {
           "primary": "bg-primary text-primary-foreground",
@@ -508,20 +508,15 @@
       }
     },
     "nav_item": {
-      "base": "rounded-nav-item px-nav-item-inline py-nav-item-block xl:px-nav-item-inline-row text-nav-item @focus",
+      "base": "rounded-nav-item px-nav-item-inline py-nav-item-block xl:px-nav-item-inline-row text-nav-item @focus text-muted-foreground hover:bg-nav-item-hover hover:text-nav-item-hover-foreground @current",
       "variants": {
         "content": {
           "text": "inline-block",
           "icon": "inline-flex items-center gap-related"
-        },
-        "variant": {
-          "link": "text-muted-foreground hover:bg-nav-item-hover hover:text-nav-item-hover-foreground @current",
-          "action": "bg-primary text-primary-foreground hover:bg-primary-hover"
         }
       },
       "defaults": {
-        "content": "text",
-        "variant": "link"
+        "content": "text"
       }
     },
     "tab": {
@@ -540,9 +535,9 @@
       }
     },
     "segment": {
-      "base": "inline-flex h-control-md items-center gap-tight rounded-surface bg-muted p-tight",
+      "base": "inline-flex h-control-md items-center gap-tight rounded-surface bg-track p-tight",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-control px-snug py-tight text-label text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
+        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-control px-snug py-tight text-label text-track-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
       }
     },
     "table_row": {
@@ -834,7 +829,8 @@
           "flex min-w-0 items-baseline gap-related"
         ],
         "lines": "flex flex-col gap-tight",
-        "place": "flex flex-wrap items-center justify-center gap-related"
+        "place": "flex flex-wrap items-center justify-center gap-related",
+        "tags": "flex flex-wrap justify-center gap-tight"
       }
     },
     "news_thumbnail": {

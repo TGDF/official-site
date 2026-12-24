@@ -11,11 +11,11 @@ module Ui
       assert_selector "span.bg-info.text-info-foreground"
     end
 
-    test "every variant flows in the text at the caption role and never breaks" do
+    test "every variant is as tall in any font at the caption role and never breaks" do
       %i[primary info].each do |variant|
         render_inline(BadgeComponent.new(variant:)) { "Tag" }
 
-        assert_selector "span.inline.rounded-surface.text-caption.whitespace-nowrap"
+        assert_selector "span.inline-flex.h-badge.rounded-badge.text-caption.whitespace-nowrap"
       end
     end
 

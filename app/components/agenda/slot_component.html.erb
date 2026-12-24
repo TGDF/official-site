@@ -53,7 +53,7 @@
       <p><%= render(Ui::BadgeComponent.new(variant: :info)) { language } %></p>
     <% end %>
     <% if tags.any? %>
-      <p>
+      <p class="<%= look(:agenda_slot, :tags) %>">
         <% tags.each do |session_tag| %>
           <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
         <% end %>

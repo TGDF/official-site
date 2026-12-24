@@ -12,11 +12,10 @@ module Ui
   # - Used in: app/components/navigation_component.html.erb, app/components/ui/sidebar_group_component.rb,
   #   app/helpers/admin/sidebar_helper.rb
   class NavItemComponentPreview < ViewComponent::Preview
-    # An entry by itself: a page link, optionally the current page, or an action such as buying a ticket.
-    # @param variant select {{ DesignSystem.registry.values(:nav_item, :variant) }}
+    # An entry by itself: a page link, optionally the current page.
     # @param current toggle
-    def default(variant: :link, current: false)
-      render(Ui::NavItemComponent.new(name: "講者", path: "/speakers", variant: variant.to_sym, current:))
+    def default(current: false)
+      render(Ui::NavItemComponent.new(name: "講者", path: "/speakers", current:))
     end
 
     # The link to the page being shown in the site header, beside one that is not.

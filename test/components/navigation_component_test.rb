@@ -36,10 +36,10 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_selector "a[href='/'] img[alt='TGDF']"
   end
 
-  test "offers the ticket link as an action item while streaming is off" do
+  test "offers the ticket link as a button while streaming is off" do
     render_navigation(ticket_buy_link: "https://tickets.example")
 
-    assert_equal look(:nav_item, variant: :action), classes(page.find("li a[href='https://tickets.example'][target=_blank]", text: "立即購票"))
+    assert_equal look(:button), classes(page.find("li a[href='https://tickets.example'][target=_blank]", text: "立即購票"))
   end
 
   test "offers the streams instead of tickets while streaming" do
@@ -83,13 +83,13 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_link "繁體中文", href: "/zh-TW"
   end
 
-  test "draws the visible secondary items as action items" do
+  test "draws the visible secondary items as buttons" do
     render_navigation do |navigation|
       navigation.with_secondary_item(name: "志工招募", path: "/volunteers", visible: true)
       navigation.with_secondary_item(name: "隱藏", path: "/hidden", visible: false)
     end
 
-    assert_equal look(:nav_item, variant: :action), classes(page.find("li a[href='/volunteers']", text: "志工招募"))
+    assert_equal look(:button), classes(page.find("li a[href='/volunteers']", text: "志工招募"))
     assert_no_link "隱藏"
   end
 

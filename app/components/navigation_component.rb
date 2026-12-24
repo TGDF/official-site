@@ -11,10 +11,12 @@ class NavigationComponent < ViewComponent::Base
   ROW_MEDIA = "(min-width: 80rem)"
 
   renders_many :primary_items, "Ui::NavItemComponent"
-  # A call to action from the site's secondary menu, as an action NavItem; a hidden or incomplete
-  # item renders nothing.
+  # A call to action from the site's secondary menu, as a Button; a hidden or incomplete item renders
+  # nothing.
   renders_many :secondary_items, lambda { |name:, path:, visible: true, target: nil|
-    Ui::NavItemComponent.new(name:, path:, visible:, target:, variant: :action)
+    next "" unless visible == true && name.present? && path.present?
+
+    Ui::ButtonComponent.new(href: path, target:).with_content(name)
   }
 
   attr_reader :current_site, :current_locale
@@ -38,7 +40,7 @@ class NavigationComponent < ViewComponent::Base
     (current_locale || :"zh-TW") == :"zh-TW" ? :en : :"zh-TW"
   end
 
-  # The links out of the site in its header, each an action NavItem: while tickets are open, watching
+  # The links out of the site in its header, each a Button: while tickets are open, watching
   # or pre-registering while it streams and buying a ticket otherwise; the survey once it opens.
   def calls_to_action
     links = current_site.open?(:tickets) ? ticket_links : {}

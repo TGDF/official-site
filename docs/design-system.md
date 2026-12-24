@@ -170,7 +170,8 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog | `overlay` `modal` | `popover`, `shadow-modal` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | Sidebar | `surface` `flat` | `card`, flat |
-| Tab or segment track, agenda slot | `surface` `muted` | `muted`, flat |
+| Agenda slot, breadcrumb | `surface` `muted` | `muted`, flat |
+| Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
 `outline`, `outline_strong`, `dashed` and `highlight` frame a record, a part on the strip, a gathering place or a mark on an image. The padding is a density of the surface (`compact`, `sm` to `xl`), not a spacing token.
 
