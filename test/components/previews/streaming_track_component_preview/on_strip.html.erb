@@ -1,0 +1,5 @@
+<%= render Ui::StripComponent.new(size: :lg) do %>
+  <div class="<%= look(:container) %>">
+    <%= render StreamingTrackComponent.new(track:, site:) %>
+  </div>
+<% end %>

@@ -2,7 +2,8 @@
 
 module Ui
   # @logical_path molecules
-  # NavGroup: a sidebar entry that expands to the pages of one feature on ui-sdk Collapsible; it starts open
+  # @display max_width 288px
+  # A sidebar entry that expands to the pages of one feature on ui-sdk Collapsible; it starts open
   # when one of them is current, and a closed group keeps its items out of the Tab order.
   #
   # - Level: Molecule

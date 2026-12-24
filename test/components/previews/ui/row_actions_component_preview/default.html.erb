@@ -1,17 +1,4 @@
-<%= render Ui::SurfaceComponent.new do %>
-  <%= render Ui::TableComponent.new do |table| %>
-    <% table.with_column { "#" } %>
-    <% table.with_column { "名稱" } %>
-    <% table.with_column { "操作" } %>
-    <%= render Ui::TableRowComponent.new do %>
-      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "1" } %>
-      <%= render(Ui::TableCellComponent.new) { "國際會議廳" } %>
-      <%= render Ui::TableCellComponent.new do %>
-        <%= render Ui::RowActionsComponent.new do %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>
-          <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: "trash", href: "#", method: :delete, confirm: "確定要刪除嗎？")) { "刪除" } %>
-        <% end %>
-      <% end %>
-    <% end %>
-  <% end %>
+<%= render Ui::RowActionsComponent.new do %>
+  <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>
+  <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: "trash", href: "#", method: :delete, confirm: "確定要刪除嗎？")) { "刪除" } %>
 <% end %>

@@ -2,6 +2,7 @@
 
 # @logical_path molecules
 # @display theme front
+# @display max_width 460px
 # A streaming track in the streaming section: its title, description and watch now button.
 #
 # - Level: Domain Molecule
@@ -18,6 +19,6 @@ class StreamingTrackComponentPreview < ViewComponent::Preview
 
   def render_on_strip(track)
     site = Site.new(streaming_track_1_url: "#", streaming_track_2_url: "#", streaming_track_3_url: "#")
-    render_with_template(template: "streaming_track_component_preview/plan_list", locals: { track:, site: })
+    render_with_template(template: "streaming_track_component_preview/on_strip", locals: { track:, site: })
   end
 end

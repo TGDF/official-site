@@ -9,13 +9,8 @@ module Ui
   # - Kind: Frames
   # - Used in: app/views/admin/tags/_tag.html.erb, app/views/admin/sessions/_session.html.erb and 12 more
   class RowActionsComponentPreview < ViewComponent::Preview
-    # Edit and delete actions in a room's row.
+    # Edit and delete actions.
     def default
-      render_with_template
-    end
-
-    # A single action, as on the signed-in administrator's own row.
-    def single
       render_with_template
     end
   end
