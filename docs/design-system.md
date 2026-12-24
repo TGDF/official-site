@@ -108,7 +108,7 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Colour | `--color-*` | `bg-primary`, `text-muted-foreground` |
 | Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-heading-md`, `font-semibold` |
 | Spacing | `--spacing-*` | `gap-2`, `px-4`, `h-control-md` |
-| Width | `--container-*` | `max-w-dialog` |
+| Width | `--container-*` | `max-w-lg` |
 | Shape | `--radius-*`, `--border-width-*` | `rounded-md`, `border-thin` |
 | Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
 | State | `--opacity-*`, `--ring-width-*` | `opacity-inactive`, `ring-thick` |
@@ -146,19 +146,20 @@ Five sizes name what the text is, and the region decides how large that is. `dat
 
 The typeface is IBM Plex Sans TC at two weights, 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
 
-### Spacing Steps
+### Steps
 
-Spacing is a scale of seven steps, numbered in Tailwind's units of 4px. The registry takes no other step, so every distance is one of these.
+Spacing and sizes share one scale, numbered in Tailwind's units of 4px. A value that fits no step moves onto one; the scale does not grow to fit it.
 
-| Step | Size | Usually separates |
+| Step | Size | Usually |
 |---|---|---|
 | `px` | 1px | A one-pixel edge |
-| `1`, `2` | 4px, 8px | Lines inside a part; an icon and its text |
-| `3`, `4` | 12px, 16px | Inside a control; parts of a molecule, the page's edge |
-| `6`, `8` | 24px, 32px | Molecules; regions of a page |
-| `16` | 64px | Sections of a front page |
+| `1`, `2` | 4px, 8px | Between lines inside a part; between an icon and its text |
+| `3`, `4` | 12px, 16px | Inside a control; between parts of a molecule |
+| `6`, `8` | 24px, 32px | Between molecules; between regions of a page |
+| `16` | 64px | Between sections of a front page |
+| `32` | 128px | A size, such as a room's narrowest column |
 
-A part token, such as `--spacing-agenda-hour` or `--spacing-panel`, names a size one part needs. `--spacing-gutter` is the edge of the page, 16px on the front and 24px in the admin, so every part at that edge moves together. `--spacing-site-header` is the front header's height, its logo's plus padding, so a part can stick below the header.
+A wider box takes Tailwind's container widths `3xs`, `sm`, `md` and `lg`, 256px to 512px, and a share of its row is a fraction, such as `w-1/3`. `--spacing-gutter` is the edge of the page, 16px on the front and 24px in the admin. Embeds are the exception: the site inside sets the least height, so `Ui::EmbedComponent` holds it.
 
 ### Token Names
 
@@ -167,15 +168,16 @@ A token's name is a combination its namespace allows. The registry file's `token
 | Namespace | Combination | Example |
 |---|---|---|
 | Colour | role, role-`foreground`, role-`hover` | `primary-hover` |
-| Text | category, category-size | `heading-lg` |
+| Text | category, category-size, `icon`-size | `heading-lg` |
 | Font weight, radius | A weight; a size | `semibold`, `md` |
 | Border and ring width | A thickness | `thin` |
 | Shadow | A level | `floating` |
-| Spacing | A step, or the page's edge | `4`, `gutter` |
+| Spacing | A step, the page's edge, a scaled part and its size, a bar and its `height` | `4`, `gutter`, `control-md`, `topbar-height` |
+| Container | A width | `3xs` |
 
-A value gets a name of its own when changing it must change other parts too, even if it equals another today: `gutter` is not `4`, and `selected-foreground` is not `primary-hover`. Ask this before merging or removing a name, since the check sees how a name is written, not what it decides.
+A value gets a name of its own when changing it must change other parts too, even if it equals another today: `gutter` is not `4`, `control-md` keeps a button and an input in line, and `selected-foreground` is not `primary-hover`. A size only one part has needs none: its slot in the registry names it, so the slot takes a step. Ask this before merging or removing a name, since the check sees how a name is written, not what it decides.
 
-`pending` lists the names older than the rule; it only shrinks. A token that nothing uses is refused too. So is one that makes Tailwind reread a layout class: `--spacing-block` would turn `inline-block` into a size.
+A token that nothing uses is refused too. So is one that makes Tailwind reread a layout class: `--spacing-block` would turn `inline-block` into a size.
 
 ### Surfaces
 
@@ -200,9 +202,11 @@ A control's height and an icon's box come from fixed size tokens, so controls si
 
 | Size | Control height | Icon box and glyph |
 |---|---|---|
-| `sm` | `h-control-sm`, 2rem | `size-icon-sm text-icon-sm` |
+| `sm` | `h-control-sm`, 2rem | — |
 | `md` | `h-control-md`, 2.25rem | `size-icon-md text-icon-md` |
 | `lg` | `h-control-lg`, 2.5rem | `size-icon-lg text-icon-lg` |
+
+An icon that must look level with the text beside it takes the `inline` size, which follows that text.
 
 An image's box comes from its variant in `ImageVariants`, so every size an image is shown at has a name there. A content width comes from a `--container-*` token or the page's `container`.
 

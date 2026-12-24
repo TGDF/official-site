@@ -7,7 +7,7 @@ module Ui
     test "frames a video at 16:9 across its container, full screen allowed" do
       render_inline(EmbedComponent.new(src: "https://player.example/1", title: "Stream", id: "stream"))
 
-      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen]:not([scrolling]).aspect-video.w-full:not([style])"
+      assert_selector "iframe#stream[src='https://player.example/1'][title='Stream'][allowfullscreen]:not([scrolling]).aspect-video.w-full.min-h-\\(--embed-min-height\\)[style='--embed-min-height: 300px']"
     end
 
     test "frames a form as tall as the height its page reports" do

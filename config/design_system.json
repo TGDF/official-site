@@ -9,6 +9,7 @@
       "flex-(?:row|row-reverse|col|col-reverse|wrap|wrap-reverse|nowrap|1|auto|initial|none)|grow(?:-0)?|shrink(?:-0)?|basis-(?:full|auto|0)|order-(?:\\d+|first|last|none)",
       "grid-(?:cols|rows)-(?:\\d+|none|subgrid)|(?:col|row)-(?:span-(?:\\d+|full)|start-\\d+|end-\\d+|auto)|grid-flow-(?:row|col|dense|row-dense|col-dense)|auto-(?:cols|rows)-(?:auto|min|max|fr)",
       "(?:justify|items|self|content|justify-items|justify-self|place-content|place-items|place-self)-(?:start|end|center|between|around|evenly|stretch|baseline|normal|auto)",
+      "(?:w|basis)-(?:1/2|1/3|2/3|1/4|3/4)",
       "(?:w|h|size|min-w|min-h|max-w|max-h)-(?:full|auto|fit|min|max|screen|svh|dvh|0|none)",
       "(?:m|mx|my|ms|me|mt|mr|mb|ml)-(?:auto|0)",
       "(?:w|h|size|min-w|min-h|max-w|max-h|top|right|bottom|left|inset(?:-[xy])?|col|row|grid-cols|grid-rows|basis)-\\(--[a-z0-9-]+\\)",
@@ -64,30 +65,24 @@
       "weight": ["regular", "medium", "semibold", "bold"],
       "thickness": ["thin", "thick"],
       "level": ["raised", "floating"],
-      "step": ["px", "1", "2", "3", "4", "6", "8", "16"],
-      "edge": "gutter"
+      "step": ["px", "1", "2", "3", "4", "6", "8", "16", "32"],
+      "edge": "gutter",
+      "scaled": ["control", "icon"],
+      "glyph": "icon",
+      "bar": ["topbar", "site-header", "site-logo"],
+      "measure": "height",
+      "width": ["3xs", "sm", "md", "lg"]
     },
     "names": {
       "color": ["role", "role-on", "role-state"],
-      "text": ["category", "category-size"],
+      "text": ["category", "category-size", "glyph-size"],
       "font-weight": ["weight"],
-      "spacing": ["step", "edge"],
+      "spacing": ["step", "edge", "scaled-size", "bar-measure"],
+      "container": ["width"],
       "radius": ["size"],
       "border-width": ["thickness"],
       "ring-width": ["thickness"],
       "shadow": ["level"]
-    },
-    "pending": {
-      "text": [
-        "icon-sm", "icon-md", "icon-lg"
-      ],
-      "spacing": [
-        "agenda-hour", "agenda-room-min", "agenda-row", "resize-handle", "badge", "control-sm",
-        "control-md", "control-lg", "color-area", "color-track", "icon-sm", "icon-md",
-        "icon-lg", "avatar", "cell-min", "embed-min", "topbar", "site-logo",
-        "site-header", "panel-narrow", "panel", "media", "news-thumbnail", "article-main",
-        "article-aside"
-      ]
     }
   },
   "fragments": {
@@ -119,10 +114,10 @@
             "ref": "overlay",
             "level": "floating"
           },
-          "p-1 z-overlay flex w-panel flex-col gap-2"
+          "p-1 z-overlay flex w-3xs flex-col gap-2"
         ],
-        "area": "relative block h-color-area w-full rounded-md bg-(image:--color-area-background)",
-        "slider": "relative block h-color-track w-full rounded-md bg-(image:--color-slider-background)",
+        "area": "relative block h-32 w-full rounded-md bg-(image:--color-area-background)",
+        "slider": "relative block h-3 w-full rounded-md bg-(image:--color-slider-background)",
         "thumb": "block size-icon-md -translate-1/2 rounded-full border-thin border-background shadow-raised bg-(--color-picker-color) @focus"
       }
     },
@@ -218,7 +213,7 @@
       }
     },
     "badge": {
-      "base": "inline-flex h-badge items-center rounded-md px-2 text-body-sm whitespace-nowrap",
+      "base": "inline-flex h-6 items-center rounded-md px-2 text-body-sm whitespace-nowrap",
       "variants": {
         "variant": {
           "primary": "bg-primary text-primary-foreground",
@@ -235,7 +230,6 @@
       "variants": {
         "size": {
           "inline": null,
-          "sm": "inline-block size-icon-sm text-icon-sm! text-center",
           "md": "inline-block size-icon-md text-icon-md! text-center",
           "lg": "inline-block size-icon-lg text-icon-lg! text-center"
         },
@@ -271,7 +265,7 @@
     "embed": {
       "variants": {
         "kind": {
-          "video": "aspect-video min-h-embed-min w-full border-0",
+          "video": "aspect-video min-h-(--embed-min-height) w-full border-0",
           "form": "h-(--embed-height) w-px min-w-full border-0"
         }
       },
@@ -280,15 +274,15 @@
       ]
     },
     "avatar": {
-      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-full",
+      "base": "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full",
       "slots": {
         "image": "block size-full object-cover"
       }
     },
     "site_mark": {
-      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary",
+      "base": "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary",
       "slots": {
-        "dot": "block size-icon-sm rounded-full bg-primary-foreground"
+        "dot": "block size-4 rounded-full bg-primary-foreground"
       }
     },
     "separator": {
@@ -470,7 +464,7 @@
     "topbar": {
       "variants": {
         "variant": {
-          "bar": "flex h-topbar items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter",
+          "bar": "flex h-topbar-height items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter",
           "plain": "sticky top-0 z-sticky bg-background"
         }
       },
@@ -491,7 +485,7 @@
         "mode": {
           "inline": null,
           "floating": {
-            "root": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-dialog-narrow shadow-floating"
+            "root": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md shadow-floating"
           }
         }
       },
@@ -536,7 +530,7 @@
       "base": "border-b-thin border-border data-disabled:text-muted-foreground"
     },
     "table_cell": {
-      "base": "min-w-cell-min px-4 py-3 text-body",
+      "base": "min-w-16 px-4 py-3 text-body",
       "variants": {
         "variant": {
           "default": null,
@@ -642,10 +636,10 @@
       "variants": {
         "width": {
           "default": {
-            "panel": "max-w-dialog"
+            "panel": "max-w-lg"
           },
           "narrow": {
-            "panel": "max-w-dialog-narrow"
+            "panel": "max-w-md"
           }
         }
       },
@@ -656,8 +650,8 @@
     "sidebar": {
       "slots": {
         "toggle": "fixed top-3 left-3 z-sticky lg:hidden",
-        "panel": "fixed top-topbar bottom-0 left-0 z-raised hidden w-panel lg:static lg:flex lg:h-screen lg:shrink-0 group-data-open/sidebar:flex",
-        "header": "flex h-topbar shrink-0 flex-col",
+        "panel": "fixed top-topbar-height bottom-0 left-0 z-raised hidden w-3xs lg:static lg:flex lg:h-screen lg:shrink-0 group-data-open/sidebar:flex",
+        "header": "flex h-topbar-height shrink-0 flex-col",
         "header_row": "flex min-h-0 flex-1 items-center px-4 py-3",
         "nav": "flex min-h-0 flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto p-3",
         "group_items": "hidden flex-col gap-1 pl-6 group-data-open/disclosure:flex",
@@ -680,7 +674,7 @@
             "ref": "overlay",
             "level": "floating"
           },
-          "py-1 min-w-panel-narrow"
+          "py-1 min-w-3xs"
         ],
         "header": [
           {
@@ -688,7 +682,7 @@
             "size": "sm",
             "flow": "truncate"
           },
-          "block max-w-panel px-3 py-2"
+          "block max-w-3xs px-3 py-2"
         ],
         "separator": [
           {
@@ -700,7 +694,7 @@
     },
     "toast": {
       "slots": {
-        "region": "fixed top-4 right-4 left-4 z-overlay ml-auto max-w-toast",
+        "region": "fixed top-4 right-4 left-4 z-overlay ml-auto max-w-sm",
         "item": "block pb-2",
         "card": [
           {
@@ -722,7 +716,7 @@
               "drop_target"
             ]
           },
-          "sticky top-4 flex max-h-screen w-panel-narrow shrink-0 flex-col gap-2 overflow-y-auto group"
+          "sticky top-4 flex max-h-screen w-3xs shrink-0 flex-col gap-2 overflow-y-auto group"
         ],
         "room_column": "col-(--column) row-start-1 flex items-center mx-px mb-2 gap-1",
         "room": [
@@ -758,8 +752,8 @@
           "pointer-events-none col-(--column) row-(--row) m-px"
         ],
         "hold": "flex-1 min-h-4",
-        "edge_x": "absolute inset-y-0 w-resize-handle",
-        "edge_y": "absolute inset-x-0 bottom-0 h-resize-handle",
+        "edge_x": "absolute inset-y-0 w-2",
+        "edge_y": "absolute inset-x-0 bottom-0 h-2",
         "slot": "relative overflow-hidden col-(--column) row-(--row) m-px",
         "session": [
           {
@@ -792,10 +786,10 @@
           "hidden lg:block"
         ],
         "time": "hidden lg:block py-4 pr-4",
-        "section": "flex flex-col gap-2 lg:contents scroll-mt-site-header",
-        "start": "sticky top-site-header z-raised flex items-baseline gap-2 lg:hidden",
+        "section": "flex flex-col gap-2 lg:contents scroll-mt-site-header-height",
+        "start": "sticky top-site-header-height z-raised flex items-baseline gap-2 lg:hidden",
         "now": "hidden in-aria-[current=time]:inline",
-        "slot": "scroll-mt-site-header",
+        "slot": "scroll-mt-site-header-height",
         "filter": "self-center max-w-full overflow-x-auto",
         "jump": "fixed bottom-4 right-gutter z-raised"
       }
@@ -844,7 +838,7 @@
     "news_item": {
       "slots": {
         "list": "flex flex-col gap-4 lg:flex-row lg:gap-6",
-        "thumbnail": "lg:w-news-thumbnail",
+        "thumbnail": "lg:w-1/3",
         "aside": "flex gap-2",
         "list_body": [
           {
@@ -867,7 +861,7 @@
     "partner_item": {
       "slots": {
         "body": "flex flex-col gap-4 lg:flex-row",
-        "media": "flex lg:w-media",
+        "media": "flex lg:w-1/4",
         "details": [
           {
             "ref": "text",
@@ -913,7 +907,7 @@
     "navigation": {
       "slots": {
         "bar": "group/menu flex flex-wrap items-center justify-between gap-x-4 px-gutter py-2",
-        "logo": "flex h-site-logo items-center"
+        "logo": "flex h-site-logo-height items-center"
       }
     },
     "section": {
@@ -1098,8 +1092,8 @@
     "article": {
       "base": "container mx-auto my-8 flex flex-col gap-8 px-gutter lg:flex-row",
       "slots": {
-        "main": "lg:basis-article-main",
-        "aside": "flex flex-col gap-6 lg:basis-article-aside",
+        "main": "lg:basis-2/3",
+        "aside": "flex flex-col gap-6 lg:basis-1/3",
         "related_list": "flex flex-col gap-4 pb-2"
       }
     },
@@ -1107,7 +1101,7 @@
       "base": "container mx-auto my-8 px-gutter",
       "slots": {
         "row": "flex flex-col lg:flex-row lg:gap-8",
-        "media": "lg:w-media",
+        "media": "lg:w-1/4",
         "main": "flex-1",
         "name": "my-2",
         "description": "my-4",
@@ -1122,7 +1116,7 @@
       "variants": {
         "layout": {
           "page": "flex flex-col gap-6",
-          "centered": "mx-auto flex w-full max-w-dialog-narrow flex-col gap-6 p-4"
+          "centered": "mx-auto flex w-full max-w-md flex-col gap-6 p-4"
         }
       },
       "defaults": {

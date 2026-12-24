@@ -8,13 +8,13 @@ class DesignSystem::ClassifierTest < ActiveSupport::TestCase
   test "sorts each kind of class by Tailwind's categories" do
     {
       "lg:flex" => :layout, "hidden" => :layout, "min-w-0" => :layout, "grid-cols-3" => :layout, "sr-only" => :layout,
-      "group/menu" => :layout, "h-(--embed-height)" => :layout, "cursor-pointer" => :layout, "mx-auto" => :layout,
+      "group/menu" => :layout, "h-(--embed-height)" => :layout, "cursor-pointer" => :layout, "mx-auto" => :layout, "lg:w-1/3" => :layout,
       "text-primary" => :token, "hover:bg-primary-hover" => :token, "p-4" => :token, "-mb-px" => :token,
       "text-icon-md!" => :token, "rounded-md" => :token, "z-overlay" => :token, "border-b-thin" => :token,
-      "font-semibold" => :token, "duration-base" => :token, "max-w-dialog" => :token, "scroll-mt-site-header" => :token,
+      "font-semibold" => :token, "duration-base" => :token, "max-w-lg" => :token, "scroll-mt-site-header-height" => :token,
       "truncate" => :keyword, "text-center" => :keyword, "-translate-y-1/2" => :keyword,
       "fa-calendar" => :vendor, "prose" => :vendor,
-      "p-5" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-lg" => :raw, "w-1/3" => :raw
+      "p-5" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-lg" => :raw, "w-1/5" => :raw
     }.each { |name, kind| assert_equal kind, @classifier.kind(name), name }
   end
 

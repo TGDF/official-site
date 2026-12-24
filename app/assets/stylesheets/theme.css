@@ -54,8 +54,6 @@
   --text-body--line-height: var(--theme-text-body-leading);
   --text-body-sm: var(--theme-text-body-sm);
   --text-body-sm--line-height: var(--theme-text-body-sm-leading);
-  --text-icon-sm: 0.875rem;
-  --text-icon-sm--line-height: 0.875rem;
   --text-icon-md: 1rem;
   --text-icon-md--line-height: 1rem;
   --text-icon-lg: 1.25rem;
@@ -73,36 +71,21 @@
   --spacing-6: 1.5rem;
   --spacing-8: 2rem;
   --spacing-16: 4rem;
-  --spacing-agenda-hour: 4rem;
-  --spacing-agenda-room-min: 8rem;
-  --spacing-agenda-row: 0.75rem;
-  --spacing-resize-handle: 0.375rem;
-  --spacing-badge: 1.5rem;
+  --spacing-32: 8rem;
   --spacing-control-sm: 2rem;
   --spacing-control-md: 2.25rem;
   --spacing-control-lg: 2.5rem;
-  --spacing-color-area: 10rem;
-  --spacing-color-track: 0.75rem;
-  --spacing-icon-sm: 0.875rem;
   --spacing-icon-md: 1rem;
   --spacing-icon-lg: 1.25rem;
-  --spacing-avatar: 2rem;
-  --spacing-cell-min: 6rem;
-  --spacing-embed-min: 18.75rem;
-  --spacing-topbar: 4rem;
+  --spacing-topbar-height: 4rem;
   /* The front header holds the site logo, as tall as its variant (ImageVariants::SITE_LOGO). */
-  --spacing-site-logo: 3.75rem;
-  --spacing-site-header: calc(var(--spacing-site-logo) + 2 * var(--spacing-2));
-  --spacing-panel-narrow: 14rem;
-  --spacing-panel: 16rem;
-  --spacing-media: 25%;
-  --spacing-news-thumbnail: 33.333333%;
-  --spacing-article-main: 66.666667%;
-  --spacing-article-aside: 33.333333%;
+  --spacing-site-logo-height: 4rem;
+  --spacing-site-header-height: calc(var(--spacing-site-logo-height) + 2 * var(--spacing-2));
 
-  --container-dialog: 32rem;
-  --container-dialog-narrow: 28rem;
-  --container-toast: 24rem;
+  --container-3xs: 16rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
 
   --radius-md: 0.375rem;
 

@@ -42,7 +42,7 @@ module Ui
       tag.ui_select_trigger do
         tag.button(type: "button", **@html.except(:disabled, :required, :form), id: @html.fetch(:id) { field_id(@object_name, @method) },
                                    class: look(:select, :trigger, class: @html[:class])) do
-          safe_join([ tag.ui_select_value(class: look(:select, :value)), render(Ui::IconComponent.new(name: "chevron-down", size: :sm, tone: :muted)) ])
+          safe_join([ tag.ui_select_value(class: look(:select, :value)), render(Ui::IconComponent.new(name: "chevron-down", size: :inline, tone: :muted)) ])
         end
       end
     end
@@ -55,7 +55,7 @@ module Ui
 
     def item(text, value)
       tag.ui_select_item(value:, label: text.presence, class: look(:select, :item)) do
-        safe_join([ tag.span(text), tag.ui_select_item_indicator(render(Ui::IconComponent.new(name: "check", size: :sm)), class: look(:select, :indicator)) ])
+        safe_join([ tag.span(text), tag.ui_select_item_indicator(render(Ui::IconComponent.new(name: "check", size: :inline)), class: look(:select, :indicator)) ])
       end
     end
 

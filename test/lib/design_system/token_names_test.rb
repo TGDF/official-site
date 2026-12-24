@@ -13,19 +13,10 @@ class DesignSystem::TokenNamesTest < ActiveSupport::TestCase
                                        "text-heading-sm", "text-teaser-title", "z-index-anything"))
   end
 
-  test "lets a pending name wait, and asks to drop it once it is settled" do
-    names = rules({ "text" => %w[category-size] }, pending: { "text" => %w[caption label heading-sm] })
-    declared = tokens("text-caption", "text-heading-sm")
-
-    assert_empty names.offenses(declared)
-    assert_equal %w[text-label text-heading-sm], names.settled(declared)
-  end
-
   test "theme.css names every token by the rules" do
     names = DesignSystem::TokenNames.new(**config.fetch("tokens").transform_keys(&:to_sym))
 
     assert_empty names.offenses(theme)
-    assert_empty names.settled(theme)
   end
 
   test "theme.css declares no token that nothing uses" do
@@ -36,9 +27,9 @@ class DesignSystem::TokenNamesTest < ActiveSupport::TestCase
 
   private
 
-  def rules(names, pending: {})
+  def rules(names)
     parts = { "role" => %w[primary], "on" => "foreground", "state" => "hover", "category" => %w[heading], "size" => %w[sm lg] }
-    DesignSystem::TokenNames.new(parts:, names:, pending:)
+    DesignSystem::TokenNames.new(parts:, names:)
   end
 
   def tokens(*names) = DesignSystem::Tokens.parse("@theme inline {\n#{names.map { "  --#{it}: 0;\n" }.join}}")

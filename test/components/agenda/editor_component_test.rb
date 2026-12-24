@@ -12,7 +12,7 @@ module Agenda
     test "shows the day from 09:00 to 18:00 in five-minute rows" do
       render_editor
 
-      assert_includes grid_style, "repeat(108, var(--spacing-agenda-row))"
+      assert_includes grid_style, "repeat(108, var(--spacing-3))"
       assert_equal (9..17).map { |hour| format("%02d:00", hour) }, page.all("div", text: /\A\d\d:00\z/).map(&:text)
     end
 
@@ -22,7 +22,7 @@ module Agenda
 
       render_editor
 
-      assert_includes grid_style, "repeat(144, var(--spacing-agenda-row))"
+      assert_includes grid_style, "repeat(144, var(--spacing-3))"
       assert_selector "div", text: "08:00"
       assert_selector "div", text: "19:00"
     end

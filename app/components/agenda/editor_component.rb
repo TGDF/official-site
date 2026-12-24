@@ -19,7 +19,7 @@ module Agenda
     SCALES = [ 5, 10, 15, 30 ].freeze
     DEFAULT_SCALE = 15
     FRAME = "agenda_dialog"
-    # A row is `--spacing-agenda-row` per STEP, so a slot under an hour is too short for its speakers, language and
+    # A row is 12px per STEP, so a slot under an hour is too short for its speakers, language and
     # tags and shows only its time and heading.
     COMPACT_BELOW = 60
 
@@ -43,8 +43,8 @@ module Agenda
     def row(minute) = ((minute - first_minute) / STEP) + 2
 
     def grid_style
-      "grid-template-columns: var(--spacing-agenda-hour) repeat(#{@rooms.size}, minmax(var(--spacing-agenda-room-min), 1fr)) auto; " \
-        "grid-template-rows: auto repeat(#{(last_minute - first_minute) / STEP}, var(--spacing-agenda-row))"
+      "grid-template-columns: var(--spacing-16) repeat(#{@rooms.size}, minmax(var(--spacing-32), 1fr)) auto; " \
+        "grid-template-rows: auto repeat(#{(last_minute - first_minute) / STEP}, var(--spacing-3))"
     end
 
     def lane_style(column) = "grid-row: 2 / -1; grid-column: #{column}"

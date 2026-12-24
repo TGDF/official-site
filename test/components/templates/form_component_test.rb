@@ -18,7 +18,7 @@ module Templates
     test "centres the title inside a narrow card" do
       render_inline(FormComponent.new(title: "TGDF", description: "使用通行金鑰", layout: :centered)) { "Form" }
 
-      assert_selector "div.max-w-dialog-narrow .rounded-md .text-center h1", text: "TGDF"
+      assert_selector "div.max-w-md .rounded-md .text-center h1", text: "TGDF"
       assert_selector "h1 + p.text-body-sm", text: "使用通行金鑰"
       assert_selector ".rounded-md", text: "Form"
     end

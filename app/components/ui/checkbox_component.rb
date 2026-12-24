@@ -30,8 +30,8 @@ module Ui
     def checkbox
       tag.ui_checkbox(**attributes) do
         tag.ui_checkbox_indicator(class: look(:checkbox, :indicator), data: { checked: checked? || nil }) do
-          tag.span(render(Ui::IconComponent.new(name: "check", size: :sm)), class: look(:checkbox, :check)) +
-            tag.span(render(Ui::IconComponent.new(name: "minus", size: :sm)), class: look(:checkbox, :minus))
+          tag.span(render(Ui::IconComponent.new(name: "check", size: :inline)), class: look(:checkbox, :check)) +
+            tag.span(render(Ui::IconComponent.new(name: "minus", size: :inline)), class: look(:checkbox, :minus))
         end
       end
     end
