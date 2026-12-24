@@ -185,19 +185,6 @@
           "emphasis": "hover:text-link-hover",
           "inline": "underline hover:text-link-hover",
           "image": "inline-block rounded-surface"
-        },
-        "align": {
-          "inherit": null,
-          "left": "text-left",
-          "start": "text-start",
-          "center": "text-center",
-          "right": "text-right"
-        },
-        "flow": {
-          "normal": null,
-          "wrap": "break-words",
-          "nowrap": "whitespace-nowrap",
-          "truncate": "truncate"
         }
       },
       "defaults": {
@@ -594,10 +581,6 @@
           "default": null,
           "emphasis": "font-emphasis",
           "muted": "text-muted-foreground"
-        },
-        "wrap": {
-          "normal": null,
-          "none": "whitespace-nowrap"
         }
       }
     },

@@ -7,7 +7,7 @@
     <% [ "MacBook", "iPhone" ].each do |name| %>
       <%= render Ui::TableRowComponent.new do %>
         <%= render(Ui::TableCellComponent.new(variant: :emphasis)) { name } %>
-        <%= render(Ui::TableCellComponent.new(wrap: :none)) { l(Time.zone.local(2026, 12, 3, 16, 4), format: :short) } %>
+        <%= render(Ui::TableCellComponent.new) { l(Time.zone.local(2026, 12, 3, 16, 4), format: :short) } %>
         <%= render Ui::TableCellComponent.new do %>
           <%= render Ui::RowActionsComponent.new do %>
             <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { t("admin.shared.edit") } %>

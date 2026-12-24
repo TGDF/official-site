@@ -18,9 +18,9 @@ module Ui
     end
 
     test "keeps the caller's layout and attributes" do
-      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, align: :start, class: "w-full", target: "_blank")) { "Mail" }
+      render_inline(LinkComponent.new(href: "mailto:a@b.c", variant: :emphasis, class: "w-full", target: "_blank")) { "Mail" }
 
-      assert_selector "a.w-full.text-start.hover\\:text-link-hover[target=_blank]", text: "Mail"
+      assert_selector "a.w-full.hover\\:text-link-hover[target=_blank]", text: "Mail"
     end
 
     test "underlines an inline link" do

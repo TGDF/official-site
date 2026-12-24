@@ -6,15 +6,15 @@ module Ui
   class LinkComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(href:, variant: :underline, align: :inherit, flow: :normal, **html)
+    def initialize(href:, variant: :underline, **html)
       super()
       @href = href
-      @axes = { variant:, align:, flow: }
+      @variant = variant
       @html = html
     end
 
     def call
-      link_to(content, @href, **@html, class: look(:link, **@axes, class: @html[:class]))
+      link_to(content, @href, **@html, class: look(:link, variant: @variant, class: @html[:class]))
     end
   end
 end
