@@ -16,12 +16,5 @@ module Ui
 
       assert_selector "img[src='/me.png?s=32'][srcset='/me.png?s=64 2x']"
     end
-
-    test "draws the site's mark without a picture, as phrasing content" do
-      render_inline(AvatarComponent.new)
-
-      assert_selector "span.size-avatar.rounded-pill.bg-primary > span.bg-primary-foreground"
-      assert_no_selector "img, div"
-    end
   end
 end

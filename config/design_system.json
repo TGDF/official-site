@@ -109,15 +109,11 @@
         },
         "align": {
           "inherit": null,
-          "left": "text-left",
-          "start": "text-start",
-          "center": "text-center",
-          "right": "text-right"
+          "center": "text-center"
         },
         "flow": {
           "normal": null,
           "wrap": "break-words",
-          "nowrap": "whitespace-nowrap",
           "truncate": "truncate"
         }
       },
@@ -149,7 +145,6 @@
         },
         "align": {
           "inherit": null,
-          "left": "text-left",
           "start": "text-start",
           "center": "text-center",
           "right": "text-right"
@@ -216,7 +211,6 @@
         "tone": {
           "inherit": null,
           "muted": "text-muted-foreground",
-          "subtle": "text-subtle-foreground",
           "destructive": "text-destructive",
           "success": "text-success",
           "warning": "text-warning",
@@ -257,9 +251,13 @@
     "avatar": {
       "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-pill",
       "slots": {
-        "image": "block size-full object-cover",
-        "fallback": "bg-primary",
-        "mark": "block size-icon-sm rounded-pill bg-primary-foreground"
+        "image": "block size-full object-cover"
+      }
+    },
+    "site_mark": {
+      "base": "inline-flex size-avatar shrink-0 items-center justify-center overflow-hidden rounded-pill bg-primary",
+      "slots": {
+        "dot": "block size-icon-sm rounded-pill bg-primary-foreground"
       }
     },
     "separator": {

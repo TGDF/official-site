@@ -16,7 +16,7 @@ module Ui
       end: "end"
     }.freeze
 
-    # What the trigger shows: an avatar (`:site` for the site's mark, or the `src:` an Avatar takes),
+    # What the trigger shows: an avatar (`:site` for the SiteMark, or the `src:` an Avatar takes),
     # the label given as content, and a caret saying the button opens a menu.
     class TriggerComponent < ViewComponent::Base
       def initialize(avatar: nil)
@@ -35,7 +35,7 @@ module Ui
       def avatar
         return unless @avatar
 
-        render(Ui::AvatarComponent.new(src: (@avatar unless @avatar == :site)))
+        render(@avatar == :site ? Ui::SiteMarkComponent.new : Ui::AvatarComponent.new(src: @avatar))
       end
     end
 
