@@ -2,4 +2,6 @@
 # CVEs that are not relevant to the application can be enumerated on the ignore list below.
 
 ignore:
-  - CVE-THAT-DOES-NOT-APPLY
+  # css_parser has no patched release yet. Only Lookbook uses it, in the development group that the
+  # production image leaves out. Drop this once a release includes premailer/css_parser#201.
+  - CVE-2026-152881
