@@ -58,6 +58,14 @@ module Ui
         assert_predicate note_above(source, /^\s*class \w+Preview\b/), :present?
       end
 
+      # Both sites draw a shared part in their own palette, so its preview leaves the palette to the toolbar.
+      if preview.name.start_with?("Ui::")
+        test "#{preview.name} belongs to no site" do
+          assert_empty source.grep(/@display theme/)
+          assert_empty preview.public_instance_methods(false).grep(/front|admin/)
+        end
+      end
+
       component = preview.name.delete_suffix("Preview").safe_constantize
       next unless component
 
@@ -67,7 +75,7 @@ module Ui
           scenarios = preview.public_instance_methods(false)
           offered = scenarios.flat_map { |scenario| self.class.choices(preview, source, scenario)[axis.to_s]&.call.to_a }
 
-          used = preview.const_defined?(:USES) ? preview::USES.values.flat_map(&:values).pluck(axis) : []
+          used = preview.const_defined?(:USES) ? preview::USES.values.pluck(axis) : []
 
           assert_empty values.map(&:to_s) - (offered + scenarios + used).map(&:to_s)
         end

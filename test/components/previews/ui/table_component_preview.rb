@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path organisms
-  # @display theme admin
   # A data table listing records in an admin index surface, with header cells for its columns and one
   # row per record. Its TableRow, TableCell and TableHeaderCell only show here. A table wider than its surface scrolls sideways inside it.
   #

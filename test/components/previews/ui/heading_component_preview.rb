@@ -11,38 +11,22 @@ module Ui
   # - Used in: `app/components/ui/section_component.rb` (`md`), `app/components/ui/page_header_component.rb`
   #   (`lg`), `app/components/news_article_component.html.erb`, `app/components/game_component.html.erb`, and 9 more
   class HeadingComponentPreview < ViewComponent::Preview
-    # The headings each site draws, by what they name. The level is the page's outline.
+    # The headings the site draws, by what they name: one for each look. The level is the page's outline.
     USES = {
-      admin: {
-        page: { level: 1, size: :lg }, dialog: { level: 2, size: :md },
-        compact_slot: { level: 3, size: :sm, tone: :primary, flow: :truncate }
-      },
-      front: {
-        home_section: { level: 2, size: :md }, news_title: { level: 1, size: :lg, tone: :primary },
-        agenda_day: { level: 2, size: :md, align: :center }, person: { level: 1, size: :lg },
-        game: { level: 2, size: :sm, tone: :primary, flow: :wrap }, partner: { level: 3, size: :sm },
-        speaker: { level: 2, size: :sm, tone: :primary }, news_teaser: { level: 2, size: :sm, tone: :primary },
-        agenda_slot: { level: 3, size: :sm, tone: :primary, flow: :normal },
-        partner_level: { level: 2, size: :inherit, tone: :inherit, align: :inherit },
-        hidden_page_title: { level: 1, size: :lg, visibility: :visually_hidden }, plan: { level: 3, size: :sm, visibility: :visible }
-      }
+      page: { level: 1, size: :lg }, article: { level: 1, size: :lg, tone: :primary },
+      section: { level: 2, size: :md }, day: { level: 2, size: :md, align: :center }, record: { level: 3, size: :sm },
+      linked_record: { level: 2, size: :sm, tone: :primary, flow: :wrap },
+      short_slot: { level: 3, size: :sm, tone: :primary, flow: :truncate },
+      on_a_strip: { level: 2, size: :inherit, tone: :inherit, align: :inherit, flow: :normal, visibility: :visible },
+      hidden_page: { level: 1, size: :lg, visibility: :visually_hidden }
     }.freeze
 
-    # Each heading the admin draws, by what it names.
-    # @display theme admin
-    # @param use select {{ Ui::HeadingComponentPreview::USES[:admin].keys }}
+    # Each heading, by what it names. On a strip it takes the strip's size and colour; a page with no visible
+    # title still has a hidden one for its outline, so nothing shows for it here.
+    # @param use select {{ Ui::HeadingComponentPreview::USES.keys }}
     # @param title text
-    def default(use: :page, title: "台北遊戲開發者論壇")
-      render(Ui::HeadingComponent.new(**USES[:admin].fetch(use.to_sym))) { title }
-    end
-
-    # Each heading the front draws, by what it names. A partner level takes its strip's size, and a page with
-    # no visible title still has a hidden one for its outline.
-    # @display theme front
-    # @param use select {{ Ui::HeadingComponentPreview::USES[:front].keys }}
-    # @param title text
-    def front(use: :news_title, title: "Taipei Game Developers Forum")
-      render(Ui::HeadingComponent.new(**USES[:front].fetch(use.to_sym))) { title }
+    def default(use: :page, title: "台北遊戲開發者論壇 TGDF")
+      render(Ui::HeadingComponent.new(**USES.fetch(use.to_sym))) { title }
     end
   end
 end

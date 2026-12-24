@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path organisms
-  # @display theme admin
   # The admin sidebar on ui-sdk Collapsible: the site switcher on top, the navigation, and the running
   # version below, on a flat card ruled off from the page. From lg it stays beside the page; below lg
   # only its menu toggle shows, and the toggle opens it.

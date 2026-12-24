@@ -15,23 +15,15 @@ module Ui
   class LinkComponentPreview < ViewComponent::Preview
     include PreviewImages
 
-    # A record's name in an admin table row, underlined on hover.
-    # @display theme admin
-    def default
-      render(Ui::LinkComponent.new(href: "#")) { "2026 年度開發者大會" }
-    end
-
-    # The front's links: a game card label, a partner's name that changes colour on hover, a link
-    # inside a sentence, or a partner's logo.
-    # @display theme front
+    # A record's name in a table row or a card's label, underlined on hover; a name that changes colour on hover;
+    # a link inside a sentence; or a linked picture.
     # @param variant select {{ DesignSystem.registry.values(:link, :variant) }}
-    def front(variant: :inline)
+    def default(variant: :underline)
       render_with_template(locals: { variant: variant.to_sym, partner: with_image(Sponsor.new, :logo) })
     end
 
     # One link in two places: the primary colour on the page, the strip's foreground on the brand strip.
     # A link never picks a colour; it takes the one its place gives, and the admin's primary is blue.
-    # @display theme front
     def on_strip
       render_with_template
     end

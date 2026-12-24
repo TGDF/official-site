@@ -8,7 +8,6 @@ module Ui
   # - Level: Organism
   # - Kind: Forms
   # - Used in: app/form_builders/ui/form_builder.rb (`f.body`, `f.actions`), app/views/admin/*/_form.html.erb, app/views/admin_users/sessions/new.html.erb
-  # @display theme admin
   class FormComponentPreview < ViewComponent::Preview
     include PreviewImages
 

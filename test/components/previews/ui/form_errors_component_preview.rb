@@ -8,7 +8,6 @@ module Ui
   # - Level: Molecule
   # - Kind: Status
   # - Used in: app/form_builders/ui/form_builder.rb (`f.errors`), app/views/admin/rooms/_form.html.erb, app/views/admin/users/_form.html.erb, app/views/admin/speakers/_form.html.erb and 17 more
-  # @display theme admin
   # @display max_width 400px
   class FormErrorsComponentPreview < ViewComponent::Preview
     # A record with one error.

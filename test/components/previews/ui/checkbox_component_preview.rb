@@ -8,7 +8,6 @@ module Ui
   # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.check_box_field`, the remove control of `f.image_field`), app/views/admin/slots/_form.html.erb, app/views/admin/menu_items/_form.html.erb, app/views/admin/users/_form.html.erb and 6 more
-  # @display theme admin
   # @display max_width 400px
   class CheckboxComponentPreview < ViewComponent::Preview
     # A checkbox, unchecked or checked.

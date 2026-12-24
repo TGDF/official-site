@@ -9,7 +9,6 @@ module Ui
   # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.color_field`), app/views/admin/options/_form.html.erb
-  # @display theme admin
   # @display max_width 400px
   class ColorPickerComponentPreview < ViewComponent::Preview
     # A year's brand colour, as the theme section starts it.

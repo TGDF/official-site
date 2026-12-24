@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path atoms
-  # @display theme front
   #
   # A video, a stream or a form from another site, in a frame across its container: a video at 16:9,
   # a form as tall as its page reports.
@@ -12,10 +11,12 @@ module Ui
   # - Used in: the night market's Twitch block (`block_component`), the call for proposals
   #   (`proposal_form_component`) and the indie space form (`indie_spaces/index`)
   class EmbedComponentPreview < ViewComponent::Preview
-    # Each kind stands in for the other site's page: a player, or a form's fields.
+    # Each kind stands in for the other site's page, and says what would be there.
+    PAGE = "<body style='margin:0;height:100vh;display:grid;place-content:center;text-align:center;font:16px/1.75 sans-serif;%s'>" \
+           "<b style='font-size:24px'>%s</b>%s"
     PAGES = {
-      video: "<body style='margin:0;height:100vh;display:grid;place-items:center;background:black;color:white;font:24px sans-serif'>▶ 直播或影片，固定 16:9",
-      form: "<body style='font:16px sans-serif'><h2>外部問卷</h2><p>姓名<br><input></p><p>意見<br><textarea></textarea></p><button>送出</button>"
+      video: format(PAGE, "background:black;color:white", "▶ 別的網站的影片或直播", "例如 Twitch。固定 16:9，寬度跟著頁面"),
+      form: format(PAGE, "background:#e5e7eb;color:#374151", "別的網站的問卷", "例如投稿表單。整塊灰底都是它的範圍，高度跟著問卷內容，不會出現捲軸")
     }.freeze
 
     # Another site's page inside ours: a stream or video at 16:9, or a form at its starting height.

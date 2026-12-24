@@ -8,7 +8,6 @@ module Ui
   # - Level: Molecule
   # - Kind: Forms
   # - Used in: app/form_builders/ui/form_builder.rb (`f.image_field`), app/views/admin/speakers/_form.html.erb, app/views/admin/sliders/_form.html.erb, app/views/admin/sponsors/_form.html.erb and 3 more
-  # @display theme admin
   class ImageFieldComponentPreview < ViewComponent::Preview
     include PreviewImages
 

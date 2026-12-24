@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display theme admin
   # Actions or links from a button, on ui-sdk Menu: the account menu at the end of the topbar, or the site
   # switcher filling the sidebar header. Each scenario renders the menu inside the frame it is used in.
   # Its entries are MenuItems, which only show here: a site or a page, the current one marked, a link to

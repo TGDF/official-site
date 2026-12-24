@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display theme admin
   # A labelled run of sidebar entries under a muted caption, spaced from its siblings by the Sidebar's
   # navigation.
   #

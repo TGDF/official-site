@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display theme admin
   # The ghost buttons acting on one table row, placed in the row's last cell and lined up with the
   # column's header.
   #
@@ -18,12 +17,6 @@ module Ui
     # A single action, as on the signed-in administrator's own row.
     def single
       render_with_template
-    end
-
-    # Edit and delete actions in the front theme, as a shared part shows in each theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/row_actions_component_preview/default")
     end
   end
 end

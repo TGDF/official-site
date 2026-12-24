@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display theme front
   # @display max_width 460px
   # A card outlined on the primary strip with a title, its body and an action at the foot, such as a ticket plan.
   #

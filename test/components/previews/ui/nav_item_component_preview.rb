@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path atoms
-  # @display theme front
   # One entry of a navigation, marked aria-current when it leads to the current page and drawn
   # with the selected role; each theme gives that role its own value. Shown in its real roots:
   # the site header (text entries) and the admin sidebar (entries with an icon).
@@ -25,7 +24,6 @@ module Ui
     end
 
     # Sidebar entries with their icons, the second the current page.
-    # @display theme admin
     def sidebar
       render_with_template
     end

@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path atoms
-  # @display theme admin
   #
   # The mark standing for the site beside its name.
   #

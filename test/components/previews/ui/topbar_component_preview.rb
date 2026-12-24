@@ -2,9 +2,8 @@
 
 module Ui
   # @logical_path atoms
-  # @display theme admin
   # The bar across the top of a page: a bar holds the account menu at its end; a plain bar takes the
-  # page's surface, stays at the top and holds the front site's navigation.
+  # page's surface, stays at the top and holds the site's navigation.
   #
   # - Level: Atom
   # - Kind: Frames
@@ -15,8 +14,7 @@ module Ui
       render_with_template
     end
 
-    # The front's bar, which its navigation fills. It has no rule or height of its own and stays at the top while the page scrolls.
-    # @display theme front
+    # A plain bar, which the site's navigation fills. It has no rule or height of its own and stays at the top while the page scrolls.
     def plain
       render_with_template(template: "ui/nav_item_component_preview/navigation",
                            locals: { primary: { "講者" => :current, "議程" => "/agenda" } })

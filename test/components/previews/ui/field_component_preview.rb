@@ -8,7 +8,6 @@ module Ui
   # - Level: Molecule
   # - Kind: Forms
   # - Used in: app/form_builders/ui/form_builder.rb (`f.field`, `f.check_box_field`), app/views/admin/rooms/_form.html.erb, app/views/admin/users/_form.html.erb, app/views/admin_users/sessions/new.html.erb and 18 more
-  # @display theme admin
   class FieldComponentPreview < ViewComponent::Preview
     # A field with a hint under its control, or a checkbox before its label.
     # @param hint text
@@ -26,12 +25,6 @@ module Ui
     def invalid
       render_with_template(template: "ui/field_component_preview/default",
                            locals: { record: Room.new.tap(&:validate), hint: nil, layout: :stack })
-    end
-
-    # The same field in the front theme.
-    # @display theme front
-    def front
-      render_with_template(template: "ui/field_component_preview/default", locals: { record: Room.new, hint: "顯示於議程表", layout: :stack })
     end
   end
 end

@@ -10,10 +10,9 @@ module Ui
   # - Kind: Text
   # - Used in: admin sidebar items and groups (`md`), button icons (`md`), alerts (`lg`, status tones),
   #   the admin sidebar toggle (`lg`), the admin header and site switcher carets (`inline`, `muted`),
-  #   front game links, news dates and speaker session times (`inline`), and the navigation toggle (`inline`)
+  #   game links, news dates and speaker session times (`inline`), and the navigation toggle (`inline`)
   class IconComponentPreview < ViewComponent::Preview
-    # An admin icon by itself, at each size and tone. It sits in an open group, where `on_open` turns it over.
-    # @display theme admin
+    # An icon by itself, at each size and tone. It sits in an open group, where `on_open` turns it over.
     # @param name text
     # @param size select {{ DesignSystem.registry.values(:icon, :size) }}
     # @param tone select {{ DesignSystem.registry.values(:icon, :tone) }}
@@ -22,9 +21,8 @@ module Ui
       render_with_template(locals: { name:, size: size.to_sym, tone: tone.to_sym, turn: turn.to_sym })
     end
 
-    # A front icon at the text's own size, as before a news date.
-    # @display theme front
-    def front
+    # An icon at the text's own size, as before a news date.
+    def beside_text
       render_with_template
     end
   end

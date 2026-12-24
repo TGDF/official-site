@@ -28,7 +28,7 @@ module Agenda
     # a slot holding nothing yet is an empty place.
     # @display theme admin
     # @param compact_below number
-    def admin(compact_below: 30)
+    def in_editor(compact_below: 30)
       render_with_template(locals: { compact_below: compact_below.presence&.to_i, short: talk("09:30", "09:45"),
                                      long: talk("10:00", "11:00"), empty: slot("11:00", "11:30") })
     end

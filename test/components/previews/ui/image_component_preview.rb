@@ -23,13 +23,11 @@ module Ui
     end
 
     # A banner across its container, as the slider and the home page's about image.
-    # @display theme front
     def banner
       render(Ui::ImageComponent.new(record: with_image(Slider.new, :image), field: :image, variant: :large, width: :full))
     end
 
     # A slider's preview in the admin's table, at its own 144x64 variant.
-    # @display theme admin
     def preview
       render(Ui::ImageComponent.new(record: with_image(Slider.new, :image), field: :image, variant: :preview))
     end

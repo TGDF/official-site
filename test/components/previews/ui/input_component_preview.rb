@@ -7,7 +7,6 @@ module Ui
   # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.text_field` and the other input helpers), app/views/admin/rooms/_form.html.erb, app/views/admin/users/_form.html.erb, app/views/admin_users/sessions/new.html.erb and 17 more
-  # @display theme admin
   # @display max_width 400px
   class InputComponentPreview < ViewComponent::Preview
     # An empty control showing its placeholder; an invalid one has a destructive border, as after a

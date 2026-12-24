@@ -23,25 +23,21 @@ module Ui
     end
 
     # The site name at the top of the admin sidebar, in the page's own tone.
-    # @display theme admin
-    def admin_site_name
+    def site_name
       render(Ui::TextComponent.new(tone: :inherit, size: :sm, weight: :strong, flow: :truncate, class: "block")) { "2026 台北遊戲開發者論壇" }
     end
 
     # The hint under the admin sign-in title.
-    # @display theme admin
-    def admin_hint
+    def page_hint
       render(Ui::TextComponent.new(size: :md, tag: :p)) { "輸入信箱及密碼進入管理後台" }
     end
 
     # A form field's label: text at the label role, in the page's own colour.
-    # @display theme admin
     def field_label
       render(Ui::TextComponent.new(tag: :label, size: :sm, weight: :strong, tone: :inherit)) { "場地名稱" }
     end
 
     # A form field's hint under its control.
-    # @display theme admin
     def field_hint
       render(Ui::TextComponent.new(tag: :p, size: :sm)) { "留空則保留目前的圖片" }
     end

@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path atoms
-  # @display theme front
   #
   # Rich text from the editor, set with the typography plugin.
   #

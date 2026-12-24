@@ -710,11 +710,12 @@ Every component, domain components included, has a Lookbook preview under `test/
 | Comment above the class and each scenario | Notes: its level and where it is used |
 | `@logical_path` | Its level's group: atoms, molecules, organisms, templates |
 | `@param` for each axis | Params that switch every value |
-| `USES`, for an atom of several axes | The combinations each site draws, picked by name |
-| `@display theme`, `@display max_width` | A fixed theme, and the width of its real container |
+| `USES`, for an atom of several axes | The combinations the site draws, one per look, picked by what they are for |
+| `@display theme` | The site a domain component belongs to; a shared part has none |
+| `@display max_width` | The width of its real container |
 | Template with the parts inside their root | Slot content, which a preview's `render` drops |
 
-A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone; a value only one site uses may be a scenario of its own name instead. A scenario shows combinations the app uses, in the theme of the site that uses them, and opens a state through the component's own argument. Without a fixed theme, the toolbar switches a shared part between the two themes; a scenario fixes the theme only for one site's use.
+A `@param` lists an axis's values from the registry, as `DesignSystem.registry.values(:landing, :width)`, so it never offers one that is gone; a value only one site uses may be a scenario of its own name instead. A scenario shows combinations the app uses, and opens a state through the component's own argument. The two sites are two palettes of one system, so a shared part has no scenario for a site: the toolbar switches its theme.
 
 ### Files
 

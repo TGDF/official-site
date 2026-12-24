@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path atoms
-  # @display theme admin
   #
   # A status that stays on the page until it is fixed, such as a form's errors: one frame for every
   # status, on the status's quiet surface. A notice that leaves by itself is a Toast.

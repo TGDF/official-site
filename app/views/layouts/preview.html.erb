@@ -1,5 +1,7 @@
 <% theme = params.dig(:lookbook, :display, :theme) || "front" %>
-<% bundle = theme == "admin" ? "admin" : "application" %>
+<%# A shared part works the same in either theme, so it always gets the script that defines every element. %>
+<% shared = (@preview.try(:preview_class_name) || @preview).to_s.start_with?("Ui::") %>
+<% bundle = shared || theme == "admin" ? "admin" : "application" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -14,8 +16,6 @@
 </head>
 <body data-theme="<%= theme %>" data-density="<%= theme == "admin" ? "compact" : "comfortable" %>" style="margin: 0; padding: 20px; min-height: 100vh; box-sizing: border-box">
   <div style="
-    margin-left: auto;
-    margin-right: auto;
     max-width: <%= params.dig(:lookbook, :display, :max_width) || "100%" %>
   ">
     <%= yield %> <!-- rendered preview will be injected here -->

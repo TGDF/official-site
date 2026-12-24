@@ -8,7 +8,6 @@ module Ui
   # - Level: Atom
   # - Kind: Form controls
   # - Used in: app/form_builders/ui/form_builder.rb (`f.file_field`, `f.image_field`), app/views/admin/sites/_form.html.erb, app/views/admin/speakers/_form.html.erb, app/views/admin/sliders/_form.html.erb and 4 more
-  # @display theme admin
   # @display max_width 400px
   class FileInputComponentPreview < ViewComponent::Preview
     # A file input with no file chosen; an invalid one has a destructive button, as after a save

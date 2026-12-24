@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path organisms
-  # @display theme admin
   #
   # A focused task over the page on ui-sdk Dialog: a form under a title, on a modal card over a scrim.
   # The agenda editor loads a form into a turbo-frame, and the form arrives inside this dialog, which

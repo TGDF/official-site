@@ -1,5 +1,0 @@
-<%= render Ui::SegmentedControlComponent.new(label: "篩選場地", name: "room") do |control| %>
-  <% %w[全部 101AD 101B 101C].each do |room| %>
-    <% control.with_item(value: room, checked: room == checked) { room } %>
-  <% end %>
-<% end %>

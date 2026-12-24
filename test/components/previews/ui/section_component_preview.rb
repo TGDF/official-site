@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path organisms
-  # @display theme front
   # A front-page section under a centred heading whose title may carry highlight markup.
   #
   # - Level: Organism

@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display theme admin
   #
   # Route tabs on ui-sdk Tabs: each tab links to the same page with another view in the panel below. Each is a Tab, which only shows here.
   # The agenda editor switches days with them, and an edit page the locale of its record.

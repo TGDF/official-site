@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display theme front
   # The trail of links from the home page to the current page, shown under the front-site navigation.
   # On a narrow screen the trail wraps between crumbs and a long title breaks inside itself.
   #
