@@ -13,33 +13,21 @@ class NavigationComponentPreview < ViewComponent::Preview
   PRIMARY_ITEMS = { home: "/", news: "/news", speakers: "/speakers", agenda: "/agenda", sponsors: "/sponsors",
                     indie_spaces: "/indie_spaces", night_market: "/night_market", code_of_conduct: "/code_of_conduct" }.freeze
 
-  # A site selling tickets: every page link and a buy ticket call to action. Below xl the items collapse
+  # The calls to action on the right, in order: the ones a site adds to its own menu, any number of
+  # them, then the ticket link.
+  BUTTONS = %w[志工招募 活動問卷].freeze
+
+  # Every page link, the language switch and as many buttons as chosen. Below xl the items collapse
   # behind the toggle; open shows them as the toggle does.
+  # @param buttons select [0, 1, 2, 3]
   # @param locale select {{ %w[zh-TW en] }}
   # @param open toggle
-  def default(locale: "zh-TW", open: false)
-    render_navigation(site, locale:, open:)
-  end
+  def default(buttons: 1, locale: "zh-TW", open: false)
+    buttons = buttons.to_i
+    site = Site.new(name: "TGDF", domain: "preview.localhost", ticket_buy_link: ("#" if buttons.positive?))
+    secondary_items = BUTTONS.first([ buttons - 1, 0 ].max).map { { name: it, path: "#" } }
 
-  # A second call to action beside the ticket one. Streaming, a survey and the site's own menu each add one.
-  # @param locale select {{ %w[zh-TW en] }}
-  def with_secondary_items(locale: "zh-TW")
-    render_navigation(site, locale:, secondary_items: [ { name: "志工招募", path: "/volunteers" } ])
-  end
-
-  # A site with no ticket link: no call to action, only the language switch.
-  def without_ticket_link
-    render_navigation(site(ticket_buy_link: nil))
-  end
-
-  private
-
-  def site(**options)
-    Site.new(name: "TGDF", domain: "preview.localhost", ticket_buy_link: "#", **options)
-  end
-
-  def render_navigation(current_site, locale: "zh-TW", secondary_items: [], open: false)
     render_with_template(template: "navigation_component_preview/navigation",
-                         locals: { current_site:, locale: locale.to_sym, primary_items: PRIMARY_ITEMS, secondary_items:, open: })
+                         locals: { current_site: site, locale: locale.to_sym, primary_items: PRIMARY_ITEMS, secondary_items:, open: })
   end
 end

@@ -3,7 +3,7 @@
 module Ui
   # @logical_path organisms
   # A data table listing records in an admin index surface, with header cells for its columns and one
-  # row per record. Its TableRow, TableCell and TableHeaderCell only show here. A table wider than its surface scrolls sideways inside it.
+  # row per record. A list without records shows an EmptyState in its place (Templates::ListComponent). Its TableRow, TableCell and TableHeaderCell only show here. A table wider than its surface scrolls sideways inside it.
   #
   # - Level: Organism
   # - Kind: Tables
@@ -25,11 +25,6 @@ module Ui
 
     # The news: a long Chinese title that wraps inside its column.
     def long_title
-      render_with_template
-    end
-
-    # No records: only the header row.
-    def empty
       render_with_template
     end
   end

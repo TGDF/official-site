@@ -1,6 +1,8 @@
-<%= render Ui::MenuComponent.new(align:, width:, open:) do |menu| %>
-  <% menu.with_trigger(avatar: :site) { "TGDF 2026" } %>
-  <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
-  <% menu.with_item(href: "#") { "TGDF 2025" } %>
-  <% menu.with_footer_item(href: "#", tone: :primary) { "檢視全部網站" } %>
-<% end %>
+<div class="mx-auto flex w-1/2 justify-center">
+  <%= render Ui::MenuComponent.new(align:, width:, open:) do |menu| %>
+    <% menu.with_trigger(avatar: :site) { "TGDF 2026" } %>
+    <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+    <% menu.with_item(href: "#") { "TGDF 2025" } %>
+    <% menu.with_footer_item(href: "#", tone: :primary) { "檢視全部網站" } %>
+  <% end %>
+</div>

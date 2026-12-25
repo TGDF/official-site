@@ -460,7 +460,12 @@
       "base": "inline-flex items-center gap-2 rounded-md px-3 py-2 text-body @focus text-muted-foreground hover:bg-muted hover:text-foreground @current"
     },
     "tab": {
-      "base": "-mb-px inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-body-sm font-semibold text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
+      "base": "inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-body-sm font-semibold text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
+    },
+    "tabs": {
+      "slots": {
+        "list": "relative -mb-px flex overflow-x-auto"
+      }
     },
     "menu_item": {
       "base": "flex w-full h-control-sm items-center gap-2 rounded-md px-3 text-left text-body @current @focus",

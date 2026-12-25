@@ -2,7 +2,6 @@
 
 module Ui
   # @logical_path molecules
-  # @display max_width 288px
   # Actions or links from a button, on ui-sdk Menu. Its entries are MenuItems, which only show here: a site
   # or a page, the current one marked, a link to every site, and signing out, which submits a form.
   #
