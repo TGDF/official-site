@@ -1,4 +1,4 @@
-<%= render Templates::EditorComponent.new(title: t("admin.shared.sidebar.agenda_editor")) do |page| %>
+<%= render Templates::WorkspaceComponent.new(title: t("admin.shared.sidebar.agenda_editor")) do |page| %>
   <% page.with_empty_state do |empty| %>
     <% empty.with_action(href: "#", icon: "plus") { t("admin.shared.sidebar.new_day") } %>
     <%= t("admin.agendas.show.no_days") %>

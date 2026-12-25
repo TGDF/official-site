@@ -600,7 +600,7 @@ Each template is one kind of page, shared by both sites.
 | `List` | `PageHeader`, a `Table` in a `Surface` | Admin indexes |
 | `Form` | `PageHeader`, a `Form` in a `Surface` | Admin new and edit |
 | `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
-| `Editor` | `PageHeader`, one editing organism | The agenda editor |
+| `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
 | `Article` | An article beside related entries | A news article |
 | `Profile` | A person, then their sessions on the strip | A speaker |
 | `Landing` | Sections one after another | Other front pages |

@@ -1,4 +1,4 @@
-<%= render Templates::EditorComponent.new(title: t("admin.shared.sidebar.agenda_editor")) do |page| %>
+<%= render Templates::WorkspaceComponent.new(title: t("admin.shared.sidebar.agenda_editor")) do |page| %>
   <% page.with_toolbar(label: Day.model_name.human) do |toolbar| %>
     <% toolbar.with_item_link(href: "#", icon: "plus", variant: :outline, size: :sm) { t("admin.shared.sidebar.new_day") } %>
     <% toolbar.with_item_link(href: "#", icon: "pencil", variant: :outline, size: :sm) { t("admin.agendas.show.edit_day") } %>
