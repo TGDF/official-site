@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-# @logical_path molecules
+# @logical_path recipes
 # @display theme front
 # @display max_width 460px
 # A streaming track in the streaming section: its title, description and watch now button.
 #
-# - Level: Domain Molecule
+# - Level: Recipe
 # - Kind: Domain
 # - Used in: app/components/plan_list_component.rb
 class StreamingTrackComponentPreview < ViewComponent::Preview

@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-# @logical_path molecules
+# @logical_path recipes
 # @display theme front
 # A content block on the night market page, at the full width of the page container: rich
 # text, or a Twitch live player across the full width at 16:9, never under the 300px Twitch
 # needs to autoplay.
 #
-# - Level: Domain Molecule
+# - Level: Recipe
 # - Kind: Domain
 # - Used in: app/views/night_market/index.html.erb
 class BlockComponentPreview < ViewComponent::Preview

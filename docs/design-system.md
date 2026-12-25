@@ -53,7 +53,7 @@ Each level is built only from the levels below it. A Tailwind utility is the low
 ```
 
 - (a) A view in `app/views`, inside a shell from `app/views/layouts`.
-- (b) A molecule or an organism.
+- (b) A molecule, a recipe or an organism.
 - (c) A named entry of the registry, `config/design_system.json`.
 - (d) A variable named in `app/assets/stylesheets/theme.css`.
 
@@ -68,6 +68,7 @@ Each level writes one kind of thing, so every look has one owner.
 | Token | A named design value | A CSS variable |
 | Atom | One part with its states | Its look, by name from the registry |
 | Molecule | Atoms forming one unit, such as a field | Layout and placement entries |
+| Recipe | An existing part filled with one kind of data, such as a ticket in an `OutlineCard` | Nothing of its own |
 | Organism | A section of molecules, such as a sidebar | Layout and placement entries |
 | Template | A kind of page, with its rhythm | Layout and placement entries |
 | View | One page, filling a template with data | Layout classes only |
@@ -79,7 +80,7 @@ A level is recorded in the catalogue and in its preview's notes, not in a folder
 | Part | Location | Name |
 |---|---|---|
 | Atom, molecule, organism for any record | `app/components/ui/` | `Ui::<Name>Component` |
-| Molecule or organism for one domain | `app/components/<domain>/`, `app/components/` | `Agenda::SlotComponent` |
+| Molecule, recipe or organism for one domain | `app/components/<domain>/`, `app/components/` | `Agenda::SlotComponent` |
 | Template | `app/components/templates/` | `Templates::<Kind>Component` |
 | Shell | `app/views/layouts/` | `admin`, `application` |
 | View | `app/views/` | `admin/news/index` |
@@ -484,7 +485,8 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 26 | Yes |
-| Molecule | 16 general, 13 domain | No |
+| Molecule | 15 general, 9 domain | No |
+| Recipe | 5 | No |
 | Organism | 16 | No |
 | Template | 6 | No |
 
@@ -521,7 +523,6 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 |---|---|---|
 | `Field`, `ImageField` | Field, File Input | A control with its label, hint and error; an upload |
 | `Alert` | — | A status that stays until it is fixed |
-| `FormErrors` | — | A record's errors above its form |
 | `PageHeader` | — | A page's title and description |
 | `OutlineCard` | — | A titled card with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view |
@@ -548,8 +549,18 @@ A domain molecule draws one record, the same way on both sites.
 | `SpeakerItem` | A speaker's picture, name and title |
 | `PartnerItem`, `PartnerLogo` | A partner with its description; its logo alone |
 | `Game` | A game: picture, team, video and description |
-| `Pass`, `Plan`, `StreamingTrack` | An offer in an `OutlineCard` |
-| `Block` | Rich text or a stream player |
+
+### Recipes
+
+A [recipe](https://bradfrost.com/blog/post/the-art-of-design-system-recipes/) fills an existing part with one kind of data. It has no layout or look of its own, so two recipes on one part look the same; a part with its own layout is a molecule.
+
+| Recipe | Filled part | Data |
+|---|---|---|
+| `Pass` | `OutlineCard` | A ticket type and its price, from the site's options |
+| `Plan` | `OutlineCard` | A `Plan` record |
+| `StreamingTrack` | `OutlineCard` | A stream's address |
+| `Block` | `Prose` or `Embed` | A `Block` record |
+| `FormErrors` | `Alert` | A record's validation errors |
 
 ### Organism Catalogue
 
@@ -719,7 +730,7 @@ Every component, domain components included, has a Lookbook preview under `test/
 | Part of a preview | Shows in Lookbook |
 |---|---|
 | Comment above the class and each scenario | Notes: its level and where it is used |
-| `@logical_path` | Its level's group: atoms, molecules, organisms, templates |
+| `@logical_path` | Its level's group: atoms, molecules, recipes, organisms, templates |
 | `@param` for each axis | Params that switch every value |
 | `@display theme` | The site a domain component belongs to; a shared part has none |
 | `@display max_width` | The width of its real container |

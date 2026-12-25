@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-# @logical_path molecules
+# @logical_path recipes
 # @display theme front
 # @display max_width 460px
 # A ticket type in the ticket section: its name, price, description, terms and buy button.
 #
-# - Level: Domain Molecule
+# - Level: Recipe
 # - Kind: Domain
 # - Used in: app/components/plan_list_component.rb
 class PassComponentPreview < ViewComponent::Preview

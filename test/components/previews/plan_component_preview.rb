@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-# @logical_path molecules
+# @logical_path recipes
 # @display theme front
 # @display max_width 460px
 # A participation plan in the home page's plan section: its name, description and sign-up button.
 #
-# - Level: Domain Molecule
+# - Level: Recipe
 # - Kind: Domain
 # - Used in: app/views/pages/index.html.erb
 class PlanComponentPreview < ViewComponent::Preview
