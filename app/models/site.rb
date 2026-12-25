@@ -51,6 +51,11 @@ class Site < ApplicationRecord
     end
   end
 
+  # The size this year's slides are drawn at: 2:1, or the size of the years before it.
+  def slider_variant
+    slider_two_to_one? ? :large : :legacy
+  end
+
   # The theme slots this site sets, as `{ "brand" => "#fb2c36" }`.
   def palette
     THEME_COLORS.filter_map do |name|

@@ -2,7 +2,7 @@
 
 # @logical_path molecules
 # @display theme front
-# @display max_width 770px
+# @display max_width 640px
 # A news thumbnail filling the frame the caller sizes, with the publish date on its corner.
 #
 # - Level: Domain Molecule

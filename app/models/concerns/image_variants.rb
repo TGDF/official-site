@@ -1,32 +1,32 @@
 # frozen_string_literal: true
 
 # The named variants of each image. An image's box on the page comes from its variant, so every
-# size an image is shown at has a name here (docs/design-system.md#size).
+# size an image is shown at has a name here, on one of three ratios (docs/design-system.md#image).
 module ImageVariants
   AVATAR = {
-    v1: { resize_to_fill: [ 270, 270 ] },
-    v1_large: { resize_to_fill: [ 370, 370 ] }
+    v1: { resize_to_fill: [ 384, 384 ] }
   }.freeze
 
   GAME_THUMBNAIL = {
-    thumb: { resize_to_fill: [ 640, 360 ] },
-    large: { resize_to_fill: [ 1920, 1080 ] }
+    thumb: { resize_to_fill: [ 640, 360 ] }
   }.freeze
 
   SLIDER = {
-    large: { resize_to_fill: [ 1920, 850 ] },
-    thumb: { resize_to_fill: [ 384, 170 ] },
+    large: { resize_to_fill: [ 1920, 960 ] },
+    # The key visuals of the years before 2:1 are drawn at this size (Site#slider_variant).
+    legacy: { resize_to_fill: [ 1920, 850 ] },
+    thumb: { resize_to_fill: [ 384, 192 ] },
     # A slider's row in the admin's table.
-    preview: { resize_to_fill: [ 144, 64 ] }
+    preview: { resize_to_fill: [ 128, 64 ] }
   }.freeze
 
   NEWS_THUMBNAIL = {
-    thumb: { resize_to_fill: [ 570, 355 ] },
-    large: { resize_to_fill: [ 1920, 420 ] },
-    medium: { resize_to_fill: [ 770, 420 ] },
+    thumb: { resize_to_fill: [ 640, 360 ] },
+    large: { resize_to_fill: [ 1024, 576 ] },
     small_square: { resize_to_fill: [ 80, 80 ] }
   }.freeze
 
+  # Partners draw their logos for this box, so another ratio would cut their names.
   LOGO = {
     v1: { resize_to_fill: [ 270, 120 ] },
     # A partner's logo among the others on the home page.

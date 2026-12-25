@@ -27,7 +27,7 @@ class SpeakersTest < ApplicationSystemTestCase
   test "shows the speaker avatar at its large size" do
     visit_john
 
-    assert_selector "#speaker img[width='370'][height='370']"
+    assert_selector "#speaker img[width='384'][height='384']"
   end
 
   test "hides the translation info of a talk that is not translated" do

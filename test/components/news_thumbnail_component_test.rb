@@ -9,10 +9,12 @@ class NewsThumbnailComponentTest < ViewComponent::TestCase
     @news = create_news(title: "報名即將開始", created_at: Time.zone.parse("2022-08-31"))
   end
 
-  test "draws the image at the medium variant's size" do
-    render_thumbnail
+  test "draws the image at the size its frame needs" do
+    { thumb: [ 640, 360 ], large: [ 1024, 576 ] }.each do |variant, (width, height)|
+      render_thumbnail(variant:)
 
-    assert_selector "img[width='770'][height='420']"
+      assert_selector "img[width='#{width}'][height='#{height}']"
+    end
   end
 
   test "fills the frame the caller sizes with the image" do
@@ -35,7 +37,7 @@ class NewsThumbnailComponentTest < ViewComponent::TestCase
 
   private
 
-  def render_thumbnail
-    with_request_url("/") { render_inline(NewsThumbnailComponent.new(news: @news)) }
+  def render_thumbnail(**)
+    with_request_url("/") { render_inline(NewsThumbnailComponent.new(news: @news, **)) }
   end
 end

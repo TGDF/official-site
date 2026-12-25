@@ -2,6 +2,9 @@ default: &default
   google:
     - name: analytics_id
       type: string
+  slider:
+    - name: two_to_one
+      type: boolean
   cfp:
     - name: form_url
       type: string

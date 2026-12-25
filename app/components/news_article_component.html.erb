@@ -1,5 +1,5 @@
 <%= tag.article(**@html, class: look(:stack, gap: 4, class: @html[:class])) do %>
-  <%= render NewsThumbnailComponent.new(news: @news) %>
+  <%= render NewsThumbnailComponent.new(news: @news, variant: :large) %>
   <div class="<%= look(:stack, gap: 2) %>">
     <%= render(Ui::HeadingComponent.new(level: 1, size: :lg, tone: :primary)) { @news.title } %>
     <%= render Ui::ProseComponent.new do %>

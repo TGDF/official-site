@@ -4,6 +4,7 @@
   <%= f.section(title: t('admin.options.form.general'), description: t('admin.options.form.general_description')) do %>
     <%= f.body do %>
       <%= f.field(:google_analytics_id) { f.text_field :google_analytics_id } %>
+      <%= f.field(:slider_two_to_one) { f.select :slider_two_to_one, [[t('admin.options.form.slider_legacy'), false], [t('admin.options.form.slider_two_to_one'), true]] } %>
     <% end %>
   <% end %>
 

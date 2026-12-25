@@ -93,6 +93,7 @@ zh-TW:
         logo: Logo
         name: 名稱
         night_market_enabled: 啟用遊戲夜市
+        slider_two_to_one: 輪播尺寸
         streaming_enabled: 啟用直播
         streaming_track_1_url: 第一軌直播網址
         streaming_track_2_url: 第二軌直播網址
@@ -229,6 +230,8 @@ zh-TW:
         night_market_description: 設定遊戲夜市
         presets:
           default: 預設
+        slider_legacy: 1920×850（舊年度）
+        slider_two_to_one: 1920×960（2:1）
         streaming: 直播
         streaming_description: 設定直播與各軌連結
         suggest_hovers: 依品牌色建議滑過色

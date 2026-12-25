@@ -2,15 +2,16 @@
 
 # Slider: the carousel at the top of a page, on ui-sdk Carousel. Each slide shows for its own
 # interval: the carousel starts at the first slide's, and the slide-interval glue sets the next
-# slide's as the page changes. A page without slides of its own shows the default slide.
+# slide's as the page changes. `variant` is the size the year's slides are drawn at. A page without slides of its own shows the default slide.
 class SliderComponent < ViewComponent::Base
   # The interval a slide without its own shows for, as the slider's column defaults to.
   DEFAULT_INTERVAL = 5000
 
-  def initialize(id:, sliders:)
+  def initialize(id:, sliders:, variant: :large)
     super()
     @id = id
     @sliders = sliders.to_a
+    @variant = variant
   end
 
   private

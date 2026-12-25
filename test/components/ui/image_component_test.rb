@@ -7,13 +7,13 @@ module Ui
     test "draws the image at its variant's size, scaled down by a narrower container" do
       render_inline(ImageComponent.new(record: speakers(:speaker), field: :avatar, variant: :v1, alt: "Speaker"))
 
-      assert_selector "img[width='270'][height='270'][alt='Speaker'].max-w-full.h-auto:not(.w-full)"
+      assert_selector "img[width='384'][height='384'][alt='Speaker'].max-w-full.h-auto:not(.w-full)"
     end
 
     test "draws a slider's table preview at its own variant" do
       render_inline(ImageComponent.new(record: sliders(:home_slide), field: :image, variant: :preview))
 
-      assert_selector "img[width='144'][height='64']"
+      assert_selector "img[width='128'][height='64']"
     end
 
     test "spans its container when full width" do

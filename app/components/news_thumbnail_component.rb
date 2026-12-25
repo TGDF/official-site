@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 
-# A news thumbnail filling the frame the caller sizes, with the publish date on its corner.
+# A news thumbnail filling the frame the caller sizes, with the publish date on its corner. `variant`
+# is the picture the frame needs: `:large` across an article, `:thumb` in a list.
 class NewsThumbnailComponent < ViewComponent::Base
   include LooksHelper
 
   delegate_missing_to :@news
 
-  def initialize(news:, **html)
+  def initialize(news:, variant: :thumb, **html)
     super()
     @news = news
+    @variant = variant
     @html = html
   end
 

@@ -93,7 +93,7 @@ module Ui
       render_form(speaker) { |f| f.image_field :avatar, variant: :v1 }
 
       assert_selector "ui-file-input button#speaker_avatar"
-      assert_selector "img[alt=''][width='270'] + ui-field ui-checkbox#speaker_remove_avatar"
+      assert_selector "img[alt=''][width='384'] + ui-field ui-checkbox#speaker_remove_avatar"
     end
 
     test "leaves out the preview without an attachment" do

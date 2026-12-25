@@ -1,4 +1,4 @@
-<% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(:large)) } } %>
+<% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(current_site.slider_variant)) } } %>
 <%= render Templates::LandingComponent.new(title: current_site.name) do |page| %>
   <% if current_site.calls_for_proposals?(:home) %>
     <% page.with_section(width: :full) do %>
@@ -6,7 +6,7 @@
     <% end %>
   <% else %>
     <% page.with_section(width: :full) do %>
-      <%= render SliderComponent.new(id: 'slider', sliders: @sliders) %>
+      <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) %>
     <% end %>
     <% page.with_section(width: :full, rhythm: :section) do %>
       <%= render 'pages/index/about' %>
