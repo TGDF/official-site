@@ -863,6 +863,7 @@
       "slots": {
         "footer": "mt-8 mb-4 px-gutter text-center",
         "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-gutter",
+        "login": "flex min-h-screen items-center justify-center bg-muted",
         "login_notice": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md rounded-md shadow-floating"
       }
     },

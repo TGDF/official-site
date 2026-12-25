@@ -192,7 +192,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | Record card, ticket card | `surface` `outline` | None, a `border` edge |
 | Sidebar | `sidebar` `frame` | `background`, flat |
-| Admin page ground | `shell` | `muted`, flat; its panels stand out as `background` |
+| Admin page and sign-in ground | `shell` | `muted`, flat; its panels stand out as `background` |
 | Agenda slot | `surface` `muted` | `muted`, flat |
 | Breadcrumb | `strip` `muted` | `muted`, flat |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
