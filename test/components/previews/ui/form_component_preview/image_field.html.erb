@@ -1,7 +1,0 @@
-<%= render Ui::SurfaceComponent.new do %>
-  <%= render Ui::FormComponent.new(model: slider, url: "#") do |f| %>
-    <%= f.body do %>
-      <%= f.field(:image) { f.image_field :image, variant: :thumb } %>
-    <% end %>
-  <% end %>
-<% end %>

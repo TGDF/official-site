@@ -14,22 +14,5 @@ module Templates
       assert_selector "div:has(> h1) ~ div.rounded-md", text: "Form"
       assert_no_selector ".rounded-md", text: "EN"
     end
-
-    test "centres the title inside a narrow card" do
-      render_inline(FormComponent.new(title: "TGDF", description: "使用通行金鑰", layout: :centered)) { "Form" }
-
-      assert_selector "div.max-w-md .rounded-md .text-center h1", text: "TGDF"
-      assert_selector "h1 + p.text-body", text: "使用通行金鑰"
-      assert_selector ".rounded-md", text: "Form"
-    end
-
-    test "centres a secondary action under the form" do
-      render_inline(FormComponent.new(title: "TGDF", layout: :centered)) do |page|
-        page.with_secondary_action { "取消" }
-        "Form"
-      end
-
-      assert_selector ".rounded-md div.justify-center", text: "取消"
-    end
   end
 end

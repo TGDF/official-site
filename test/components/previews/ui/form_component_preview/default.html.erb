@@ -1,15 +1,13 @@
-<%= render Ui::SurfaceComponent.new do %>
-  <%= render Ui::FormComponent.new(model: menu_item, url: "#") do |f| %>
-    <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
-      <%= f.field(:menu_id, label: MenuItem.human_attribute_name(:menu)) { f.select :menu_id, MenuItem.menu_ids.keys, { prompt: true } } %>
-      <%= f.field(:position, hint: t("admin.shared.order_help")) { f.number_field :position } %>
-      <%= f.check_box_field :visible %>
-    <% end %>
-    <%= f.actions do %>
-      <%= f.submit %>
-      <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { t("admin.shared.cancel") } %>
-    <% end %>
+<%= render Ui::FormComponent.new(model: menu_item, url: "#") do |f| %>
+  <%= f.errors %>
+  <%= f.body do %>
+    <%= f.field(:name) { f.text_field :name } %>
+    <%= f.field(:menu_id, label: MenuItem.human_attribute_name(:menu)) { f.select :menu_id, MenuItem.menu_ids.keys, { prompt: true } } %>
+    <%= f.field(:position, hint: t("admin.shared.order_help")) { f.number_field :position } %>
+    <%= f.check_box_field :visible %>
+  <% end %>
+  <%= f.actions do %>
+    <%= f.submit %>
+    <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { t("admin.shared.cancel") } %>
   <% end %>
 <% end %>

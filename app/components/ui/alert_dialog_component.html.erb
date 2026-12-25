@@ -1,6 +1,6 @@
 <%= tag.ui_alert_dialog("default-open": @open || nil, data: { controller: "confirm-dialog", action: "payloadchange->confirm-dialog#fill" }) do %>
   <%= tag.ui_alert_dialog_backdrop(hidden: true, class: look(:dialog, :backdrop)) %>
-  <%= tag.ui_alert_dialog_content(hidden: true, class: look(:dialog, :panel, width: :narrow)) do %>
+  <%= tag.ui_alert_dialog_content(hidden: true, class: look(:dialog, :panel, width: :md)) do %>
     <div class="<%= look(:dialog, :body) %>">
       <ui-alert-dialog-title>
         <%= render(Ui::TextComponent.new(size: :md, tone: :inherit, data: { confirm_dialog_target: "message" })) { content } %>

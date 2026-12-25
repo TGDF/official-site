@@ -21,20 +21,10 @@ class NavigationComponentPreview < ViewComponent::Preview
     render_navigation(site, locale:, open:)
   end
 
-  # Secondary items from the site's menus, shown as calls to action beside the language switch.
+  # A second call to action beside the ticket one. Streaming, a survey and the site's own menu each add one.
   # @param locale select {{ %w[zh-TW en] }}
   def with_secondary_items(locale: "zh-TW")
     render_navigation(site, locale:, secondary_items: [ { name: "志工招募", path: "/volunteers" } ])
-  end
-
-  # A site streaming the event: watch now and pre-register replace buying a ticket.
-  def streaming
-    render_navigation(site(streaming_enabled: true, streaming_track_1_url: "#", streaming_track_3_url: "#"))
-  end
-
-  # A site whose survey has opened: a survey link follows the calls to action.
-  def with_survey
-    render_navigation(site(survey_url: "#", survey_enabled_at: 1.day.ago))
   end
 
   # A site with no ticket link: no call to action, only the language switch.

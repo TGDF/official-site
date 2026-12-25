@@ -1,17 +1,5 @@
-<%= tag.div(class: look(:form_page, layout: @layout)) do %>
-  <% if centered? %>
-    <%= render Ui::SurfaceComponent.new(padding: :xl) do %>
-      <div class="<%= look(:stack, gap: 6) %>">
-        <div class="text-center"><%= header %></div>
-        <%= content %>
-        <% if secondary_action? %>
-          <div class="flex justify-center"><%= secondary_action %></div>
-        <% end %>
-      </div>
-    <% end %>
-  <% else %>
-    <%= header %>
-    <%= tabs %>
-    <%= render(Ui::SurfaceComponent.new(padding: :lg)) { content } %>
-  <% end %>
-<% end %>
+<div class="<%= look(:form_page) %>">
+  <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
+  <%= tabs %>
+  <%= render(Ui::SurfaceComponent.new(padding: :lg)) { content } %>
+</div>

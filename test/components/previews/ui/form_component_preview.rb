@@ -9,8 +9,6 @@ module Ui
   # - Kind: Forms
   # - Used in: app/form_builders/ui/form_builder.rb (`f.body`, `f.actions`), app/views/admin/*/_form.html.erb, app/views/admin_users/sessions/new.html.erb
   class FormComponentPreview < ViewComponent::Preview
-    include PreviewImages
-
     # A rejected form: errors above its fields, a hint, a checkbox field and the actions.
     def default
       menu_item = MenuItem.new
@@ -22,18 +20,6 @@ module Ui
     # @param columns select {{ Ui::FormComponent::BodyComponent::COLUMNS.keys }}
     def columns(columns: 1)
       render_with_template(locals: { columns: columns.to_i })
-    end
-
-    # An image field with an attached image and its remove checkbox.
-    def image_field
-      slider = with_image(Slider.new, :image)
-      slider.build_image_attachment(blob: ActiveStorage::Blob.new(filename: "slide.jpg"))
-      render_with_template(locals: { slider: })
-    end
-
-    # An image field with no image attached: only the file input.
-    def empty_image_field
-      render_with_template(template: "ui/form_component_preview/image_field", locals: { slider: Slider.new })
     end
   end
 end

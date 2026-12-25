@@ -21,18 +21,18 @@ module Templates
       assert_no_selector "h1"
     end
 
-    test "spaces a section by its rhythm and keeps its own element, id and layout" do
+    test "spaces a section above and below and keeps its own element, id and layout" do
       render_inline(LandingComponent.new) do |page|
-        page.with_section(tag: :section, id: "sponsors", rhythm: :page, class: "empty:hidden") { "Sponsors" }
+        page.with_section(tag: :section, id: "sponsors", spacing: 8, class: "empty:hidden") { "Sponsors" }
       end
 
-      assert_equal look(:landing, rhythm: :page, class: "empty:hidden"), page.find("section#sponsors", text: "Sponsors")[:class]
+      assert_equal look(:landing, spacing: 8, class: "empty:hidden"), page.find("section#sponsors", text: "Sponsors")[:class]
     end
 
     test "insets a section by the gutter with the container inside" do
-      render_inline(LandingComponent.new) { |page| page.with_section(width: :inset, rhythm: :section) { "News" } }
+      render_inline(LandingComponent.new) { |page| page.with_section(width: :inset, spacing: 16) { "News" } }
 
-      assert_equal look(:landing, width: :inset, rhythm: :section), page.find("div > div", text: "News").find(:xpath, "..")[:class]
+      assert_equal look(:landing, width: :inset, spacing: 16), page.find("div > div", text: "News").find(:xpath, "..")[:class]
       assert_equal look(:landing, :inner, width: :inset), page.find("div > div", text: "News")[:class]
     end
 

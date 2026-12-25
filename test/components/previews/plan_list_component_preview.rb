@@ -8,14 +8,9 @@
 # - Kind: Domain
 # - Used in: app/views/pages/index.html.erb
 class PlanListComponentPreview < ViewComponent::Preview
-  # Before the event: a pass for each ticket type.
+  # A pass for each ticket type; while the event streams, a card for each stream takes their place.
   def default
     render(PlanListComponent.new(site: site))
-  end
-
-  # During the event: a card for each streaming track.
-  def streaming
-    render(PlanListComponent.new(site: site(streaming_enabled: true)))
   end
 
   # A site with its own plans, which replace the tickets.
@@ -29,8 +24,7 @@ class PlanListComponentPreview < ViewComponent::Preview
 
   private
 
-  def site(**options)
-    Site.new(ticket_personal_price: 2400, ticket_group_price: 2100, ticket_student_price: 1200, ticket_buy_link: "#",
-             streaming_track_1_url: "#", streaming_track_2_url: "#", streaming_track_3_url: "#", **options)
+  def site
+    Site.new(ticket_personal_price: 2400, ticket_group_price: 2100, ticket_student_price: 1200, ticket_buy_link: "#")
   end
 end

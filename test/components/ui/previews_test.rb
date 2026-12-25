@@ -11,7 +11,7 @@ module Ui
     LOOKS = JSON.parse(Rails.root.join(DesignSystem::Registry::CONFIG).read).fetch("looks")
 
     # The registry entry a component draws, when it is not named after the component.
-    ENTRIES = { "Templates::FormComponent" => :form_page }.freeze
+    ENTRIES = { "Templates::FormComponent" => :form_page, "Templates::SignInComponent" => :sign_in_page }.freeze
 
     # The axes of the component's entry that a caller may pick, each with its values.
     def self.axes(component)

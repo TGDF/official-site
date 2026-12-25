@@ -5,11 +5,11 @@
     <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) %>
   <% end %>
   <% if @blocks.any? %>
-    <% page.with_section(width: :full, rhythm: :showcase, class: look(:stack, gap: 4)) do %>
+    <% page.with_section(width: :full, spacing: 4, class: look(:stack, gap: 4)) do %>
       <%= render BlockComponent.with_collection(@blocks) %>
     <% end %>
   <% end %>
-  <% page.with_section(tag: :section, id: "night-market", rhythm: :showcase) do %>
+  <% page.with_section(tag: :section, id: "night-market", spacing: 4) do %>
     <%= render "shared/games", games: @games %>
   <% end %>
 <% end %>

@@ -595,16 +595,16 @@
       },
       "variants": {
         "width": {
-          "default": {
+          "lg": {
             "panel": "max-w-lg"
           },
-          "narrow": {
+          "md": {
             "panel": "max-w-md"
           }
         }
       },
       "defaults": {
-        "width": "default"
+        "width": "lg"
       }
     },
     "sidebar": {
@@ -726,7 +726,7 @@
         "now": "hidden in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header-height",
         "filter": "self-center max-w-full overflow-x-auto",
-        "jump": "fixed bottom-4 right-gutter z-raised"
+        "jump": "fixed right-gutter bottom-4 z-raised mb-8"
       }
     },
     "agenda_slot": {
@@ -868,19 +868,16 @@
           },
           "full": null
         },
-        "rhythm": {
+        "spacing": {
           "none": null,
-          "page": {
-            "root": "my-8"
-          },
-          "section": {
-            "root": "my-16"
-          },
-          "showcase": {
+          "4": {
             "root": "my-4"
           },
-          "days": {
-            "root": "*:my-8"
+          "8": {
+            "root": "my-8"
+          },
+          "16": {
+            "root": "my-16"
           }
         }
       },
@@ -889,7 +886,7 @@
       },
       "defaults": {
         "width": "contained",
-        "rhythm": "none"
+        "spacing": "none"
       }
     },
     "article": {
@@ -916,15 +913,12 @@
       }
     },
     "form_page": {
-      "variants": {
-        "layout": {
-          "page": "flex flex-col gap-6",
-          "centered": "mx-auto flex w-full max-w-md flex-col gap-6 p-4"
-        }
-      },
-      "defaults": {
-        "layout": "page"
-      }
+      "base": [
+        { "ref": "stack", "gap": "6" }
+      ]
+    },
+    "sign_in_page": {
+      "base": "mx-auto w-full max-w-md p-4"
     },
     "partner_group": {
       "slots": {

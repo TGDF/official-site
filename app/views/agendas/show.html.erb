@@ -6,7 +6,7 @@
       <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
     <% end %>
   <% else %>
-    <% page.with_section(tag: :section, id: "agenda", width: :full, rhythm: :days, data: { controller: "agenda-now" }) do %>
+    <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, class: look(:stack, gap: 8), data: { controller: "agenda-now" }) do %>
       <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms) %>
       <%= render(Ui::ButtonComponent.new(class: look(:agenda_day, :jump), hidden: true,
                                          data: { agenda_now_target: "jump", action: "agenda-now#jump" })) { t(".jump_to_now") } %>

@@ -1,0 +1,6 @@
+<%= render Ui::SectionComponent.new(title: "關於論壇", highlight: "論壇", level: 2) do |section| %>
+  <% section.with_figure do %>
+    <%= image_tag "about/about-img.jpg", alt: "", class: "w-full" %>
+  <% end %>
+  <%= render(Ui::ProseComponent.new) { tag.p("這裡放區塊的內容。") } %>
+<% end %>

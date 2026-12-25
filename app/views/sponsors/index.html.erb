@@ -1,5 +1,5 @@
 <% description t('.description') %>
 <% breadcrumb :sponsors %>
 <%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
-  <% page.with_section(tag: :section, id: "sponsors", rhythm: :page, class: look(:stack, gap: 8, class: "empty:hidden")) do %><%= render PartnerGroupComponent.with_collection(@sponsor_levels) %><% end %>
+  <% page.with_section(tag: :section, id: "sponsors", spacing: 8, class: look(:stack, gap: 8, class: "empty:hidden")) do %><%= render PartnerGroupComponent.with_collection(@sponsor_levels) %><% end %>
 <% end %>

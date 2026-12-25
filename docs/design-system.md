@@ -70,7 +70,7 @@ Each level writes one kind of thing, so every look has one owner.
 | Molecule | Atoms forming one unit, such as a field | Layout and placement entries |
 | Recipe | An existing part filled with one kind of data, such as a ticket in an `OutlineCard` | Nothing of its own |
 | Organism | A section of molecules, such as a sidebar | Layout and placement entries |
-| Template | A kind of page, with its rhythm | Layout and placement entries |
+| Template | A kind of page, with its spacing | Layout and placement entries |
 | View | One page, filling a template with data | Layout classes only |
 
 ### Placement
@@ -311,7 +311,7 @@ An atom's entry holds its look: colour, type, shape and state. Every entry above
 | Atom look | `button`, `surface`, `text`, `heading` | The atom |
 | Arrangement | `stack`, `row`, `grid`, `container` | Any level above atoms |
 | Composite placement | `sidebar`, `dialog`, `agenda_editor` | Its composite |
-| Page placement | `landing`, `article`, `profile`, `form_page` | Its template |
+| Page placement | `landing`, `article`, `profile`, `form_page`, `sign_in_page` | Its template |
 | Shell placement | `shell` | A layout |
 
 A breakpoint never comes as an argument. A named entry carries its own responsive classes, such as `article`'s `lg:flex-row`. Translations such as `-translate-y-1/2` are written only in the registry.
@@ -456,7 +456,7 @@ A molecule has a root and named parts, as a ui-sdk component does ([parts and co
 
 ## Templates
 
-A template is a kind of page and owns the page's rhythm: the space between its sections and around its content. A view fills one with data, and a shell wraps every view of one site with its theme, navigation and assets.
+A template is a kind of page and owns the page's spacing: the space between its sections and around its content. A view fills one with data, and a shell wraps every view of one site with its theme, navigation and assets.
 
 ```
 ┌──────────────┐  wraps  ┌──────────────┐  fills  ┌──────────────┐
@@ -474,7 +474,7 @@ A view writes no margin and no look. Markup repeated on two or more views belong
 
 ### Landing Sections
 
-`Templates::LandingComponent` holds the front pages as sections one after another. Each section takes a `width:` that places it and a `rhythm:` that spaces it, so a view writes no margin.
+`Templates::LandingComponent` holds the front pages as sections one after another. Each section takes a `width:` that places it and a `spacing:` above and below it, so a view writes no margin.
 
 | `width:` | Places the section |
 |---|---|
@@ -482,12 +482,7 @@ A view writes no margin and no look. Markup repeated on two or more views belong
 | `inset` | Inset from the page's edge, with the container inside |
 | `full` | Across the full width, such as a strip or a slider |
 
-| `rhythm:` | Spaces it by |
-|---|---|
-| `none` | Nothing |
-| `page`, `section` | Step `8` or `16` above and below |
-| `showcase` | Step `4` above and below |
-| `days` | Step `8` above and below each child |
+`spacing:` is a step of the spacing scale, `4`, `8` or `16`, or `none`.
 
 An empty section takes its margin away with it.
 
@@ -501,7 +496,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Molecule | 15 general, 9 domain | No |
 | Recipe | 5 | No |
 | Organism | 16 | No |
-| Template | 6 | No |
+| Template | 7 | No |
 
 ### Atom Catalogue
 
@@ -602,7 +597,8 @@ Each template is one kind of page, shared by both sites.
 | Template | Holds | Views |
 |---|---|---|
 | `List` | `PageHeader`, a `Table` in a `Surface` | Admin indexes |
-| `Form` | `PageHeader`, a `Form` in a `Surface`, a secondary action | Admin new and edit, sign-in |
+| `Form` | `PageHeader`, a `Form` in a `Surface` | Admin new and edit |
+| `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
 | `Editor` | `PageHeader`, one editing organism | The agenda editor |
 | `Article` | An article beside related entries | A news article |
 | `Profile` | A person, then their sessions on the strip | A speaker |

@@ -1,3 +1,3 @@
 <%= render Templates::LandingComponent.new do |page| %>
-  <% page.with_section(tag: :section, rhythm: :page, class: look(:stack, gap: 8, class: "empty:hidden")) do %><%= render PartnerGroupComponent.with_collection(levels) %><% end %>
+  <% page.with_section(tag: :section, spacing: 8, class: look(:stack, gap: 8, class: "empty:hidden")) do %><%= render PartnerGroupComponent.with_collection(levels) %><% end %>
 <% end %>

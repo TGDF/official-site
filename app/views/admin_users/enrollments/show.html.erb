@@ -1,4 +1,4 @@
-<%= render Templates::FormComponent.new(title: t('.title'), description: t('.hint', email: @admin_user.email), layout: :centered) do %>
+<%= render Templates::SignInComponent.new(title: t('.title'), description: t('.hint', email: @admin_user.email)) do %>
   <%= render Ui::FormComponent.new(url: admin_user_enrollment_path(params[:token]), method: :patch, data: { turbo: false }) do |f| %>
     <%= f.submit t('admin_users.enrollments.show.submit'), size: :lg, class: 'w-full' %>
   <% end %>

@@ -5,15 +5,15 @@ module Templates
   # a visually hidden one through `title:`.
   class LandingComponent < ViewComponent::Base
     # One section of the page. `width:` places it: in the page's container, inset by the gutter
-    # with the container inside, or across the full width, such as a strip or a slider. `rhythm:`
-    # spaces it from its neighbours, so a page writes no margin. The section is the element `tag:`
+    # with the container inside, or across the full width, such as a strip or a slider. `spacing:`
+    # is the space above and below it, so a page writes no margin. The section is the element `tag:`
     # names, with an `id:` and layout `class:` of its own, so an empty section takes its margin away.
     class SectionComponent < ViewComponent::Base
       include LooksHelper
 
-      def initialize(width: :contained, rhythm: :none, tag: :div, **html)
+      def initialize(width: :contained, spacing: :none, tag: :div, **html)
         super()
-        @axes = { width:, rhythm: }
+        @axes = { width:, spacing: }
         @tag = tag
         @html = html
       end

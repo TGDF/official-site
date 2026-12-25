@@ -1,0 +1,11 @@
+<div class="<%= look(:sign_in_page) %>">
+  <%= render Ui::SurfaceComponent.new(padding: :xl) do %>
+    <div class="<%= look(:stack, gap: 6) %>">
+      <div class="text-center"><%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %></div>
+      <%= content %>
+      <% if secondary_action? %>
+        <div class="flex justify-center"><%= secondary_action %></div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
