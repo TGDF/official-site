@@ -11,10 +11,9 @@
 class NewsItemComponentPreview < ViewComponent::Preview
   include PreviewImages
 
-  # An entry in a list, its content cut to an excerpt; its heading level follows the page outline.
-  # @param heading_level select [2, 3]
-  def default(heading_level: 2)
-    render(NewsItemComponent.new(news: listed_news, heading_level: heading_level.to_i))
+  # An entry in a list, its content cut to an excerpt.
+  def default
+    render(NewsItemComponent.new(news: listed_news, heading_level: 2))
   end
 
   private

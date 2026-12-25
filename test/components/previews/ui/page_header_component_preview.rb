@@ -11,10 +11,8 @@ module Ui
   class PageHeaderComponentPreview < ViewComponent::Preview
     # A title with its description.
     # @param title text
-    # A page's description reads at body size; on a surface, as the sign-in's, it is a caption.
-    # @param context select {{ DesignSystem.registry.values(:page_header, :context) }}
-    def default(title: "Rooms", context: :page)
-      render(Ui::PageHeaderComponent.new(title:, description: "Manage every room", context: context.to_sym))
+    def default(title: "Rooms")
+      render(Ui::PageHeaderComponent.new(title:, description: "Manage every room"))
     end
 
     # A title alone.

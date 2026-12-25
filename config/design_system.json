@@ -824,37 +824,13 @@
     },
     "page_header": {
       "base": [
-        {
-          "ref": "stack",
-          "gap": "2"
-        },
+        { "ref": "stack", "gap": "2" },
         "break-words"
       ],
       "slots": {
-        "description": null
-      },
-      "variants": {
-        "context": {
-          "page": {
-            "description": [
-              {
-                "ref": "text",
-                "size": "md"
-              }
-            ]
-          },
-          "card": {
-            "description": [
-              {
-                "ref": "text",
-                "size": "sm"
-              }
-            ]
-          }
-        }
-      },
-      "defaults": {
-        "context": "page"
+        "description": [
+          { "ref": "text", "size": "md" }
+        ]
       }
     },
     "row_actions": {

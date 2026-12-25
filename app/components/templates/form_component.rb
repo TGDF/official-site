@@ -23,7 +23,7 @@ module Templates
     end
 
     def header
-      render Ui::PageHeaderComponent.new(title: @title, description: @description, context: centered? ? :card : :page)
+      render Ui::PageHeaderComponent.new(title: @title, description: @description)
     end
   end
 end

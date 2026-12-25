@@ -12,9 +12,8 @@ module Ui
   # - Used in: app/components/agenda/editor_component.html.erb, app/components/agenda/day_component.html.erb
   class SegmentedControlComponentPreview < ViewComponent::Preview
     # The agenda editor's time scale with 15 minutes checked.
-    # @param checked select { choices: [5, 10, 15, 30] }
-    def default(checked: 15)
-      render_with_template(locals: { checked: checked.to_i })
+    def default
+      render_with_template(locals: { checked: 15 })
     end
   end
 end

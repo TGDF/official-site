@@ -10,21 +10,18 @@
 # - Used in: app/components/plan_list_component.rb
 class PassComponentPreview < ViewComponent::Preview
   # Regular prices, with no early bird offer.
-  # @param plan select {{ Settings.ticket.types }}
-  def default(plan: "personal")
-    render_on_strip(plan, site)
+  def default
+    render_on_strip(site)
   end
 
   # During the early bird offer: the name says so, the early price shows, and the offer's deadline follows.
-  # @param plan select {{ Settings.ticket.types }}
-  def early_bird(plan: "personal")
-    render_on_strip(plan, site(ticket_early_bird_due_to: 1.month.from_now))
+  def early_bird
+    render_on_strip(site(ticket_early_bird_due_to: 1.month.from_now))
   end
 
   # After the early bird offer: the regular price shows, and the past deadline stays.
-  # @param plan select {{ Settings.ticket.types }}
-  def early_bird_ended(plan: "personal")
-    render_on_strip(plan, site(ticket_early_bird_due_to: 1.month.ago))
+  def early_bird_ended
+    render_on_strip(site(ticket_early_bird_due_to: 1.month.ago))
   end
 
   private
@@ -35,7 +32,7 @@ class PassComponentPreview < ViewComponent::Preview
              ticket_buy_link: "#", **options)
   end
 
-  def render_on_strip(plan, site)
-    render_with_template(template: "pass_component_preview/on_strip", locals: { plan:, site: })
+  def render_on_strip(site)
+    render_with_template(template: "pass_component_preview/on_strip", locals: { plan: "personal", site: })
   end
 end

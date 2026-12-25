@@ -1,21 +1,6 @@
-<% if align == :start %>
-  <%= render Ui::SidebarComponent.new(open: true) do |sidebar| %>
-    <% sidebar.with_header do %>
-      <%= render Ui::MenuComponent.new(align:, width:, open:) do |menu| %>
-        <% menu.with_trigger(avatar: :site) { "TGDF 2026" } %>
-        <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
-        <% menu.with_item(href: "#") { "TGDF 2025" } %>
-        <% menu.with_footer_item(href: "#", tone: :primary) { "檢視全部網站" } %>
-      <% end %>
-    <% end %>
-  <% end %>
-<% else %>
-  <%= render Ui::TopbarComponent.new do %>
-    <%= render Ui::MenuComponent.new(label: "帳號", align:, width:, open:) do |menu| %>
-      <% menu.with_trigger(avatar: ->(size) { AdminUser.new(email: "admin@example.com").avatar(size:) }) %>
-      <% menu.with_header { "admin@example.com" } %>
-      <% menu.with_footer_item(href: "#") { "個人資料" } %>
-      <% menu.with_footer_item(href: "#", method: :delete) { "登出" } %>
-    <% end %>
-  <% end %>
+<%= render Ui::MenuComponent.new(align:, width:, open:) do |menu| %>
+  <% menu.with_trigger(avatar: :site) { "TGDF 2026" } %>
+  <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+  <% menu.with_item(href: "#") { "TGDF 2025" } %>
+  <% menu.with_footer_item(href: "#", tone: :primary) { "檢視全部網站" } %>
 <% end %>
