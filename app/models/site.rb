@@ -51,9 +51,10 @@ class Site < ApplicationRecord
     end
   end
 
-  # The size this year's slides are drawn at: 2:1, or the size of the years before it.
-  def slider_variant
-    slider_two_to_one? ? :large : :legacy
+  # The crop of a slide at a size, on the front and in the admin alike: 2:1, or the ratio the key
+  # visuals of the years before it are drawn at.
+  def slider_variant(size = :large)
+    slider_two_to_one? ? size : :"legacy_#{size}"
   end
 
   # The theme slots this site sets, as `{ "brand" => "#fb2c36" }`.

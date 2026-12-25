@@ -10,7 +10,7 @@ class PartnerLogoComponentTest < ViewComponent::TestCase
   end
 
   test "draws the logo at the size of the home page's logos" do
-    assert_selector "a > img[width='160'][height='71'][alt='唯晶科技']"
+    assert_selector "a > img[width='144'][height='64'][alt='唯晶科技']"
   end
 
   test "links to the partner by its name" do

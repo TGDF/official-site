@@ -18,7 +18,7 @@ class OpenGraphTest < ActionDispatch::IntegrationTest
   test "shares the home page with the address of each slide" do
     get root_path(lang: :en)
 
-    assert_image_address sliders(:home_slide).image.variant(:legacy)
+    assert_image_address sliders(:home_slide).image.variant(:legacy_large)
   end
 
   test "shares and shows the slides at 2:1 once the year chooses it" do

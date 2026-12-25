@@ -6,7 +6,7 @@ class PartnerItemComponentTest < ViewComponent::TestCase
   test "draws the partner logo at its variant size, at the start of its column" do
     render_item
 
-    assert_selector "img[width='270'][height='120'][alt='唯晶科技']"
+    assert_selector "img[width='288'][height='128'][alt='唯晶科技']"
     assert_no_selector "img.mx-auto"
   end
 

@@ -215,20 +215,16 @@ A content width comes from a `--container-*` token or the page's `container`.
 
 ### Image
 
-An image's box comes from its variant in `ImageVariants`, so every size an image is shown at has a name there. A picture takes one of three ratios, with both sides a multiple of 8.
+An image's box comes from its variant in `ImageVariants`, so every size an image is shown at has a name there. A picture takes one of four ratios, with both sides a multiple of 8.
 
 | Ratio | Pictures | Sizes |
 |---|---|---|
 | 1:1 | Speaker, news teaser | 384×384, 80×80 |
 | 16:9 | News, game, site figure | 1920×1080, 1024×576, 640×360 |
 | 2:1 | Slider | 1920×960; 384×192, 128×64 in the admin |
+| 9:4 | Partner logo, the box partners draw for | 288×128, 144×64 |
 
-Two sizes stay off the ratios because others draw for them.
-
-| Picture | Size | Why |
-|---|---|---|
-| Slider of an earlier year | 1920×850 | Its key visual is drawn at that size; the site's `slider_two_to_one` option chooses 2:1 |
-| Partner logo | 270×120, 160×71 | Partners draw for this box, and a narrower one cuts their names |
+An earlier year's slides stay off the ratios, because its key visuals are drawn at 1920×850. The site's `slider_two_to_one` option chooses 2:1, and `Site#slider_variant` gives the front and the admin the same crop.
 
 ## Themes
 

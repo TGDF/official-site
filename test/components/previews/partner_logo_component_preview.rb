@@ -2,7 +2,7 @@
 
 # @logical_path molecules
 # @display theme front
-# A partner's logo alone at 160px, linking to the partner.
+# A partner's logo alone at 144px, linking to the partner.
 #
 # - Level: Domain Molecule
 # - Kind: Domain
