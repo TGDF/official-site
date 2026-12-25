@@ -5,7 +5,7 @@ module DesignSystem
   # namespace (`--spacing-4`) makes the utilities of that namespace (`p-4`, `gap-4`), and
   # an `@utility` rule makes its own name.
   class Tokens
-    NAMESPACES = %w[color text font-weight font spacing container radius shadow z-index opacity border-width ring-width ease].freeze
+    NAMESPACES = %w[color text font-weight font spacing container radius shadow z-index opacity border-width ring-width outline-width outline-offset ease].freeze
     SIDE = "(?:-[xytrblse]|-[tb][lr]|-s[se]|-e[se])?"
 
     # Which namespaces a utility prefix reads. A prefix may read several: `text-*` is a colour or a type token.
@@ -22,6 +22,8 @@ module DesignSystem
       [ /\Aopacity-(.+)\z/, %w[opacity] ],
       [ /\Aborder#{SIDE}-(.+)\z/, %w[border-width] ],
       [ /\Aring-(.+)\z/, %w[ring-width] ],
+      [ /\Aoutline-(.+)\z/, %w[outline-width] ],
+      [ /\Aoutline-offset-(.+)\z/, %w[outline-offset] ],
       [ /\Aease-(.+)\z/, %w[ease] ]
     ].freeze
 

@@ -6,19 +6,19 @@ require Rails.root.join("lib/rubocop/cop/design_system/layout_only")
 
 class DesignSystemLayoutOnlyTest < ActiveSupport::TestCase
   test "flags every class in a class argument that does not arrange" do
-    messages = offenses(%(tag.div(class: "flex rounded-md p-4 lg:hidden text-primary w-[3px]")))
+    messages = offenses(%(tag.div(class: "flex border-thin p-4 lg:hidden text-primary w-[3px]")))
 
-    assert_equal %w[rounded-md p-4 text-primary w-[3px]], messages.map { it[/`(.+?)`/, 1] }
+    assert_equal %w[border-thin p-4 text-primary w-[3px]], messages.map { it[/`(.+?)`/, 1] }
   end
 
   test "reads interpolations, arrays and class_names" do
     messages = offenses(<<~RUBY)
       tag.div(class: "flex \#{x} bg-muted")
-      tag.div(class: [ "grid", "shadow-raised" ])
+      tag.div(class: [ "grid", "shadow-floating" ])
       class_names("hidden", "gap-4" => open?)
     RUBY
 
-    assert_equal %w[bg-muted shadow-raised gap-4], messages.map { it[/`(.+?)`/, 1] }
+    assert_equal %w[bg-muted shadow-floating gap-4], messages.map { it[/`(.+?)`/, 1] }
   end
 
   test "accepts layout and a look named through the registry" do

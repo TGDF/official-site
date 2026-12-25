@@ -95,7 +95,7 @@ A token names a design value, and `theme.css` holds only tokens: `@theme inline`
 └─────────────┘           └────────────────┘         └───────────┘       └─────────────┘
 ```
 
-- (a) Tailwind's colours and scales.
+- (a) Tailwind's scales, and its colours or a hex of our own.
 - (b) `--theme-*`, for a value that a palette or a tone changes. A fixed token, such as `--spacing-4`, has one value and no slot.
 
 `@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base` and two utilities.
@@ -110,9 +110,9 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-heading-md`, `font-semibold` |
 | Spacing | `--spacing-*` | `gap-2`, `px-4`, `h-control-md` |
 | Width | `--container-*` | `max-w-lg` |
-| Shape | `--radius-*`, `--border-width-*` | `rounded-md`, `border-thin` |
+| Shape | `--border-width-*` | `border-thin` |
 | Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
-| State | `--opacity-*`, `--ring-width-*` | `opacity-inactive`, `ring-thick` |
+| State | `--opacity-*`, `--ring-width-*`, `--outline-*` | `opacity-inactive`, `ring-thick`, `outline-offset-1` |
 | Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
 
 Tailwind has no namespace for durations, so `duration-base` is an `@utility` reading `--motion-duration`, which is `0ms` under `prefers-reduced-motion`. `prose-theme` is the other utility: it points the typography plugin's colours at the theme slots.
@@ -123,15 +123,18 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 
 | Role | Use |
 |---|---|
-| `background`, `foreground` | The page, every panel on it, and their text |
-| `primary` | The main action, the focus ring and the brand strip |
+| `background`, `foreground` | The page, every panel on it, their text and the focus outline |
+| `primary` | The main action |
 | `secondary`, `muted`, `track` | A filled, a quiet or hovered, and a recessed surface |
-| `selected` | The current or selected item, a tint of the brand, and its text |
-| `border` | Every edge and rule |
+| `selected` | The current or selected item and its text: a tint of the brand on the front, the brand itself in the admin |
+| `border` | A rule, or the edge of a panel |
+| `input` | The edge of a control, which must show at 3:1 against the page |
 | `destructive`, `success`, `warning`, `info` | Status |
 | `scrim` | The shade behind a dialog |
 
-A state is the role with its suffix, as `primary-hover` or `link-hover`. Markup never adds an opacity modifier such as `/90`. A panel stands out by its edge and shadow, not by a fill of its own.
+The brand is no role of its own: it is the slot `--theme-brand`, which `primary` and `selected` read and an `inverse` tone paints as the ground.
+
+A state is the role with its suffix, as `primary-hover` or `muted-hover`. Markup never adds an opacity modifier such as `/90`. A panel stands out by its edge, and greys are neutral, so no year's colours clash with them.
 
 ### Text Sizes
 
@@ -139,17 +142,17 @@ Five sizes name what the text is, and the region decides how large that is. `dat
 
 | Token | Names | Comfortable | Compact |
 |---|---|---|---|
-| `heading-lg` | The page | 36px / 44px | 20px / 28px |
-| `heading-md` | A part of the page | 28px / 36px | 16px / 24px |
-| `heading-sm` | One record in a list | 20px / 28px | 14px / 20px |
-| `body` | Text | 16px / 24px | 14px / 20px |
+| `heading-lg` | The page | 36px / 44px | 28px / 36px |
+| `heading-md` | A part of the page | 28px / 36px | 20px / 28px |
+| `heading-sm` | One record in a list | 20px / 28px | 16px / 24px |
+| `body` | Text | 16px / 24px | 16px / 24px |
 | `body-sm` | A label, hint or badge | 14px / 20px | 14px / 20px |
 
 The typeface is IBM Plex Sans TC at two weights, 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
 
 ### Steps
 
-Spacing and sizes share one scale, numbered in Tailwind's units of 4px. A value that fits no step moves onto one; the scale does not grow to fit it.
+Spacing and sizes share one scale, numbered in Tailwind's units of 4px. A value that fits no step moves onto one. A step is added only where a design needs a distance the scale skips, and it is a multiple of 8px.
 
 | Step | Size | Usually |
 |---|---|---|
@@ -170,8 +173,9 @@ A token's name is a combination its namespace allows. The registry file's `token
 |---|---|---|
 | Colour | role, role-`foreground`, role-`hover` | `primary-hover` |
 | Text | category, category-size, `icon`-size | `heading-lg` |
-| Font weight, radius | A weight; a size | `semibold`, `md` |
-| Border and ring width | A thickness | `thin` |
+| Font weight | A weight | `semibold` |
+| Border, ring and outline width | A thickness | `thin` |
+| Outline offset | A step | `1` |
 | Shadow | A level | `floating` |
 | Spacing | A step, the page's edge, a scaled part and its size, a bar and its `height` | `4`, `gutter`, `control-md`, `topbar-height` |
 | Container | A width | `3xs` |
@@ -186,7 +190,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 
 | Panel | Look | Fill, elevation |
 |---|---|---|
-| Panel on the page | `surface` `raised` | `background`, `shadow-raised` |
+| Panel on the page | `surface` `raised` | `background`, a `border` edge |
 | Menu, popover, carried copy | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
@@ -197,7 +201,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Breadcrumb | `strip` `muted` | `muted`, flat |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
-Every surface is rounded and takes one padding on all sides, `xs` to `xl`. A strip crosses the page, so it is square and its `size:` is only the space above and below; its content keeps its own space at the sides. A ground only one part has, such as the sidebar's, is written in that part's entry.
+Every surface is square and takes one padding on all sides, `xs` to `xl`. A strip crosses the page, so its `size:` is only the space above and below; its content keeps its own space at the sides. A ground only one part has, such as the sidebar's, is written in that part's entry.
 
 ### Size
 
@@ -206,8 +210,8 @@ A control's height and an icon's box come from fixed size tokens, so controls si
 | Size | Control height | Icon box and glyph |
 |---|---|---|
 | `sm` | `h-control-sm`, 2rem | — |
-| `md` | `h-control-md`, 2.25rem | `size-icon-md text-icon-md` |
-| `lg` | `h-control-lg`, 2.5rem | `size-icon-lg text-icon-lg` |
+| `md` | `h-control-md`, 2.5rem | `size-icon-md text-icon-md` |
+| `lg` | `h-control-lg`, 3rem | `size-icon-lg text-icon-lg` |
 
 An icon that must look level with the text beside it takes the `inline` size, which follows that text.
 
@@ -234,7 +238,7 @@ A theme is a palette: the six colours a year may change. The admin is one more p
 
 ```css
 [data-theme="front"] { --theme-brand: var(--color-red-500); }
-[data-theme="admin"] { --theme-brand: var(--color-blue-600); }
+[data-theme="admin"] { --theme-brand: #262626; }
 ```
 
 `[data-theme]` sets every other slot once for both. Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
@@ -246,8 +250,8 @@ A `data-tone` gives one region its own colours, so every atom in it keeps its de
 | Tone | Slot | Inside the scope |
 |---|---|---|
 | `inverse` | `background`, `primary-foreground` | The brand |
-| `inverse` | `foreground`, `muted-foreground`, `border`, `primary` | The brand's foreground |
-| `inverse` | `muted` | The brand's hover colour |
+| `inverse` | `foreground`, `muted-foreground`, `border`, `input`, `primary` | The brand's foreground |
+| `inverse` | `muted`, `muted-hover` | The brand's hover colour |
 | `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
 
 The `Strip` atom sets `inverse`, so a primary button on the strip turns white and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each.
@@ -359,7 +363,7 @@ Running now rings a surface, turns a strip to the brand colour and tones text pr
 | Kind | Example | Written in |
 |---|---|---|
 | Layout | `flex`, `hidden`, `col-(--column)`, `m-auto` | Anywhere |
-| Token | `bg-muted`, `gap-4`, `rounded-md` | The registry |
+| Token | `bg-muted`, `gap-4`, `border-thin` | The registry |
 | Look keyword | `truncate`, `border-dashed`, `-translate-y-1/2` | The registry |
 | Vendor | `fa`, `fa-*`, `prose` | The registry |
 | Raw | `bg-blue-600`, `w-[20px]`, `p-5` | Nowhere |

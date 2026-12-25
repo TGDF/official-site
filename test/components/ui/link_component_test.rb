@@ -11,12 +11,6 @@ module Ui
       assert_selector "a.text-primary.hover\\:underline"
     end
 
-    test "rounds its focus ring to the image it wraps" do
-      render_inline(LinkComponent.new(href: "/", underline: :none, class: "inline-block")) { "Logo" }
-
-      assert_selector "a.inline-block.rounded-md", text: "Logo"
-    end
-
     test "keeps the caller's layout and attributes" do
       render_inline(LinkComponent.new(href: "mailto:a@b.c", underline: :none, class: "w-full", target: "_blank")) { "Mail" }
 
@@ -33,7 +27,7 @@ module Ui
       %i[hover always none].each do |underline|
         render_inline(LinkComponent.new(href: "/", underline:)) { "Go" }
 
-        assert_selector "a.text-primary.hover\\:text-link-hover.focus-visible\\:ring-thick"
+        assert_selector "a.text-primary.hover\\:text-link-hover.focus-visible\\:outline-thick"
       end
     end
 

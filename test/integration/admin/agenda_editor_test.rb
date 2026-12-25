@@ -19,7 +19,7 @@ module Admin
       get admin_agenda_path
 
       assert_select "main h1", text: "議程編輯"
-      assert_select "main div.shadow-raised" do
+      assert_select "main div.border-border.bg-background" do
         assert_select "ui-toolbar[aria-label=日期] ui-toolbar-link a[href='#{new_admin_day_path}'][data-turbo-frame=agenda_dialog]", text: "新增日期"
         assert_select "ui-tabs-list"
         assert_select "[data-controller=agenda-editor]"

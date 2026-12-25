@@ -31,7 +31,7 @@
       "transition-transform",
       "-translate-y-1/2",
       "translate-x-(--drag-x)",
-      "outline-none",
+      "ring-0",
       "border-transparent",
       "bg-transparent",
       "bg-(--color-picker-color)",
@@ -49,7 +49,7 @@
   "tokens": {
     "parts": {
       "role": [
-        "background", "foreground", "muted", "track", "border", "primary",
+        "background", "foreground", "muted", "track", "border", "input", "primary",
         "secondary", "selected", "link", "scrim", "destructive", "success",
         "warning", "info"
       ],
@@ -59,7 +59,7 @@
       "size": ["sm", "md", "lg"],
       "weight": ["regular", "medium", "semibold", "bold"],
       "thickness": ["thin", "thick"],
-      "level": ["raised", "floating"],
+      "level": ["floating"],
       "step": ["px", "1", "2", "3", "4", "6", "8", "16", "32"],
       "edge": "gutter",
       "scaled": ["control", "icon"],
@@ -74,17 +74,18 @@
       "font-weight": ["weight"],
       "spacing": ["step", "edge", "scaled-size", "bar-measure"],
       "container": ["width"],
-      "radius": ["size"],
       "border-width": ["thickness"],
       "ring-width": ["thickness"],
+      "outline-width": ["thickness"],
+      "outline-offset": ["step"],
       "shadow": ["level"]
     }
   },
   "fragments": {
-    "focus": "focus-visible:outline-none focus-visible:ring-thick focus-visible:ring-primary",
+    "focus": "focus-visible:outline-thick focus-visible:outline-offset-1 focus-visible:outline-foreground",
     "disabled": "disabled:pointer-events-none disabled:opacity-inactive",
-    "invalid": "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive",
-    "hover": "hover:bg-muted hover:text-foreground",
+    "invalid": "aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive",
+    "hover": "hover:bg-muted-hover hover:text-foreground",
     "quiet": "hover:text-foreground",
     "highlighted": "data-highlighted:bg-muted data-highlighted:text-foreground",
     "selected": "aria-selected:bg-selected aria-selected:text-selected-foreground",
@@ -101,8 +102,8 @@
     "color_picker": {
       "slots": {
         "root": "flex items-center gap-2",
-        "trigger": "shrink-0 size-control-md rounded-md border-thin border-border p-1 cursor-pointer @focus",
-        "swatch": "block size-full rounded-md bg-(--color-picker-color)",
+        "trigger": "shrink-0 size-control-md border-thin border-input p-1 cursor-pointer @focus",
+        "swatch": "block size-full bg-(--color-picker-color)",
         "value": "min-w-0 flex-1",
         "content": [
           {
@@ -111,9 +112,9 @@
           },
           "p-1 z-overlay flex w-3xs flex-col gap-2"
         ],
-        "area": "relative block h-32 w-full rounded-md bg-(image:--color-area-background)",
-        "slider": "relative block h-3 w-full rounded-md bg-(image:--color-slider-background)",
-        "thumb": "block size-icon-md -translate-1/2 rounded-full border-thin border-background shadow-raised bg-(--color-picker-color) @focus"
+        "area": "relative block h-32 w-full bg-(image:--color-area-background)",
+        "slider": "relative block h-3 w-full bg-(image:--color-slider-background)",
+        "thumb": "block size-icon-md -translate-1/2 rounded-full border-thin border-background bg-(--color-picker-color) @focus"
       }
     },
     "heading": {
@@ -168,7 +169,7 @@
       }
     },
     "link": {
-      "base": "rounded-md text-primary hover:text-link-hover @focus",
+      "base": "text-primary hover:text-link-hover @focus",
       "variants": {
         "underline": {
           "hover": "hover:underline",
@@ -181,7 +182,7 @@
       }
     },
     "badge": {
-      "base": "inline-flex h-6 items-center rounded-md px-2 text-body-sm whitespace-nowrap",
+      "base": "inline-flex h-6 items-center px-2 text-body-sm whitespace-nowrap",
       "variants": {
         "tone": {
           "primary": "bg-primary text-primary-foreground",
@@ -271,15 +272,15 @@
       }
     },
     "button": {
-      "base": "inline-flex items-center justify-center gap-2 cursor-pointer @focus @disabled rounded-md font-semibold whitespace-nowrap text-body-sm",
+      "base": "inline-flex items-center justify-center gap-2 cursor-pointer @focus @disabled font-semibold whitespace-nowrap text-body-sm",
       "slots": {
         "form": "inline-block"
       },
       "variants": {
         "variant": {
           "primary": null,
-          "outline": "border-thin border-border hover:bg-muted",
-          "ghost": "hover:bg-muted"
+          "outline": "border-thin border-input hover:bg-muted-hover",
+          "ghost": "hover:bg-muted-hover"
         },
         "tone": {
           "default": null,
@@ -342,7 +343,7 @@
       ]
     },
     "input": {
-      "base": "w-full rounded-md border-thin border-border h-control-md px-3 py-1 text-body placeholder:text-muted-foreground focus:border-primary focus:ring-primary focus-visible:border-transparent @focus @disabled @invalid"
+      "base": "w-full border-thin border-input h-control-md px-3 py-1 text-body placeholder:text-muted-foreground focus:border-input focus:ring-0 @focus @disabled @invalid"
     },
     "select": {
       "slots": {
@@ -370,7 +371,7 @@
       }
     },
     "checkbox": {
-      "base": "inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center rounded-md border-thin border-border bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary @focus @disabled @invalid",
+      "base": "inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center border-thin border-input bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary @focus @disabled @invalid",
       "slots": {
         "indicator": "group hidden data-checked:inline-flex data-indeterminate:inline-flex",
         "check": "contents group-data-indeterminate:hidden",
@@ -392,10 +393,10 @@
       }
     },
     "surface": {
-      "base": "break-words rounded-md @empty @current_time",
+      "base": "break-words @empty @current_time",
       "variants": {
         "variant": {
-          "raised": "border-thin border-border bg-background shadow-raised",
+          "raised": "border-thin border-border bg-background",
           "outline": "border-thin border-border",
           "muted": "bg-muted text-foreground"
         },
@@ -417,7 +418,7 @@
       "base": "break-words",
       "variants": {
         "level": {
-          "floating": "rounded-md border-thin border-border bg-background text-foreground shadow-floating",
+          "floating": "border-thin border-border bg-background text-foreground shadow-floating",
           "scrim": "bg-scrim"
         }
       }
@@ -447,7 +448,7 @@
       "base": "flex h-topbar-height items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter"
     },
     "alert": {
-      "base": "flex items-center justify-between gap-3 rounded-md border-thin border-border p-4 bg-muted text-muted-foreground",
+      "base": "flex items-center justify-between gap-3 border-thin border-border p-4 bg-muted text-muted-foreground",
       "slots": {
         "column": "flex min-w-0 flex-col gap-2",
         "row": "flex min-w-0 items-center gap-2",
@@ -457,7 +458,7 @@
       }
     },
     "nav_item": {
-      "base": "inline-flex items-center gap-2 rounded-md px-3 py-2 text-body @focus text-muted-foreground hover:bg-muted hover:text-foreground @current"
+      "base": "inline-flex items-center gap-2 px-3 py-2 text-body @focus text-muted-foreground @hover @current"
     },
     "tab": {
       "base": "inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-body-sm font-semibold text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
@@ -468,7 +469,7 @@
       }
     },
     "menu_item": {
-      "base": "flex w-full h-control-sm items-center gap-2 rounded-md px-3 text-left text-body @current @focus",
+      "base": "flex w-full h-control-sm items-center gap-2 px-3 text-left text-body @current @focus",
       "variants": {
         "tone": {
           "default": "text-foreground @highlighted",
@@ -480,9 +481,9 @@
       }
     },
     "segment": {
-      "base": "inline-flex h-control-md items-center gap-1 rounded-md bg-track p-1",
+      "base": "inline-flex h-control-md items-center gap-1 bg-track p-1",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-body-sm font-semibold text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground data-checked:shadow-raised @focus"
+        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap px-3 py-1 text-body-sm font-semibold text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground @focus"
       }
     },
     "table_row": {
@@ -864,7 +865,7 @@
         "footer": "mt-8 mb-4 px-gutter text-center",
         "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-gutter",
         "login": "flex min-h-screen items-center justify-center bg-muted",
-        "login_notice": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md rounded-md shadow-floating"
+        "login_notice": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md shadow-floating"
       }
     },
     "landing": {

@@ -8,7 +8,7 @@ module Ui
       render_form(Room.new) { |f| f.field(:name, hint: "Shown on the agenda") { f.text_field :name } }
 
       assert_selector "ui-field.flex-col.gap-2 > ui-field-label > label[for=room_name]"
-      assert_selector "ui-field-label + input#room_name.border-border"
+      assert_selector "ui-field-label + input#room_name.border-input"
       assert_selector "ui-field-description > p", text: "Shown on the agenda"
     end
 

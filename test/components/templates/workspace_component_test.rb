@@ -11,8 +11,8 @@ module Templates
       end
 
       assert_selector "h1", text: "議程編輯"
-      assert_selector ".rounded-md ui-toolbar[aria-label='日期']"
-      assert_selector ".rounded-md", text: "Work area"
+      assert_selector ".border-border.bg-background ui-toolbar[aria-label='日期']"
+      assert_selector ".border-border.bg-background", text: "Work area"
     end
 
     test "shows the empty state in place of the work area" do

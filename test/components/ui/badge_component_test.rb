@@ -15,7 +15,7 @@ module Ui
       %i[primary info].each do |tone|
         render_inline(BadgeComponent.new(tone:)) { "Tag" }
 
-        assert_selector "span.inline-flex.h-6.rounded-md.text-body-sm.whitespace-nowrap"
+        assert_selector "span.inline-flex.h-6.text-body-sm.whitespace-nowrap"
       end
     end
 

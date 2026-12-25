@@ -13,7 +13,7 @@ module Templates
       assert_selector "h1", text: "標籤"
       assert_no_selector "h2"
       assert_link "新增標籤", href: "/new"
-      assert_selector "div.rounded-md table thead th", text: "名稱"
+      assert_selector "div.border-border.bg-background table thead th", text: "名稱"
     end
 
     test "shows the empty state in place of the table" do

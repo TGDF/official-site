@@ -11,8 +11,8 @@ module Templates
       end
 
       assert_selector "h1", text: "編輯標籤"
-      assert_selector "div:has(> h1) ~ div.rounded-md", text: "Form"
-      assert_no_selector ".rounded-md", text: "EN"
+      assert_selector "div:has(> h1) ~ div.border-border.bg-background", text: "Form"
+      assert_no_selector ".border-border.bg-background", text: "EN"
     end
   end
 end
