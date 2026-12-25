@@ -478,8 +478,7 @@ A view writes no margin and no look. Markup repeated on two or more views belong
 
 | `width:` | Places the section |
 |---|---|
-| `contained` | In the page's container |
-| `inset` | Inset from the page's edge, with the container inside |
+| `contained` | In the page's container, so every section shares its edges |
 | `full` | Across the full width, such as a strip or a slider |
 
 `spacing:` is a step of the spacing scale, `4`, `8` or `16`, or `none`.

@@ -1,4 +1,4 @@
-<%= tag.div(**@html, class: look(:stack, gap: 4, class: look(:container, gutter: :none, class: @html[:class])),
+<%= tag.div(**@html, class: look(:agenda_day, class: @html[:class]),
                      data: { density: "compact", controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
   <%= render Ui::HeadingComponent.new(level: 2, size: :md, class: "text-center") do %>
     <%= @day.label %>

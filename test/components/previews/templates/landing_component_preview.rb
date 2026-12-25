@@ -4,8 +4,8 @@ module Templates
   # @logical_path templates
   # @display theme front
   # A front page: a visually hidden h1 naming it, then sections one after another. Each section is
-  # placed by its width, in the page's container, inset by the gutter or across the full width as a
-  # strip, and spaced from its neighbours by its spacing, so a page writes no margin.
+  # placed by its width, in the page's container or across the full width as a strip, and spaced from
+  # its neighbours by its spacing, so a page writes no margin.
   #
   # - Level: Template
   # - Used in: every front page but a news article and a speaker: app/views/pages, news/index,

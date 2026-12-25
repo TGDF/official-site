@@ -710,6 +710,11 @@
       }
     },
     "agenda_day": {
+      "base": [
+        { "ref": "stack", "gap": "4" },
+        { "ref": "container", "gutter": "none" },
+        "lg:px-gutter"
+      ],
       "slots": {
         "grid": "flex flex-col gap-2 lg:grid lg:gap-1",
         "room": [
@@ -798,7 +803,7 @@
     "section": {
       "base": "break-words",
       "slots": {
-        "heading_row": "container mx-auto my-8 text-center",
+        "heading_row": "container mx-auto px-gutter my-8 text-center",
         "prose_body": "container mx-auto px-gutter my-8"
       }
     },
@@ -859,30 +864,15 @@
     "landing": {
       "variants": {
         "width": {
-          "contained": {
-            "root": "container mx-auto px-gutter"
-          },
-          "inset": {
-            "root": "mx-gutter",
-            "inner": "container mx-auto"
-          },
+          "contained": "container mx-auto px-gutter",
           "full": null
         },
         "spacing": {
           "none": null,
-          "4": {
-            "root": "my-4"
-          },
-          "8": {
-            "root": "my-8"
-          },
-          "16": {
-            "root": "my-16"
-          }
+          "4": "my-4",
+          "8": "my-8",
+          "16": "my-16"
         }
-      },
-      "slots": {
-        "inner": null
       },
       "defaults": {
         "width": "contained",

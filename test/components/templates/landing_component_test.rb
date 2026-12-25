@@ -29,13 +29,6 @@ module Templates
       assert_equal look(:landing, spacing: 8, class: "empty:hidden"), page.find("section#sponsors", text: "Sponsors")[:class]
     end
 
-    test "insets a section by the gutter with the container inside" do
-      render_inline(LandingComponent.new) { |page| page.with_section(width: :inset, spacing: 16) { "News" } }
-
-      assert_equal look(:landing, width: :inset, spacing: 16), page.find("div > div", text: "News").find(:xpath, "..")[:class]
-      assert_equal look(:landing, :inner, width: :inset), page.find("div > div", text: "News")[:class]
-    end
-
     private
 
     def look(...) = ApplicationController.helpers.look(...)
