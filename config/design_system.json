@@ -2,7 +2,7 @@
   "classes": {
     "layout": [
       "block|inline-block|inline|flex|inline-flex|grid|inline-grid|contents|hidden|table|table-row|table-cell|flow-root|list-item",
-      "static|fixed|absolute|relative|sticky|isolate|container|visible|invisible",
+      "static|fixed|absolute|relative|sticky|isolate|visible|invisible",
       "(?:inset(?:-[xy])?|top|right|bottom|left|start|end)-(?:0|auto|full)",
       "overflow(?:-[xy])?-(?:auto|hidden|visible|scroll|clip)|overscroll(?:-[xy])?-(?:auto|contain|none)",
       "object-(?:cover|contain|fill|none|scale-down|center|top|bottom|left|right)|aspect-(?:auto|square|video)",
@@ -18,6 +18,7 @@
       "sr-only|not-sr-only|(?:group|peer)(?:/[a-z-]+)?"
     ],
     "keywords": [
+      "container",
       "list-inside",
       "list-disc",
       "underline",
@@ -568,7 +569,7 @@
       "variants": {
         "gutter": {
           "page": "px-gutter",
-          "none": null
+          "lg": "lg:px-gutter"
         }
       },
       "defaults": {
@@ -712,8 +713,7 @@
     "agenda_day": {
       "base": [
         { "ref": "stack", "gap": "4" },
-        { "ref": "container", "gutter": "none" },
-        "lg:px-gutter"
+        { "ref": "container", "gutter": "lg" }
       ],
       "slots": {
         "grid": "flex flex-col gap-2 lg:grid lg:gap-1",
@@ -796,20 +796,20 @@
     "navigation": {
       "slots": {
         "header": "sticky top-0 z-sticky bg-background",
-        "bar": "group/menu flex flex-wrap items-center justify-between gap-x-4 px-gutter py-2",
+        "bar": [{ "ref": "container" }, "group/menu flex flex-wrap items-center justify-between gap-x-4 py-2"],
         "logo": "flex h-site-logo-height items-center"
       }
     },
     "section": {
       "base": "break-words",
       "slots": {
-        "heading_row": "container mx-auto px-gutter my-8 text-center",
-        "prose_body": "container mx-auto px-gutter my-8"
+        "heading_row": [{ "ref": "container" }, "my-8 text-center"],
+        "prose_body": [{ "ref": "container" }, "my-8"]
       }
     },
     "breadcrumb": {
       "slots": {
-        "list": "flex flex-wrap gap-x-2 px-4",
+        "list": [{ "ref": "container" }, "flex flex-wrap gap-x-2"],
         "separator": [
           {
             "ref": "text"
@@ -851,7 +851,7 @@
     },
     "proposal_form": {
       "slots": {
-        "body": "container mx-auto px-gutter py-8"
+        "body": [{ "ref": "container" }, "py-8"]
       }
     },
     "shell": {
@@ -864,7 +864,7 @@
     "landing": {
       "variants": {
         "width": {
-          "contained": "container mx-auto px-gutter",
+          "contained": [{ "ref": "container" }],
           "full": null
         },
         "spacing": {
@@ -880,7 +880,7 @@
       }
     },
     "article": {
-      "base": "container mx-auto my-8 flex flex-col gap-8 px-gutter lg:flex-row",
+      "base": [{ "ref": "container" }, "my-8 flex flex-col gap-8 lg:flex-row"],
       "slots": {
         "main": "lg:basis-2/3",
         "aside": "flex flex-col gap-6 lg:basis-1/3",
@@ -888,7 +888,7 @@
       }
     },
     "profile": {
-      "base": "container mx-auto my-8 px-gutter",
+      "base": [{ "ref": "container" }, "my-8"],
       "slots": {
         "row": "flex flex-col lg:flex-row lg:gap-8",
         "media": "lg:w-1/4",
@@ -896,7 +896,7 @@
         "name": "my-2",
         "description": "my-4",
         "sessions": "my-16",
-        "sessions_inner": "container mx-auto px-gutter",
+        "sessions_inner": [{ "ref": "container" }],
         "sessions_title": "my-4",
         "sessions_rule": "mb-6",
         "sessions_list": "flex flex-col gap-4"

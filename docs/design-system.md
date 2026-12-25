@@ -213,6 +213,8 @@ An icon that must look level with the text beside it takes the `inline` size, wh
 
 A content width comes from a `--container-*` token or the page's `container`.
 
+The `container` look holds the page's edges: the site header, the breadcrumb and every section refer to it, so they line up at every width. The class is a look, so a view cannot write it, and no other entry may. A band's ground may run the full width; what stands on it keeps the edges. Its `gutter` is `page`, or `lg` for the agenda, whose bands run the full width on phones.
+
 ### Image
 
 An image's box comes from its variant in `ImageVariants`, so every size an image is shown at has a name there. A picture takes one of four ratios, with both sides a multiple of 8.

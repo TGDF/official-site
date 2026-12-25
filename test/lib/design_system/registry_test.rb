@@ -113,6 +113,18 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
     end
   end
 
+  # The page's edges are one decision, so whatever stands in them refers to the look that holds it.
+  test "only the container look places content in the page's container" do
+    registry = DesignSystem::Registry.load(Rails.root)
+    looks = JSON.parse(Rails.root.join(DesignSystem::Registry::CONFIG).read).fetch("looks")
+    writers = looks.select do |name, spec|
+      DesignSystem::Look.new(name, spec, registry).enum_for(:each_string).any? { |_, part| part.split.any? { DesignSystem::Classifier.bare(it) == "container" } }
+    end
+
+    assert_equal %w[container], writers.keys
+    assert_raises(DesignSystem::Registry::Error) { registry.layout("container") }
+  end
+
   test "loads the project's registry" do
     assert_includes DesignSystem::Registry.load(Rails.root).names, "button"
   end
