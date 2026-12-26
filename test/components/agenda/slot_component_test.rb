@@ -24,7 +24,7 @@ module Agenda
       assert_selector "article [data-testid=slot-rooms]", text: "R1"
     end
 
-    test "names several speakers without their titles, and no language when nothing is interpreted" do
+    test "names several speakers without their titles, and no language when it is the page's" do
       @talk.update!(translated_language: nil)
       SessionSpeaker.create!(session: @talk, speaker: Speaker.create!(name: "第二位", title: "製作人", slug: "second", description: "介紹", avatar: fixture_file_upload("Aotoki.jpg")))
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.reload.id), rooms: "R1"))
@@ -32,6 +32,13 @@ module Agenda
       assert_selector "article p", text: "#{speakers(:speaker).name}、第二位"
       assert_no_text "製作人"
       assert_no_text "ZH"
+    end
+
+    test "names a language that is not the page's without interpretation" do
+      @talk.update!(translated_language: nil)
+      I18n.with_locale(:en) { render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.reload.id), rooms: "R1")) }
+
+      assert_selector "article span:has(> svg[data-icon=languages])", text: "ZH"
     end
 
     test "names its time unless it is untimed, where a break still names its end below lg" do

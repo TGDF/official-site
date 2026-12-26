@@ -67,11 +67,17 @@ class SessionItemComponentTest < ViewComponent::TestCase
     assert_equal "EN → ZH 演講附帶中文字幕", facts["languages"]
   end
 
-  test "says nothing of language when it is not interpreted" do
-    @session.assign_attributes(language: "ZH", translated_language: nil)
-    render_inline(SessionItemComponent.new(session: @session))
+  test "names a language without interpretation only when it is not the page's" do
+    { "zh-TW" => { "ZH" => nil, "EN" => "英文" }, "en" => { "ZH" => "Mandarin/Chinese", "EN" => nil } }.each do |locale, names|
+      names.each do |language, name|
+        @session.assign_attributes(language:, translated_language: nil)
+        I18n.with_locale(locale) { render_inline(SessionItemComponent.new(session: @session)) }
 
-    assert_nil facts["languages"]
+        if name then assert_equal name, facts["languages"]
+        else assert_nil facts["languages"]
+        end
+      end
+    end
   end
 
   test "lists its tags" do

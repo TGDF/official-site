@@ -76,7 +76,7 @@ module Agenda
 
     def tags = tba?(:session) ? [] : @session&.tags.to_a
 
-    def languages = (@session.languages if @session.translated? && !tba?(:session))
+    def languages = (@session.languages if @session.foreign_to?(I18n.locale) && !tba?(:session))
 
     # The plain form's heading, linked to the first speaker unless it is inside the slot's own link.
     def heading
