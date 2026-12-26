@@ -233,7 +233,8 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Ticket plans | `strip` `muted` | `muted`, flat, without its bottom left corner |
 | Site header, hero and footer | `navigation`, `hero`, `footer` | The year's dark colour, flat, as an `inverse` region |
 | The bar naming a picture | `strip` `brand` | The brand, flat, without its corner |
-| Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
+| Segment track | `segment` `default` | `track`, flat; dark enough for the white checked option to stand out |
+| Segment track of a front filter | `segment` `primary` | `muted`, flat; the checked option is `primary` with cut corners |
 
 Every surface is square and takes one padding on all sides, `xs` to `xl`. A strip crosses the page, so its `size:` is only the space above and below; its content keeps its own space at the sides. A ground only one part has, such as the sidebar's, is written in that part's entry.
 
@@ -549,7 +550,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Text` | — | Text at a size and tone, a label or a hint |
 | `Prose` | — | Rich text from the editor |
 | `Link` | Native `<a>` | Goes to another page |
-| `Badge` | — | A short grey label on a record, such as its language |
+| `Badge` | — | A short label on a record, such as a tag; `secondary` with an icon is the one a reader looks for |
 | `Ribbon` | — | A label on a slanted band: on a card's edge, as a section's title or the current page |
 | `StatusIndicator` | — | A record's state: a word behind a filled or hollow square |
 | `Icon` | — | A Lucide icon beside the text naming it |
@@ -579,7 +580,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `PageHeader` | — | An admin page's title, count and description, and its actions |
 | `SectionHeader` | — | The title of a part of a front page: a ribbon, a note and a hatched rule |
 | `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
-| `SegmentedControl` | Segmented Control | Picks one setting of a view |
+| `SegmentedControl` | Segmented Control | Picks one setting of a view; `primary` on the front |
 | `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a trigger showing an avatar or a label |
 | `SidebarGroup` | Collapsible | Navigation entries that expand |

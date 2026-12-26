@@ -194,7 +194,16 @@
       }
     },
     "badge": {
-      "base": "inline-flex h-6 items-center bg-muted-foreground px-2 text-body-sm text-background whitespace-nowrap"
+      "base": "inline-flex h-6 items-center gap-1 px-2 text-body-sm whitespace-nowrap",
+      "variants": {
+        "tone": {
+          "default": "bg-background text-muted-foreground",
+          "secondary": "bg-secondary text-secondary-foreground"
+        }
+      },
+      "defaults": {
+        "tone": "default"
+      }
     },
     "ribbon": {
       "base": "inline-flex max-w-full flex-wrap items-center gap-x-2 font-semibold",
@@ -577,9 +586,24 @@
       }
     },
     "segment": {
-      "base": "inline-flex h-control-md items-center gap-1 bg-track p-1",
+      "base": "inline-flex h-control-md",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap px-3 py-1 text-body-sm font-semibold text-muted-foreground @quiet data-checked:bg-background data-checked:text-foreground @focus"
+        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap text-body-sm font-semibold text-muted-foreground @quiet @focus"
+      },
+      "variants": {
+        "tone": {
+          "default": {
+            "root": "items-center gap-1 bg-track p-1",
+            "item": "px-3 py-1 data-checked:bg-background data-checked:text-foreground"
+          },
+          "primary": {
+            "root": "bg-muted",
+            "item": "px-4 data-checked:cut-sm data-checked:cut-fill-primary data-checked:text-primary-foreground"
+          }
+        }
+      },
+      "defaults": {
+        "tone": "default"
       }
     },
     "table_row": {

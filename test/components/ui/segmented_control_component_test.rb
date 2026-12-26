@@ -24,6 +24,13 @@ module Ui
       assert_equal DesignSystem.registry.look(:segment), page.find("ui-segmented-control")[:class]
     end
 
+    test "draws its track and every option in its tone" do
+      render_inline(SegmentedControlComponent.new(label: "會議室", name: "room", tone: :primary)) { |control| control.with_item(value: 1) { "R1" } }
+
+      assert_equal DesignSystem.registry.look(:segment, tone: :primary), page.find("ui-segmented-control")[:class]
+      assert_equal DesignSystem.registry.look(:segment, :item, tone: :primary), page.find("ui-segmented-control-item")[:class]
+    end
+
     test "leaves the checked mark to ui-sdk, so a refreshed page never marks two options" do
       assert_no_selector "[data-checked]"
     end

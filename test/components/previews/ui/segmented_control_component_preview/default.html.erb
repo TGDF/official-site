@@ -1,4 +1,4 @@
-<%= render Ui::SegmentedControlComponent.new(label: "時間刻度", name: "scale") do |control| %>
+<%= render Ui::SegmentedControlComponent.new(label: "時間刻度", name: "scale", tone:) do |control| %>
   <% [ 5, 10, 15, 30 ].each do |value| %>
     <% control.with_item(value:, checked: value == checked) { "#{value} 分" } %>
   <% end %>

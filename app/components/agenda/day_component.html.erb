@@ -2,7 +2,7 @@
                      data: { density: "compact", controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
   <%= render Ui::SectionHeaderComponent.new(title: @day.label, note: @day.date.to_s, level: 2) %>
   <% if @rooms.size > 1 %>
-    <%= render Ui::SegmentedControlComponent.new(label: t(".filter"), name: "room", class: look(:agenda_day, :filter),
+    <%= render Ui::SegmentedControlComponent.new(label: t(".filter"), name: "room", tone: :primary, class: look(:agenda_day, :filter),
                                                  data: { action: "valuechange->agenda-filter#show" }) do |control| %>
       <% control.with_item(value: ALL_ROOMS, checked: true) { t(".all") } %>
       <% @rooms.each do |room| %>

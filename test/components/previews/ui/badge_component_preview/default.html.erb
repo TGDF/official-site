@@ -1,4 +1,4 @@
-<p>
-  <%= render(Ui::BadgeComponent.new) { text } %>
+<%= render Ui::SurfaceComponent.new(variant: :muted, padding: :md) do %>
+  <%= render(Ui::BadgeComponent.new(tone:, icon:)) { text } %>
   <%= render(Ui::BadgeComponent.new) { "美術" } %>
-</p>
+<% end %>

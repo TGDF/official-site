@@ -11,9 +11,10 @@ module Ui
   # - Kind: Forms
   # - Used in: app/components/agenda/editor_component.html.erb, app/components/agenda/day_component.html.erb
   class SegmentedControlComponentPreview < ViewComponent::Preview
-    # The agenda editor's time scale with 15 minutes checked.
-    def default
-      render_with_template(locals: { checked: 15 })
+    # The agenda editor's time scale with 15 minutes checked; `primary` is the front's room filter.
+    # @param tone select {{ DesignSystem.registry.values(:segment, :tone) }}
+    def default(tone: :default)
+      render_with_template(locals: { checked: 15, tone: tone.to_sym })
     end
   end
 end

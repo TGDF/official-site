@@ -10,8 +10,10 @@ module Ui
   class BadgeComponentPreview < ViewComponent::Preview
     # Labels in a session's line, as on the agenda.
     # @param text text
-    def default(text: "遊戲設計")
-      render_with_template(locals: { text: })
+    # @param tone select {{ DesignSystem.registry.values(:badge, :tone) }}
+    # @param icon text
+    def default(text: "EN → ZH", tone: :secondary, icon: "languages")
+      render_with_template(locals: { text:, tone: tone.to_sym, icon: icon.presence })
     end
   end
 end
