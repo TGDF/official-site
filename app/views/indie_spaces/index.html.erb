@@ -1,9 +1,7 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(current_site.slider_variant)) } } %>
-<% content_for :disable_breadcrumb, true %>
-<%= render Templates::LandingComponent.new(title: t('shared.nav.indie_spaces')) do |page| %>
-  <% page.with_section(width: :full) do %>
-    <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) %>
-  <% end %>
+<% breadcrumb :indie_spaces %>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(**page_hero(title: t('shared.nav.indie_spaces'), word: t('shared.nav.indie_spaces', locale: :en), slide: @sliders.first)) %>
   <% if current_site.indie_space_apply_mode? %>
     <% page.with_section(spacing: 4) do %>
       <%= render Ui::EmbedComponent.new(src: current_site.indie_space_form_url, title: t('.form_title'), kind: :form, height: 539, id: "JotFormIFrame") %>

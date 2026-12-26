@@ -13,16 +13,15 @@
     <%= stylesheet_link_tag    'theme', media: 'all', 'data-turbo-track': 'reload' %>
     <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
   </head>
-  <body data-theme="front" <%= tag.attributes(style: palette_style) %>>
-    <%= render NavigationComponent.new(current_site: current_site, current_locale: current_locale) do |c| %>
+  <body data-theme="front" class="flex min-h-screen flex-col" <%= tag.attributes(style: palette_style) %>>
+    <%= render NavigationComponent.new(current_site: current_site, current_locale: current_locale, slide: key_slide) do |c| %>
       <% c.with_primary_items(primary_menu_items) %>
       <% c.with_secondary_items(secondary_menu_items) %>
     <% end %>
-    <main>
-      <%= render Ui::BreadcrumbComponent.new(breadcrumbs: breadcrumbs) %>
+    <main class="flex-1">
       <%= yield %>
     </main>
-    <%= render FooterComponent.new %>
+    <%= render FooterComponent.new(current_site: current_site, items: primary_menu_items, slide: key_slide) %>
     <%= render 'shared/google_analytics' if current_site.google_analytics_id.present? %>
   </body>
 </html>

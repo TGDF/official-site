@@ -23,6 +23,7 @@ module Templates
       end
     end
 
+    renders_one :hero, "HeroComponent"
     renders_one :media
     renders_one :sessions, SessionsComponent
 

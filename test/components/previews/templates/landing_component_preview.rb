@@ -3,7 +3,7 @@
 module Templates
   # @logical_path templates
   # @display theme front
-  # A front page: a visually hidden h1 naming it, then sections one after another. Each section is
+  # A front page: its Hero, or a visually hidden h1 naming it, then sections one after another. Each section is
   # placed by its width, in the page's container or across the full width as a strip, and spaced from
   # its neighbours by its spacing, so a page writes no margin.
   #

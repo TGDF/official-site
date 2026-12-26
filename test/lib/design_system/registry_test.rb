@@ -106,23 +106,23 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
 
     looks.each do |name, spec|
       spec.fetch("variants", {}).slice("size", "padding").each do |axis, values|
-        steps = values.compact.transform_values { |classes| classes.split.map { it[/\A[a-z]+/] }.sort }
+        steps = values.compact.transform_values { |classes| (classes.is_a?(Hash) ? classes.values.join(" ") : classes).split.map { it[/\A[a-z]+/] }.sort }
 
         assert_operator steps.values.uniq.size, :<=, 1, "#{name}.#{axis}: #{steps}"
       end
     end
   end
 
-  # The page's edges are one decision, so whatever stands in them refers to the look that holds it.
-  test "only the container look places content in the page's container" do
+  # The page's edges are one decision, so whatever stands in them at every width refers to the look that holds it.
+  test "only the container look places content between the page's edges" do
     registry = DesignSystem::Registry.load(Rails.root)
     looks = JSON.parse(Rails.root.join(DesignSystem::Registry::CONFIG).read).fetch("looks")
     writers = looks.select do |name, spec|
-      DesignSystem::Look.new(name, spec, registry).enum_for(:each_string).any? { |_, part| part.split.any? { DesignSystem::Classifier.bare(it) == "container" } }
+      DesignSystem::Look.new(name, spec, registry).enum_for(:each_string).any? { |_, part| part.split.include?("px-gutter") }
     end
 
     assert_equal %w[container], writers.keys
-    assert_raises(DesignSystem::Registry::Error) { registry.layout("container") }
+    assert_raises(DesignSystem::Registry::Error) { registry.layout("px-gutter") }
   end
 
   test "loads the project's registry" do

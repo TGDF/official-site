@@ -6,7 +6,7 @@ module Ui
   # colours: text, links, rules and focus outlines draw in the strip's foreground, and a primary button
   # in the secondary colour. The size is its space above and below; its content keeps
   # its own space at the sides, as the page's container does. `cut:` takes its bottom right corner off, as
-  # the bar naming a picture has. Marked `aria-current="time"`, a strip turns
+  # the bar naming a picture has, or a muted one's bottom left corner. Marked `aria-current="time"`, a strip turns
   # to the secondary colour, as the agenda's start time does while its slots run.
   class StripComponent < ViewComponent::Base
     include LooksHelper

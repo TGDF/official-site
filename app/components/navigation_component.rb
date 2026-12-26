@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# Navigation: the sticky site header, with the logo, the page links, the language switch and the
-# calls to action. Below xl the menus collapse behind the toggle on ui-sdk Collapsible, so the full
-# item set never crowds the row in either language; from xl the menu-breakpoint glue keeps them open
+# Navigation: the sticky site header on the year's dark colour, with the logo, the page links, the language switch and the
+# calls to action. Below xl the first call to action stays in the bar and the menus open from
+# the toggle over the whole screen, on ui-sdk Collapsible, ending in the key visual; from xl the menu-breakpoint glue keeps them open
 # as one row. `open` renders them expanded, as the toggle shows them.
 class NavigationComponent < ViewComponent::Base
   include LooksHelper
@@ -10,7 +10,7 @@ class NavigationComponent < ViewComponent::Base
   # The breakpoint from which the menus show as a row, matching the `xl:` classes.
   ROW_MEDIA = "(min-width: 80rem)"
 
-  renders_many :primary_items, "Ui::NavItemComponent"
+  renders_many :primary_items, ->(**item) { Ui::NavItemComponent.new(**item, marker: :ribbon) }
   # A call to action from the site's secondary menu, as a Button; a hidden or incomplete item renders
   # nothing.
   renders_many :secondary_items, lambda { |name:, path:, visible: true, target: nil|
@@ -21,11 +21,12 @@ class NavigationComponent < ViewComponent::Base
 
   attr_reader :current_site, :current_locale
 
-  def initialize(current_site:, current_locale:, open: false)
+  def initialize(current_site:, current_locale:, slide: nil, open: false)
     super()
 
     @current_site = current_site
     @current_locale = current_locale
+    @slide = slide
     @open = open
   end
 

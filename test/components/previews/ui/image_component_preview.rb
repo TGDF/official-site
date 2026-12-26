@@ -17,11 +17,12 @@ module Ui
     include PreviewImages
 
     # A speaker avatar at the 384px variant; full width stretches it across its frame, and a cut takes
-    # its corner off on the front.
+    # its corner off on the front. The inverse tone draws a logo white.
     # @param width select {{ DesignSystem.registry.values(:image, :width) }}
     # @param cut select {{ DesignSystem.registry.values(:image, :cut) }}
-    def default(width: :auto, cut: :none)
-      render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym, cut: cut.to_sym))
+    # @param tone select {{ DesignSystem.registry.values(:image, :tone) }}
+    def default(width: :auto, cut: :none, tone: :default)
+      render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym, cut: cut.to_sym, tone: tone.to_sym))
     end
   end
 end

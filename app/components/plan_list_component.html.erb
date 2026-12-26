@@ -1,5 +1,5 @@
 <%= render Ui::SectionComponent.new(title: t(".#{section_name}"), level: 2, id: "ticket", **@html) do %>
-  <%= render Ui::StripComponent.new(tone: :muted, size: :lg) do %>
+  <%= render Ui::StripComponent.new(tone: :muted, size: :lg, cut: :lg, class: look(:plan_list, :ground)) do %>
     <div class="<%= look(:grid, gap: 12, class: look(:container, class: "lg:grid-cols-3")) %>">
       <% if content? %>
         <%= content %>

@@ -1,23 +1,29 @@
-<header class="<%= look(:navigation, :header) %>">
+<header class="<%= look(:navigation, :header) %>" data-tone="inverse">
   <nav id="main-menu">
     <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
-      <%= render Ui::LinkComponent.new(href: root_path, underline: :none, class: "inline-block") do %>
+      <%= render Ui::LinkComponent.new(href: root_path, underline: :none, class: "inline-block shrink-0 mr-auto xl:mr-0") do %>
         <%= tag.span(class: look(:navigation, :logo)) do %>
-          <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name) %>
+          <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name, tone: :inverse, class: "max-h-full w-auto") %>
         <% end %>
       <% end %>
+      <% calls_to_action.first(1).each do |key, url| %>
+        <%= render(Ui::ButtonComponent.new(href: url, target: "_blank", class: "xl:hidden")) { t(".#{key}") } %>
+      <% end %>
       <ui-collapsible-trigger class="xl:hidden">
-        <%= render Ui::ButtonComponent.new(variant: :outline, size: :sm, icon: "bars", aria: { label: t(".menu"), expanded: open?.to_s, controls: "main-menu-items" }) %>
+        <%= render Ui::ButtonComponent.new(variant: :ghost, size: :md, aria: { label: t(".menu"), expanded: open?.to_s, controls: "main-menu-items" }) do %>
+          <span class="flex group-data-open/menu:hidden"><%= render Ui::IconComponent.new(name: "bars", size: :lg) %></span>
+          <span class="hidden group-data-open/menu:flex"><%= render Ui::IconComponent.new(name: "times", size: :lg) %></span>
+        <% end %>
       </ui-collapsible-trigger>
-      <%= tag.ui_collapsible_panel(id: "main-menu-items", class: "grow basis-full max-xl:hidden max-xl:group-data-open/menu:block xl:flex xl:basis-auto xl:items-center") do %>
-        <ul class="flex flex-col xl:flex-row">
+      <%= tag.ui_collapsible_panel(id: "main-menu-items", class: look(:navigation, :panel)) do %>
+        <ul class="<%= look(:navigation, :items) %>">
           <% primary_items.map(&:to_s).compact_blank.each do |item| %>
-            <li><%= item %></li>
+            <li><%= item %><%= render Ui::SeparatorComponent.new(class: "xl:hidden") %></li>
           <% end %>
         </ul>
-        <ul class="<%= look(:stack, gap: 2, class: "ml-auto xl:flex-row xl:items-center") %>">
-          <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale)) %></li>
+        <ul class="<%= look(:navigation, :actions) %>">
+          <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale), marker: :ribbon) %></li>
           <% secondary_items.map(&:to_s).compact_blank.each do |button| %>
             <li><%= button %></li>
           <% end %>
@@ -25,6 +31,7 @@
             <li><%= render(Ui::ButtonComponent.new(href: url, target: "_blank")) { t(".#{key}") } %></li>
           <% end %>
         </ul>
+        <%= render Ui::KeyVisualComponent.new(slide: @slide, variant: current_site.slider_variant, edge: :bottom, class: look(:navigation, :visual)) %>
       <% end %>
     <% end %>
   </nav>

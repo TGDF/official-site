@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Slider: the carousel at the top of a page, on ui-sdk Carousel. Each slide shows for its own
+# Slider: the carousel at the top of the home page, on ui-sdk Carousel. Each slide shows for its own
 # interval: the carousel starts at the first slide's, and the slide-interval glue sets the next
 # slide's as the page changes. `variant` is the size the year's slides are drawn at. A page without slides of its own shows the default slide.
 class SliderComponent < ViewComponent::Base

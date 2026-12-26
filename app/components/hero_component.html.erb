@@ -1,0 +1,16 @@
+<div class="<%= look(:hero, size:) %>">
+  <div class="<%= look(:hero, :plane, size:) %>" data-tone="inverse">
+    <% if @word %>
+      <div class="<%= look(:hero, :word, size:) %>" aria-hidden="true"><%= render(Ui::TextComponent.new(size: :"display-lg", tone: :watermark)) { @word.upcase } %></div>
+    <% end %>
+  </div>
+  <%= render Ui::KeyVisualComponent.new(slide: @slide, variant: @variant, class: look(:hero, :visual, size:)) %>
+  <div class="<%= look(:hero, :text, size:) %>" data-tone="inverse">
+    <div class="<%= look(:hero, :column, size:) %>">
+      <%= render Ui::BreadcrumbComponent.new(breadcrumbs: @breadcrumbs) if @breadcrumbs %>
+      <% if @title %>
+        <%= render(Ui::HeadingComponent.new(level: 1, size: :display)) { @title } %>
+      <% end %>
+    </div>
+  </div>
+</div>

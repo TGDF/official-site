@@ -2,11 +2,10 @@
 <% description t('.description') %>
 <% breadcrumb :speakers %>
 <%= render Templates::LandingComponent.new do |page| %>
-  <% page.with_section(width: :full) do %>
-    <%= render Ui::SectionComponent.new(title: t('.speakers'), level: 1, id: "speakers") do %>
-      <div class="<%= look(:grid, gap: 8, class: look(:container, class: "grid-cols-2 lg:grid-cols-5")) %>">
-        <%= render SpeakerItemComponent.with_collection(@speakers) %>
-      </div>
-    <% end %>
+  <% page.with_hero(**page_hero(title: t('.speakers'), word: t('shared.nav.speakers', locale: :en))) %>
+  <% page.with_section(tag: :section, id: "speakers", spacing: 8) do %>
+    <div class="<%= look(:grid, gap: 8, class: "grid-cols-2 lg:grid-cols-5") %>">
+      <%= render SpeakerItemComponent.with_collection(@speakers) %>
+    </div>
   <% end %>
 <% end %>

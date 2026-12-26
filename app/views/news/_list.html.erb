@@ -1,6 +1,6 @@
-<div class="<%= look(:grid, gap: 12, class: "lg:grid-cols-2") %>">
+<div class="<%= look(:news_list) %>">
   <% news.each_with_index do |entry, index| %>
-    <div class="<%= "lg:col-span-2" if index.zero? %>">
+    <div class="<%= look(:news_list, index.zero? ? :lead : :late) if index.zero? || index.even? %>">
       <%= render NewsItemComponent.new(news: entry, heading_level:, featured: index.zero?) %>
     </div>
   <% end %>

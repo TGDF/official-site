@@ -1,5 +1,6 @@
 <% breadcrumb :news_index %>
-<%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.news', locale: :en))) %>
   <% page.with_section(tag: :section, id: "news", spacing: 8) do %>
     <%= render "news/list", news: @news, heading_level: 2 %>
   <% end %>

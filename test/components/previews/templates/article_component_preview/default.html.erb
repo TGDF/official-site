@@ -1,4 +1,5 @@
 <%= render Templates::ArticleComponent.new do |page| %>
+  <% page.with_hero %>
   <% page.with_related(title: t("news.show.latest_news")) do %>
     <%= render NewsItemComponent.with_collection(latest) %>
   <% end %>

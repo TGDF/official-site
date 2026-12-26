@@ -29,6 +29,24 @@ class NavigationComponentTest < ViewComponent::TestCase
     assert_selector "ui-collapsible[data-controller=menu-breakpoint][data-menu-breakpoint-media-value='(min-width: 80rem)']"
   end
 
+  test "marks the page it is on with a ribbon" do
+    with_request_url("/speakers") do
+      render_inline(NavigationComponent.new(current_site: Site.new(name: "TGDF"), current_locale: nil)) do |navigation|
+        navigation.with_primary_item(name: "講者", path: "/speakers")
+        navigation.with_primary_item(name: "新聞", path: "/news")
+      end
+    end
+
+    assert_equal look(:ribbon, size: :md, tone: :secondary), classes(page.find("a[href='/speakers'][aria-current=page] span"))
+    assert_no_selector "a[href='/news'] span"
+  end
+
+  test "keeps the first call to action beside the toggle below xl" do
+    render_navigation(ticket_buy_link: "https://tickets.example")
+
+    assert_selector "ui-collapsible > a.xl\\:hidden[href='https://tickets.example']", text: "立即購票"
+  end
+
   test "names the logo link after the site" do
     render_navigation
 

@@ -47,16 +47,16 @@
   <% end %>
 <% elsif break? %>
   <%= content_tag(@tag, **attributes) do %>
-    <%= render Ui::SeparatorComponent.new %>
+    <%= render Ui::SeparatorComponent.new(class: look(:agenda_slot, :break_rule)) %>
     <div class="<%= look(:agenda_slot, :break_line) %>">
       <%= render(Ui::TextComponent.new(size: :sm)) { period } %>
       <% if @rooms %>
         <%= render(Ui::TextComponent.new(size: :sm, **test_id("slot-rooms"))) { @rooms } %>
       <% end %>
-      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { heading } %>
+      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:agenda_slot, :break_title))) { heading } %>
       <%= render(Ui::TextComponent.new(size: :sm, tone: :primary, weight: :strong, class: look(:agenda_slot, :now))) { t(".now") } %>
     </div>
-    <%= render Ui::SeparatorComponent.new %>
+    <%= render Ui::SeparatorComponent.new(class: look(:agenda_slot, :break_rule)) %>
     <%= content %>
   <% end %>
 <% else %>

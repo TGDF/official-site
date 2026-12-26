@@ -43,7 +43,7 @@ class HomeWithJavaScriptTest < JavaScriptSystemTestCase
       assert_link "首頁"
       assert_link "English"
     end
-    home, english = [ "首頁", "English" ].map { |name| find_link(name).rect }
+    home, english = [ "首頁", "English" ].map { |name| find_by_id("main-menu-items").find_link(name).rect }
 
     assert_equal home.y, english.y
   end

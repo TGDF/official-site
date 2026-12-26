@@ -17,7 +17,7 @@ module DesignSystem
         %w[spacing] ],
       [ /\A(?:min-|max-)?w-(.+)\z/, %w[container spacing] ],
       [ /\Arounded#{SIDE}-(.+)\z/, %w[radius] ],
-      [ /\A(?:cut-tl|cut-br|corner-tl|cut)-(.+)\z/, %w[cut] ],
+      [ /\A(?:cut-tl|cut-br|cut-bl|corner-tl|slant-(?:band|picture)-(?:top|bottom)|cut)-(.+)\z/, %w[cut] ],
       [ /\Ashadow-(.+)\z/, %w[shadow] ],
       [ /\Az-(.+)\z/, %w[z-index] ],
       [ /\Aopacity-(.+)\z/, %w[opacity] ],

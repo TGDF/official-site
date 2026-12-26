@@ -1,5 +1,6 @@
 <% description t('.description') %>
 <% breadcrumb :sponsors %>
-<%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.sponsors', locale: :en))) %>
   <% page.with_section(tag: :section, id: "sponsors", spacing: 8, class: look(:stack, gap: 8, class: "empty:hidden")) do %><%= render PartnerGroupComponent.with_collection(@sponsor_levels) %><% end %>
 <% end %>

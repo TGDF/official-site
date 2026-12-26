@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Templates
-  # A page reading one article, given as content, above its related entries.
+  # A page reading one article, given as content over the foot of its Hero, above its related entries.
   class ArticleComponent < ViewComponent::Base
     include LooksHelper
 
@@ -23,12 +23,17 @@ module Templates
       end
     end
 
+    renders_one :hero, "HeroComponent"
     renders_one :related, RelatedComponent
 
     def call
-      tag.div(class: look(:article)) do
-        safe_join([ content, (tag.aside(related, class: look(:article, :related)) if related?) ].compact)
-      end
+      # The content runs first, as it is where a caller fills the slots.
+      article = content
+      safe_join([ hero, tag.div(safe_join([ article, aside ].compact), class: look(:article)) ].compact)
     end
+
+    private
+
+    def aside = (tag.aside(related, class: look(:article, :related)) if related?)
   end
 end

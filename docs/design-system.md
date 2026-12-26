@@ -168,9 +168,10 @@ Spacing and sizes share one scale, numbered in Tailwind's units of 4px. A value 
 | `6`, `8` | 24px, 32px | Between molecules; between regions of a page |
 | `12` | 48px | Between records whose parts hang over their edges |
 | `16` | 64px | Between sections of a front page |
+| `24` | 96px | Between rows of pictures whose columns are shifted, and above the footer on a phone |
 | `32` | 128px | A size, such as a room's narrowest column |
 
-A wider box takes Tailwind's container widths `3xs`, `2xs`, `sm`, `md` and `lg`, 256px to 512px, and a share of its row is a fraction, such as `w-1/3`. `--spacing-gutter` is the edge of the page, 16px on the front and 24px in the admin. Embeds are the exception: the site inside sets the least height, so `Ui::EmbedComponent` holds it.
+A wider box takes Tailwind's container widths `3xs`, `2xs`, `sm`, `md` and `lg`, 256px to 512px, and a share of its row is a fraction, such as `w-1/3`. `--spacing-gutter` is the edge of the page: 24px in the admin, and on the front 16px on a phone, 32px from `md`, 64px from `xl` and 96px from 1440px, growing past that to keep the content within 1536px. Embeds are the exception: the site inside sets the least height, so `Ui::EmbedComponent` holds it.
 
 ### Token Names
 
@@ -200,10 +201,13 @@ The front cuts corners and slants labels at 45 degrees; the admin keeps every pa
 |---|---|---|
 | `cut-sm` with `cut-fill-*` | A fill without its top left and bottom right corners | 12px |
 | `cut-br-sm` with `cut-fill-*` | The bar naming a picture, without its bottom right corner | 12px |
+| `cut-bl-lg` with `cut-fill-*` | The ticket plans' ground, without its bottom left corner | 64px |
 | `cut-tl-md`, `cut-tl-lg` | A picture without its top left corner | 32px, 64px |
 | `corner-tl-*` | The bright mark in that corner, on the picture's frame | 0.64 of the cut |
 | `corner-br-*` | The mark in a quiet surface's corner | 16px |
 | `ribbon-*` with `ribbon-corner-*` | A slanted band and its mark, 8px taller than its lines | — |
+| `slant-band-*`, `slant-picture-*` in a `slant-frame` | The key visual behind its bright band, hanging from the top edge or standing on the bottom one | As steep as its frame is high |
+| `slide-crop-top`, `slide-crop-bottom` | The part of a slide the key visual shows | — |
 | `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
 
 A fill is a gradient, not a clipped box, so a focus outline stays whole.
@@ -223,8 +227,9 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Sidebar | `sidebar` `frame` | `background`, flat |
 | Admin page and sign-in ground | `shell` | `muted`, flat; its panels stand out as `background` |
 | Session, news, partner, game | `surface` `muted` | `muted`, flat, its corner marked on the front |
-| Ticket plans | `strip` `muted` | `muted`, flat |
-| Breadcrumb, the bar naming a picture | `strip` `brand` | The brand, flat; the bar without its corner |
+| Ticket plans | `strip` `muted` | `muted`, flat, without its bottom left corner |
+| Site header, hero and footer | `navigation`, `hero`, `footer` | The year's dark colour, flat, as an `inverse` region |
+| The bar naming a picture | `strip` `brand` | The brand, flat, without its corner |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
 Every surface is square and takes one padding on all sides, `xs` to `xl`. A strip crosses the page, so its `size:` is only the space above and below; its content keeps its own space at the sides. A ground only one part has, such as the sidebar's, is written in that part's entry.
@@ -241,9 +246,9 @@ A control's height and an icon's box come from fixed size tokens, so controls si
 
 An icon that must look level with the text beside it takes the `inline` size, which follows that text.
 
-A content width comes from a `--container-*` token or the page's `container`.
+A content width comes from a `--container-*` token or the page's edges.
 
-The `container` look holds the page's edges: the site header, the breadcrumb and every section refer to it, so they line up at every width. The class is a look, so a view cannot write it, and no other entry may. A band's ground may run the full width; what stands on it keeps the edges. Its `gutter` is `page`, or `lg` for the agenda, whose bands run the full width on phones.
+The `container` look holds the page's edges: the site header, the hero, the footer and every section refer to it, so they line up at every width. Its `px-gutter` is a look, so a view cannot write it, and no other entry may at every width. A band's ground may run the full width; what stands on it keeps the edges.
 
 ### Image
 
@@ -525,10 +530,10 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 
 | Level | Rows | Names a look |
 |---|---|---|
-| Atom | 27 | Yes |
+| Atom | 28 | Yes |
 | Molecule | 16 general, 7 domain | No |
 | Recipe | 5 | No |
-| Organism | 16 | No |
+| Organism | 17 | No |
 | Template | 7 | No |
 
 ### Atom Catalogue
@@ -545,7 +550,8 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Ribbon` | — | A label on a slanted band: on a card's edge, as a section's title or the current page |
 | `StatusIndicator` | — | A record's state: a word behind a filled or hollow square |
 | `Icon` | — | A glyph beside the text naming it |
-| `Image` | — | An attached picture at its variant's size, its corner cut or not |
+| `Image` | — | An attached picture at its variant's size, its corner cut or not; a logo white on a dark ground |
+| `KeyVisual` | — | The year's slide behind a bright slanted band, a decoration; hatching without one |
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
 | `Separator` | Separator | Divides content; `hatch` fills the space beside a title, a `secondary` one marks a line of text |
@@ -575,7 +581,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Menu` | Menu | Actions or links from a trigger showing an avatar or a label |
 | `SidebarGroup` | Collapsible | Navigation entries that expand |
 | `SidebarSection` | — | A labelled group of sidebar entries, ruled off from the ones above |
-| `Breadcrumb` | — | The trail from the home page |
+| `Breadcrumb` | — | The trail from the home page to the page above |
 | `RowActions` | — | The actions on one table row |
 | `Toolbar` | Toolbar | Controls acting on one view, one tab stop |
 | `Toast` | Toast | A notice that leaves by itself |
@@ -614,20 +620,23 @@ Each organism is one section of a page, built from the molecules above.
 
 | Organism | ui-sdk component | Use |
 |---|---|---|
-| `Navigation` | Collapsible | The front site's header |
+| `Navigation` | Collapsible | The front site's header; below `xl` its menus open over the whole screen |
+| `Hero` | — | The head of a front page: the trail and the title over a faint English word, beside the key visual; lower without a title |
 | `Topbar` | — | The bar across the top of every admin page, in the year's dark colour: the site switch, then the account |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
-| `Footer` | — | The front site's foot |
-| `Section` | — | A section of a front page under its `SectionHeader` |
+| `Footer` | — | The front site's foot: the logo, the header's pages and the copyright line, beside the key visual |
+| `Section` | — | A section of a front page under its `SectionHeader`; one led by a figure puts both on a panel over it |
 | `Table` | — | Records in rows; below `md` each row is a block, its values beside their columns' names |
 | `Form` | — | A record's errors, fields on panels or in sections, and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
-| `Agenda::Day` | Segmented Control | A day: a grid, below lg a list under start-time strips; a room filter |
+| `Agenda::Day` | Segmented Control | A day: a grid of rooms by time, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
-| `Slider` | Carousel | The slides at the top of a page |
+| `Slider` | Carousel | The slides at the top of the home page |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |
 | `ProposalForm` | — | The call for proposals |
+
+`Hero` is [Primer Brand's](https://primer.style/brand/components/Hero/) name for the head of a page.
 
 ### Template Catalogue
 
@@ -639,9 +648,9 @@ Each template is one kind of page, shared by both sites.
 | `Form` | `PageHeader`, a `Form` on its panels | Admin new and edit |
 | `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
 | `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
-| `Article` | An article above related entries | A news article |
-| `Profile` | A person, then their sessions | A speaker |
-| `Landing` | Sections one after another | Other front pages |
+| `Article` | An article over the foot of its `Hero`, above related entries | A news article |
+| `Profile` | A `Hero`, a person, then their sessions | A speaker |
+| `Landing` | A `Hero`, then sections one after another | Other front pages |
 
 ## Behaviour
 

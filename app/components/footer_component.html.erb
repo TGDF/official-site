@@ -1,0 +1,18 @@
+<%= tag.footer(**@html, class: look(:footer, class: @html[:class])) do %>
+  <div class="<%= look(:footer, :plane) %>" data-tone="inverse">
+    <div class="<%= look(:footer, :body) %>">
+      <span class="<%= look(:navigation, :logo) %>">
+        <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name, tone: :inverse, class: "max-h-full w-auto") %>
+      </span>
+      <% if links.any? %>
+        <nav class="<%= look(:footer, :links) %>" aria-label="<%= t(".pages") %>">
+          <% links.each do |item| %>
+            <%= render(Ui::LinkComponent.new(href: item[:path])) { item[:name] } %>
+          <% end %>
+        </nav>
+      <% end %>
+      <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: look(:footer, :note))) { copyright } %>
+    </div>
+  </div>
+  <%= render Ui::KeyVisualComponent.new(slide: @slide, variant: current_site.slider_variant, edge: :bottom, class: look(:footer, :visual)) %>
+<% end %>

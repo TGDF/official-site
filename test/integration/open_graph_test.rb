@@ -28,12 +28,17 @@ class OpenGraphTest < ActionDispatch::IntegrationTest
       get path
 
       assert_image_address slide.image.variant(:large)
-      assert_select "ui-carousel img[width='1920'][height='960']"
-      assert_select "ui-carousel img[height='850']", count: 0
+      assert_shown slide, page == :home ? "ui-carousel" : "main"
     end
   end
 
   private
+
+  def assert_shown(slide, place)
+    shown = response.parsed_body.css("#{place} img").pluck("src")
+
+    assert(shown.any? { it.include?(slide.image.variant(:large).variation.key) }, shown.join("\n"))
+  end
 
   def assert_image_address(variant)
     addresses = response.parsed_body.css('meta[property="og:image"]').pluck("content")

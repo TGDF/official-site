@@ -6,16 +6,17 @@ module Ui
   # image is shown at, a table's preview included, is a variant in ImageVariants.
   # `width: :full` is for full-bleed images such as banners, which span their container. `cut:` takes the
   # top left corner off, by the theme's own size, inside a frame that marks it in the secondary colour.
+  # `tone: :inverse` draws a logo as one white shape, for a dark ground.
   class ImageComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(record:, field:, variant:, alt: "", width: :auto, cut: :none, **html)
+    def initialize(record:, field:, variant:, alt: "", width: :auto, cut: :none, tone: :default, **html)
       super()
       @record = record
       @field = field
       @variant = variant
       @alt = alt
-      @axes = { width:, cut: }
+      @axes = { width:, cut:, tone: }
       @html = html
     end
 

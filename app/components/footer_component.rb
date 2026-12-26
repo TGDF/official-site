@@ -1,18 +1,23 @@
 # frozen_string_literal: true
 
-# Footer: the copyright line at the foot of every front page, in muted text, set off from the page
-# above it by the shell's footer margin.
+# Footer: the foot of every front page, on the year's dark plane beside the key visual: the site's logo,
+# the pages its header links to, and the copyright line.
 class FooterComponent < ViewComponent::Base
   include LooksHelper
 
-  def initialize(**html)
+  def initialize(current_site:, items: [], slide: nil, **html)
     super()
+    @current_site = current_site
+    @items = items
+    @slide = slide
     @html = html
   end
 
-  def call
-    render(Ui::TextComponent.new(tag: :footer, **@html, class: look(:shell, :footer, class: @html[:class]))) do
-      "Copyright © #{Date.current.year} All Rights Reserved. Powered by #{t('site_name')}."
-    end
-  end
+  private
+
+  attr_reader :current_site
+
+  def links = @items.select { |item| item.fetch(:visible, true) && item[:name].present? && item[:path].present? }
+
+  def copyright = "Copyright © #{Date.current.year} All Rights Reserved. Powered by #{t('site_name')}."
 end

@@ -29,3 +29,15 @@ end
 crumb :sponsors do
   link t("shared.nav.sponsors"), sponsors_path
 end
+
+crumb :indie_spaces do
+  link t("shared.nav.indie_spaces"), indie_spaces_path
+end
+
+crumb :night_market do
+  link t("shared.nav.night_market"), night_market_index_path
+end
+
+crumb :code_of_conduct do
+  link t("shared.nav.code_of_conduct"), code_of_conduct_path
+end

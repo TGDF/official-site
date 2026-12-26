@@ -10,22 +10,15 @@
       <% end %>
     <% end %>
   <% end %>
-  <%= tag.div(class: look(:agenda_day, :grid), style: grid_style, data: { agenda_filter_target: "grid" }) do %>
-    <% @rooms.each.with_index(2) do |room, column| %>
-      <%= render Ui::StripComponent.new(size: :sm, class: look(:agenda_day, :room), style: "grid-row: 1; grid-column: #{column}", data: { room: room.id, agenda_filter_target: "room" }) do %>
-        <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong)) { room.name } %>
-      <% end %>
-    <% end %>
-    <% boundaries.each_cons(2) do |from, to| %>
-      <%= render(Ui::TextComponent.new(size: :sm, tag: :div, class: look(:agenda_day, :time), style: "grid-row: #{row(from)}; grid-column: 1",
-                                       data: { starts_at: clock(from), ends_at: clock(to) })) { clock(from) } %>
-    <% end %>
+  <%= tag.div(class: look(:agenda_day, :grid), style: grid_style, data: { agenda_filter_target: "grid", rooms: @rooms.map(&:id).join(" ") }) do %>
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
-      <%= tag.div(class: look(:agenda_day, :section), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
-        <%= render Ui::StripComponent.new(size: :sm, class: look(:agenda_day, :start),
-                                         data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
-          <%= render(Ui::TextComponent.new(size: :md, tone: :inherit, weight: :strong, tag: :time, datetime: clock(starting.first.starts_at))) { clock(starting.first.starts_at) } %>
-          <%= render(Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, class: look(:agenda_day, :now))) { t(".now") } %>
+      <%= tag.div(class: look(:agenda_day, :section, line: line?(starting)), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
+        <%= tag.div(class: look(:agenda_day, :start), data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
+          <%= render(Ui::RibbonComponent.new(size: :lg, tag: :time, datetime: clock(starting.first.starts_at), class: look(:agenda_day, :time))) { clock(starting.first.starts_at) } %>
+          <% unless line?(starting) %>
+            <%= render(Ui::TextComponent.new(size: :sm, weight: :strong, tone: :primary, class: look(:agenda_day, :now))) { t(".now") } %>
+            <%= render Ui::SeparatorComponent.new(variant: :hatch, class: look(:agenda_day, :rule)) %>
+          <% end %>
         <% end %>
         <% starting.each do |slot| %>
           <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), headed: true, featured: featured?(slot), style: placement(slot), class: look(:agenda_day, :slot),

@@ -1,4 +1,5 @@
-<%= render Templates::LandingComponent.new(title: t("sponsors.index.title")) do |page| %>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(title: t("sponsors.index.title"), word: "Partners") %>
   <% page.with_section(spacing:) do %>
     <%= render(Ui::SectionComponent.new(title: t("pages.index.about.heading"), level: 2)) do %>
       <%= render(Ui::ProseComponent.new) { tag.p("Taipei Game Developers Forum") } %>

@@ -14,7 +14,8 @@ module Agenda
 
       render_day
 
-      assert_equal %w[R1 R2 R3], page.all("div[style^='grid-row: 1;']", visible: :all).map { _1.text(:all).strip }
+      assert_selector "div[style*='repeat(3, ']"
+      assert_selector "[data-agenda-filter-target=grid][data-rooms='#{@rooms.map(&:id).join(' ')}']"
     end
 
     test "places a slot across its time rows and its rooms" do
@@ -24,17 +25,20 @@ module Agenda
 
       render_day
 
-      assert_selector "article[style='grid-row: 3 / 5; grid-column: 3 / 5']", text: "Keynote"
-      assert_selector "article[style='grid-row: 3 / 4; grid-column: 2 / 3']", text: "短講"
+      assert_selector "article[style='grid-row: 2 / 4; grid-column: 2 / 4']", text: "Keynote"
+      assert_selector "article[style='grid-row: 2 / 3; grid-column: 1 / 2']", text: "短講"
     end
 
-    test "labels each row with the time it starts" do
+    test "keeps a break alone on the line of its start time, and sessions or several breaks below theirs" do
       place("09:00", "10:00", @rooms[0], title: "報到")
-      place("10:00", "11:30", @rooms[0], title: "Keynote")
+      place("10:00", "11:30", @rooms[0], session: sessions(:keynote))
+      place("12:00", "13:00", @rooms[0], title: "午餐")
+      place("12:00", "13:00", @rooms[1], title: "交流")
 
       render_day
 
-      assert_equal %w[09:00 10:00], page.all("div[style$='grid-column: 1']", visible: :all).map { _1.text(:all).strip }
+      looks = [ true, false, false ].map { |line| DesignSystem.registry.look(:agenda_day, :section, line:).split.sort }
+      assert_equal looks, page.all("[data-agenda-filter-target=section]").map { _1[:class].split.sort }
     end
 
     test "lists slots by start time, naming their rooms below lg" do
@@ -73,8 +77,7 @@ module Agenda
 
       assert_selector "[data-controller=agenda-filter][data-agenda-now-target=day][data-date='2026-07-16'][data-time-zone='Asia/Taipei']"
       assert_selector "article[data-starts-at='09:00'][data-ends-at='10:00'][data-rooms='#{@rooms[0].id} #{@rooms[1].id}']", text: "報到"
-      assert_selector "[data-tone=inverse][data-starts-at='09:00'][data-ends-at='10:30']", text: "09:00"
-      assert_selector "div[data-starts-at='10:00'][data-ends-at='10:30']", text: "10:00", visible: :all
+      assert_selector "div[data-starts-at='09:00'][data-ends-at='10:30'] time", text: "09:00"
     end
 
     test "offers a room filter only for a day of several rooms" do

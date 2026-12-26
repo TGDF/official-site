@@ -1,4 +1,5 @@
 <%= render Templates::ProfileComponent.new(name: speaker.name, title: speaker.title) do |page| %>
+  <% page.with_hero %>
   <% page.with_media do %>
     <%= render Ui::ImageComponent.new(record: speaker, field: :avatar, variant: :v1, width: :full) %>
   <% end %>

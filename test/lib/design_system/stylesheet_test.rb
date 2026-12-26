@@ -8,8 +8,9 @@ class DesignSystem::StylesheetTest < ActiveSupport::TestCase
   STATEMENTS = /\A@(?:import|plugin|source|custom-variant)\s/
   SCOPE = /\[data-theme(?:="[a-z]+")?\]|(?:\[data-theme="[a-z]+"\] )?\[data-(?:tone|density)="[a-z]+"\]/
   SCOPES = /\A(?:@theme inline|:root|(?:#{SCOPE})(?:, (?:#{SCOPE}))*)\z/
-  MEDIA = /\A@media \((?:prefers-reduced-motion: reduce|width >= 48rem)\)\z/
-  UTILITIES = %w[duration-base prose-theme cut-fill-* cut-* cut-tl-* cut-br-* corner-tl-* corner-br-* hatch ribbon-* ribbon-corner-*].freeze
+  MEDIA = /\A@media \((?:prefers-reduced-motion: reduce|width >= (?:48|80|90)rem)\)\z/
+  UTILITIES = %w[duration-base prose-theme cut-fill-* cut-* cut-tl-* cut-br-* cut-bl-* slant-frame slant-band-top-* slant-picture-top-* slant-band-bottom-* slant-picture-bottom-*
+                 slide-crop-top slide-crop-bottom corner-tl-* corner-br-* hatch ribbon-* ribbon-corner-*].freeze
   # Markup the app does not render: rich text arrives wrapped in .trix-content.
   CONTENT = [ ".prose > .trix-content > :first-child", ".prose > .trix-content > :last-child" ].freeze
 

@@ -18,9 +18,10 @@
       "sr-only|not-sr-only|(?:group|peer)(?:/[a-z-]+)?"
     ],
     "keywords": [
-      "container",
       "list-inside",
       "list-disc",
+      "brightness-0",
+      "invert",
       "underline",
       "underline-offset-4",
       "antialiased",
@@ -61,7 +62,7 @@
       "weight": ["regular", "medium", "semibold", "bold"],
       "thickness": ["thin", "thick"],
       "level": ["floating", "offset"],
-      "step": ["px", "1", "2", "3", "4", "6", "8", "12", "16", "32"],
+      "step": ["px", "1", "2", "3", "4", "6", "8", "12", "16", "24", "32"],
       "edge": "gutter",
       "scaled": ["control", "icon"],
       "glyph": "icon",
@@ -141,6 +142,7 @@
         "size": {
           "inherit": null,
           "display-sm": "text-display-sm",
+          "display-lg": "text-display-lg",
           "md": "text-body",
           "sm": "text-body-sm"
         },
@@ -149,7 +151,8 @@
           "inherit": null,
           "primary": "text-primary",
           "destructive": "text-destructive",
-          "warning": "text-warning"
+          "warning": "text-warning",
+          "watermark": "opacity-watermark"
         },
         "weight": {
           "normal": null,
@@ -261,6 +264,10 @@
             "frame": "w-full"
           }
         },
+        "tone": {
+          "default": null,
+          "inverse": "brightness-0 invert"
+        },
         "cut": {
           "none": null,
           "md": {
@@ -274,6 +281,7 @@
         }
       },
       "defaults": {
+        "tone": "default",
         "width": "auto",
         "cut": "none"
       }
@@ -459,6 +467,7 @@
         "variant": {
           "outline": "border-thin border-border bg-background",
           "muted": "bg-muted text-foreground corner-br-border @current_time",
+          "accent": "bg-secondary",
           "offset": "border-thin border-border bg-background shadow-offset"
         },
         "padding": {
@@ -489,11 +498,12 @@
       "variants": {
         "tone": {
           "brand": "text-foreground",
-          "muted": "bg-muted text-foreground"
+          "muted": "text-foreground"
         },
         "cut": {
           "none": null,
-          "sm": null
+          "sm": null,
+          "lg": null
         },
         "size": {
           "sm": "py-2",
@@ -503,7 +513,9 @@
       },
       "compound": [
         { "when": { "tone": "brand", "cut": "none" }, "class": "bg-background" },
-        { "when": { "tone": "brand", "cut": "sm" }, "class": "cut-fill-background cut-br-sm" }
+        { "when": { "tone": "brand", "cut": "sm" }, "class": "cut-fill-background cut-br-sm" },
+        { "when": { "tone": "muted", "cut": "none" }, "class": "bg-muted" },
+        { "when": { "tone": "muted", "cut": "lg" }, "class": "cut-fill-muted cut-bl-lg" }
       ],
       "defaults": {
         "tone": "brand",
@@ -527,14 +539,20 @@
       }
     },
     "nav_item": {
-      "base": "inline-flex items-center gap-3 text-body text-foreground @focus @hover @current",
+      "base": "inline-flex items-center gap-3 text-body text-foreground @focus @hover",
       "variants": {
+        "marker": {
+          "fill": "@current",
+          "ribbon": "h-control-lg w-full xl:w-auto xl:not-aria-current:px-3"
+        },
         "size": {
           "md": "h-control-lg pr-4 pl-4 lg:h-control-md",
-          "sm": "h-control-lg pr-4 pl-12 lg:h-control-sm"
+          "sm": "h-control-lg pr-4 pl-12 lg:h-control-sm",
+          "none": null
         }
       },
       "defaults": {
+        "marker": "fill",
         "size": "md"
       }
     },
@@ -648,16 +666,7 @@
       }
     },
     "container": {
-      "base": "container mx-auto",
-      "variants": {
-        "gutter": {
-          "page": "px-gutter",
-          "lg": "lg:px-gutter"
-        }
-      },
-      "defaults": {
-        "gutter": "page"
-      }
+      "base": "px-gutter"
     },
     "dialog": {
       "slots": {
@@ -796,19 +805,28 @@
     },
     "agenda_day": {
       "base": [
-        { "ref": "stack", "gap": "4" },
-        { "ref": "container", "gutter": "lg" }
+        { "ref": "stack", "gap": "8" },
+        { "ref": "container" }
       ],
       "slots": {
-        "grid": "flex flex-col gap-6 lg:grid lg:gap-x-4",
-        "room": "hidden px-4 text-center lg:block",
-        "time": "hidden lg:block py-4 pr-4",
-        "section": "flex flex-col gap-6 lg:contents scroll-mt-site-header-height",
-        "start": "sticky top-site-header-height z-raised flex items-baseline gap-2 lg:hidden px-4",
+        "grid": "flex flex-col gap-8 lg:grid lg:gap-x-4 lg:gap-y-6",
+        "section": "flex gap-x-4 gap-y-6 lg:contents scroll-mt-site-header-height",
+        "start": "sticky top-site-header-height z-raised flex items-center gap-4 bg-background py-2 lg:hidden",
+        "time": "-ml-2",
+        "rule": "flex-1",
         "now": "hidden in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header-height",
         "filter": "self-center max-w-full overflow-x-auto",
         "jump": "fixed right-gutter bottom-4 z-raised mb-8"
+      },
+      "variants": {
+        "line": {
+          "false": { "section": "flex-col" },
+          "true": { "section": "flex-wrap items-center" }
+        }
+      },
+      "defaults": {
+        "line": false
       }
     },
     "agenda_slot": {
@@ -830,7 +848,9 @@
         "body": "flex grow flex-col gap-2 p-4",
         "details": "mt-auto pt-2",
         "break": "flex flex-col",
-        "break_line": "flex flex-wrap items-baseline gap-x-4 px-4 py-3",
+        "break_line": "flex flex-wrap items-baseline gap-x-4 lg:px-4 lg:py-3",
+        "break_rule": "hidden lg:block",
+        "break_title": "order-first lg:order-none",
         "now": "hidden in-aria-[current=time]:inline"
       }
     },
@@ -905,27 +925,100 @@
     },
     "navigation": {
       "slots": {
-        "header": "sticky top-0 z-sticky bg-background",
-        "bar": [{ "ref": "container" }, "group/menu flex flex-wrap items-center justify-between gap-x-4 py-2"],
-        "logo": "flex h-site-logo-height items-center"
+        "header": "sticky top-0 z-sticky bg-background text-foreground",
+        "bar": [{ "ref": "container" }, "group/menu flex items-center gap-4 py-2"],
+        "logo": "flex h-site-logo-height items-center",
+        "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
+        "items": "flex flex-col max-xl:px-gutter max-xl:pt-4 xl:flex-row",
+        "actions": "flex flex-wrap items-center gap-4 max-xl:px-gutter max-xl:py-6 xl:ml-auto xl:flex-nowrap",
+        "visual": "relative min-h-32 flex-1 xl:hidden"
       }
     },
     "section": {
       "base": "break-words",
       "slots": {
         "heading_row": [{ "ref": "container" }, "my-8"],
-        "prose_body": [{ "ref": "container" }, "my-8"]
+        "lead": "relative lg:grid",
+        "figure": "relative pb-8 max-lg:pl-4 lg:col-start-1 lg:row-start-1 lg:ml-auto lg:w-2/3 lg:self-start",
+        "accent": "absolute right-0 bottom-0 h-24 w-1/3",
+        "body": [{ "ref": "container" }, "relative -mt-16 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:pt-32"],
+        "panel": "lg:w-1/2",
+        "title": "-mt-4 -ml-2 flex lg:-ml-8",
+        "prose": "p-6 lg:p-12"
       }
     },
     "breadcrumb": {
       "slots": {
-        "list": [{ "ref": "container" }, "flex flex-wrap gap-x-2"],
+        "list": "flex flex-wrap gap-x-2",
         "separator": [
           {
             "ref": "text"
           },
           "ml-2 inline-block"
         ]
+      }
+    },
+    "hero": {
+      "base": "relative isolate pb-8 md:pb-16",
+      "slots": {
+        "plane": "absolute inset-x-0 top-0 bottom-8 overflow-hidden bg-background text-foreground md:bottom-16",
+        "word": [{ "ref": "container" }, "absolute -bottom-6 left-0 whitespace-nowrap md:-bottom-12"],
+        "visual": "absolute inset-y-0 right-0 w-3/4 md:w-2/3",
+        "text": [{ "ref": "container" }, "relative text-foreground"],
+        "column": "flex w-1/2 flex-col gap-1"
+      },
+      "variants": {
+        "size": {
+          "lg": { "text": "pt-6 pb-24 md:pt-16 md:pb-24" },
+          "sm": { "text": "pt-6 pb-16 md:pt-8 md:pb-32" }
+        }
+      },
+      "defaults": {
+        "size": "lg"
+      }
+    },
+    "footer": {
+      "base": "relative isolate mt-24 pt-16 md:mt-32",
+      "slots": {
+        "plane": "bg-background text-foreground",
+        "visual": "absolute top-0 right-0 h-32 w-2/3 md:h-full md:w-1/2",
+        "body": [{ "ref": "container" }, "relative flex flex-col items-start gap-6 pt-24 pb-8 md:py-12"],
+        "links": "grid w-full grid-cols-3 gap-4 md:flex md:w-1/2 md:flex-wrap md:gap-x-6 md:gap-y-2",
+        "note": "md:w-1/2"
+      }
+    },
+    "key_visual": {
+      "base": "slant-frame overflow-hidden",
+      "slots": {
+        "band": "absolute inset-0 bg-secondary",
+        "picture": "absolute inset-0 overflow-hidden",
+        "image": "absolute w-auto max-w-none object-cover"
+      },
+      "variants": {
+        "edge": {
+          "top": { "band": "slant-band-top-md md:slant-band-top-lg", "picture": "slant-picture-top-md md:slant-picture-top-lg", "image": "slide-crop-top" },
+          "bottom": { "band": "slant-band-bottom-md md:slant-band-bottom-lg", "picture": "slant-picture-bottom-md md:slant-picture-bottom-lg", "image": "slide-crop-bottom" }
+        },
+        "filled": {
+          "true": null,
+          "false": { "picture": "bg-muted hatch" }
+        }
+      },
+      "defaults": {
+        "edge": "top",
+        "filled": true
+      }
+    },
+    "plan_list": {
+      "slots": {
+        "ground": "-mt-12 pt-16"
+      }
+    },
+    "news_list": {
+      "base": "grid gap-12 lg:grid-cols-2 lg:gap-y-24 lg:pb-16",
+      "slots": {
+        "lead": "lg:col-span-2",
+        "late": "lg:mt-16 lg:-mb-16"
       }
     },
     "card": {
@@ -979,7 +1072,6 @@
     },
     "shell": {
       "slots": {
-        "footer": "mt-8 mb-4 px-gutter text-center",
         "admin_main": "min-w-0 flex-1 overflow-auto overscroll-contain bg-muted p-gutter",
         "login": "flex min-h-screen items-center justify-center bg-muted",
         "login_notice": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md shadow-floating"
@@ -1004,7 +1096,7 @@
       }
     },
     "article": {
-      "base": [{ "ref": "container" }, "my-8 flex flex-col gap-16"],
+      "base": [{ "ref": "container" }, "relative z-raised -mt-16 mb-8 flex flex-col gap-16 md:-mt-32"],
       "slots": {
         "related": "flex flex-col gap-8",
         "related_list": "grid gap-12 lg:grid-cols-2 lg:gap-8"

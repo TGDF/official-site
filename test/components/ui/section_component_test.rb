@@ -13,14 +13,16 @@ module Ui
       assert_text "List"
     end
 
-    test "shows a figure across the page and its content in the page's container" do
+    test "shows a figure behind a panel holding its title and content" do
       render_inline(SectionComponent.new(title: "關於", level: 2)) do |section|
         section.with_figure { "<img alt='Hall'>".html_safe }
         "Introduction"
       end
 
-      assert_selector "section > div > img[alt=Hall] + div", text: "Introduction"
-      assert_equal look(:section, :prose_body), classes(page.find("img + div"))
+      assert_equal look(:section, :figure), classes(page.find("section > div > div:has(img[alt=Hall])"))
+      panel = page.find("section > div > div:last-child > div")
+      assert_equal "關於", panel.find("h2").text.strip
+      assert_includes panel.text, "Introduction"
     end
 
     test "shows markup in the title as text" do

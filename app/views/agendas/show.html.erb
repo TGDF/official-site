@@ -1,6 +1,7 @@
 <% description t('.description') %>
 <% breadcrumb :agenda %>
-<%= render Templates::LandingComponent.new(title: title(t('.title'))) do |page| %>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.agenda', locale: :en))) %>
   <% if current_site.calls_for_proposals?(:agenda) %>
     <% page.with_section(width: :full) do %>
       <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>

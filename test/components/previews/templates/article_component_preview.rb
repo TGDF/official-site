@@ -3,7 +3,7 @@
 module Templates
   # @logical_path templates
   # @display theme front
-  # A page reading one article above its related entries.
+  # A page reading one article over the foot of its Hero, above its related entries.
   #
   # - Level: Template
   # - Used in: app/views/news/show.html.erb, which the admin preview renders too

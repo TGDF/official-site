@@ -3,7 +3,8 @@
 # @logical_path organisms
 # @display theme front
 # The sticky site header: the logo, the page links, the language switch and the calls to action.
-# Below xl the menus collapse behind the toggle, on ui-sdk Collapsible; the calls to action are Buttons.
+# Below xl the first call to action stays in the bar and the menus open from the toggle over the whole
+# screen, on ui-sdk Collapsible.
 #
 # - Level: Organism
 # - Kind: Domain

@@ -1,9 +1,8 @@
+<% breadcrumb :code_of_conduct %>
 <%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(**page_hero(title: t('shared.nav.code_of_conduct'), word: t('shared.nav.code_of_conduct', locale: :en))) %>
   <% page.with_section(tag: :section, id: "coc", spacing: 8) do %>
     <article class="<%= look(:stack, gap: 4) %>">
-      <header>
-        <%= render Ui::HeadingComponent.new(level: 1, size: :lg) do %>Taipei Game Developers Forum <%= render(Ui::TextComponent.new(tone: :primary)) { "Code of Conduct" } %><% end %>
-      </header>
       <p>
         All attendees, speakers, sponsors and volunteers at our conference are required to agree with the following code of conduct. Organizers will enforce this code throughout the event. We expect cooperation from all participants to help ensure a safe environment for everybody.
       </p>

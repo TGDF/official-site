@@ -3,12 +3,12 @@
 module Ui
   # @logical_path atoms
   # A full-width strip in the brand or muted colour, at three heights of space above and below, its bottom
-  # right corner taken off as the bar naming a picture.
+  # right corner taken off as the bar naming a picture, or its bottom left as the ticket plans' ground.
   # The brand one is an inverse tone scope, so what sits on it draws in its foreground.
   #
   # - Level: Atom
   # - Kind: Frames
-  # - Used in: the bar naming a speaker or a game, ticket plans, agenda times and the breadcrumb
+  # - Used in: the bar naming a speaker or a game, ticket plans
   class StripComponentPreview < ViewComponent::Preview
     # A strip at each tone and size, its content in the page's container.
     # @param tone select {{ DesignSystem.registry.values(:strip, :tone) }}

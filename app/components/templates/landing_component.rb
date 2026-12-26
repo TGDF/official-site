@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Templates
-  # A front page: sections one after another. A page whose sections carry no h1 names itself with
-  # a visually hidden one through `title:`.
+  # A front page: sections one after another. Its Hero names it; the home page, led by
+  # its slides, names itself with a visually hidden h1 through `title:`.
   class LandingComponent < ViewComponent::Base
     # One section of the page. `width:` places it: in the page's container, so every section shares
     # its edges, or across the full width, such as a strip or a slider. `spacing:` is the space above
@@ -23,6 +23,7 @@ module Templates
       end
     end
 
+    renders_one :hero, "HeroComponent"
     renders_many :sections, SectionComponent
 
     def initialize(title: nil)
@@ -32,7 +33,7 @@ module Templates
 
     def call
       heading = render(Ui::HeadingComponent.new(level: 1, size: :lg, class: "sr-only")) { @title } if @title
-      safe_join([ heading, *sections ].compact)
+      safe_join([ hero, heading, *sections ].compact)
     end
   end
 end

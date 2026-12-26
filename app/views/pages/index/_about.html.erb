@@ -1,6 +1,6 @@
 <%= render Ui::SectionComponent.new(title: t('.heading'), level: 2, id: "about") do |section| %>
   <% section.with_figure do %>
-    <%= render Ui::ImageComponent.new(record: current_site, field: :figure, variant: :default, width: :full) %>
+    <%= render Ui::ImageComponent.new(record: current_site, field: :figure, variant: :default, width: :full, cut: :lg) %>
   <% end %>
   <%= render Ui::ProseComponent.new do %>
     <%= current_site.description || sanitize(t('site_introduce')) %>

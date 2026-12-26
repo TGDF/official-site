@@ -15,7 +15,7 @@ module Ui
       render(Ui::SectionComponent.new(title:, level: 2)) { "這裡放區塊的內容。" }
     end
 
-    # A figure across the page, with the content as prose under it.
+    # A figure to the page's end edge, with the title and the content on a panel over it.
     def with_figure
       render_with_template
     end
