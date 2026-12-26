@@ -40,6 +40,7 @@
       "bg-(image:--color-area-background)",
       "bg-(image:--color-slider-background)",
       "-translate-1/2",
+      "-outline-offset-2",
       "rounded-full"
     ],
     "vendor": [
@@ -95,7 +96,7 @@
     "resized": "touch-none data-resizing:absolute data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing",
     "drop_target": "data-active:border-primary data-active:bg-muted data-active:text-foreground",
     "empty": "data-empty:border-thin data-empty:border-dashed data-empty:border-border",
-    "current_time": "aria-[current=time]:corner-br-secondary"
+    "current_time": "aria-[current=time]:bg-background aria-[current=time]:outline-thick aria-[current=time]:-outline-offset-2 aria-[current=time]:outline-primary aria-[current=time]:corner-br-primary"
   },
   "looks": {
     "color_picker": {
@@ -197,7 +198,7 @@
       "base": "inline-flex h-6 items-center gap-1 px-2 text-body-sm whitespace-nowrap",
       "variants": {
         "tone": {
-          "default": "bg-background text-muted-foreground",
+          "default": "bg-background text-muted-foreground in-aria-[current=time]:bg-muted",
           "secondary": "bg-secondary text-secondary-foreground"
         }
       },
@@ -886,7 +887,7 @@
         "lines": "flex flex-col gap-1",
         "tags": "flex flex-wrap justify-center gap-1",
         "card": "flex",
-        "picture": "-mt-4 mb-4 -ml-2 w-1/3 shrink-0 lg:w-1/6",
+        "picture": "relative -mt-4 mb-4 -ml-2 w-1/3 shrink-0 lg:w-1/6",
         "column": "relative flex min-w-0 flex-1 flex-col",
         "label": "-mt-3 -ml-2 self-start",
         "body": "flex grow flex-col gap-2 p-4",

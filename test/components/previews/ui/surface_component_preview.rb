@@ -21,6 +21,11 @@ module Ui
       render(Ui::SurfaceComponent.new(variant: :outline, padding: :md, data: { empty: "" })) { "還沒有內容" }
     end
 
+    # A session running now, inside the year's dark outline.
+    def current_time
+      render(Ui::SurfaceComponent.new(variant: :muted, padding: :md, aria: { current: "time" })) { "進行中的場次" }
+    end
+
     # A word longer than the surface breaks inside it instead of running past it.
     def long_word
       render(Ui::SurfaceComponent.new(padding: :md)) { "https://example.com/#{"a" * 160}" }

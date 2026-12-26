@@ -203,9 +203,9 @@ The front cuts corners and slants labels at 45 degrees; the admin keeps every pa
 | `cut-br-sm` with `cut-fill-*` | The bar naming a picture, without its bottom right corner | 12px |
 | `cut-bl-lg` with `cut-fill-*` | The ticket plans' ground, without its bottom left corner | 64px |
 | `cut-tl-md`, `cut-tl-lg` | A picture without its top left corner | 32px, 64px |
-| `corner-tl-*` | The bright mark in that corner, on the picture's frame | 0.64 of the cut |
+| `corner-tl-*` | The bright mark in that corner, on the picture's frame, and the page's ground up to the cut | 0.64 of the cut |
 | `corner-br-*` | The mark in a quiet surface's corner | 16px |
-| `ribbon-*` with `ribbon-corner-*` | A slanted band and its mark, 8px taller than its lines | — |
+| `ribbon-*` with `ribbon-corner-*` | A slanted band, its mark and the page's ground between them, 8px taller than its lines | — |
 | `slant-band-*`, `slant-picture-*` in a `slant-frame` | The key visual behind its bright band, hanging from the top edge or standing on the bottom one | As steep as its frame is high |
 | `slide-crop-top`, `slide-crop-bottom` | The part of a slide the key visual shows | — |
 | `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
@@ -374,7 +374,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
 
-Running now turns a strip, a ribbon and a surface's corner to the secondary colour and tones text primary. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now turns a strip and a ribbon to the secondary colour, tones text primary, and gives a surface the page's ground inside a primary outline, where a badge takes the quiet ground. The outline marks it in every year's colours; a tint of the secondary colour would sit too close to the ribbon's. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
