@@ -42,7 +42,7 @@ module Admin
     end
 
     def preview
-      @latest = News.recent
+      @latest = News.recent_besides(@news)
     end
 
     private

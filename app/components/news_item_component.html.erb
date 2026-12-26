@@ -5,7 +5,7 @@
     <% end %>
     <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:news_item, :panel, **@axes)) do %>
       <%= render(Ui::RibbonComponent.new(tag: :time, datetime: created_at.iso8601, class: look(:news_item, :label))) { l(created_at, format: t(".date")) } %>
-      <div class="<%= look(:news_item, :body) %>">
+      <div class="<%= look(:news_item, :body, **@axes) %>">
         <%= render(Ui::HeadingComponent.new(level: @heading_level, size: @featured ? :md : :sm)) do %>
           <%= render(Ui::LinkComponent.new(href: url_for(@news), underline: :none, tone: :inherit)) { @news.title } %>
         <% end %>

@@ -5,21 +5,15 @@ module Templates
   class ArticleComponent < ViewComponent::Base
     include LooksHelper
 
-    # The related entries under their title. The list, given as content, shows only when it holds
-    # an entry; the title stays.
+    # The related entries, given as content, under their title.
     class RelatedComponent < ViewComponent::Base
-      include LooksHelper
-
       def initialize(title:)
         super()
         @title = title
       end
 
       def call
-        heading = render(Ui::SectionHeaderComponent.new(title: @title, level: 2))
-        return heading if content.blank?
-
-        heading + tag.div(content, class: look(:article, :related_list))
+        safe_join([ render(Ui::SectionHeaderComponent.new(title: @title, level: 2)), content ])
       end
     end
 

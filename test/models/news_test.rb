@@ -33,4 +33,14 @@ class NewsTest < ActiveSupport::TestCase
     assert_not news.valid?
     assert news.errors.of_kind?(:slug, :taken)
   end
+
+  test "lists the recent published news besides the one being read" do
+    read = news(:published)
+    others = Array.new(5) do |i|
+      News.create!(title: "News #{i}", content: "A news", slug: "news-#{i}", status: :published, author: admin_users(:admin),
+                   created_at: read.created_at - (i + 1).days, thumbnail: fixture_file_upload("TGDF.png"))
+    end
+
+    assert_equal others.first(4), News.recent_besides(read).to_a
+  end
 end

@@ -913,7 +913,8 @@
           "true": {
             "root": "lg:flex-row lg:items-end lg:pb-8",
             "picture": "lg:mr-0 lg:w-2/3 lg:shrink-0",
-            "panel": "lg:mt-0 lg:-mb-8 lg:-ml-16 lg:flex-1"
+            "panel": "lg:mt-0 lg:-mb-8 lg:-ml-24 lg:flex-1",
+            "body": "lg:p-12"
           }
         }
       },
@@ -1160,8 +1161,7 @@
     "article": {
       "base": [{ "ref": "container" }, "relative z-raised -mt-16 mb-8 flex flex-col gap-16 md:-mt-32"],
       "slots": {
-        "related": "flex flex-col gap-8",
-        "related_list": "grid gap-12 lg:grid-cols-2 lg:gap-8"
+        "related": "flex flex-col gap-8"
       }
     },
     "news_article": {

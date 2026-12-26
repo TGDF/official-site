@@ -6,8 +6,6 @@
 class NewsItemComponent < ViewComponent::Base
   include LooksHelper
 
-  with_collection_parameter :news
-
   delegate :created_at, to: :@news
 
   def initialize(news:, heading_level: 3, featured: false)

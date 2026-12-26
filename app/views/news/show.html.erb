@@ -4,8 +4,10 @@
 <% breadcrumb :news, @news %>
 <%= render Templates::ArticleComponent.new do |page| %>
   <% page.with_hero(**page_hero) %>
-  <% page.with_related(title: t('.latest_news')) do %>
-    <%= render NewsItemComponent.with_collection(@latest) %>
+  <% if @latest.any? %>
+    <% page.with_related(title: t('.latest_news')) do %>
+      <%= render "news/list", news: @latest, heading_level: 3, featured: false %>
+    <% end %>
   <% end %>
   <%= render NewsArticleComponent.new(news: @news, id: "news") %>
 <% end %>

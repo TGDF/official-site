@@ -34,12 +34,12 @@ module Admin
     end
 
     test "shows a news in preview mode" do
-      news = news(:published)
+      news = news(:draft)
 
       visit preview_admin_news_path(news)
 
       assert_text news.title
-      assert_selector "aside a", text: news.title
+      assert_selector "aside a", text: news(:published).title
     end
   end
 end

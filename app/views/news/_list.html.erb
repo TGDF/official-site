@@ -1,7 +1,11 @@
+<%# locals: (news:, heading_level:, featured: true) -%>
+<%# Two columns, the right one lower; a featured first entry takes both. %>
 <div class="<%= look(:news_list) %>">
   <% news.each_with_index do |entry, index| %>
-    <div class="<%= look(:news_list, index.zero? ? :lead : :late) if index.zero? || index.even? %>">
-      <%= render NewsItemComponent.new(news: entry, heading_level:, featured: index.zero?) %>
+    <% lead = featured && index.zero? %>
+    <% late = featured ? index.positive? && index.even? : index.odd? %>
+    <div class="<%= look(:news_list, lead ? :lead : :late) if lead || late %>">
+      <%= render NewsItemComponent.new(news: entry, heading_level:, featured: lead) %>
     </div>
   <% end %>
 </div>
