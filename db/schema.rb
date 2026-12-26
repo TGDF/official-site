@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_100004) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "pg_catalog.plpgsql"
@@ -287,6 +287,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100004) do
     t.index ["site_id", "level_id"], name: "index_sponsors_on_site_id_and_level_id"
   end
 
+  create_table "sub_events", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.jsonb "name", default: {}
+    t.jsonb "location", default: {}
+    t.date "starts_on"
+    t.date "ends_on"
+    t.integer "order", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id"], name: "index_sub_events_on_site_id"
+  end
+
   create_table "tags", force: :cascade do |t|
     t.jsonb "name", default: {}
     t.datetime "created_at", precision: nil, null: false
@@ -334,5 +346,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_100004) do
   add_foreign_key "sponsor_levels", "sites", on_delete: :cascade
   add_foreign_key "sponsors", "sites", on_delete: :cascade
   add_foreign_key "sponsors", "sponsor_levels", column: "level_id"
+  add_foreign_key "sub_events", "sites", on_delete: :cascade
   add_foreign_key "webauthn_credentials", "admin_users"
 end

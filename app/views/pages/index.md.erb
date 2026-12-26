@@ -4,6 +4,14 @@
 <%= render(ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description)).strip %>
 <% else -%>
 <%= current_site.description.present? ? markdown(current_site.description) : html_markdown(t("site_introduce")) %>
+<% if @sub_events.any? -%>
+
+## <%= t("sub_events.heading") %>
+
+<% @sub_events.each do |event| -%>
+- <%= event.name %>: <%= [ event.days.keys.map { l(it, format: :long) }.join(" – ").presence || t("sub_events.undecided"), event.location.presence ].compact.join(", ") %>
+<% end -%>
+<% end -%>
 
 <%= render("pages/index/tickets", plans: @plans).strip %>
 <% if @news.exists? -%>

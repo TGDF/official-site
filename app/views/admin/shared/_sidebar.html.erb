@@ -38,6 +38,11 @@
       <% group.with_item(href: new_admin_menu_item_path, icon: 'plus') { t('.new') } %>
     <% end %>
 
+    <%= admin_sidebar_treeview :sub_events, icon: 'calendar-days' do |group| %>
+      <% group.with_item(href: admin_sub_events_path, icon: 'list') { t('.list') } %>
+      <% group.with_item(href: new_admin_sub_event_path, icon: 'plus') { t('.new') } %>
+    <% end %>
+
     <%= admin_sidebar_treeview :plans, icon: 'box' do |group| %>
       <% group.with_item(href: admin_plans_path, icon: 'list') { t('.list') } %>
       <% group.with_item(href: new_admin_plan_path, icon: 'plus') { t('.new') } %>

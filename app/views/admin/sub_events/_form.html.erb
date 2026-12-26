@@ -1,0 +1,18 @@
+<% Mobility.with_locale(admin_current_resource_locale) do %>
+  <%= render Ui::FormComponent.new(model: [:admin, sub_event]) do |f| %>
+    <%= f.errors %>
+    <%= f.panels do |panels| %>
+      <% panels.with_aside do %>
+        <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
+      <% end %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
+      <%= f.field(:starts_on, hint: t('admin.sub_events.form.starts_on_help')) { f.date_field :starts_on } %>
+      <%= f.field(:ends_on, hint: t('admin.sub_events.form.ends_on_help')) { f.date_field :ends_on } %>
+      <%= f.field(:location, hint: t('admin.sub_events.form.location_help')) { f.text_field :location, width: :lg } %>
+    <% end %>
+    <%= f.actions(bar: true) do %>
+      <%= f.submit %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_sub_events_path)) { t('admin.shared.cancel') } %>
+    <% end %>
+  <% end %>
+<% end %>

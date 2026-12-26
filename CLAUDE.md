@@ -81,7 +81,7 @@ Rails 8.1 application for conference/gaming event websites (TGDF - Taipei Game D
 - **Event Management**: `Day` → `Slot` → `Room`s, holding a `Session` with `Speaker`s
 - **Gaming Content**: `Game` with STI variants (`IndieSpace::Game`, `NightMarket::Game`)
 - **Partnerships**: `Sponsor`/`SponsorLevel` hierarchy
-- **CMS**: `News`, `Block`, `Slider`, `Plan` for dynamic content
+- **CMS**: `News`, `Block`, `Slider`, `Plan`, `SubEvent` (a year's events with dates and place) for dynamic content
 - **Configuration**: `Site` with `SiteOption` for dynamic settings via `store_attribute`
 
 ### Technology Stack

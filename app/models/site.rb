@@ -51,6 +51,11 @@ class Site < ApplicationRecord
     end
   end
 
+  # Where the year sells its tickets: nowhere while the section is closed or once the event streams.
+  def ticket_sale_url
+    ticket_buy_link.presence if open?(:tickets) && !streaming_enabled?
+  end
+
   # The crop of a slide at a size, on the front and in the admin alike: 2:1, or the ratio the key
   # visuals of the years before it are drawn at.
   def slider_variant(size = :large)

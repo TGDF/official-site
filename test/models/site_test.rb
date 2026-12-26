@@ -141,4 +141,13 @@ class SiteTest < ActiveSupport::TestCase
     [ Session, Slot, SlotRoom, Room, Day, SessionSpeaker, Speaker, Sponsor, SponsorLevel, News ]
       .sum { |model| ActsAsTenant.without_tenant { model.where(site:).count } }
   end
+
+  test "sells tickets until the section closes or the event streams" do
+    site = Site.new(ticket_buy_link: "https://ticket.example")
+
+    assert_equal "https://ticket.example", site.ticket_sale_url
+    assert_nil Site.new(ticket_buy_link: site.ticket_buy_link, cfp_only_mode: true).ticket_sale_url
+    assert_nil Site.new(ticket_buy_link: site.ticket_buy_link, streaming_enabled: true).ticket_sale_url
+    assert_nil Site.new.ticket_sale_url
+  end
 end

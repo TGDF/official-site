@@ -4,7 +4,7 @@
 # plane holds the trail to the page and its title as the h1, over a faint English word, beside the key
 # visual. Without a title it is lower, for a page such as a news article whose own picture and title
 # rest over it. A page with slides of its own, such as the indie space, shows them whole in place of the
-# plane, with the trail and the title on a panel over their foot.
+# plane, with the trail and the title on a Callout over their foot.
 class HeroComponent < ViewComponent::Base
   include LooksHelper
 

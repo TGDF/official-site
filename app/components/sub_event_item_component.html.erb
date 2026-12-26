@@ -1,0 +1,7 @@
+<%= tag.div(**@html) do %>
+  <%= render(Ui::TextComponent.new(tag: :dt, size: :sm, tone: :inherit)) { @sub_event.name } %>
+  <%= render(Ui::TextComponent.new(tag: :dd, size: :"heading-md", tone: :inherit)) { period } %>
+  <% if @sub_event.location.present? %>
+    <%= render(Ui::TextComponent.new(tag: :dd, size: :sm, tone: :inherit)) { @sub_event.location } %>
+  <% end %>
+<% end %>

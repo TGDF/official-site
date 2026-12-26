@@ -23,6 +23,7 @@ The diagram shows how each table reaches its year.
 ┌──────┐    ┌──────┐ ┌─────────┐ ┌──────────────┐ ┌──────────────────────────┐
 │ Day  │    │ Room │ │ Speaker │ │ SponsorLevel │ │ News Block Slider        │
 └──┬───┘    └──┬───┘ └────┬────┘ └──────┬───────┘ │ MenuItem Plan Game       │
+   │           │          │             │         │ SubEvent                 │
    ▼           ▼          │             ▼         └──────────────────────────┘
 ┌──────┐    ┌──────────┐  │        ┌─────────┐
 │ Slot │───▶│ SlotRoom │  │        │ Sponsor │
@@ -45,7 +46,7 @@ The diagram shows how each table reaches its year.
 
 | Class | Tables | Year comes from |
 |---|---|---|
-| Year root | `days`, `rooms`, `speakers`, `sponsor_levels`, `news`, `blocks`, `sliders`, `menu_items`, `plans`, `games` | its own `site_id` |
+| Year root | `days`, `rooms`, `speakers`, `sponsor_levels`, `news`, `blocks`, `sliders`, `menu_items`, `plans`, `games`, `sub_events` | its own `site_id` |
 | Derivable | `slots`, `slot_rooms`, `sessions`, `session_speakers`, `session_taggings`, `sponsors` | its parent row |
 | Shared | `tags` | none |
 

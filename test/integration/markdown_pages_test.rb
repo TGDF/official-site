@@ -32,6 +32,16 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "開幕演講"
   end
 
+  test "writes the year's events with their full dates and places" do
+    SubEvent.create!(name: "線上直播", order: 2)
+    SubEvent.create!(name: "實體論壇", location: "TICC", starts_on: "2025-07-09", ends_on: "2025-07-10", order: 1)
+
+    get "/index.md"
+
+    days = [ "2025-07-09", "2025-07-10" ].map { I18n.l(it.to_date, format: :long) }.join(" – ")
+    assert_includes response.body, "## 活動資訊\n\n- 實體論壇: #{days}, TICC\n- 線上直播: 日期未定\n"
+  end
+
   test "lists speakers with links to their Markdown pages" do
     get "/speakers.md"
 

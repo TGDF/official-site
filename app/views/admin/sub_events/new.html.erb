@@ -1,0 +1,3 @@
+<%= render Templates::FormComponent.new(title: t('admin.shared.new_title', model: SubEvent.model_name.human)) do %>
+  <%= render 'form', sub_event: @sub_event %>
+<% end %>

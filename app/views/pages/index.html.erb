@@ -8,6 +8,7 @@
   <% else %>
     <% page.with_section(width: :full) do %>
       <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) %>
+      <%= render SubEventListComponent.new(sub_events: @sub_events, ticket_url: current_site.ticket_sale_url) %>
     <% end %>
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render 'pages/index/about' %>

@@ -18,6 +18,7 @@ module Admin
       block: -> { [ blocks(:night_market_text), :order ] },
       slider: -> { [ sliders(:home_slide), :interval ] },
       plan: -> { [ Plan.create!(name: "早鳥票"), :name ] },
+      sub_event: -> { [ SubEvent.create!(name: "實體論壇"), :name ] },
       menu_item: -> { [ menu_items(:hidden_link), :name ] },
       session: -> { [ sessions(:keynote), :subject ] },
       indie_space_game: -> { [ games(:indie_game), :name ] },

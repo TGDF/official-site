@@ -37,7 +37,7 @@ Models that belong to one year declare `acts_as_tenant :site`, so their queries 
 | Kind | Models |
 |---|---|
 | Per site, agenda | Day, Room, Session, SessionSpeaker, SessionTagging, Slot, SlotRoom, Speaker |
-| Per site, content | Block, Game, MenuItem, News, Plan, Slider, Sponsor, SponsorLevel |
+| Per site, content | Block, Game, MenuItem, News, Plan, Slider, Sponsor, SponsorLevel, SubEvent |
 | Shared | AdminUser, Site, Tag |
 
 `Tag` is one vocabulary for every year, so no tenant scope may hide it. Which other models should be shared is analysed in [data-sharing.md](data-sharing.md).

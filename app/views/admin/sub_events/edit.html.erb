@@ -1,0 +1,4 @@
+<%= render Templates::FormComponent.new(title: t('admin.shared.edit_title', model: SubEvent.model_name.human)) do |page| %>
+  <% page.with_tabs { admin_locale_navtab } %>
+  <%= render 'form', sub_event: @sub_event %>
+<% end %>

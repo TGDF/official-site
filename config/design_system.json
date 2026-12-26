@@ -153,6 +153,7 @@
         "size": {
           "inherit": null,
           "display-sm": "text-display-sm",
+          "heading-md": "text-heading-md",
           "display-lg": "text-display-lg",
           "md": "text-body",
           "sm": "text-body-sm"
@@ -1019,9 +1020,7 @@
         "word": [{ "ref": "container" }, "absolute -bottom-6 left-0 whitespace-nowrap md:-bottom-12"],
         "visual": "absolute inset-y-0 right-0 w-3/4 md:w-2/3",
         "text": [{ "ref": "container" }, "relative text-foreground"],
-        "column": "flex w-1/2 flex-col gap-1",
-        "caption": [{ "ref": "container" }, "relative z-raised -mt-4 mb-12 md:-mt-16 md:mb-16"],
-        "panel": "-ml-4 mr-2 flex flex-col gap-1 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
+        "column": "flex w-1/2 flex-col gap-1"
       },
       "variants": {
         "size": {
@@ -1031,6 +1030,29 @@
       },
       "defaults": {
         "size": "lg"
+      }
+    },
+    "callout": {
+      "base": [{ "ref": "container" }, "relative z-raised -mt-4 mb-12 md:-mt-16 md:mb-16"],
+      "slots": {
+        "panel": "-ml-4 mr-2 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
+      }
+    },
+    "sub_event_list": {
+      "base": "flex flex-col gap-4 md:flex-row md:items-center md:gap-16",
+      "slots": {
+        "items": "grid gap-4 md:gap-x-16 md:gap-y-6",
+        "item": "min-w-0 md:max-w-sm"
+      },
+      "variants": {
+        "items": {
+          "one": null,
+          "row": { "items": "grid-cols-2 md:flex" },
+          "rows": { "items": "grid-cols-2" }
+        }
+      },
+      "defaults": {
+        "items": "one"
       }
     },
     "footer": {

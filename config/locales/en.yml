@@ -25,6 +25,7 @@ en:
         slider: Sliders
         speaker: Speakers
         sponsor: Sponsors
+        sub_events: Event Details
         system: System
         tags: Tags
         tenant_features: Event Features
@@ -54,6 +55,8 @@ en:
     night_market: Nightmarket Festival
   date:
     formats:
+      month_day: "%b %-d"
+      same_month_day: "%-d"
       weekday: "%a, %b %-d"
   indie_spaces:
     index:
@@ -119,6 +122,9 @@ en:
         for prizes!
       title: Pre-Register
     watch_now: Go Now
+  sub_events:
+    heading: Event details
+    undecided: Date to be announced
   ticket:
     buy_now: Register
     description:

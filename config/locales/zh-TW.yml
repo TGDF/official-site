@@ -148,6 +148,13 @@ zh-TW:
       sponsor_level:
         name: 名稱
         order: 排序
+      sub_event:
+        ends_on: 結束日期
+        location: 地點
+        name: 名稱
+        order: 排序
+        period: 日期
+        starts_on: 開始日期
       tag:
         name: 名稱
       webauthn_credential:
@@ -177,6 +184,10 @@ zh-TW:
               taken_meanwhile: 剛被其他時段佔用，請重新整理後再試一次
             session_id:
               taken: 已經排入其他時段
+        sub_event:
+          attributes:
+            ends_on:
+              greater_than_or_equal_to: 不能早於開始日期
     models:
       admin_user: 管理員
       block: 區塊
@@ -195,6 +206,7 @@ zh-TW:
       speaker: 講者
       sponsor: 合作夥伴
       sponsor_level: 夥伴等級
+      sub_event: 活動資訊
       tag: 標籤
       webauthn_credential: 通行金鑰
   admin:
@@ -304,6 +316,7 @@ zh-TW:
         slider: 輪播
         speaker: 講者
         sponsor: 合作夥伴
+        sub_events: 活動資訊
         system: 系統
         tags: 標籤
         tenant_features: 年度功能
@@ -324,6 +337,13 @@ zh-TW:
       speaker:
         more: 另有 %{count} 場
         no_sessions: 尚無議程
+    sub_events:
+      form:
+        ends_on_help: 只有一天時留空
+        location_help: 場地或直播平台，留空時不顯示
+        starts_on_help: 留空時首頁顯示「日期未定」
+      index:
+        description: 首頁輪播下方的活動名稱、日期和地點
     users:
       deactivate:
         self: 不能停用自己的帳號
@@ -391,6 +411,8 @@ zh-TW:
     night_market: 遊戲夜市
   date:
     formats:
+      month_day: "%-m/%-d"
+      same_month_day: "%-m/%-d"
       weekday: "%-m/%-d（%a）"
   devise:
     failure:
@@ -462,6 +484,9 @@ zh-TW:
       description: 參與本論壇事前登錄，並於活動後回答問卷，獲得抽獎機會！
       title: 事前登錄
     watch_now: 前往參與
+  sub_events:
+    heading: 活動資訊
+    undecided: 日期未定
   ticket:
     buy_now: 立即購票
     description:

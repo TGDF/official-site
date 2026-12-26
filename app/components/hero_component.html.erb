@@ -1,11 +1,11 @@
 <% if slides? %>
   <%= render SliderComponent.new(id: "slider", sliders: @sliders, variant: @variant) %>
-  <div class="<%= look(:hero, :caption) %>">
-    <%= render Ui::SurfaceComponent.new(variant: :brand, class: look(:hero, :panel)) do %>
+  <%= render Ui::CalloutComponent.new do %>
+    <div class="<%= look(:stack, gap: 1) %>">
       <%= render Ui::BreadcrumbComponent.new(breadcrumbs: @breadcrumbs) if @breadcrumbs %>
       <%= render(Ui::HeadingComponent.new(level: 1, size: :"display-sm")) { @title } %>
-    <% end %>
-  </div>
+    </div>
+  <% end %>
 <% else %>
   <div class="<%= look(:hero, size:) %>">
     <div class="<%= look(:hero, :plane, size:) %>" data-tone="inverse">

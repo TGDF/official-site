@@ -565,9 +565,9 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 28 | Yes |
-| Molecule | 18 general, 7 domain | No |
+| Molecule | 19 general, 8 domain | No |
 | Recipe | 5 | No |
-| Organism | 18 | No |
+| Organism | 19 | No |
 | Template | 7 | No |
 
 ### Atom Catalogue
@@ -612,6 +612,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Figure` | — | A picture with its name on a bar over its foot |
 | `Item` | — | One record on a quiet surface: its label or picture hung off the top corner, its content and a description; `overlap:` lays it over the picture before it |
 | `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
+| `Callout` | — | What a page says first, on the brand panel over the foot of its slides |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view; `primary` on the front |
 | `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a trigger showing an avatar or a label |
@@ -623,11 +624,11 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Toast` | Toast | A notice that leaves by itself |
 | `EmptyState` | — | A list with nothing in it, and how to add |
 
-`SectionHeader` is [Wix's](https://dev.wix.com/docs/wix-design-system/components/layout/section-header-component.md) name for a title with a divider, and `Card` with a header, content and footer is [shadcn/ui's](https://ui.shadcn.com/docs/components/card), as is [`Item`](https://ui.shadcn.com/docs/components/item) with its media, title and description. `Figure` is HTML's [`figure`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption) with its caption.
+`SectionHeader` is [Wix's](https://dev.wix.com/docs/wix-design-system/components/layout/section-header-component.md) name for a title with a divider, and `Card` with a header, content and footer is [shadcn/ui's](https://ui.shadcn.com/docs/components/card), as is [`Item`](https://ui.shadcn.com/docs/components/item) with its media, title and description. `Figure` is HTML's [`figure`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption) with its caption. `Callout` is the [USWDS hero's](https://designsystem.digital.gov/templates/landing-page/) name for the box over its picture.
 
 ### Domain Molecules
 
-A domain molecule draws one record, the same way on both sites. It is built on `Figure` or `Item`, so every record hangs its parts, opens and answers the pointer one way.
+A domain molecule draws one record, the same way on both sites. A record that opens is built on `Figure` or `Item`, so every one hangs its parts, opens and answers the pointer one way.
 
 | Molecule | Use |
 |---|---|
@@ -637,6 +638,7 @@ A domain molecule draws one record, the same way on both sites. It is built on `
 | `SpeakerItem` | A `Figure` of a speaker, then their title |
 | `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
 | `Game` | A `Figure` of a game, then its team, video and description |
+| `SubEventItem` | One event of the year in a description list: its name, its dates large, its place |
 
 ### Recipes
 
@@ -657,7 +659,7 @@ Each organism is one section of a page, built from the molecules above.
 | Organism | ui-sdk component | Use |
 |---|---|---|
 | `Navigation` | Collapsible | The front site's header; below `xl` its menus open over the whole screen |
-| `Hero` | — | The head of a front page: the trail and the title over a faint English word, beside the key visual; lower without a title; a page's own slides whole, under a panel with both |
+| `Hero` | — | The head of a front page: the trail and the title over a faint English word, beside the key visual; lower without a title; a page's own slides whole, under a `Callout` with both |
 | `Topbar` | — | The bar across the top of every admin page, in the year's dark colour: the site switch, then the account |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot: the logo, the header's pages and the copyright line, beside the key visual |
@@ -668,6 +670,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Agenda::Day` | Segmented Control | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
 | `Slider` | Carousel | The slides at the top of the home page, and of the indie space and night market in their `Hero` |
+| `SubEventList` | — | When and where the year's events take place and the way to its tickets, on a `Callout` over the home page's slides |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |
 | `SpeakerProfile` | — | One speaker: their picture beside their name, title and description |

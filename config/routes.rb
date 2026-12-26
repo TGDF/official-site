@@ -70,6 +70,7 @@ Rails.application.routes.draw do
     resources :sliders, except: :show
     resources :blocks, except: :show
     resources :plans, except: :show
+    resources :sub_events, except: :show
 
     resources :sponsor_levels, except: :show
     resources :sponsors, except: :show

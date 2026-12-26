@@ -50,7 +50,7 @@ class NavigationComponent < ViewComponent::Base
   end
 
   def ticket_links
-    current_site.streaming_enabled? ? streaming_links : { buy_ticket: current_site.ticket_buy_link }
+    current_site.streaming_enabled? ? streaming_links : { buy_ticket: current_site.ticket_sale_url }
   end
 
   def streaming_links

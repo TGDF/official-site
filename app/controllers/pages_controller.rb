@@ -4,6 +4,7 @@ class PagesController < ApplicationController
   def index
     @news = News.recent
     @sliders = Slider.localized.home.with_attached_image
+    @sub_events = SubEvent.ordered
     @plans = Plan.ordered.with_rich_text_translations
     @sponsors = Sponsor.with_attached_logo.to_a
   end

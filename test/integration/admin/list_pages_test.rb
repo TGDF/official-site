@@ -39,6 +39,20 @@ module Admin
       assert_list_page Plan
     end
 
+    test "titles the event list with one h1 above its table" do
+      SubEvent.create!(name: "實體論壇")
+
+      get admin_sub_events_path
+
+      assert_list_page SubEvent
+    end
+
+    test "offers the first event in place of an empty table" do
+      get admin_sub_events_path
+
+      assert_select "[data-empty] a[href='#{new_admin_sub_event_path}']", text: "新增活動資訊"
+    end
+
     test "offers the first record in place of an empty table" do
       Plan.delete_all
       get admin_plans_path
