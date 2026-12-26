@@ -29,7 +29,23 @@ class RecordLinksWithJavaScriptTest < JavaScriptSystemTestCase
     assert_current_path "/speakers/guest"
   end
 
+  test "covers a game's picture with its name's link, and leaves its text to the links there" do
+    IndieSpace::Game.create!(name: "遠古神話", description: "範例遊戲", team: "玄武工作室", website: "https://basaltic.example", video: "https://video.example",
+                             thumbnail: fixture_file_upload("TGDF.png"))
+
+    visit "/indie_spaces"
+    within("article", text: "遠古神話") do
+      assert_equal [ "遠古神話", nil, "觀看影片" ], [ find("img"), find("[data-testid=game-description]"), find_link("觀看影片") ].map { link_at(it) }
+    end
+  end
+
   private
+
+  # The text of the link a pointer meets at the middle of a part.
+  def link_at(part)
+    scroll_to(part, align: :center)
+    page.evaluate_script("((box) => document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2).closest('a')?.textContent)(arguments[0].getBoundingClientRect())", part)
+  end
 
   # Presses where the part is drawn, as a pointer does; `click` refuses a part the link covers.
   def press(part)

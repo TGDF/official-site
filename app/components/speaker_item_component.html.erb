@@ -2,7 +2,7 @@
   <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full, cut: :md) %>
   <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:speaker_item, :name)) do %>
     <%= render Ui::HeadingComponent.new(level: 2, size: :sm) do %>
-      <%= render(Ui::LinkComponent.new(href: @speaker, underline: :none, tone: :plain, stretched: true, class: look(:speaker_item, :link))) { @speaker.name } %>
+      <%= render(Ui::LinkComponent.new(href: @speaker, underline: :none, tone: :monochrome, stretched: true, class: look(:speaker_item, :link))) { @speaker.name } %>
     <% end %>
   <% end %>
   <% if @speaker.title.present? %>

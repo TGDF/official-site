@@ -30,7 +30,7 @@ module Ui
     end
 
     test "stretches a record's title over the record, marked for the parts holding it" do
-      render_inline(LinkComponent.new(href: "/", tone: :plain, stretched: true)) { "Title" }
+      render_inline(LinkComponent.new(href: "/", tone: :monochrome, stretched: true)) { "Title" }
 
       assert_selector "a[data-stretched].after\\:absolute.after\\:inset-0:not(.hover\\:text-link)", text: "Title"
 

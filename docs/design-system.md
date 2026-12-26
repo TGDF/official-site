@@ -225,7 +225,7 @@ Motion shows what answers the pointer and where a part came from. Every movement
 | The checked fill slides to the option picked | `transition-all` | A segmented control |
 | A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |
 
-A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, which the `transit` variant reads, and ui-sdk waits for it before hiding the part.
+A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant. A game's text has links of its own, so its title covers only its picture and name; two links never share one spot. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, and ui-sdk waits for the last before hiding the part.
 
 ### Surfaces
 

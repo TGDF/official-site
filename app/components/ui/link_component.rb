@@ -4,7 +4,7 @@ module Ui
   # A link in the year's dark colour, or the text's own in the admin, turning to the text's under the
   # pointer. `underline:` says when it is underlined: on hover, always as inside a sentence, quietly as
   # on a record's name in a list, or never as on an image. `tone: :inherit` keeps the colour of the title it
-  # is, and takes the link's under the pointer; `plain` keeps it there too, for a title whose ground answers.
+  # is, and takes the link's under the pointer; `monochrome` keeps it there too, for a title whose ground answers.
   # A `stretched` one is a record's title and covers the nearest `relative` ancestor, so the whole record
   # opens it and the parts holding it answer the pointer (`record-hover`).
   class LinkComponent < ViewComponent::Base

@@ -94,10 +94,10 @@
     "motion": "duration-base ease-base",
     "hover": "transition-colors @motion hover:bg-muted-hover hover:text-foreground",
     "quiet": "transition-colors @motion hover:text-foreground",
-    "slide_down": "transition @motion transit:opacity-0 transit:-translate-y-2",
-    "slide_left": "transition @motion transit:opacity-0 transit:translate-x-8",
-    "slide_up": "transition @motion transit:opacity-0 transit:translate-y-4",
-    "fade": "transition-opacity @motion transit:opacity-0",
+    "slide_down": "transition @motion data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:-translate-y-2 data-ending-style:-translate-y-2",
+    "slide_left": "transition @motion data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:translate-x-8 data-ending-style:translate-x-8",
+    "slide_up": "transition @motion data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:translate-y-4 data-ending-style:translate-y-4",
+    "fade": "transition-opacity @motion data-starting-style:opacity-0 data-ending-style:opacity-0",
     "highlighted": "data-highlighted:bg-muted data-highlighted:text-foreground",
     "selected": "aria-selected:bg-selected aria-selected:text-selected-foreground",
     "current": "aria-current:bg-selected aria-current:text-selected-foreground",
@@ -192,7 +192,7 @@
         "tone": {
           "primary": "text-link transition-colors @motion hover:text-foreground",
           "inherit": "transition-colors @motion hover:text-link",
-          "plain": null
+          "monochrome": null
         },
         "underline": {
           "hover": "underline decoration-transparent hover:decoration-current",
@@ -767,7 +767,7 @@
         "section_rule": "my-2",
         "group": "group/disclosure flex flex-col data-open:bg-muted",
         "group_label": "flex-1 group-data-open/disclosure:font-semibold",
-        "group_items": "hidden h-(--collapsible-panel-height) flex-col overflow-hidden transition-all @motion *:last:mb-2 group-data-open/disclosure:flex transit:flex transit:h-0",
+        "group_items": "hidden h-(--collapsible-panel-height) flex-col overflow-hidden transition-all @motion *:last:mb-2 group-data-open/disclosure:flex data-starting-style:flex data-ending-style:flex data-starting-style:h-0 data-ending-style:h-0",
         "group_caret": "transition-transform @motion group-data-open/disclosure:rotate-180",
         "section_label": [
           {
@@ -986,12 +986,10 @@
       }
     },
     "game": {
-      "base": "relative flex flex-col",
+      "base": "flex flex-col",
       "slots": {
         "name": "z-raised -mt-8 mr-6 -ml-2 px-4",
         "link": "after:-left-2",
-        "credit": "relative z-raised",
-        "description": "[&_a]:relative [&_a]:z-raised",
         "body": "-mt-6 flex grow flex-col gap-4 px-6 pt-12 pb-6",
         "credits": "flex justify-between gap-4",
         "team": "min-w-0 break-words"

@@ -187,10 +187,10 @@
 /* A fill without its top left and bottom right corners. */
 @utility cut-* {
   --tw-cut: calc(--value(--cut-*) * 0.7071);
-  --tw-swept: max(var(--tw-sweep), var(--theme-sweep));
-  --tw-swept-fill: color-mix(in oklab, var(--tw-sweep-fill, var(--tw-cut-fill)) max(var(--tw-sweep), 100% - var(--theme-sweep)), var(--tw-cut-fill));
-  --tw-swept-to: clamp(var(--tw-cut) + 0.25px, var(--tw-swept), 100% - var(--tw-cut) - 0.25px);
-  background-image: linear-gradient(135deg, transparent calc(var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-swept-fill) min(100%, var(--tw-swept) * 20), var(--tw-cut-fill)) calc(var(--tw-cut) + 0.25px), var(--tw-swept-fill) calc(var(--tw-cut) + 0.25px) var(--tw-swept-to), var(--tw-cut-fill) var(--tw-swept-to) calc(100% - var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-swept-fill) max(0%, (var(--tw-swept) - 95%) * 20), var(--tw-cut-fill)) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
+  --tw-sweep-position: max(var(--tw-sweep), var(--theme-sweep));
+  --tw-sweep-from: color-mix(in oklab, var(--tw-sweep-fill, var(--tw-cut-fill)) max(var(--tw-sweep), 100% - var(--theme-sweep)), var(--tw-cut-fill));
+  --tw-sweep-from-position: clamp(var(--tw-cut) + 0.25px, var(--tw-sweep-position), 100% - var(--tw-cut) - 0.25px);
+  background-image: linear-gradient(135deg, transparent calc(var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-sweep-from) min(100%, var(--tw-sweep-position) * 20), var(--tw-cut-fill)) calc(var(--tw-cut) + 0.25px), var(--tw-sweep-from) calc(var(--tw-cut) + 0.25px) var(--tw-sweep-from-position), var(--tw-cut-fill) var(--tw-sweep-from-position) calc(100% - var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-sweep-from) max(0%, (var(--tw-sweep-position) - 95%) * 20), var(--tw-cut-fill)) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
 }
 
 /* A picture without its top left corner, and the frame around it marking that corner. The page shows
@@ -208,10 +208,10 @@
 /* A fill without its bottom right corner. */
 @utility cut-br-* {
   --tw-cut: calc(--value(--cut-*) * 0.7071);
-  --tw-swept: max(var(--tw-sweep), var(--theme-sweep));
-  --tw-swept-fill: color-mix(in oklab, var(--tw-sweep-fill, var(--tw-cut-fill)) max(var(--tw-sweep), 100% - var(--theme-sweep)), var(--tw-cut-fill));
-  --tw-swept-to: min(var(--tw-swept), 100% - var(--tw-cut) - 0.25px);
-  background-image: linear-gradient(135deg, var(--tw-swept-fill) var(--tw-swept-to), var(--tw-cut-fill) var(--tw-swept-to) calc(100% - var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-swept-fill) max(0%, (var(--tw-swept) - 95%) * 20), var(--tw-cut-fill)) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
+  --tw-sweep-position: max(var(--tw-sweep), var(--theme-sweep));
+  --tw-sweep-from: color-mix(in oklab, var(--tw-sweep-fill, var(--tw-cut-fill)) max(var(--tw-sweep), 100% - var(--theme-sweep)), var(--tw-cut-fill));
+  --tw-sweep-from-position: min(var(--tw-sweep-position), 100% - var(--tw-cut) - 0.25px);
+  background-image: linear-gradient(135deg, var(--tw-sweep-from) var(--tw-sweep-from-position), var(--tw-cut-fill) var(--tw-sweep-from-position) calc(100% - var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-sweep-from) max(0%, (var(--tw-sweep-position) - 95%) * 20), var(--tw-cut-fill)) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
 }
 
 /* A fill without its bottom left corner. */
@@ -494,9 +494,6 @@
     }
   }
 }
-
-/* The first frame of what opens and the last of what closes, as ui-sdk marks them. */
-@custom-variant transit (&:is([data-starting-style], [data-ending-style]));
 
 /* Rich text colours follow the theme tokens, so on the strip they follow its inverse scope. */
 @utility prose-theme {
