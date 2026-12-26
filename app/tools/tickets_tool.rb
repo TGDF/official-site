@@ -5,7 +5,7 @@ class TicketsTool < ApplicationTool
   self.section = :tickets
   self.description = <<~TEXT.squish
     How to take part in a year of the Taipei Game Developers Forum: its passes with prices and the
-    link to buy them, or, for a year that lists plans instead, each plan and how to join it.
+    link to buy them, or, for a year that lists plans or streams instead, each of them and how to join it.
     Prices are in New Taiwan dollars. Use it before telling anyone what attending costs.
   TEXT
 

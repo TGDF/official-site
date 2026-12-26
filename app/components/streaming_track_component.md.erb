@@ -1,0 +1,9 @@
+### <%= t("streaming.track_#{@track}.title") %>
+
+<% if url.present? -%>
+<%= t("streaming.track_#{@track}.description") %>
+
+[<%= t("streaming.watch_now") %>](<%= url %>)
+<% else -%>
+<%= t("streaming.tba") %>
+<% end -%>

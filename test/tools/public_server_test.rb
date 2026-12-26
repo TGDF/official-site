@@ -82,6 +82,16 @@ class PublicServerTest < ActiveSupport::TestCase
     assert_includes call(year, "code_of_conduct"), "coc-help@tgdf.tw"
   end
 
+  test "reads the streams of a year held online, not its passes" do
+    sites(:main).update!(ticket_personal_price: 2800, streaming_enabled: true, streaming_track_1_url: "https://live.example")
+    tickets = call(year, "tickets")
+
+    assert_includes tickets, "## 線上直播"
+    assert_match(%r{### 議程軌一\n\n.+\n\n\[前往參與\]\(https://live\.example\)}, tickets)
+    assert_includes tickets, "### 議程軌二\n\n連結尚未公布"
+    assert_not_includes tickets, "2800"
+  end
+
   test "answers only the code of conduct while the year only calls for proposals" do
     sites(:main).update!(**only_proposals)
 

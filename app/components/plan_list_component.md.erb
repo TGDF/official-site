@@ -1,9 +1,9 @@
-## <%= t(content? || passes.empty? ? ".participate" : ".ticket") %>
+## <%= t(".#{section_name}") %>
 
 <% if content? -%>
 <%= content.strip %>
-<% elsif passes.any? -%>
-<%= render(PassComponent.with_collection(passes, site: @site)).strip %>
+<% elsif offers -%>
+<%= render(offers).strip %>
 <% else -%>
 <%= t(".empty") %>
 <% end -%>

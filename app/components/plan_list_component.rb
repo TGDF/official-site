@@ -19,12 +19,15 @@ class PlanListComponent < ViewComponent::Base
     passes.any? ? :ticket : :participate
   end
 
-  def section_content
+  # The streams or the passes the year's options name, when no plans are given.
+  def offers
     return StreamingTrackComponent.with_collection([ 1, 2, 3 ], site: @site) if @site.streaming_enabled?
 
-    return PassComponent.with_collection(passes, site: @site) if passes.any?
+    PassComponent.with_collection(passes, site: @site) if passes.any?
+  end
 
-    Ui::EmptyStateComponent.new(variant: :offset, description: t("shared.to_be_announced"), class: "lg:col-span-3").with_content(t(".empty"))
+  def section_content
+    offers || Ui::EmptyStateComponent.new(variant: :offset, description: t("shared.to_be_announced"), class: "lg:col-span-3").with_content(t(".empty"))
   end
 
   # The ticket types with a price.
