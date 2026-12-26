@@ -2,8 +2,8 @@
 
 # @logical_path organisms
 # @display theme front
-# One news article: its thumbnail with the date, then its title and content. The Article template
-# places it beside the latest news.
+# One news article: its date and title on a panel over its thumbnail, then its content. The
+# Article template places it above the latest news.
 #
 # - Level: Organism
 # - Kind: Domain

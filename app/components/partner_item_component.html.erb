@@ -1,19 +1,17 @@
-<% cache [I18n.locale, @item] do %>
-  <%= render Ui::SurfaceComponent.new(variant: :outline, padding: :lg, tag: :article, class: look(:partner_item)) do %>
-    <div class="<%= look(:partner_item, :media) %>">
-      <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "inline-block") do %>
-        <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, alt: name) %>
+<% cache [I18n.locale, @wide, @item] do %>
+  <%= render Ui::SurfaceComponent.new(variant: :muted, tag: :article, class: look(:partner_item, **@axes)) do %>
+    <%= render Ui::SurfaceComponent.new(padding: :sm, class: look(:partner_item, :logo, **@axes)) do %>
+      <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "block", tabindex: -1, aria: { hidden: true }) do %>
+        <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, width: :full) %>
       <% end %>
-    </div>
-    <div class="<%= look(:partner_item, :details) %>">
-      <%= render Ui::HeadingComponent.new(level: 3, size: :sm) do %>
-        <%= render(Ui::LinkComponent.new(href: url, underline: :none, target: "_blank")) { name } %>
+    <% end %>
+    <%= render Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:partner_item, :name, **@axes)) do %>
+      <%= render(Ui::LinkComponent.new(href: url, underline: :none, tone: :inherit, target: "_blank")) { name } %>
+    <% end %>
+    <% if description.present? %>
+      <%= render Ui::ProseComponent.new(class: look(:partner_item, :description, **@axes)) do %>
+        <%= description %>
       <% end %>
-      <% if description.present? %>
-        <%= render Ui::ProseComponent.new do %>
-          <%= description %>
-        <% end %>
-      <% end %>
-    </div>
+    <% end %>
   <% end %>
 <% end %>

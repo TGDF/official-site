@@ -3,15 +3,14 @@
 module Templates
   # @logical_path templates
   # @display theme front
-  # A page reading one article beside its related entries: side by side on large screens, the
-  # related entries below the article on smaller ones.
+  # A page reading one article above its related entries.
   #
   # - Level: Template
   # - Used in: app/views/news/show.html.erb, which the admin preview renders too
   class ArticleComponentPreview < ViewComponent::Preview
     include PreviewImages
 
-    # A news article beside the latest news.
+    # A news article above the latest news.
     def default
       news = news("報名開始", 1.day.ago)
       render_with_template(locals: { news:, latest: [ news, news("議程公布", 3.days.ago), news("夜市攤位招募", 7.days.ago) ] })

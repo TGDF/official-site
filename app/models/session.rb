@@ -48,4 +48,7 @@ class Session < ApplicationRecord
   def translated?
     translated_language.present? && translated_language != language
   end
+
+  # The language it is given in, and the one it is translated into.
+  def languages = [ language, (translated_language if translated?) ].compact.join(" → ")
 end

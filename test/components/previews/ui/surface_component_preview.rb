@@ -6,7 +6,8 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Frames
-  # - Used in: admin pages and speaker, partner, game and ticket cards (`outline`), agenda slots (`muted`)
+  # - Used in: admin pages (`outline`), session, news, partner and game cards and agenda slots (`muted`), ticket
+  #   cards (`offset`)
   class SurfaceComponentPreview < ViewComponent::Preview
     # A surface at each fill and padding.
     # @param variant select {{ DesignSystem.registry.values(:surface, :variant) }}

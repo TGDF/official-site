@@ -1,4 +1,4 @@
 <%# locals: (games:) %>
-<div class="<%= look(:grid, gap: 4, class: "lg:grid-cols-3") %>">
+<div class="<%= look(:grid, gap: 8, class: "lg:grid-cols-3") %>">
   <%= render GameComponent.with_collection(games) %>
 </div>

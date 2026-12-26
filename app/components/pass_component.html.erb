@@ -1,22 +1,21 @@
-<%= render Ui::OutlineCardComponent.new(level: 3, title: name) do |card| %>
-  <div class="<%= look(:stack, gap: 6, class: "grow text-center") %>">
-    <div>
-      <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong, tag: :p)) { "NTD $#{current_price}" } %>
-      <p><%= t("ticket.description.#{@plan}") %></p>
-    </div>
-    <ul class="grow">
-      <li><%= t("ticket.info.#{@plan}.origin_price", price: price) %></li>
-      <% informations.each do |info| %>
-        <li><%= info %></li>
-      <% end %>
-    </ul>
-    <% if @site.ticket_early_bird_due_to.present? %>
-      <%= render(Ui::TextComponent.new(tone: :inherit, size: :sm, tag: :p)) do %>
-        <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
-      <% end %>
+<%= render Ui::CardComponent.new(level: 3, title: name) do |card| %>
+  <p class="<%= look(:row, gap: 1, align: :baseline) %>">
+    <%= render(Ui::TextComponent.new(tone: :primary, weight: :strong)) { "NT$" } %>
+    <%= render(Ui::TextComponent.new(size: :"display-sm", tone: :primary, weight: :strong)) { number_with_delimiter(current_price) } %>
+  </p>
+  <p><%= t("ticket.description.#{@plan}") %></p>
+  <ul>
+    <li><%= t("ticket.info.#{@plan}.origin_price", price: price) %></li>
+    <% informations.each do |info| %>
+      <li><%= info %></li>
     <% end %>
-  </div>
+  </ul>
+  <% if @site.ticket_early_bird_due_to.present? %>
+    <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) do %>
+      <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
+    <% end %>
+  <% end %>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.ticket_buy_link, target: '_blank')) { t('ticket.buy_now') } %>
+    <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.ticket_buy_link, target: '_blank', class: "w-full")) { t('ticket.buy_now') } %>
   <% end %>
 <% end %>

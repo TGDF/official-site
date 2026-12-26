@@ -1,9 +1,12 @@
-<%= tag.article(**@html, class: look(:stack, gap: 4, class: @html[:class])) do %>
-  <%= render NewsThumbnailComponent.new(news: @news, variant: :large) %>
-  <div class="<%= look(:stack, gap: 2) %>">
-    <%= render(Ui::HeadingComponent.new(level: 1, size: :lg, tone: :primary)) { @news.title } %>
-    <%= render Ui::ProseComponent.new do %>
-      <%= @news.content %>
-    <% end %>
+<%= tag.article(**@html, class: look(:news_article, class: @html[:class])) do %>
+  <div class="<%= look(:news_article, :picture) %>">
+    <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: :large, width: :full, cut: :lg) %>
   </div>
+  <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:news_article, :panel)) do %>
+    <%= render(Ui::RibbonComponent.new(tag: :time, datetime: @news.created_at.iso8601, class: look(:news_article, :label))) { l(@news.created_at, format: t(".date")) } %>
+    <%= render(Ui::HeadingComponent.new(level: 1, size: :lg, class: look(:news_article, :title))) { @news.title } %>
+  <% end %>
+  <%= render Ui::ProseComponent.new(width: :readable, class: look(:news_article, :content)) do %>
+    <%= @news.content %>
+  <% end %>
 <% end %>

@@ -16,16 +16,16 @@ module Templates
       assert_selector "h1 ~ div.prose", text: "Bio"
     end
 
-    test "lists the sessions on the strip under their title and a rule" do
+    test "lists the sessions under their title" do
       render_inline(ProfileComponent.new(name: "Aotoki")) do |page|
         page.with_sessions(title: "Aotoki 的議程", id: "sessions") { "Talk" }
       end
 
-      assert_selector "section#sessions.bg-background h2 + hr + div", text: "Talk"
+      assert_selector "section#sessions > div:has(h2) + div", text: "Talk"
       assert_selector "section#sessions h2", text: "Aotoki 的議程"
     end
 
-    test "leaves out the sessions strip when none are given" do
+    test "leaves out the sessions when none are given" do
       render_inline(ProfileComponent.new(name: "Aotoki"))
 
       assert_no_selector "section#sessions"

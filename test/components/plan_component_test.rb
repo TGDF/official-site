@@ -17,7 +17,7 @@ class PlanComponentTest < ViewComponent::TestCase
 
     assert_selector "h3", text: "志工招募"
     assert_no_selector "a, button"
-    assert_no_selector ".grow"
+    assert_no_selector ".prose"
   end
 
   test "renders nothing without a name" do

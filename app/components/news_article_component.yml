@@ -1,0 +1,4 @@
+zh-TW:
+  date: "%Y/%-m/%-d"
+en:
+  date: "%b %-d, %Y"

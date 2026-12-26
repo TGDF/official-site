@@ -3,8 +3,7 @@
 module Ui
   # @logical_path molecules
   # @display max_width 288px
-  # A labelled run of sidebar entries under a muted caption, spaced from its siblings by the Sidebar's
-  # navigation.
+  # A labelled run of sidebar entries under a caption, ruled off from the entries above it.
   #
   # - Level: Molecule
   # - Kind: Frames

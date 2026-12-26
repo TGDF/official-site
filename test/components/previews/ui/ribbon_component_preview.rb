@@ -7,7 +7,7 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Text
-  # - Used in: the redesign's cards, section titles and navigation
+  # - Used in: cards, sessions, news and section titles
   class RibbonComponentPreview < ViewComponent::Preview
     # A label at each size and tone.
     # @param size select {{ DesignSystem.registry.values(:ribbon, :size) }}

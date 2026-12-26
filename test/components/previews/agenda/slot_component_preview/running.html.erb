@@ -1,0 +1,4 @@
+<div class="<%= look(:stack, gap: 6) %>">
+  <%= render Agenda::SlotComponent.new(slot: talk, rooms: "101AD", aria: { current: "time" }) %>
+  <%= render Agenda::SlotComponent.new(slot: rest, aria: { current: "time" }) %>
+</div>

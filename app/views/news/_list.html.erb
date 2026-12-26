@@ -1,3 +1,7 @@
-<div class="<%= look(:stack, gap: 16) %>">
-  <%= render NewsItemComponent.with_collection(news, heading_level:) %>
+<div class="<%= look(:grid, gap: 12, class: "lg:grid-cols-2") %>">
+  <% news.each_with_index do |entry, index| %>
+    <div class="<%= "lg:col-span-2" if index.zero? %>">
+      <%= render NewsItemComponent.new(news: entry, heading_level:, featured: index.zero?) %>
+    </div>
+  <% end %>
 </div>

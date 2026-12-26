@@ -1,0 +1,6 @@
+zh-TW:
+  count: "%{count} 筆"
+en:
+  count:
+    one: 1 record
+    other: "%{count} records"

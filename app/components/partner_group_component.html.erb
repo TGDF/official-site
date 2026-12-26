@@ -1,6 +1,10 @@
-<section class="<%= look(:stack, gap: 4) %>">
-  <%= render Ui::StripComponent.new(size: :sm) do %>
-    <%= render(Ui::HeadingComponent.new(level: 2, size: :sm, class: look(:partner_group, :name))) { name } %>
-  <% end %>
-  <%= render PartnerItemComponent.with_collection(items) %>
+<section class="<%= look(:partner_group) %>">
+  <%= render Ui::SectionHeaderComponent.new(title: name, level: 2) %>
+  <div class="<%= look(:partner_group, :partners) %>">
+    <% items.each do |item| %>
+      <div class="<%= look(:partner_group, :wide) if wide?(item) %>">
+        <%= render PartnerItemComponent.new(item:, wide: wide?(item)) %>
+      </div>
+    <% end %>
+  </div>
 </section>

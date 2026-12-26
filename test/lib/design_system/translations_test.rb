@@ -3,7 +3,7 @@
 require "test_helper"
 
 # Translations hold text only: a look in a translated string would escape every check the views
-# pass, so a title names its emphasis with a `*_highlight` key instead (docs/design-system.md).
+# pass (docs/design-system.md).
 class DesignSystem::TranslationsTest < ActiveSupport::TestCase
   test "no translation carries a class" do
     offenses = Dir[Rails.root.join("config/locales/**/*.yml"), Rails.root.join("app/components/**/*.yml")].flat_map do |file|

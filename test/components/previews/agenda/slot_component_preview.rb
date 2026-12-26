@@ -4,22 +4,37 @@ module Agenda
   # @logical_path molecules
   # @display theme front
   # @display max_width 20rem
-  # One slot of the agenda, drawn the same on the front's day and in the admin's editor: its time,
-  # its rooms below lg, and its session as the heading with speakers, language and tags, or a
-  # break's title. A slot shorter than `compact_below` minutes shows only its time and heading; a
+  # One slot of the agenda, on the front's day and in the admin's editor. The front draws a session
+  # as a card with its rooms and time on a ribbon, then its heading, speakers, language and tags, and a
+  # break as a ruled line. A slot shorter than `compact_below` minutes shows only its time and heading; a
   # slot holding nothing yet shows only its time, as an empty place.
   #
   # - Level: Domain Molecule
   # - Kind: Domain
   # - Used in: `agenda/day_component`, `agenda/editor_component`
   class SlotComponentPreview < ViewComponent::Preview
+    include PreviewImages
+
     # A talk on the front's day, linked to its first speaker, with its translation and tags.
     # @param compact_below number
     def default(compact_below: nil)
       render(SlotComponent.new(slot: talk("09:30", "10:30"), rooms: "101AD, 101B", compact_below: compact_below.presence&.to_i))
     end
 
-    # A break shows its title in the primary colour, with nothing below it.
+    # A session every room attends shows its first speaker beside it.
+    # @display max_width 60rem
+    def featured
+      keynote = talk("09:30", "10:30")
+      with_image(keynote.session.speakers.first, :avatar)
+      render(SlotComponent.new(slot: keynote, featured: true))
+    end
+
+    # Now running: the ribbon and the corner turn to the secondary colour, and a break says so.
+    def running
+      render_with_template(locals: { talk: talk("09:30", "10:30"), rest: slot("10:30", "11:00", title: "休息") })
+    end
+
+    # A break shows its time and title between two rules.
     def titled
       render(SlotComponent.new(slot: slot("10:30", "11:00", title: "休息"), rooms: "101AD, 101B, 101C"))
     end

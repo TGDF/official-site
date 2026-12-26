@@ -1,21 +1,17 @@
-<%= render Ui::SurfaceComponent.new(variant: :outline, tag: :article) do %>
+<article class="<%= look(:game) %>">
   <%= thumbnail_image %>
-  <div class="<%= look(:game, :body) %>">
-    <header class="<%= look(:stack, gap: 4) %>">
-      <div class="<%= look(:row, gap: 4) %>">
-        <%= tag.div(class: look(:game, :team), **test_id("game-team")) do %>
-          <%= link_with_icon(website, @game.team, "users") %>
-        <% end %>
-        <%= tag.div(class: "shrink-0", **test_id("game-video")) do %>
-          <%= link_with_icon(video, t(".view_video"), "video-camera") %>
-        <% end %>
-      </div>
-      <%= render(Ui::HeadingComponent.new(level: 2, size: :sm, tone: :primary, class: "break-words", **test_id("game-name"))) { name } %>
-    </header>
+  <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:game, :name)) do %>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: :sm, **test_id("game-name"))) { name } %>
+  <% end %>
+  <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:game, :body)) do %>
+    <div class="<%= look(:game, :credits) %>">
+      <%= tag.div(class: look(:game, :team), **test_id("game-team")) { credit(website, @game.team) } %>
+      <%= tag.div(class: "shrink-0", **test_id("game-video")) { credit(video, t(".view_video")) } %>
+    </div>
     <% if description.present? %>
       <%= render Ui::ProseComponent.new(**test_id("game-description")) do %>
         <%= description %>
       <% end %>
     <% end %>
-  </div>
-<% end %>
+  <% end %>
+</article>

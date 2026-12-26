@@ -1,0 +1,14 @@
+<%= render Ui::SurfaceComponent.new(variant: :offset, tag: :article, **@html, class: look(:card, class: @html[:class])) do %>
+  <%= render Ui::HeadingComponent.new(level: @level, size: :sm, class: look(:card, :title)) do %>
+    <%= render(Ui::RibbonComponent.new(size: :md)) { @title } %>
+  <% end %>
+  <div class="<%= look(:card, :body) %>">
+    <%= content %>
+  </div>
+  <% if action? %>
+    <div class="<%= look(:card, :foot) %>">
+      <%= render Ui::SeparatorComponent.new(variant: :hatch) %>
+      <%= action %>
+    </div>
+  <% end %>
+<% end %>

@@ -68,7 +68,7 @@ Each level writes one kind of thing, so every look has one owner.
 | Token | A named design value | A CSS variable |
 | Atom | One part with its states | Its look, by name from the registry |
 | Molecule | Atoms forming one unit, such as a field | Layout and placement entries |
-| Recipe | An existing part filled with one kind of data, such as a ticket in an `OutlineCard` | Nothing of its own |
+| Recipe | An existing part filled with one kind of data, such as a ticket in a `Card` | Nothing of its own |
 | Organism | A section of molecules, such as a sidebar | Layout and placement entries |
 | Template | A kind of page, with its spacing | Layout and placement entries |
 | View | One page, filling a template with data | Layout classes only |
@@ -112,7 +112,7 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Width | `--container-*` | `max-w-lg` |
 | Shape | `--border-width-*`, `--cut-*` | `border-thin`, `cut-sm` |
 | Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
-| State | `--opacity-*`, `--ring-width-*`, `--outline-*` | `opacity-inactive`, `ring-thick`, `outline-offset-1` |
+| State | `--opacity-*`, `--outline-*` | `opacity-inactive`, `outline-offset-1` |
 | Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
 
 Tailwind has no namespace for durations, so `duration-base` is an `@utility` reading `--motion-duration`, which is `0ms` under `prefers-reduced-motion`. `prose-theme` is the other utility: it points the typography plugin's colours at the theme slots.
@@ -152,7 +152,7 @@ Seven sizes name what the text is, and the region decides how large that is. `da
 | `body` | Text | 16px / 24px | 16px / 24px |
 | `body-sm` | A label, hint or badge | 14px / 20px | 14px / 20px |
 
-On a phone both display sizes are 36px / 44px.
+On a phone both display sizes are 36px / 44px, and headings take their compact sizes in every region.
 
 The typeface is IBM Plex Sans TC at two weights, 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
 
@@ -166,6 +166,7 @@ Spacing and sizes share one scale, numbered in Tailwind's units of 4px. A value 
 | `1`, `2` | 4px, 8px | Between lines inside a part; between an icon and its text |
 | `3`, `4` | 12px, 16px | Inside a control; between parts of a molecule |
 | `6`, `8` | 24px, 32px | Between molecules; between regions of a page |
+| `12` | 48px | Between records whose parts hang over their edges |
 | `16` | 64px | Between sections of a front page |
 | `32` | 128px | A size, such as a room's narrowest column |
 
@@ -180,7 +181,7 @@ A token's name is a combination its namespace allows. The registry file's `token
 | Colour | role, role-`foreground`, role-`hover`, role-`hover`-`foreground` | `primary-hover` |
 | Text | category, category-size, `icon`-size | `heading-lg` |
 | Font weight | A weight | `semibold` |
-| Border, ring and outline width | A thickness | `thin` |
+| Border and outline width | A thickness | `thin` |
 | Outline offset | A step | `1` |
 | Cut | A size | `sm` |
 | Shadow | A level | `floating` |
@@ -198,10 +199,11 @@ The front cuts corners and slants labels at 45 degrees; the admin keeps every pa
 | Utility | Draws | Front size |
 |---|---|---|
 | `cut-sm` with `cut-fill-*` | A fill without its top left and bottom right corners | 12px |
+| `cut-br-sm` with `cut-fill-*` | The bar naming a picture, without its bottom right corner | 12px |
 | `cut-tl-md`, `cut-tl-lg` | A picture without its top left corner | 32px, 64px |
 | `corner-tl-*` | The bright mark in that corner, on the picture's frame | 0.64 of the cut |
-| `corner-br` | The mark in a quiet surface's corner | 16px |
-| `ribbon-*` with `ribbon-corner-*` | A slanted band and its mark, 8px taller than its line | — |
+| `corner-br-*` | The mark in a quiet surface's corner | 16px |
+| `ribbon-*` with `ribbon-corner-*` | A slanted band and its mark, 8px taller than its lines | — |
 | `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
 
 A fill is a gradient, not a clipped box, so a focus outline stays whole.
@@ -219,8 +221,9 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px (`shadow-offset`) |
 | Sidebar | `sidebar` `frame` | `background`, flat |
 | Admin page and sign-in ground | `shell` | `muted`, flat; its panels stand out as `background` |
-| Agenda slot | `surface` `muted` | `muted`, flat, its corner marked on the front |
-| Breadcrumb | `strip` `muted` | `muted`, flat |
+| Session, news, partner, game | `surface` `muted` | `muted`, flat, its corner marked on the front |
+| Ticket plans | `strip` `muted` | `muted`, flat |
+| Breadcrumb, the bar naming a picture | `strip` `brand` | The brand, flat; the bar without its corner |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
 Every surface is square and takes one padding on all sides, `xs` to `xl`. A strip crosses the page, so its `size:` is only the space above and below; its content keeps its own space at the sides. A ground only one part has, such as the sidebar's, is written in that part's entry.
@@ -247,7 +250,7 @@ An image's box comes from its variant in `ImageVariants`, so every size an image
 
 | Ratio | Pictures | Sizes |
 |---|---|---|
-| 1:1 | Speaker, news teaser | 384×384, 80×80 |
+| 1:1 | Speaker | 384×384 |
 | 16:9 | News, game, site figure | 1920×1080, 1024×576, 640×360 |
 | 2:1 | Slider | 1920×960; 384×192, 128×64 in the admin |
 | 9:4 | Partner logo, the box partners draw for | 288×128, 144×64 |
@@ -360,7 +363,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
 
-Running now rings a surface, turns a strip to the secondary colour and tones text primary. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now turns a strip, a ribbon and a surface's corner to the secondary colour and tones text primary. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
@@ -429,7 +432,7 @@ An axis describes one aspect of the part itself, and the same aspect has the sam
 
 | Axis | Says | Values |
 |---|---|---|
-| `tone` | Its colour | `primary`, `muted`, `destructive` |
+| `tone` | Its colour; `inherit` keeps that of the text it is in | `primary`, `muted`, `destructive` |
 | `variant` | How prominent it is, or how it is drawn | `primary`, `outline`, `ghost`; `solid`, `dashed`, `hatch` |
 | `size`, `padding` | A step of one scale | `sm`, `md`, `lg` |
 | `weight`, `underline`, `width`, `cut` | That property | `strong`, `quiet`, `full`, `md` |
@@ -472,7 +475,7 @@ A function differs by composition. An organism adds behaviour and controls aroun
 ```
 
 - (a) The front's grid of one day; the editor is the admin's grid of one day.
-- (b) One slot: its time, title, speakers, language and tags.
+- (b) One slot: its time, title, speakers, language and tags. The front draws it as a card, the editor in the plain form a drag can resize.
 
 ### Computed Positions
 
@@ -521,7 +524,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 28 | Yes |
-| Molecule | 15 general, 9 domain | No |
+| Molecule | 16 general, 7 domain | No |
 | Recipe | 5 | No |
 | Organism | 16 | No |
 | Template | 7 | No |
@@ -544,12 +547,12 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
 | `SiteMark` | — | A square in the year's bright colour, beside the site's name |
-| `Separator` | Separator | Divides content; `hatch` fills the space beside a title |
+| `Separator` | Separator | Divides content; `hatch` fills the space beside a title, a `secondary` one marks a line of text |
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
-| `Surface`, `Strip` | — | The bare ground a card or panel is built on; the brand or muted strip across the page |
+| `Surface`, `Strip` | — | The bare ground a card or panel is built on; the brand or muted strip across the page, or the bar naming a picture |
 
 `NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `Ribbon` takes its name from a label attached to an element, as in [Semantic UI](https://semantic-ui.com/elements/label.html) and [Ant Design](https://ant.design/components/badge); a title and the current page are our own uses of it. `StatusIndicator` is [Carbon's](https://carbondesignsystem.com/patterns/status-indicator-pattern/) and [Cloudscape's](https://cloudscape.design/components/status-indicator/) name.
 
@@ -563,18 +566,21 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 |---|---|---|
 | `Field`, `ImageField` | Field, File Input | A control with its label, hint and error; an upload |
 | `Alert` | — | A status that stays until it is fixed |
-| `PageHeader` | — | A page's title and description |
-| `OutlineCard` | — | A titled card with an action at its foot |
+| `PageHeader` | — | An admin page's title, count and description, and its actions |
+| `SectionHeader` | — | The title of a part of a front page: a ribbon, a note and a hatched rule |
+| `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view |
 | `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a trigger showing an avatar and a label |
 | `SidebarGroup` | Collapsible | Navigation entries that expand |
-| `SidebarSection` | — | A labelled group of sidebar entries |
+| `SidebarSection` | — | A labelled group of sidebar entries, ruled off from the ones above |
 | `Breadcrumb` | — | The trail from the home page |
 | `RowActions` | — | The actions on one table row |
 | `Toolbar` | Toolbar | Controls acting on one view, one tab stop |
 | `Toast` | Toast | A notice that leaves by itself |
 | `EmptyState` | — | A list with nothing in it, and how to add |
+
+`SectionHeader` is [Wix's](https://dev.wix.com/docs/wix-design-system/components/layout/section-header-component.md) name for a title with a divider, and `Card` with a header, content and footer is [shadcn/ui's](https://ui.shadcn.com/docs/components/card).
 
 ### Domain Molecules
 
@@ -582,13 +588,12 @@ A domain molecule draws one record, the same way on both sites.
 
 | Molecule | Use |
 |---|---|
-| `Agenda::Slot` | A slot in the agenda: time, room badge, title, speakers, language badge, tags |
-| `SessionItem` | A speaker's session: time, title, language and translation, description |
-| `NewsItem`, `NewsTeaser` | A news entry in a list; one offered beside an article |
-| `NewsThumbnail` | A news picture with its date |
-| `SpeakerItem` | A speaker's picture, name and title |
-| `PartnerItem`, `PartnerLogo` | A partner with its description; its logo alone |
-| `Game` | A game: picture, team, video and description |
+| `Agenda::Slot` | A slot in the agenda: rooms and time on a ribbon, title, speakers, language, tags; a break as a ruled line; `featured:` adds the speaker's picture |
+| `SessionItem` | A speaker's session: day, time and rooms on a ribbon, title, language and translation, tags, description |
+| `NewsItem` | A news entry in a list: its picture under a panel with its date and title; `featured:` is larger, with an excerpt |
+| `SpeakerItem` | A speaker's picture under a bar with the name, then the title |
+| `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
+| `Game` | A game: picture under a bar with the name, team, video and description |
 
 ### Recipes
 
@@ -596,9 +601,9 @@ A [recipe](https://bradfrost.com/blog/post/the-art-of-design-system-recipes/) fi
 
 | Recipe | Filled part | Data |
 |---|---|---|
-| `Pass` | `OutlineCard` | A ticket type and its price, from the site's options |
-| `Plan` | `OutlineCard` | A `Plan` record |
-| `StreamingTrack` | `OutlineCard` | A stream's address |
+| `Pass` | `Card` | A ticket type and its price, from the site's options |
+| `Plan` | `Card` | A `Plan` record |
+| `StreamingTrack` | `Card` | A stream's address |
 | `Block` | `Prose` or `Embed` | A `Block` record |
 | `FormErrors` | `Alert` | A record's validation errors |
 
@@ -612,7 +617,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Topbar` | — | The bar across the top of an admin page |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot |
-| `Section` | — | A titled section of a front page; `highlight:` tones part of its title primary |
+| `Section` | — | A section of a front page under its `SectionHeader` |
 | `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | Segmented Control | A day: a grid, below lg a list under start-time strips; a room filter |
@@ -632,8 +637,8 @@ Each template is one kind of page, shared by both sites.
 | `Form` | `PageHeader`, a `Form` in a `Surface` | Admin new and edit |
 | `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
 | `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
-| `Article` | An article beside related entries | A news article |
-| `Profile` | A person, then their sessions on the strip | A speaker |
+| `Article` | An article above related entries | A news article |
+| `Profile` | A person, then their sessions | A speaker |
 | `Landing` | Sections one after another | Other front pages |
 
 ## Behaviour
@@ -819,6 +824,6 @@ Each check runs where the classes it reads are written, and again before code le
 | Strict registry | Every `look(..., class:)` rendered | Development and test |
 | `DesignSystem::BuildTest` | Tailwind's output, registry only against every source and translation | `bin/ci` |
 
-A translated title names its emphasis with a `*_highlight` key, so translations carry no markup. `BuildTest` catches a look any linter misses, since Tailwind sees every file the linters skip.
+`BuildTest` catches a look any linter misses, since Tailwind sees every file the linters skip.
 
 `.herb/design-system.mjs` reads the layout list from the registry for Herb, as `lib/design_system/classifier.rb` does for Ruby. `.herb.yml` turns off only the default rules that contradict Rails idioms, each with its reason.

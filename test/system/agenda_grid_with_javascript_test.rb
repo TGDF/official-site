@@ -16,7 +16,8 @@ class AgendaGridWithJavaScriptTest < JavaScriptSystemTestCase
     visit "/agenda"
 
     keynote, short, long = %w[Keynote Short Long].map { |title| box(find("article", text: title)) }
-    assert_in_delta short["width"] + long["width"], keynote["width"], 8
+    assert_in_delta short["left"], keynote["left"], 1
+    assert_in_delta long["right"], keynote["right"], 1
     assert_in_delta short["top"], long["top"], 1
     assert_operator long["height"], :>, short["height"]
   end

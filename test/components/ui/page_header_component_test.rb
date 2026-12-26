@@ -17,10 +17,18 @@ module Ui
       assert_no_selector "p"
     end
 
-    test "leaves the space after it to the page" do
+    test "counts its records and offers its actions" do
+      render_inline(PageHeaderComponent.new(title: "Rooms", count: 12)) { |header| header.with_action(href: "/new") { "New" } }
+
+      assert_text "12 筆"
+      assert_link "New", href: "/new"
+    end
+
+    test "leaves out the count and the actions it does not have" do
       render_inline(PageHeaderComponent.new(title: "Rooms"))
 
-      assert_equal look(:page_header), classes(page.find("div:has(> h1)"))
+      assert_no_text "筆"
+      assert_equal "Rooms", page.text.strip
     end
 
     private

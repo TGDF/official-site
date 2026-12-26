@@ -3,7 +3,7 @@
 # @logical_path molecules
 # @display theme front
 # @display max_width 400px
-# A game card: its picture, team, video, name and description.
+# A game card: its picture under a bar naming it, then its team, video and description.
 #
 # - Level: Domain Molecule
 # - Kind: Domain
@@ -17,7 +17,7 @@ class GameComponentPreview < ViewComponent::Preview
   end
 
   # A game with no website or video: the picture is not a link, and the team and video labels are
-  # muted text.
+  # plain text.
   def without_links
     render(GameComponent.new(game: game))
   end

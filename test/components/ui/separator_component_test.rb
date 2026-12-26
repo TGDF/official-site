@@ -11,10 +11,10 @@ module Ui
       assert_selector "hr.border-border:not([aria-orientation])"
     end
 
-    test "rules in the text colour around it" do
-      render_inline(SeparatorComponent.new(tone: :inherit))
+    test "marks a line of text in the secondary colour" do
+      render_inline(SeparatorComponent.new(tone: :secondary, orientation: :vertical))
 
-      assert_selector "hr:not([class])"
+      assert_selector "hr.border-secondary.border-l-thick:not(.border-l-thin)"
     end
 
     test "rules down in the border colour and says so" do

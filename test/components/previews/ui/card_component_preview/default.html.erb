@@ -1,0 +1,10 @@
+<%= render Ui::StripComponent.new(tone: :muted, size: :lg) do %>
+  <div class="<%= look(:container) %>">
+    <%= render Ui::CardComponent.new(title:, level: 3) do |card| %>
+      <p>Body of the card</p>
+      <% card.with_action do %>
+        <%= render(Ui::ButtonComponent.new(size: :lg, href: "#", class: "w-full")) { "Buy now" } %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

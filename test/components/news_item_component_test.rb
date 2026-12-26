@@ -17,31 +17,31 @@ class NewsItemComponentTest < ViewComponent::TestCase
     assert_selector "h2", text: "報名即將開始"
   end
 
-  test "links to read more in a list" do
-    render_item(create_news(title: "報名即將開始"))
+  test "dates the entry" do
+    render_item(create_news(title: "報名即將開始", created_at: Time.zone.parse("2022-08-31")))
 
-    assert_link "了解更多"
+    assert_selector "time[datetime]", text: "8/31"
   end
 
-  test "draws read more as an inline square button" do
+  test "keeps the picture's link out of the tab order, leaving one link per entry" do
     render_item(create_news(title: "報名即將開始"))
 
-    assert_equal look(:button), classes(page.find_link("了解更多"))
+    assert_selector "a[tabindex='-1'][aria-hidden='true'] > img[width='640'][height='360']"
   end
 
-  test "renders the content as HTML in a list" do
-    render_item(create_news(title: "報名即將開始", content: "<p>歡迎報名</p>"))
+  test "adds an excerpt in plain text to the featured entry only" do
+    news = create_news(title: "報名即將開始", content: "<p>歡迎<strong>報名</strong></p>")
+    render_item(news, featured: true)
 
-    assert_selector "p", text: "歡迎報名"
-    assert_no_text "<p>歡迎報名</p>"
+    assert_selector "img[width='1024'][height='576']"
+    assert_text "歡迎報名"
+
+    render_item(news)
+
+    assert_no_text "歡迎報名"
   end
 
   private
-
-  # The classes the registry gives a look, as the component asks for them.
-  def look(...) = ApplicationController.helpers.look(...).split.sort
-
-  def classes(element) = element[:class].split.sort
 
   def render_item(news, **options)
     with_request_url("/") { render_inline(NewsItemComponent.new(news:, **options)) }

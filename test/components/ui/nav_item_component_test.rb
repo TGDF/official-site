@@ -47,6 +47,12 @@ module Ui
       assert_equal look(:nav_item), link_class
     end
 
+    test "sets a small entry in under the one above it" do
+      render_nav_item(icon: "list", size: :sm)
+
+      assert_equal look(:nav_item, size: :sm), link_class
+    end
+
     test "renders nothing when hidden" do
       render_nav_item(visible: false)
 

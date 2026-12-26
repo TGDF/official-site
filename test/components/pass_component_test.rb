@@ -12,7 +12,7 @@ class PassComponentTest < ViewComponent::TestCase
   test "shows the regular price" do
     render_pass create_site(ticket_personal_price: 1000)
 
-    assert_text "NTD $1000"
+    assert_text(/NT\$\s*1,000/)
   end
 
   test "shows the early bird pass name in the early bird period" do
@@ -24,7 +24,7 @@ class PassComponentTest < ViewComponent::TestCase
   test "shows the early bird price in the early bird period" do
     render_early_bird_pass
 
-    assert_text "NTD $800"
+    assert_text(/NT\$\s*800/)
   end
 
   test "shows the early bird deadline in the early bird period" do

@@ -12,7 +12,7 @@ class SpeakerItemComponentTest < ViewComponent::TestCase
   test "links the speaker avatar" do
     render_speaker create_speaker("詹承翰")
 
-    assert_selector "a > img"
+    assert_selector "a img"
   end
 
   test "fills the card's width with the avatar" do
@@ -24,7 +24,7 @@ class SpeakerItemComponentTest < ViewComponent::TestCase
   test "keeps the avatar link out of the tab order, leaving one link per speaker" do
     render_speaker create_speaker("詹承翰")
 
-    assert_selector "a[tabindex='-1'][aria-hidden='true'] > img"
+    assert_selector "a[tabindex='-1'][aria-hidden='true'] img"
   end
 
   test "shows the given speaker title" do
@@ -36,7 +36,7 @@ class SpeakerItemComponentTest < ViewComponent::TestCase
   test "leaves out the title a speaker does not have" do
     render_speaker create_speaker("詹承翰")
 
-    assert_no_selector "article span"
+    assert_no_selector "article hr"
   end
 
   private

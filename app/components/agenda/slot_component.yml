@@ -1,4 +1,8 @@
 zh-TW:
+  now: 進行中
+  separator: 、
   until: 到 %{time}
 en:
+  now: Now
+  separator: ", "
   until: until %{time}

@@ -1,8 +1,8 @@
-<%= render Ui::OutlineCardComponent.new(level: 3, title: t("streaming.track_#{@track}.title")) do |card| %>
-  <ul class="grow text-center">
+<%= render Ui::CardComponent.new(level: 3, title: t("streaming.track_#{@track}.title")) do |card| %>
+  <ul>
     <li><%= t("streaming.track_#{@track}.description") %></li>
   </ul>
   <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.send("streaming_track_#{@track}_url"), target: '_blank')) { t('streaming.watch_now') } %>
+    <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.send("streaming_track_#{@track}_url"), target: '_blank', class: "w-full")) { t('streaming.watch_now') } %>
   <% end %>
 <% end %>

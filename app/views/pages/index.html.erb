@@ -21,12 +21,12 @@
       <% end %>
     <% end %>
     <% if @news.exists? %>
-      <% page.with_section(spacing: 16) do %>
+      <% page.with_section(width: :full, spacing: 16) do %>
         <%= render 'pages/index/news', news: @news %>
       <% end %>
     <% end %>
     <% if Sponsor.exists? %>
-      <% page.with_section(spacing: 16) do %>
+      <% page.with_section(width: :full, spacing: 16) do %>
         <%= render 'pages/index/partner', sponsors: @sponsors %>
       <% end %>
     <% end %>

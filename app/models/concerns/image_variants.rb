@@ -25,8 +25,7 @@ module ImageVariants
 
   NEWS_THUMBNAIL = {
     thumb: { resize_to_fill: [ 640, 360 ] },
-    large: { resize_to_fill: [ 1024, 576 ] },
-    small_square: { resize_to_fill: [ 80, 80 ] }
+    large: { resize_to_fill: [ 1024, 576 ] }
   }.freeze
 
   # Partners draw their logos for a 9:4 box, so another ratio would cut their names.

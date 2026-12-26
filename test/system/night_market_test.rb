@@ -20,14 +20,14 @@ class NightMarketTest < ApplicationSystemTestCase
   test "shows each team with a link to its website when it has one" do
     visit_night_market
 
-    assert_css "[data-testid=game-team] > a[href='https://basaltic.tw']", text: "玄武工作室"
+    assert_css "[data-testid=game-team] a[href='https://basaltic.tw']", text: "玄武工作室"
     assert_css "[data-testid=game-team]", text: "赤燭"
   end
 
   test "shows a video button" do
     visit_night_market
 
-    assert_css "[data-testid=game-video] > a[href='https://www.youtube.com/watch?v=QBYZAZlH9cw']"
+    assert_css "[data-testid=game-video] a[href='https://www.youtube.com/watch?v=QBYZAZlH9cw']"
   end
 
   test "shows a slide" do

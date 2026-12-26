@@ -20,22 +20,31 @@ module Agenda
       assert_link speakers(:speaker).name
       assert_text "ZH → EN"
       assert_text "遊戲設計"
-      assert_selector "article span.lg\\:hidden", text: "R1"
+      assert_selector "article [data-testid=slot-rooms]", text: "R1"
     end
 
-    test "draws a detailed slot as a muted card and a compact one as a closer one" do
-      render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息")))
+    test "draws a session as a quiet card with its time on a ribbon, and a compact slot as a closer one" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id)))
 
-      assert_equal look(:surface, variant: :muted, padding: :md, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
+      assert_equal look(:surface, variant: :muted, class: look(:agenda_slot, :card)).split.sort, classes(page.find("article"))
+      assert_empty look(:ribbon).split - classes(page.find("article p", text: "10:00 - 11:00"))
 
       render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))
 
       assert_equal look(:surface, variant: :muted, padding: :xs, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
     end
 
-    test "shows a break's title without a link" do
+    test "shows the first speaker of a featured session" do
+      speakers(:speaker).update!(avatar: fixture_file_upload("Aotoki.jpg"))
+      with_request_url("/") { render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), featured: true)) }
+
+      assert_selector "article img[width='384'][height='384'][alt='']"
+    end
+
+    test "shows a break's title between two rules, without a link" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", title: "休息")))
 
+      assert_selector "article > hr + div + hr"
       assert_selector "article h3", text: "休息"
       assert_no_link
     end

@@ -40,7 +40,7 @@
   --color-destructive-hover: #991b1b;
   --color-success: #15803d;
   --color-warning: #92400e;
-  --color-info: var(--color-blue-500);
+  --color-info: #1d4ed8;
   --color-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
 
   --text-display: var(--theme-text-display);
@@ -78,6 +78,7 @@
   --spacing-4: 1rem;
   --spacing-6: 1.5rem;
   --spacing-8: 2rem;
+  --spacing-12: 3rem;
   --spacing-16: 4rem;
   --spacing-32: 8rem;
   --spacing-control-sm: 2rem;
@@ -111,7 +112,6 @@
   --z-index-overlay: 50;
 
   --opacity-inactive: 50%;
-  --ring-width-thick: 2px;
   --outline-width-thick: 2px;
   --outline-offset-1: 0.25rem;
   --ease-base: var(--ease-in-out);
@@ -159,9 +159,14 @@
   background: linear-gradient(to bottom right, var(--theme-secondary) 50%, transparent 50%) top left / var(--tw-corner) var(--tw-corner) no-repeat;
 }
 
+/* A fill without its bottom right corner. */
+@utility cut-br-* {
+  background-image: linear-gradient(135deg, var(--tw-cut-fill) calc(100% - --value(--cut-*) * 0.7071 - 0.25px), transparent calc(100% - --value(--cut-*) * 0.7071 + 0.25px));
+}
+
 /* The mark in a quiet surface's bottom right corner. */
-@utility corner-br {
-  background-image: linear-gradient(to top left, var(--theme-border) 50%, transparent 50%);
+@utility corner-br-* {
+  background-image: linear-gradient(to top left, --value(--color-*) 50%, transparent 50%);
   background-position: bottom right;
   background-size: var(--theme-corner) var(--theme-corner);
   background-repeat: no-repeat;
@@ -171,13 +176,14 @@
   background-image: repeating-linear-gradient(135deg, var(--theme-border) 0 0.25rem, transparent 0.25rem 0.75rem);
 }
 
-/* A label on a slanted band, as tall as its line and 4px on each side, behind a small mark. */
+/* A label on a slanted band, as tall as its line and 4px on each side, behind a small mark. A label on
+   two lines keeps the slant at two corners. */
 @utility ribbon-* {
   --tw-ribbon-height: calc(1lh + 0.5rem);
   --tw-ribbon-slant: calc(var(--tw-ribbon-height) * 0.7071);
   --tw-ribbon-mark: calc(var(--tw-ribbon-slant) * 0.64);
-  height: var(--tw-ribbon-height);
-  padding-inline: var(--tw-ribbon-height);
+  min-height: var(--tw-ribbon-height);
+  padding: 0.25rem var(--tw-ribbon-height);
   background-image: linear-gradient(135deg, var(--tw-ribbon-corner) calc(var(--tw-ribbon-mark) - 0.25px), transparent calc(var(--tw-ribbon-mark) + 0.25px) calc(var(--tw-ribbon-slant) - 0.25px), --value(--color-*) calc(var(--tw-ribbon-slant) + 0.25px) calc(100% - var(--tw-ribbon-slant) - 0.25px), transparent calc(100% - var(--tw-ribbon-slant) + 0.25px));
 }
 
@@ -211,25 +217,31 @@
   --theme-text-display-leading: 2.75rem;
   --theme-text-display-sm: 2.25rem;
   --theme-text-display-sm-leading: 2.75rem;
-  --theme-text-heading-lg: 2.25rem;
-  --theme-text-heading-lg-leading: 2.75rem;
-  --theme-text-heading-md: 1.75rem;
-  --theme-text-heading-md-leading: 2.25rem;
-  --theme-text-heading-sm: 1.25rem;
-  --theme-text-heading-sm-leading: 1.75rem;
+  --theme-text-heading-lg: 1.75rem;
+  --theme-text-heading-lg-leading: 2.25rem;
+  --theme-text-heading-md: 1.25rem;
+  --theme-text-heading-md-leading: 1.75rem;
+  --theme-text-heading-sm: 1rem;
+  --theme-text-heading-sm-leading: 1.5rem;
   --theme-text-body: 1rem;
   --theme-text-body-leading: 1.5rem;
   --theme-text-body-sm: 0.875rem;
   --theme-text-body-sm-leading: 1.25rem;
 }
 
-/* The display sizes are as large as a page's heading on a phone, and take their own from Tailwind's md. */
+/* Headings are small on a phone, and take their reading size from Tailwind's md. */
 @media (width >= 48rem) {
   [data-theme] {
     --theme-text-display: 3.75rem;
     --theme-text-display-leading: 4.5rem;
     --theme-text-display-sm: 2.75rem;
     --theme-text-display-sm-leading: 3.25rem;
+    --theme-text-heading-lg: 2.25rem;
+    --theme-text-heading-lg-leading: 2.75rem;
+    --theme-text-heading-md: 1.75rem;
+    --theme-text-heading-md-leading: 2.25rem;
+    --theme-text-heading-sm: 1.25rem;
+    --theme-text-heading-sm-leading: 1.75rem;
   }
 }
 

@@ -1,4 +1,4 @@
-<%= render Ui::StripComponent.new(tone: :muted, size: :md, tag: :nav, aria: { label: t(".label") }) do %>
+<%= render Ui::StripComponent.new(size: :md, tag: :nav, aria: { label: t(".label") }) do %>
   <ol class="<%= look(:breadcrumb, :list) %>">
     <% each_with_index do |link, index| %>
       <li class="min-w-0 break-words"><%= crumb(link) %><%= separator if index < size - 1 %></li>

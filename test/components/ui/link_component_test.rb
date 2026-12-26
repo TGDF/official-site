@@ -23,6 +23,12 @@ module Ui
       assert_selector "a.underline.text-link", text: "Mail"
     end
 
+    test "keeps the colour of the title it is" do
+      render_inline(LinkComponent.new(href: "/", tone: :inherit)) { "Title" }
+
+      assert_selector "a.hover\\:text-link:not(.text-link)", text: "Title"
+    end
+
     test "every link shares the colour, at rest and under the pointer, and keyboard focus" do
       %i[hover always quiet none].each do |underline|
         render_inline(LinkComponent.new(href: "/", underline:)) { "Go" }

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# A game card: its picture, team, video, name and description. The picture and team link to the game's
+# A game card: its picture under a bar naming it, then its team, video and description. The picture and team link to the game's
 # website and the video label to its video; a game without one shows the label as muted text.
 class GameComponent < ViewComponent::Base
   include ViewComponent::Translatable
@@ -14,7 +14,7 @@ class GameComponent < ViewComponent::Base
   end
 
   def thumbnail_image
-    image = render(Ui::ImageComponent.new(record: @game, field: :thumbnail, variant: :thumb, width: :full,
+    image = render(Ui::ImageComponent.new(record: @game, field: :thumbnail, variant: :thumb, width: :full, cut: :md,
                                           alt: website.present? ? name : ""))
     return image if website.blank?
 
@@ -23,17 +23,12 @@ class GameComponent < ViewComponent::Base
     end
   end
 
-  def link_with_icon(link, label, icon_name)
-    return render(Ui::TextComponent.new(class: look(:game, :label))) { label_with_icon(label, icon_name) } if link.blank?
+  # A team or a video, linked when the game has the address.
+  def credit(link, label)
+    render(Ui::TextComponent.new(size: :sm)) do
+      next label if link.blank?
 
-    render(Ui::LinkComponent.new(href: link, target: "_blank", rel: "noopener", class: look(:game, :label))) do
-      label_with_icon(label, icon_name)
+      render(Ui::LinkComponent.new(href: link, underline: :always, target: "_blank", rel: "noopener")) { label }
     end
-  end
-
-  private
-
-  def label_with_icon(label, icon_name)
-    render(Ui::IconComponent.new(name: icon_name, size: :inline)) + label
   end
 end

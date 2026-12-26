@@ -18,7 +18,7 @@
 - <%= t(".speakers") %>: <%= slot.session.speakers.map { |speaker| "[#{speaker.name}](#{speaker_url(speaker, format: :md)})" }.join(", ") %>
 <% end -%>
 <% if slot.session.language.present? -%>
-- <%= t(".language") %>: <%= slot.session.translated? ? "#{slot.session.language} → #{slot.session.translated_language}" : slot.session.language %>
+- <%= t(".language") %>: <%= slot.session.languages %>
 <% end -%>
 <% if slot.session.tags.any? -%>
 - <%= t(".tags") %>: <%= slot.session.tags.map(&:name).join(", ") %>

@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
 module Agenda
-  # One slot of the agenda, the same on the front's day and in the admin's editor: its time, its
-  # rooms when the day does not show them as columns, and what it holds. A session is the slot's
-  # heading and links to its first speaker, since a session has no page of its own; a break shows
-  # its title. A slot holding neither is `data-empty` and shows only its time.
+  # One slot of the agenda, on the front's day and in the admin's editor: its time, its rooms and what it
+  # holds. A session is the slot's heading and links to its first speaker, since a session has no page of
+  # its own; a break shows its title. A slot holding neither is `data-empty` and shows only its time.
+  #
+  # The front draws a session as a card, its rooms and time on a ribbon that turns bright while it runs,
+  # and a break as a ruled line. A `featured` session, one the whole venue attends, adds its first
+  # speaker's picture.
   #
   # A slot shorter than `compact_below` minutes is `data-compact` and shows only its time and
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
@@ -19,18 +22,27 @@ module Agenda
   class SlotComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(slot:, rooms: nil, headed: false, compact_below: nil, tag: :article, link: nil, **html)
+    def initialize(slot:, rooms: nil, headed: false, featured: false, compact_below: nil, tag: :article, link: nil, **html)
       super()
       @slot = slot
       @session = slot.session
       @rooms = rooms
       @period = slot.period
       @headed = headed
+      @featured = featured
       @compact_below = compact_below
       @tag = tag
       @link = link
       @html = html
     end
+
+    # A session on the front is a card; the editor and a short slot keep the plain form.
+    def card? = plain? && @session.present?
+
+    # A slot holding a title only.
+    def break? = plain? && @session.nil?
+
+    def picture? = @featured && speakers.any?
 
     def empty? = @session.nil? && @slot.title.blank?
 
@@ -49,9 +61,8 @@ module Agenda
     # The heading's own link, to the first speaker; inside the slot's link it links nowhere else.
     def href = (speakers.first unless @link)
 
-    def language
-      @session.translated? ? "#{@session.language} → #{@session.translated_language}" : @session.language
-    end
+    # The slot's element on the front, which its page's scripts mark while it runs.
+    def attributes = { **@html, class: look(:agenda_slot, card? ? :card : :break, class: @html[:class]) }
 
     # An empty slot is a place on an edged surface; a filled one sits on its muted surface.
     def surface
@@ -65,6 +76,8 @@ module Agenda
     def line = look(:agenda_slot, compact? ? :line : :lines)
 
     private
+
+    def plain? = @link.nil? && detailed?
 
     def states = { empty: ("" if empty?), compact: ("" if compact?) }.compact
 

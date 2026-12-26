@@ -2,7 +2,8 @@
 
 # @logical_path molecules
 # @display theme front
-# A partner in its level: a card of the logo, the name linking to the partner and the description.
+# A partner in its level: the logo hung off the corner of a quiet card, the name linking to the partner
+# and the description.
 #
 # - Level: Domain Molecule
 # - Kind: Domain
@@ -10,9 +11,10 @@
 class PartnerItemComponentPreview < ViewComponent::Preview
   include PreviewImages
 
-  # A sponsor with a logo, a link and a description.
-  def default
-    render(PartnerItemComponent.new(item: sponsor("Studio", "<p>A game studio.</p>")))
+  # A sponsor with a logo, a link and a description; a wide one takes the whole row of its level.
+  # @param wide toggle
+  def default(wide: false)
+    render(PartnerItemComponent.new(item: sponsor("Studio", "<p>A game studio.</p>"), wide:))
   end
 
   # A sponsor with no description: the card shows its logo and name only.

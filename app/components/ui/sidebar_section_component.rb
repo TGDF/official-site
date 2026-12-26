@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Ui
-  # A labelled run of sidebar entries, its label a muted caption; the Sidebar's navigation spaces it
-  # from its siblings.
+  # A labelled run of sidebar entries, ruled off from the entries above it.
   class SidebarSectionComponent < ViewComponent::Base
     include LooksHelper
 
@@ -12,8 +11,9 @@ module Ui
     end
 
     def call
-      tag.div(class: look(:stack, gap: 1)) do
-        tag.div(@label, class: look(:sidebar, :section_label)) + content
+      tag.div(class: look(:sidebar, :section)) do
+        safe_join([ render(Ui::SeparatorComponent.new(class: look(:sidebar, :section_rule))),
+                    tag.div(@label, class: look(:sidebar, :section_label)), content ])
       end
     end
   end

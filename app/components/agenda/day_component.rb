@@ -47,6 +47,9 @@ module Agenda
 
     def room_ids(slot) = rooms_of(slot)&.map(&:id)&.join(" ")
 
+    # A session over every room of the day is the one everybody attends.
+    def featured?(slot) = @rooms.size > 1 && slot.session.present? && rooms_of(slot).nil?
+
     def row(time) = boundaries.index(time) + 2
 
     def clock(time) = time.strftime("%H:%M")

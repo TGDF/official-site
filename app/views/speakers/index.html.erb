@@ -2,9 +2,9 @@
 <% description t('.description') %>
 <% breadcrumb :speakers %>
 <%= render Templates::LandingComponent.new do |page| %>
-  <% page.with_section do %>
-    <%= render Ui::SectionComponent.new(title: t('.speakers'), highlight: t('.speakers_highlight'), level: 1, id: "speakers") do %>
-      <div class="<%= look(:grid, gap: 4, class: "lg:grid-cols-5") %>">
+  <% page.with_section(width: :full) do %>
+    <%= render Ui::SectionComponent.new(title: t('.speakers'), level: 1, id: "speakers") do %>
+      <div class="<%= look(:grid, gap: 8, class: look(:container, class: "grid-cols-2 lg:grid-cols-5")) %>">
         <%= render SpeakerItemComponent.with_collection(@speakers) %>
       </div>
     <% end %>

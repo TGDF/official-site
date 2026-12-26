@@ -405,14 +405,11 @@ zh-TW:
     index:
       about:
         heading: 了解台北遊戲開發者論壇
-        heading_highlight: 台北遊戲開發者論壇
       news:
         heading: 最新消息
-        heading_highlight: 消息
         read_more: 了解更多
       partner:
         heading: 合作夥伴
-        heading_highlight: 夥伴
   shared:
     nav:
       agenda: 議程表
@@ -430,7 +427,6 @@ zh-TW:
     index:
       description: 講師及對應議程之詳細介紹。
       speakers: 講者列表
-      speakers_highlight: 講者
       title: 講者一覽
     show:
       sessions_by: "%{speaker}的議程"

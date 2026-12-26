@@ -3,11 +3,11 @@
 require "test_helper"
 
 class PartnerItemComponentTest < ViewComponent::TestCase
-  test "draws the partner logo at its variant size, at the start of its column" do
+  test "draws the partner logo at its variant size, its link out of the tab order" do
     render_item
 
-    assert_selector "img[width='288'][height='128'][alt='唯晶科技']"
-    assert_no_selector "img.mx-auto"
+    assert_selector "img[width='288'][height='128']"
+    assert_selector "a[tabindex='-1'][aria-hidden='true'] > img"
   end
 
   test "links the partner name" do
@@ -28,11 +28,17 @@ class PartnerItemComponentTest < ViewComponent::TestCase
     assert_selector ".trix-content strong", text: "說明"
   end
 
+  test "puts a wide one's logo beside its text" do
+    render_item(wide: true)
+
+    assert_empty ApplicationController.helpers.look(:partner_item, wide: true).split - page.find("article")[:class].split
+  end
+
   private
 
-  def render_item(description: "<p>贊助 <strong>說明</strong></p>")
+  def render_item(description: "<p>贊助 <strong>說明</strong></p>", **)
     item = Sponsor.create!(name: "唯晶科技", url: "https://www.winkingworks.com/zh-TW/", description:,
                            level: sponsor_levels(:platinum), logo: fixture_file_upload("TGDF.png"))
-    with_request_url("/") { render_inline(PartnerItemComponent.new(item:)) }
+    with_request_url("/") { render_inline(PartnerItemComponent.new(item:, **)) }
   end
 end

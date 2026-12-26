@@ -2,7 +2,7 @@
 
 # @logical_path organisms
 # @display theme front
-# A sponsor level on the sponsors page: its name as a strip, then a card for each of its sponsors.
+# A sponsor level on the sponsors page: its name as a section header, then its sponsors two to a row, one alone taking a whole row.
 # The page stacks the levels in its container.
 #
 # - Level: Organism

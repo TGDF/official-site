@@ -8,7 +8,7 @@ class DesignSystem::StylesheetTest < ActiveSupport::TestCase
   STATEMENTS = /\A@(?:import|plugin|source|custom-variant)\s/
   SCOPES = /\A(?:@theme inline|:root|\[data-theme(?:="[a-z]+")?\]|\[data-(?:tone|density)="[a-z]+"\])\z/
   MEDIA = /\A@media \((?:prefers-reduced-motion: reduce|width >= 48rem)\)\z/
-  UTILITIES = %w[duration-base prose-theme cut-fill-* cut-* cut-tl-* corner-tl-* corner-br hatch ribbon-* ribbon-corner-*].freeze
+  UTILITIES = %w[duration-base prose-theme cut-fill-* cut-* cut-tl-* cut-br-* corner-tl-* corner-br-* hatch ribbon-* ribbon-corner-*].freeze
   # Markup the app does not render: rich text arrives wrapped in .trix-content.
   CONTENT = [ ".prose > .trix-content > :first-child", ".prose > .trix-content > :last-child" ].freeze
 

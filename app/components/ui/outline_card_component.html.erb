@@ -1,9 +1,0 @@
-<%= render Ui::SurfaceComponent.new(variant: :outline, padding: :xl, tag: :article, **@html) do %>
-  <div class="<%= look(:outline_card, :body) %>">
-    <%= render(Ui::HeadingComponent.new(level: @level, size: :sm, class: "text-center")) { @title } %>
-    <%= content %>
-    <% if action? %>
-      <%= tag.div(action, class: look(:outline_card, :action)) %>
-    <% end %>
-  </div>
-<% end %>

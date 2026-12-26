@@ -4,8 +4,8 @@ zh-TW:
     jp: 日文
     zh: 中文
   in_language: 語言
-  language: 語言：
   rooms: 場地
+  separator: 、
   speakers: 講者
   tags: 標籤
   time_zone: （台北時間，UTC+08:00）
@@ -19,8 +19,8 @@ en:
     jp: Japanese
     zh: Mandarin/Chinese
   in_language: Language
-  language: 'Language: '
   rooms: Rooms
+  separator: ", "
   speakers: Speakers
   tags: Tags
   time_zone: " (Taipei time, UTC+08:00)"

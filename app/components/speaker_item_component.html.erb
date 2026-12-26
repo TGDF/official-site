@@ -1,13 +1,16 @@
-<%= render Ui::SurfaceComponent.new(variant: :outline, tag: :article) do %>
+<article class="<%= look(:speaker_item) %>">
   <%= link_to @speaker, tabindex: -1, aria: { hidden: true } do %>
-    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full) %>
+    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full, cut: :md) %>
   <% end %>
-  <div class="<%= look(:speaker_item, :body) %>">
-    <%= render Ui::HeadingComponent.new(level: 2, size: :sm, tone: :primary) do %>
-      <%= render(Ui::LinkComponent.new(href: @speaker, underline: :none)) { @speaker.name } %>
+  <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:speaker_item, :name)) do %>
+    <%= render Ui::HeadingComponent.new(level: 2, size: :sm) do %>
+      <%= render(Ui::LinkComponent.new(href: @speaker, underline: :none, tone: :inherit)) { @speaker.name } %>
     <% end %>
-    <% if @speaker.title.present? %>
-      <%= render(Ui::TextComponent.new) { @speaker.title } %>
-    <% end %>
-  </div>
-<% end %>
+  <% end %>
+  <% if @speaker.title.present? %>
+    <div class="<%= look(:speaker_item, :title) %>">
+      <%= render Ui::SeparatorComponent.new(tone: :secondary, orientation: :vertical, class: "h-auto") %>
+      <%= render(Ui::TextComponent.new(size: :sm)) { @speaker.title } %>
+    </div>
+  <% end %>
+</article>

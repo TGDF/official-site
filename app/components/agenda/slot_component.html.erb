@@ -1,64 +1,92 @@
 <% period = capture do %>
-  <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: ("shrink-0" if compact?))) do %>
-    <% if headed? %>
-      <%= tag.span(ending, class: "lg:hidden") %><%= tag.span(@period, class: "hidden lg:inline") %>
-    <% else %>
-      <%= @period %>
-    <% end %>
-  <% end %>
-<% end %>
-<% placed = capture do %>
-  <% if @rooms && detailed? %>
-    <%= tag.div(class: look(:agenda_slot, :place)) do %>
-      <%= render(Ui::BadgeComponent.new(class: "lg:hidden", **test_id("slot-rooms"))) { @rooms } %>
-      <%= period %>
-    <% end %>
+  <% if headed? %>
+    <%= tag.span(ending, class: "lg:hidden") %><%= tag.span(@period, class: "hidden lg:inline") %>
   <% else %>
-    <%= period %>
+    <span><%= @period %></span>
   <% end %>
 <% end %>
 <% heading = capture do %>
-  <% unless empty? %>
-    <%= render Ui::HeadingComponent.new(level: 3, size: :sm, tone: speakers.any? ? :inherit : :primary, class: ("min-w-0 truncate" if compact?)) do %>
-      <% if href %>
-        <%= render(Ui::LinkComponent.new(href:, underline: :none)) { @slot.heading } %>
-      <% else %>
-        <%= @slot.heading %>
-      <% end %>
-    <% end %>
+  <% if href %>
+    <%= render(Ui::LinkComponent.new(href:, underline: :none, tone: :inherit)) { @slot.heading } %>
+  <% else %>
+    <%= @slot.heading %>
   <% end %>
 <% end %>
-<%= render surface do %>
-  <% if @link %>
-    <%= render(link) { period + heading } %>
-  <% elsif compact? %>
-    <%= tag.div(class: line) { period + heading } %>
-  <% else %>
-    <%= placed %>
-    <%= heading %>
-  <% end %>
-  <% if detailed? %>
-    <% if speakers.any? %>
-      <%= render Ui::TextComponent.new(size: :md, tone: :inherit, tag: :p) do %>
-        <% if @link %>
-          <%= speakers.map(&:name).join(", ") %>
-        <% else %>
-          <% speakers.each_with_index do |speaker, index| %>
-            <%= render(Ui::LinkComponent.new(href: speaker, underline: :none)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
+<% if card? %>
+  <%= render Ui::SurfaceComponent.new(variant: :muted, tag: @tag, **attributes) do %>
+    <% if picture? %>
+      <div class="<%= look(:agenda_slot, :picture) %>">
+        <%= render Ui::ImageComponent.new(record: speakers.first, field: :avatar, variant: :v1, width: :full, cut: :md) %>
+      </div>
+    <% end %>
+    <div class="<%= look(:agenda_slot, :column) %>">
+      <%= render Ui::RibbonComponent.new(tag: :p, class: look(:agenda_slot, :label)) do %>
+        <% if @rooms %>
+          <%= tag.span(@rooms, **test_id("slot-rooms")) %>
+        <% end %>
+        <%= period %>
+      <% end %>
+      <div class="<%= look(:agenda_slot, :body) %>">
+        <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { heading } %>
+        <% if speakers.any? %>
+          <%= render Ui::TextComponent.new(size: :sm, tone: :inherit, tag: :p) do %>
+            <% speakers.each_with_index do |speaker, index| %>
+              <%= render(Ui::LinkComponent.new(href: speaker, underline: :none, tone: :inherit)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
+            <% end %>
           <% end %>
         <% end %>
+        <% if @session.languages.present? || tags.any? %>
+          <%= render Ui::TextComponent.new(size: :sm, tag: :p, class: look(:agenda_slot, :details)) do %>
+            <%= render(Ui::TextComponent.new(size: :sm, tone: :primary, weight: :strong)) { @session.languages } %>
+            <span><%= tags.map(&:name).join(t(".separator")) %></span>
+          <% end %>
+        <% end %>
+      </div>
+      <%= content %>
+    </div>
+  <% end %>
+<% elsif break? %>
+  <%= content_tag(@tag, **attributes) do %>
+    <%= render Ui::SeparatorComponent.new %>
+    <div class="<%= look(:agenda_slot, :break_line) %>">
+      <%= render(Ui::TextComponent.new(size: :sm)) { period } %>
+      <% if @rooms %>
+        <%= render(Ui::TextComponent.new(size: :sm, **test_id("slot-rooms"))) { @rooms } %>
+      <% end %>
+      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { heading } %>
+      <%= render(Ui::TextComponent.new(size: :sm, tone: :primary, weight: :strong, class: look(:agenda_slot, :now))) { t(".now") } %>
+    </div>
+    <%= render Ui::SeparatorComponent.new %>
+    <%= content %>
+  <% end %>
+<% else %>
+  <%= render surface do %>
+    <% lines = capture do %>
+      <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: ("shrink-0" if compact?))) { period } %>
+      <% unless empty? %>
+        <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, tone: speakers.any? ? :inherit : :primary, class: ("min-w-0 truncate" if compact?))) { heading } %>
       <% end %>
     <% end %>
-    <% if @session&.language.present? %>
-      <p><%= render(Ui::BadgeComponent.new) { language } %></p>
+    <% if @link %>
+      <%= render(link) { lines } %>
+    <% else %>
+      <%= tag.div(lines, class: line) %>
     <% end %>
-    <% if tags.any? %>
-      <p class="<%= look(:agenda_slot, :tags) %>">
-        <% tags.each do |session_tag| %>
-          <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
-        <% end %>
-      </p>
+    <% if detailed? %>
+      <% if speakers.any? %>
+        <%= render(Ui::TextComponent.new(size: :md, tone: :inherit, tag: :p)) { speakers.map(&:name).join(", ") } %>
+      <% end %>
+      <% if @session&.language.present? %>
+        <p><%= render(Ui::BadgeComponent.new) { @session.languages } %></p>
+      <% end %>
+      <% if tags.any? %>
+        <p class="<%= look(:agenda_slot, :tags) %>">
+          <% tags.each do |session_tag| %>
+            <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
+          <% end %>
+        </p>
+      <% end %>
     <% end %>
+    <%= content %>
   <% end %>
-  <%= content %>
 <% end %>

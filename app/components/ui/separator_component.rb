@@ -3,8 +3,7 @@
 module Ui
   # A rule between two parts of a block, across it or down it. A solid rule draws in the border
   # colour; a dashed one is a minor line of a grid; a hatch one
-  # fills the space beside a front title; an inherit one draws in the text colour around
-  # it, as the front's rules do.
+  # fills the space beside a front title; a secondary one is a bright mark beside a line of text.
   class SeparatorComponent < ViewComponent::Base
     include LooksHelper
 

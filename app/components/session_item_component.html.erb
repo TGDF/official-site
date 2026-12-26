@@ -1,21 +1,28 @@
-<article>
-  <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:session_item, :title))) { @session.subject } %>
-  <div>
-    <%= render Ui::IconComponent.new(name: "clock-o", size: :inline) %>
-    <%= period %>
-  </div>
-  <% if language? %>
-    <div>
-      <% if @session.language.present? %>
-        <span><%= t(".language") %></span>
-        <span><%= t(".lang.#{@session.language.downcase}") %></span>
-      <% end %>
-      <% if @session.translated? %>
-        <span><%= translation %></span>
+<%= render Ui::SurfaceComponent.new(variant: :muted, tag: :article, class: look(:session_item)) do %>
+  <%= render Ui::RibbonComponent.new(tag: :p, class: look(:session_item, :label)) do %>
+    <% place.each do |part| %>
+      <span><%= part %></span>
+    <% end %>
+  <% end %>
+  <div class="<%= look(:session_item, :body) %>">
+    <div class="<%= look(:session_item, :summary) %>">
+      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { @session.subject } %>
+      <%= render Ui::TextComponent.new(size: :sm, tag: :div) do %>
+        <% if @session.languages.present? %>
+          <p>
+            <%= render(Ui::TextComponent.new(size: :sm, tone: :primary, weight: :strong)) { @session.languages } %>
+            <% if @session.translated? %>
+              <span><%= translation %></span>
+            <% end %>
+          </p>
+        <% end %>
+        <% if @session.tags.any? %>
+          <p><%= tags %></p>
+        <% end %>
       <% end %>
     </div>
-  <% end %>
-  <%= render Ui::ProseComponent.new(width: :readable, class: look(:session_item, :description)) do %>
-    <%= @session.description %>
-  <% end %>
-</article>
+    <%= render Ui::ProseComponent.new(class: look(:session_item, :description)) do %>
+      <%= @session.description %>
+    <% end %>
+  </div>
+<% end %>

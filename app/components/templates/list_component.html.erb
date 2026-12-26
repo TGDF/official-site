@@ -1,14 +1,5 @@
 <div class="<%= look(:stack, gap: 6) %>">
-  <div class="<%= look(:row, gap: 4, wrap: true, justify: :between, class: "items-end") %>">
-    <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
-    <% if actions? %>
-      <div class="<%= look(:row, gap: 2, wrap: true) %>">
-        <% actions.each do |action| %>
-          <%= action %>
-        <% end %>
-      </div>
-    <% end %>
-  </div>
+  <%= header %>
   <% if empty_state? %>
     <%= empty_state %>
   <% else %>

@@ -17,6 +17,12 @@ module Ui
       assert_selector "nav.bg-muted.text-foreground:not([data-tone])", text: "Trail"
     end
 
+    test "takes the corner off the bar naming a picture" do
+      render_inline(StripComponent.new(size: :sm, cut: :sm)) { "Aotoki" }
+
+      assert_selector "div.cut-br-sm:not(.bg-background)[data-tone=inverse]", text: "Aotoki"
+    end
+
     test "keeps the caller's data and layout" do
       render_inline(StripComponent.new(tag: :section, id: "sessions", size: :md, class: "w-full", data: { controller: "x" })) { "Talks" }
 

@@ -2,18 +2,18 @@
 
 # @logical_path molecules
 # @display theme front
-# A news entry in a list: thumbnail, title, an excerpt of the content and a link to read more, stacked
-# below large screens and side by side from them.
+# A news entry in a list: its thumbnail, with its date and title on a panel over the corner.
 #
 # - Level: Domain Molecule
 # - Kind: Domain
-# - Used in: app/views/news/index.html.erb (h2), app/views/pages/index/_news.html.erb (h3)
+# - Used in: app/views/news/_list.html.erb, app/views/news/show.html.erb
 class NewsItemComponentPreview < ViewComponent::Preview
   include PreviewImages
 
-  # An entry in a list, its content cut to an excerpt.
-  def default
-    render(NewsItemComponent.new(news: listed_news, heading_level: 2))
+  # An entry in a list; the featured one, first in its list, is larger and adds an excerpt.
+  # @param featured toggle
+  def default(featured: false)
+    render(NewsItemComponent.new(news: listed_news, heading_level: 2, featured:))
   end
 
   private

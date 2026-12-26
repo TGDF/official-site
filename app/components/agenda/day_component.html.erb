@@ -1,9 +1,6 @@
 <%= tag.div(**@html, class: look(:agenda_day, class: @html[:class]),
                      data: { density: "compact", controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
-  <%= render Ui::HeadingComponent.new(level: 2, size: :md, class: "text-center") do %>
-    <%= @day.label %>
-    <%= render(Ui::TextComponent.new(size: :sm, class: "block")) { @day.date.to_s } %>
-  <% end %>
+  <%= render Ui::SectionHeaderComponent.new(title: @day.label, note: @day.date.to_s, level: 2) %>
   <% if @rooms.size > 1 %>
     <%= render Ui::SegmentedControlComponent.new(label: t(".filter"), name: "room", class: look(:agenda_day, :filter),
                                                  data: { action: "valuechange->agenda-filter#show" }) do |control| %>
@@ -31,7 +28,7 @@
           <%= render(Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, class: look(:agenda_day, :now))) { t(".now") } %>
         <% end %>
         <% starting.each do |slot| %>
-          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), headed: true, style: placement(slot), class: look(:agenda_day, :slot),
+          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), headed: true, featured: featured?(slot), style: placement(slot), class: look(:agenda_day, :slot),
                                                data: { starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), agenda_filter_target: "slot" }) %>
         <% end %>
       <% end %>

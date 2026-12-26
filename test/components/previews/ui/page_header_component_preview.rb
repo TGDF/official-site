@@ -2,7 +2,8 @@
 
 module Ui
   # @logical_path molecules
-  # The title of an admin page, with an optional description, above its content.
+  # The title of an admin page, with an optional description and count, and its actions at the end
+  # of the row.
   #
   # - Level: Molecule
   # - Kind: Frames
@@ -13,6 +14,11 @@ module Ui
     # @param title text
     def default(title: "Rooms")
       render(Ui::PageHeaderComponent.new(title:, description: "Manage every room"))
+    end
+
+    # A list's title, with how many records it holds and its action.
+    def with_actions
+      render(Ui::PageHeaderComponent.new(title: "Rooms", count: 12)) { |header| header.with_action(icon: "plus", href: "#") { "New" } }
     end
 
     # A title alone.

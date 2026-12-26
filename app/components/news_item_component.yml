@@ -1,4 +1,4 @@
 zh-TW:
-  read_more: 了解更多
+  date: "%-m/%-d"
 en:
-  read_more: Learn More
+  date: "%b %-d"

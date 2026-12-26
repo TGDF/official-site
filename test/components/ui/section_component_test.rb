@@ -4,21 +4,13 @@ require "test_helper"
 
 module Ui
   class SectionComponentTest < ViewComponent::TestCase
-    test "puts a centred section heading above the content, its highlight in the primary tone" do
-      render_inline(SectionComponent.new(title: "最新消息", highlight: "消息", level: 2, id: "news")) { "List" }
+    test "puts its header above the content" do
+      render_inline(SectionComponent.new(title: "最新消息", level: 2, id: "news")) { "List" }
 
       assert_equal look(:section), classes(page.find("section#news"))
-      assert_equal look(:section, :heading_row), classes(page.find("section > div:has(> h2)"))
-      assert_equal "最新消息", page.find("h2.text-heading-md").text
-      assert_equal look(:text, tone: :primary), classes(page.find("h2 span", text: "消息"))
+      assert_equal look(:section, :heading_row), classes(page.find("section > div:first-child"))
+      assert_selector "section h2", text: "最新消息"
       assert_text "List"
-    end
-
-    test "shows the title plainly when the highlight is not in it" do
-      render_inline(SectionComponent.new(title: "最新消息", highlight: "新聞", level: 2))
-
-      assert_selector "h2", text: "最新消息"
-      assert_no_selector "h2 span"
     end
 
     test "shows a figure across the page and its content in the page's container" do

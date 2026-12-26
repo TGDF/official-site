@@ -3,8 +3,8 @@
 # @logical_path molecules
 # @display theme front
 # @display max_width 280px
-# A speaker card: the avatar filling the card's width, then the name linking to the speaker and the
-# speaker's title.
+# A speaker card: the avatar filling the card's width under a bar with the name linking to the
+# speaker, then the speaker's title.
 #
 # - Level: Domain Molecule
 # - Kind: Domain
