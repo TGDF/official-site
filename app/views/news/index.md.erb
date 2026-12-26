@@ -1,5 +1,8 @@
 # <%= t(".title") %> - <%= current_site.name %>
 
+<% if @news.none? -%>
+<%= t(".empty") %>
+<% end -%>
 <% @news.each do |news| -%>
 - [<%= news.title %>](<%= news_url(news, format: :md) %>) (<%= l(news.created_at.to_date, format: :long) %>)
 <% end -%>

@@ -33,6 +33,7 @@ en:
   agendas:
     show:
       description: Multi-track session timetables.
+      empty: Agenda to be announced
       jump_to_now: Jump to now
       language: Language
       rooms: Rooms
@@ -67,6 +68,7 @@ en:
       zh-TW: 繁體中文
   news:
     index:
+      empty: No news yet
       title: News
     news:
       read_more: Learn more
@@ -83,6 +85,7 @@ en:
         heading: Partner
   shared:
     games:
+      empty: Games to be announced
       title: Games
     nav:
       agenda: Agenda
@@ -94,11 +97,13 @@ en:
       night_market: Nightmarket Festival
       speakers: Speakers
       sponsors: Partners
+    to_be_announced: They will be here once announced
   site_introduce: "<p>The official website for Taipei Game Developers Forum.</p>\n"
   site_name: Taipei Game Developers Forum
   speakers:
     index:
       description: Speakers line-up and detailed sessions info.
+      empty: Speakers to be announced
       speakers: Speakers
       title: Speakers
     show:
@@ -106,6 +111,7 @@ en:
   sponsors:
     index:
       description: Introduction to our partners and sponsors.
+      empty: Partners to be announced
       title: Partners
   streaming:
     tba: Link to be announced

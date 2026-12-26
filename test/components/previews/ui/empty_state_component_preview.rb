@@ -7,7 +7,8 @@ module Ui
   #
   # - Level: Molecule
   # - Kind: Frames
-  # - Used in: `templates/list_component`, `templates/workspace_component`, `agenda/editor_component`
+  # - Used in: `templates/list_component`, `templates/workspace_component`, `agenda/editor_component`,
+  #   `plan_list_component`, `submission_form_component` and the front pages without content yet
   class EmptyStateComponentPreview < ViewComponent::Preview
     # An empty list the person can add to.
     # @param message text

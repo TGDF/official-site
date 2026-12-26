@@ -1,5 +1,8 @@
 # <%= t(".title") %> - <%= current_site.name %>
 
+<% if @speakers.none? -%>
+<%= t(".empty") %>
+<% end -%>
 <% @speakers.each do |speaker| -%>
 - [<%= speaker.name %>](<%= speaker_url(speaker, format: :md) %>)<% if speaker.title.present? %>: <%= speaker.title %><% end %>
 <% end -%>

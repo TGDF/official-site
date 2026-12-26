@@ -1,4 +1,8 @@
 # <%= t(".title") %> - <%= current_site.name %>
+<% if @sponsor_levels.none? { |level| level.sponsors.any? } -%>
+
+<%= t(".empty") %>
+<% end -%>
 <% @sponsor_levels.each do |level| -%>
 <% next if level.sponsors.empty? -%>
 

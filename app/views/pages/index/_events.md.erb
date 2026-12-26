@@ -1,0 +1,9 @@
+<%# locals: (events:) -%>
+## <%= t("sub_events.heading") %>
+
+<% if events.none? -%>
+- <%= t("sub_events.dates") %>: <%= t("sub_events.undecided") %>
+<% end -%>
+<% events.each do |event| -%>
+- <%= event.name %>: <%= [ event.days.keys.map { l(it, format: :long) }.join(" – ").presence || t("sub_events.undecided"), event.location.presence ].compact.join(", ") %>
+<% end -%>

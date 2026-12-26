@@ -6,4 +6,6 @@
       <%= render GameComponent.with_collection(games) %>
     </div>
   </div>
+<% else %>
+  <%= render(Ui::EmptyStateComponent.new(variant: :muted, description: t("shared.to_be_announced"))) { t("shared.games.empty") } %>
 <% end %>

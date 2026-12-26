@@ -7,9 +7,11 @@
       <%= render SubmissionFormComponent.new(kind: :indie_game, src: current_site.indie_space_form_url) %>
     <% end %>
   <% else %>
-    <% page.with_section(spacing: 4) do %>
-      <%= render Ui::ProseComponent.new(tag: :article) do %>
-        <%= current_site.indie_space_description %>
+    <% if current_site.indie_space_description.present? %>
+      <% page.with_section(spacing: 4) do %>
+        <%= render Ui::ProseComponent.new(tag: :article) do %>
+          <%= current_site.indie_space_description %>
+        <% end %>
       <% end %>
     <% end %>
     <% page.with_section(tag: :section, id: "indie-space", spacing: 4) do %>

@@ -1,13 +1,11 @@
 en:
   empty: Tickets to be announced
-  empty_description: They will be here once announced
   participate: How to Participate
   ticket: Passes & Prices
   streaming: Live Streaming
 
 zh-TW:
   empty: 票券尚未公布
-  empty_description: 公布後會更新在這裡
   participate: 如何參與
   ticket: 購票與售價
   streaming: 線上直播

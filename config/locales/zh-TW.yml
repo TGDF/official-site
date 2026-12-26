@@ -389,6 +389,7 @@ zh-TW:
   agendas:
     show:
       description: 論壇議程分軌時間總表。
+      empty: 議程尚未公布
       jump_to_now: 跳到現在
       language: 語言
       rooms: 場地
@@ -430,6 +431,7 @@ zh-TW:
       zh-TW: 繁體中文
   news:
     index:
+      empty: 目前還沒有消息
       title: 最新消息
     news:
       read_more: 了解更多
@@ -446,6 +448,7 @@ zh-TW:
         heading: 合作夥伴
   shared:
     games:
+      empty: 展出遊戲尚未公布
       title: 展出遊戲
     nav:
       agenda: 議程表
@@ -457,11 +460,13 @@ zh-TW:
       night_market: 遊戲夜市
       speakers: 講者
       sponsors: 合作夥伴
+    to_be_announced: 公布後會更新在這裡
   site_introduce: "<p>台北遊戲開發者論壇官方網站。</p>\n"
   site_name: 台北遊戲開發者論壇
   speakers:
     index:
       description: 講師及對應議程之詳細介紹。
+      empty: 講者名單尚未公布
       speakers: 講者列表
       title: 講者一覽
     show:
@@ -469,6 +474,7 @@ zh-TW:
   sponsors:
     index:
       description: 合作夥伴、贊助單位詳細介紹。
+      empty: 合作夥伴尚未公布
       title: 合作夥伴
   streaming:
     tba: 連結尚未公布

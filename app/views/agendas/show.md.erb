@@ -2,6 +2,8 @@
 
 <% if current_site.calls_for_proposals?(:agenda) -%>
 <%= render(SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url)).strip %>
+<% elsif @days.empty? -%>
+<%= t(".empty") %>
 <% else -%>
 <%= t(".time_zone") %>
 <% @days.each do |day| -%>

@@ -2,5 +2,11 @@
 <% breadcrumb :sponsors %>
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.sponsors', locale: :en))) %>
-  <% page.with_section(tag: :section, id: "sponsors", spacing: 8, class: look(:stack, gap: 16, class: "empty:hidden")) do %><%= render PartnerGroupComponent.with_collection(@sponsor_levels) %><% end %>
+  <% page.with_section(tag: :section, id: "sponsors", spacing: 8, class: look(:stack, gap: 16)) do %>
+    <% if @sponsor_levels.any? { |level| level.sponsors.any? } %>
+      <%= render PartnerGroupComponent.with_collection(@sponsor_levels) %>
+    <% else %>
+      <%= render(Ui::EmptyStateComponent.new(variant: :muted, description: t("shared.to_be_announced"))) { t(".empty") } %>
+    <% end %>
+  <% end %>
 <% end %>

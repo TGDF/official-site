@@ -6,6 +6,10 @@
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url) %>
     <% end %>
+  <% elsif @days.empty? %>
+    <% page.with_section(tag: :section, id: "agenda", spacing: 8) do %>
+      <%= render(Ui::EmptyStateComponent.new(variant: :muted, description: t("shared.to_be_announced"))) { t(".empty") } %>
+    <% end %>
   <% else %>
     <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, class: look(:stack, gap: 16), data: { controller: "agenda-now" }) do %>
       <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms) %>

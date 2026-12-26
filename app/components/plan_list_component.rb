@@ -24,7 +24,7 @@ class PlanListComponent < ViewComponent::Base
 
     return PassComponent.with_collection(passes, site: @site) if passes.any?
 
-    Ui::EmptyStateComponent.new(variant: :offset, description: t(".empty_description"), class: "lg:col-span-3").with_content(t(".empty"))
+    Ui::EmptyStateComponent.new(variant: :offset, description: t("shared.to_be_announced"), class: "lg:col-span-3").with_content(t(".empty"))
   end
 
   # The ticket types with a price.

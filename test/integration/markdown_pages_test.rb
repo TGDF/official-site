@@ -131,12 +131,13 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "writes only the call for proposals on the home page while the year only calls for proposals" do
+  test "writes only the dates and the call for proposals on the home page while the year only calls for proposals" do
     sites(:main).update!(cfp_only_mode: true, cfp_form_url: "https://form.example/cfp",
                          cfp_description: "<p>Send your talk</p>")
 
     get "/index.md"
 
+    assert_includes response.body, "## 活動資訊\n\n- 活動日期: 日期未定"
     assert_includes response.body, "Send your talk\n\n[投稿表單](https://form.example/cfp)"
     assert_not_includes response.body, "購票與售價"
     assert_not_includes response.body, "合作夥伴"

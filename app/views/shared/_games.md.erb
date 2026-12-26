@@ -1,4 +1,8 @@
 <%# locals: (games:) -%>
+<% if games.none? -%>
+
+<%= t("shared.games.empty") %>
+<% end -%>
 <% games.each do |game| -%>
 
 ## <%= game.website.present? ? "[#{game.name}](#{game.website})" : game.name %>

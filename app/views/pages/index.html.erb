@@ -1,16 +1,16 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(current_site.slider_variant)) } } %>
-<%= render Templates::LandingComponent.new(title: (current_site.name if @sliders.any? && !current_site.calls_for_proposals?(:home))) do |page| %>
-  <% if current_site.calls_for_proposals?(:home) %>
-    <% page.with_hero(**page_hero(title: current_site.name, word: "CFP")) %>
+<%= render Templates::LandingComponent.new(title: (current_site.name if @sliders.any?)) do |page| %>
+  <% proposals = current_site.calls_for_proposals?(:home) %>
+  <% page.with_hero(**page_hero(title: current_site.name, word: proposals ? "CFP" : "TGDF")) if @sliders.none? %>
+  <% page.with_section(width: :full) do %>
+    <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) if @sliders.any? %>
+    <%= render SubEventListComponent.new(sub_events: @sub_events, ticket_url: current_site.ticket_sale_url, overlap: @sliders.any? ? :sm : :md) %>
+  <% end %>
+  <% if proposals %>
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url, description: current_site.cfp_description) %>
     <% end %>
   <% else %>
-    <% page.with_hero(**page_hero(title: current_site.name, word: "TGDF")) if @sliders.none? %>
-    <% page.with_section(width: :full) do %>
-      <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) if @sliders.any? %>
-      <%= render SubEventListComponent.new(sub_events: @sub_events, ticket_url: current_site.ticket_sale_url, overlap: @sliders.any? ? :sm : :md) %>
-    <% end %>
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render 'pages/index/about' %>
     <% end %>
