@@ -34,11 +34,11 @@ class Slot < ApplicationRecord
   def heading = session&.subject.presence || title.presence
 
   # Names a slot holding neither a session nor a title, so admin can tell it apart.
-  def period_label = "#{day&.label} - #{clock(starts_at)} ~ #{clock(ends_at)}"
+  def period_label = "#{day&.label} - #{period}"
 
   def name = heading || period_label
 
-  def period = "#{clock(starts_at)} - #{clock(ends_at)}"
+  def period = "#{clock(starts_at)}–#{clock(ends_at)}"
 
   # Another editor may take a room between the check and the write; the database
   # refuses it, and the form says so instead of failing.
@@ -78,7 +78,7 @@ class Slot < ApplicationRecord
     return unless conflict
 
     errors.add(:room_ids, :taken, room: conflict.room.name, date: conflict.slot.day.date.strftime("%-m/%-d"),
-                                  period: conflict.slot.period.sub(" - ", "–"), name: conflict.slot.name)
+                                  period: conflict.slot.period, name: conflict.slot.name)
   end
 
   def session_unscheduled

@@ -43,9 +43,9 @@ module Admin
       visit admin_agenda_path
 
       slot_link("報到").send_keys(:down)
-      assert_css "agenda-slot", text: "10:15 - 11:15"
+      assert_css "agenda-slot", text: "10:15–11:15"
       slot_link("報到").send_keys(:right)
-      assert_css "agenda-slot[lane='1']", text: "10:15 - 11:15"
+      assert_css "agenda-slot[lane='1']", text: "10:15–11:15"
 
       slot = Slot.find(slot.id)
       assert_equal [ "10:15", [ @second.id ] ], [ slot.starts_at.strftime("%H:%M"), slot.room_ids ]
@@ -57,7 +57,7 @@ module Admin
       visit admin_agenda_path
 
       slot_link("開幕").send_keys(%i[shift down])
-      assert_css "agenda-slot", text: "10:00 - 11:15"
+      assert_css "agenda-slot", text: "10:00–11:15"
       slot_link("開幕").send_keys(%i[shift right])
       assert_css "agenda-slot[span='2']"
 

@@ -23,7 +23,7 @@ module Admin
 
       listed = [ "尚未排入 1 場", sessions(:keynote).subject, "Day 1 2 場", "早場", "下午場" ]
       assert_equal listed, all("tbody th, tbody td a").map(&:text) & listed
-      within("tr", text: "早場") { [ "09:00 - 10:00", "範例講者", rooms(:main_hall).name, "EN → ZH" ].each { assert_text it } }
+      within("tr", text: "早場") { [ "09:00–10:00", "範例講者", rooms(:main_hall).name, "EN → ZH" ].each { assert_text it } }
     end
 
     test "edits a session" do

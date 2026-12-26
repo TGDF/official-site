@@ -107,7 +107,7 @@
   --cut-lg: var(--theme-cut-lg);
 
   --shadow-floating: var(--shadow-lg);
-  --shadow-offset: 1rem 1rem 0 var(--theme-border);
+  --shadow-offset: var(--theme-shadow-offset) var(--theme-shadow-offset) 0 var(--theme-border);
   --shadow-accent: 2rem 1rem 0 var(--theme-secondary);
 
   --z-index-raised: 10;
@@ -270,6 +270,7 @@
   --theme-cut-md: 2rem;
   --theme-cut-lg: 4rem;
   --theme-corner: 1rem;
+  --theme-shadow-offset: 0.5rem;
   --theme-site-logo-height: 3rem;
 }
 
@@ -295,6 +296,7 @@
 @media (width >= 48rem) {
   [data-theme] {
     --theme-gutter: 2rem;
+    --theme-shadow-offset: 1rem;
     --theme-site-logo-height: 4rem;
   }
 

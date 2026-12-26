@@ -29,12 +29,12 @@ class GameComponentTest < ViewComponent::TestCase
     assert_link "觀看影片", href: "https://video.example"
   end
 
-  test "shows the team and video labels unlinked without links" do
+  test "shows the team unlinked without a website and leaves out a missing video" do
     render_game
 
     assert_no_link
     assert_text "玄武工作室"
-    assert_text "觀看影片"
+    assert_no_text "觀看影片"
   end
 
   private

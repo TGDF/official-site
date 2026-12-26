@@ -37,7 +37,7 @@ module Agenda
     test "names its time unless it is untimed, where a break still names its end below lg" do
       talk = place("10:00", "11:00", session_id: @talk.id)
       render_inline(SlotComponent.new(slot: talk))
-      assert_selector "article p", text: "10:00 - 11:00"
+      assert_selector "article p", text: "10:00–11:00"
 
       render_inline(SlotComponent.new(slot: talk, untimed: true))
       assert_no_text "11:00"
@@ -57,7 +57,7 @@ module Agenda
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id)))
 
       assert_equal look(:surface, variant: :muted, class: look(:agenda_slot, :card)).split.sort, classes(page.find("article"))
-      assert_empty look(:ribbon).split - classes(page.find("article p", text: "10:00 - 11:00"))
+      assert_empty look(:ribbon).split - classes(page.find("article p", text: "10:00–11:00"))
 
       render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))
 
@@ -82,7 +82,7 @@ module Agenda
     test "shows only the time and heading of a slot shorter than compact_below" do
       render_inline(SlotComponent.new(slot: place("10:00", "10:15", session_id: @talk.id), rooms: "R1", compact_below: 30))
 
-      assert_selector "article[data-compact]", text: "10:00 - 10:15"
+      assert_selector "article[data-compact]", text: "10:00–10:15"
       assert_link "開幕演講"
       assert_no_link speakers(:speaker).name
       assert_no_text "ZH → EN"
@@ -101,7 +101,7 @@ module Agenda
       render_inline(SlotComponent.new(slot: place("10:00", "11:00"), rooms: "R1", data: { update_url: "/slots/1" }))
 
       assert_selector "article[data-empty][data-update-url='/slots/1']" do |slot|
-        assert_equal "10:00 - 11:00", slot.text.strip
+        assert_equal "10:00–11:00", slot.text.strip
       end
       assert_no_selector "h3"
     end
@@ -112,7 +112,7 @@ module Agenda
       end
 
       element = page.find("agenda-slot[value='1']")
-      element.assert_selector "a[href='/slots/1/edit']", text: /10:00 - 11:00.*開幕演講/m
+      element.assert_selector "a[href='/slots/1/edit']", text: /10:00–11:00.*開幕演講/m
       element.assert_text speakers(:speaker).name
       element.assert_selector "a[href]", count: 1
       element.assert_text "handles"

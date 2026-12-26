@@ -60,7 +60,7 @@ module Agenda
       render_editor
 
       assert_selector "agenda-slot:not([data-empty])", text: "午休"
-      assert_selector "agenda-slot[data-empty]", text: "11:00 - 12:00"
+      assert_selector "agenda-slot[data-empty]", text: "11:00–12:00"
     end
 
     test "gives every room a name to reorder and a lane to draw and drop on" do

@@ -70,7 +70,7 @@ module Agenda
 
       starts = page.all("[data-agenda-filter-target=section] > div:not(.lg\\:hidden)")
       assert_equal [ [ "09:00", "到 10:00" ], [ "10:00", "到 11:00" ] ], starts.map { |start| [ start.find("time.lg\\:block").text, start.find("span", text: "到").text ] }
-      assert_equal({ "整場" => "R1", "前段" => "R2 10:00 - 10:20", "後段" => "R2 10:20 - 11:00" },
+      assert_equal({ "整場" => "R1", "前段" => "R2 10:00–10:20", "後段" => "R2 10:20–11:00" },
                    page.all("article:has(h3 a)").to_h { |slot| [ slot.find("h3").text.strip, slot.all("p:first-child > span:not(.hidden)").map(&:text).join(" ") ] })
     end
 

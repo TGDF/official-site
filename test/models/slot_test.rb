@@ -114,7 +114,7 @@ class SlotTest < ActiveSupport::TestCase
   test "is named by its session, then its title, then its day and time" do
     slot = place("10:00", "11:00", @first)
 
-    assert_equal "Day 1 - 10:00 ~ 11:00", slot.name
+    assert_equal "Day 1 - 10:00–11:00", slot.name
     slot.update!(title: "午休")
     assert_equal "午休", slot.name
     slot.update!(session_id: sessions(:keynote).id)

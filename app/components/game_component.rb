@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # A game card: its picture under a bar naming it, then its team, video and description. The picture and team link to the game's
-# website and the video label to its video; a game without one shows the label as muted text.
+# website, its label to the video it has; the team of a game without a website is muted text.
 class GameComponent < ViewComponent::Base
   include ViewComponent::Translatable
   include LooksHelper
@@ -23,7 +23,7 @@ class GameComponent < ViewComponent::Base
     end
   end
 
-  # A team or a video, linked when the game has the address.
+  # A credit, linked when the game has its address.
   def credit(link, label)
     render(Ui::TextComponent.new(size: :sm)) do
       next label if link.blank?

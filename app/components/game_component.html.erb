@@ -6,7 +6,9 @@
   <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:game, :body)) do %>
     <div class="<%= look(:game, :credits) %>">
       <%= tag.div(class: look(:game, :team), **test_id("game-team")) { credit(website, @game.team) } %>
-      <%= tag.div(class: "shrink-0", **test_id("game-video")) { credit(video, t(".view_video")) } %>
+      <% if video.present? %>
+        <%= tag.div(class: "shrink-0", **test_id("game-video")) { credit(video, t(".view_video")) } %>
+      <% end %>
     </div>
     <% if description.present? %>
       <%= render Ui::ProseComponent.new(**test_id("game-description")) do %>

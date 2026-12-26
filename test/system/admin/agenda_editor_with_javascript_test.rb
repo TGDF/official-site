@@ -84,7 +84,7 @@ module Admin
       assert_css "agenda-hint:not([data-drawing])", text: "10:15"
 
       page.driver.browser.action.click_and_hold.move_to(lane.native, 0, offset(lane, "10:50")).perform
-      assert_css "agenda-hint[data-drawing]", text: "10:15 – 11:00"
+      assert_css "agenda-hint[data-drawing]", text: "10:15–11:00"
       page.driver.browser.action.send_keys(:escape).release.perform
       assert_no_css "[role=dialog][data-open]"
     end

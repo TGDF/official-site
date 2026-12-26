@@ -15,7 +15,7 @@ module Ui
     # @param size select {{ DesignSystem.registry.values(:text, :size) }}
     # @param weight select {{ DesignSystem.registry.values(:text, :weight) }}
     # @param text text
-    def default(tone: :muted, size: :sm, weight: :normal, text: "10:00 - 10:40")
+    def default(tone: :muted, size: :sm, weight: :normal, text: "10:00–10:40")
       render(Ui::TextComponent.new(tone: tone.to_sym, size: size.to_sym, weight: weight.to_sym, tag: :p)) { text }
     end
   end

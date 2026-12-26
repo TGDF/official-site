@@ -421,7 +421,7 @@ function writeHint(el, part) {
   const hint = el.querySelector("agenda-hint > *")
   const { resizing, hovered } = part.store.get()
   const place = resizing?.key === NEW ? part.api.grid.placementOf(resizing.box) : hovered && part.api.grid.hovered(hovered)
-  const text = place && (resizing ? `${clock(place.startsAt)} – ${clock(place.endsAt)}` : clock(place.startsAt))
+  const text = place && (resizing ? `${clock(place.startsAt)}–${clock(place.endsAt)}` : clock(place.startsAt))
   if (hint && text && hint.textContent !== text) hint.textContent = text
 }
 
