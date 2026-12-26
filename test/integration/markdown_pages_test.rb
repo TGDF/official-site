@@ -107,8 +107,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     get "/index.md"
 
     assert_includes response.body, "## 如何參與"
-    assert_includes response.body, "### Volunteer"
-    assert_includes response.body, "[Apply](https://apply.example)"
+    assert_includes response.body, "### Volunteer\n\nJoin the crew\n\n[Apply](https://apply.example)"
     assert_includes response.body, "### Streaming\n\nClosed\n"
     assert_not_includes response.body, "購票與售價"
   end

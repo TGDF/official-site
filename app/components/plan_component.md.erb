@@ -1,6 +1,6 @@
 
 ### <%= name %>
-<% if content.present? -%>
+<% if @plan.content.present? -%>
 
 <%= helpers.markdown(@plan.content) %>
 <% end -%>
