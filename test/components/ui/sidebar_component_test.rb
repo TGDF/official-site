@@ -12,7 +12,7 @@ module Ui
 
     test "frames the navigation and footer behind a toggle on the bar" do
       render_inline(SidebarComponent.new) do |sidebar|
-        sidebar.with_footer(icon: "info-circle") { "Version" }
+        sidebar.with_footer(icon: "info") { "Version" }
         "Nav"
       end
 
@@ -20,7 +20,7 @@ module Ui
       assert_empty look(:sidebar, :toggle) - toggle[:class].split
       assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-background + hr[aria-orientation=vertical]"
       assert_selector "aside > nav[aria-label='側邊選單']", text: "Nav"
-      assert_selector "aside > hr + div > div.text-body-sm > i.fa-info-circle + span", text: "Version"
+      assert_selector "aside > hr + div > div.text-body-sm > svg[data-icon=info] + span", text: "Version"
     end
 
     test "leaves out the footer it is not given" do

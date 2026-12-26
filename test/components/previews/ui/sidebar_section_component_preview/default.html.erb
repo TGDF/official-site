@@ -1,11 +1,11 @@
 <%= render Ui::SidebarSectionComponent.new(label:) do %>
-  <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>
+  <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper") do |group| %>
     <% group.with_item(href: "#", icon: "list") { "列表" } %>
     <% group.with_item(href: "#", icon: "plus") { "新增" } %>
   <% end %>
-  <%= render Ui::SidebarGroupComponent.new(id: "slider-submenu", label: "輪播", icon: "picture-o") do |group| %>
+  <%= render Ui::SidebarGroupComponent.new(id: "slider-submenu", label: "輪播", icon: "image") do |group| %>
     <% group.with_item(href: "#", icon: "list") { "列表" } %>
     <% group.with_item(href: "#", icon: "plus") { "新增" } %>
   <% end %>
-  <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "gear") %>
+  <%= render Ui::NavItemComponent.new(name: "設定", path: "#", icon: "settings") %>
 <% end %>

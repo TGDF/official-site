@@ -180,7 +180,7 @@ A token's name is a combination its namespace allows. The registry file's `token
 | Namespace | Combination | Example |
 |---|---|---|
 | Colour | role, role-`foreground`, role-`hover`, role-`hover`-`foreground` | `primary-hover` |
-| Text | category, category-size, `icon`-size | `heading-lg` |
+| Text | category, category-size | `heading-lg` |
 | Font weight | A weight | `semibold` |
 | Border and outline width | A thickness | `thin` |
 | Outline offset | A step | `1` |
@@ -241,13 +241,13 @@ Every surface is square and takes one padding on all sides, `xs` to `xl`. A stri
 
 A control's height and an icon's box come from fixed size tokens, so controls side by side line up.
 
-| Size | Control height | Icon box and glyph |
+| Size | Control height | Icon box |
 |---|---|---|
-| `sm` | `h-control-sm`, 2rem | — |
-| `md` | `h-control-md`, 2.5rem | `size-icon-md text-icon-md` |
-| `lg` | `h-control-lg`, 3rem | `size-icon-lg text-icon-lg` |
+| `sm` | `h-control-sm`, 2rem | `size-icon-sm`, 0.75rem |
+| `md` | `h-control-md`, 2.5rem | `size-icon-md`, 1rem |
+| `lg` | `h-control-lg`, 3rem | `size-icon-lg`, 1.25rem |
 
-An icon that must look level with the text beside it takes the `inline` size, which follows that text.
+Icons are [Lucide](https://lucide.dev/icons) outlines drawn as inline SVG in the text's colour. `md` goes beside text, `lg` where the icon stands alone or names a status, and `sm` inside a checkbox. Lucide has no brand logos.
 
 A content width comes from a `--container-*` token or the page's edges.
 
@@ -401,7 +401,7 @@ Running now turns a strip, a ribbon and a surface's corner to the secondary colo
 | Layout | `flex`, `hidden`, `col-(--column)`, `m-auto` | Anywhere |
 | Token | `bg-muted`, `gap-4`, `border-thin` | The registry |
 | Look keyword | `truncate`, `border-dashed`, `-translate-y-1/2` | The registry |
-| Vendor | `fa`, `fa-*`, `prose` | The registry |
+| Vendor | `prose` | The registry |
 | Raw | `bg-blue-600`, `w-[20px]`, `p-5` | Nowhere |
 
 Layout arranges without a value: display, position, flex and grid, sizing keywords, text alignment and wrapping, interactivity and accessibility. A margin other than `m-auto` or `m-0` is placement, so it comes from an entry.
@@ -552,7 +552,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Badge` | — | A short grey label on a record, such as its language |
 | `Ribbon` | — | A label on a slanted band: on a card's edge, as a section's title or the current page |
 | `StatusIndicator` | — | A record's state: a word behind a filled or hollow square |
-| `Icon` | — | A glyph beside the text naming it |
+| `Icon` | — | A Lucide icon beside the text naming it |
 | `Image` | — | An attached picture at its variant's size, its corner cut or not; a logo white on a dark ground |
 | `KeyVisual` | — | The year's slide behind a bright slanted band, a decoration; hatching without one |
 | `Embed` | — | A video, a stream or a form from another site |

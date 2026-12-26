@@ -22,7 +22,7 @@ module Ui
     # An icon alone, centred in the button and named for assistive technology.
     # @param size select {{ DesignSystem.registry.values(:button, :size) }}
     def icon_only(size: :md)
-      render(Ui::ButtonComponent.new(variant: :ghost, size: size.to_sym, icon: "bars", aria: { label: "切換選單" }))
+      render(Ui::ButtonComponent.new(variant: :ghost, size: size.to_sym, icon: "menu", aria: { label: "切換選單" }))
     end
 
     # A button that cannot be pressed.

@@ -6,8 +6,8 @@
   <%= render(Ui::TableCellComponent.new(label: Block.human_attribute_name(:page))) { t("block_types.#{block.page}") } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_block_path(block))) { t('admin.shared.edit') } %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: 'trash', href: admin_block_path(block), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'square-pen', href: edit_admin_block_path(block))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: 'trash-2', href: admin_block_path(block), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
     <% end %>
   <% end %>
 <% end %>

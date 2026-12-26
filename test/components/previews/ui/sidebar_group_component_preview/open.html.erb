@@ -1,4 +1,4 @@
-<%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>
+<%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper") do |group| %>
   <% group.with_item(href: "#", icon: "list", current: true) { "列表" } %>
   <% group.with_item(href: "#", icon: "plus") { "新增" } %>
 <% end %>

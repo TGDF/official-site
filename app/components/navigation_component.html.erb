@@ -12,8 +12,8 @@
       <% end %>
       <ui-collapsible-trigger class="xl:hidden">
         <%= render Ui::ButtonComponent.new(variant: :ghost, size: :md, aria: { label: t(".menu"), expanded: open?.to_s, controls: "main-menu-items" }) do %>
-          <span class="flex group-data-open/menu:hidden"><%= render Ui::IconComponent.new(name: "bars", size: :lg) %></span>
-          <span class="hidden group-data-open/menu:flex"><%= render Ui::IconComponent.new(name: "times", size: :lg) %></span>
+          <span class="flex group-data-open/menu:hidden"><%= render Ui::IconComponent.new(name: "menu", size: :lg) %></span>
+          <span class="hidden group-data-open/menu:flex"><%= render Ui::IconComponent.new(name: "x", size: :lg) %></span>
         <% end %>
       </ui-collapsible-trigger>
       <%= tag.ui_collapsible_panel(id: "main-menu-items", class: look(:navigation, :panel)) do %>

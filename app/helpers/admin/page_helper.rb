@@ -17,7 +17,7 @@ module Admin
     # Deletes a record after the admin confirms, shown as a trash icon its tooltip and
     # assistive technology name.
     def admin_destroy_button(path)
-      render Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: "trash", href: path, method: :delete,
+      render Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: "trash-2", href: path, method: :delete,
                                      confirm: t("admin.shared.destroy_confirm"), title: t("admin.shared.destroy"), aria: { label: t("admin.shared.destroy") })
     end
 

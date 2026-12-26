@@ -10,7 +10,7 @@
         <%= render(Ui::TableCellComponent.new) { l(Time.zone.local(2026, 12, 3, 16, 4), format: :short) } %>
         <%= render Ui::TableCellComponent.new do %>
           <%= render Ui::RowActionsComponent.new do %>
-            <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { t("admin.shared.edit") } %>
+            <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "square-pen", href: "#")) { t("admin.shared.edit") } %>
           <% end %>
         <% end %>
       <% end %>

@@ -6,8 +6,8 @@
   <%= render(Ui::TableCellComponent.new(label: game.class.human_attribute_name(:order))) { game.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_polymorphic_path([ :admin, game ]))) { t('admin.shared.edit') } %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: 'trash', href: polymorphic_path([ :admin, game ]), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'square-pen', href: edit_polymorphic_path([ :admin, game ]))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: 'trash-2', href: polymorphic_path([ :admin, game ]), method: :delete, confirm: t('admin.shared.destroy_confirm'))) { t('admin.shared.destroy') } %>
     <% end %>
   <% end %>
 <% end %>

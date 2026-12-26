@@ -17,7 +17,7 @@ module Ui
       end
 
       assert_selector "button > span.truncate:first-child", text: "TGDF 2026"
-      assert_selector "button > span.truncate + i.fa-caret-down.ml-auto"
+      assert_selector "button > span.truncate + svg[data-icon=chevron-down].ml-auto"
     end
 
     test "shows an avatar picture and a caret without a label" do
@@ -26,7 +26,7 @@ module Ui
       end
 
       assert_selector "button > span > img[src='https://example.com/32.png']"
-      assert_selector "button > i.fa-caret-down:not(.ml-auto)"
+      assert_selector "button > svg[data-icon=chevron-down]:not(.ml-auto)"
       assert_no_selector "button .truncate"
     end
 

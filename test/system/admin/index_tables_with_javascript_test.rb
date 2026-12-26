@@ -32,7 +32,7 @@ module Admin
         (() => {
           const header = document.createRange();
           header.selectNodeContents([...document.querySelectorAll("th")].pop());
-          return document.querySelector("td i.fa-edit").getBoundingClientRect().left - header.getBoundingClientRect().left;
+          return document.querySelector("td svg[data-icon=square-pen]").getBoundingClientRect().left - header.getBoundingClientRect().left;
         })()
       JS
 

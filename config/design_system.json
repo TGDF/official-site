@@ -43,8 +43,6 @@
       "rounded-full"
     ],
     "vendor": [
-      "fa",
-      "fa-[a-z0-9-]+",
       "prose"
     ]
   },
@@ -65,14 +63,13 @@
       "step": ["px", "1", "2", "3", "4", "6", "8", "12", "16", "24", "32"],
       "edge": "gutter",
       "scaled": ["control", "icon"],
-      "glyph": "icon",
       "bar": ["topbar", "site-header", "site-logo"],
       "measure": "height",
       "width": ["3xs", "2xs", "sm", "md", "lg"]
     },
     "names": {
       "color": ["role", "role-on", "role-state", "role-state-on"],
-      "text": ["category", "category-size", "glyph-size"],
+      "text": ["category", "category-size"],
       "font-weight": ["weight"],
       "spacing": ["step", "edge", "scaled-size", "bar-measure"],
       "container": ["width"],
@@ -230,12 +227,12 @@
       ]
     },
     "icon": {
-      "base": "fa",
+      "base": "inline-block shrink-0",
       "variants": {
         "size": {
-          "inline": null,
-          "md": "inline-block size-icon-md text-icon-md! text-center",
-          "lg": "inline-block size-icon-lg text-icon-lg! text-center"
+          "sm": "size-icon-sm",
+          "md": "size-icon-md",
+          "lg": "size-icon-lg"
         },
         "tone": {
           "inherit": null,

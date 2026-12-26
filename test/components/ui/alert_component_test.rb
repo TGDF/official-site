@@ -21,7 +21,7 @@ module Ui
     test "shows the status's icon beside its message" do
       render_inline(AlertComponent.for_flash("warning", "Check"))
 
-      assert_selector "[role=alert] i.fa-exclamation-triangle + span", text: "Check"
+      assert_selector "[role=alert] svg[data-icon=triangle-alert] + span", text: "Check"
     end
 
     test "lists what it reports under the message and stays until it is fixed" do

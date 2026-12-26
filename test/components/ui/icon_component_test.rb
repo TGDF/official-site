@@ -4,40 +4,20 @@ require "test_helper"
 
 module Ui
   class IconComponentTest < ViewComponent::TestCase
-    test "hides the icon from assistive technology" do
-      render_inline(IconComponent.new(name: "edit"))
+    test "draws the icon hidden from assistive technology" do
+      render_inline(IconComponent.new(name: "square-pen"))
 
-      assert_selector "i.fa.fa-edit[aria-hidden=true]", visible: :all
+      assert_selector "svg[data-icon=square-pen][aria-hidden=true] > path", visible: :all
     end
 
-    test "draws the glyph at its box's height, centred" do
-      render_inline(IconComponent.new(name: "edit", size: :lg))
+    test "takes a size, a tone and the caller's layout" do
+      render_inline(IconComponent.new(name: "chevron-down", size: :lg, tone: :muted, class: "ml-auto"))
 
-      assert_selector "i.size-icon-lg.text-icon-lg\\!.text-center", visible: :all
+      assert_selector "svg.size-icon-lg.text-muted-foreground.ml-auto", visible: :all
     end
 
-    test "sits in the medium box by default" do
-      render_inline(IconComponent.new(name: "edit"))
-
-      assert_equal "#{look(:icon)} fa-edit", page.find("i", visible: :all)[:class]
-      assert_selector "i.size-icon-md.text-icon-md\\!", visible: :all
+    test "refuses a name Lucide does not have" do
+      assert_raises(ArgumentError) { render_inline(IconComponent.new(name: "newspaper-o")) }
     end
-
-    test "keeps the surrounding font size inline" do
-      render_inline(IconComponent.new(name: "clock-o", size: :inline))
-
-      assert_equal "fa fa-clock-o", page.find("i", visible: :all)[:class]
-    end
-
-    test "takes a tone and the caller's layout" do
-      render_inline(IconComponent.new(name: "caret-down", tone: :muted, class: "ml-auto shrink-0"))
-
-      assert_selector "i.fa-caret-down.text-muted-foreground.ml-auto.shrink-0", visible: :all
-    end
-
-    private
-
-    # The classes the registry gives a look, as the component asks for them.
-    def look(...) = ApplicationController.helpers.look(...)
   end
 end

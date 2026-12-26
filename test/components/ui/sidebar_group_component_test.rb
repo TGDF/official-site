@@ -5,7 +5,7 @@ require "test_helper"
 module Ui
   class SidebarGroupComponentTest < ViewComponent::TestCase
     test "opens a group that holds the current page" do
-      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o",
+      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper",
                                               current_page: ->(path) { path == "/admin/news" })) do |group|
         group.with_item(href: "/admin/news", icon: "list") { "List" }
         group.with_item(href: "/admin/news/new", icon: "plus") { "New" }
@@ -18,7 +18,7 @@ module Ui
     end
 
     test "marks the item a caller names current" do
-      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o")) do |group|
+      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper")) do |group|
         group.with_item(href: "#", icon: "list", current: true) { "List" }
       end
 
@@ -26,7 +26,7 @@ module Ui
     end
 
     test "keeps a group closed when none of its items is current" do
-      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper-o")) do |group|
+      render_inline(SidebarGroupComponent.new(id: "news-submenu", label: "News", icon: "newspaper")) do |group|
         group.with_item(href: "/admin/news", icon: "list") { "List" }
       end
 

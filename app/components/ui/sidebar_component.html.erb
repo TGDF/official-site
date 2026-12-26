@@ -1,7 +1,7 @@
 <%= tag.ui_collapsible(class: "group/sidebar contents", "default-open": @open || nil, data: { open: @open || nil, controller: "sidebar" }) do %>
   <%= tag.ui_collapsible_trigger(data: { tone: "inverse" }) do %>
     <%= render Ui::ButtonComponent.new(variant: :ghost, size: :lg, class: look(:sidebar, :toggle), aria: { label: t(".toggle"), expanded: @open.to_s, controls: "admin-sidebar" }) do %>
-      <%= render Ui::IconComponent.new(name: "bars", size: :lg) %>
+      <%= render Ui::IconComponent.new(name: "menu", size: :lg) %>
     <% end %>
   <% end %>
   <%= tag.ui_collapsible_panel(id: "admin-sidebar", class: look(:sidebar, :panel)) do %>

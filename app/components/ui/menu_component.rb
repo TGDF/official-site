@@ -28,7 +28,7 @@ module Ui
       def call
         safe_join([ avatar,
                     (render(Ui::TextComponent.new(tone: :inherit, size: :md, weight: :strong, class: "block min-w-0 truncate")) { content } if content?),
-                    render(Ui::IconComponent.new(name: "caret-down", tone: :muted, class: ("ml-auto shrink-0" if content?))) ].compact)
+                    render(Ui::IconComponent.new(name: "chevron-down", tone: :muted, class: ("ml-auto shrink-0" if content?))) ].compact)
       end
 
       private

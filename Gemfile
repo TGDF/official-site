@@ -52,6 +52,7 @@ gem "mobility", "~> 1.3"
 gem "select2-rails"
 gem "turbo-rails"
 gem "view_component"
+gem "lucide-rails"
 
 # SEO
 gem "meta-tags"

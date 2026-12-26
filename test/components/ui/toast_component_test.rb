@@ -23,7 +23,7 @@ module Ui
       render_inline(ToastComponent.new(flash: {}))
 
       toast = Nokogiri::HTML4.fragment(rendered_content).at_css("ui-toast-region template ui-toast")
-      assert_equal %w[success error warning info], toast.css(".bg-background.shadow-floating [data-toast-type]:has(> i)").map { |icon| icon["data-toast-type"] }
+      assert_equal %w[success error warning info], toast.css(".bg-background.shadow-floating [data-toast-type]:has(> svg)").map { |icon| icon["data-toast-type"] }
       assert toast.at_css("ui-toast-title")
       assert toast.at_css("ui-toast-close button[aria-label='關閉訊息']")
     end

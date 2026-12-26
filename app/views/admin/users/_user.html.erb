@@ -6,9 +6,9 @@
   <%= render(Ui::TableCellComponent.new(label: AdminUser.human_attribute_name(:deactivated_at))) { (l(user.deactivated_at, format: :short) if user.deactivated?).to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
-      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_user_path(user))) { t('admin.shared.edit') } %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'square-pen', href: edit_admin_user_path(user))) { t('admin.shared.edit') } %>
       <% if user.deactivated? %>
-        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'undo', href: reactivate_admin_user_path(user), method: :patch)) { t('.reactivate') } %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'undo-2', href: reactivate_admin_user_path(user), method: :patch)) { t('.reactivate') } %>
       <% elsif user != current_admin_user %>
         <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'key', href: reset_sign_in_admin_user_path(user), method: :patch, confirm: t('.reset_sign_in_confirm'))) { t('.reset_sign_in') } %>
         <%= render(Ui::ButtonComponent.new(variant: :ghost, tone: :destructive, size: :sm, icon: 'ban', href: deactivate_admin_user_path(user), method: :patch, confirm: t('.deactivate_confirm'))) { t('.deactivate') } %>

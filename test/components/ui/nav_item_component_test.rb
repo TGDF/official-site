@@ -43,7 +43,7 @@ module Ui
     test "draws its icon before its name in a row" do
       render_nav_item(icon: "list")
 
-      assert_selector "a > i.fa-list + span", text: "Home"
+      assert_selector "a > svg[data-icon=list] + span", text: "Home"
       assert_equal look(:nav_item), link_class
     end
 

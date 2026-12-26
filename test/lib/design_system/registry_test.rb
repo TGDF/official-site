@@ -17,7 +17,7 @@ class DesignSystem::RegistryTest < ActiveSupport::TestCase
     @utility duration-base {
     }
   CSS
-  CLASSES = { "layout" => [ "flex|hidden|items-center", "(?:w|h)-\\(--[a-z-]+\\)" ], "keywords" => [ "truncate" ], "vendor" => [ "fa-[a-z]+" ] }.freeze
+  CLASSES = { "layout" => [ "flex|hidden|items-center", "(?:w|h)-\\(--[a-z-]+\\)" ], "keywords" => [ "truncate" ], "vendor" => [ "prose" ] }.freeze
 
   # Looks are written as string-keyed arguments, which Ruby gathers with the keywords.
   def registry(looks = {}, fragments: {}, strict: true, **written)

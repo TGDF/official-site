@@ -130,7 +130,7 @@ The admin and the front site are built from one design system (`docs/design-syst
 | Topic | Rule |
 |---|---|
 | Markup | A hand-written class is layout only; looks are named in `config/design_system.json` and reached through `look(...)` (`docs/design-system.md`); Herb and RuboCop check it in `bin/ci` |
-| Icons | Font Awesome 4.x through `Ui::IconComponent` ([icons](https://fontawesome.com/v4/icons/)) |
+| Icons | Lucide through `Ui::IconComponent` ([icons](https://lucide.dev/icons)), drawn as inline SVG by `lucide-rails` |
 | Stimulus | Register in `app/javascript/admin.js`, place in `app/assets/javascripts/controllers/` |
 | Primitives | ui-sdk custom elements in `app/assets/javascripts/elements/`, imported by `admin.js` (`docs/design-system.md`) |
 | Sidebar | `admin_sidebar_treeview` expands the menu of an active item |

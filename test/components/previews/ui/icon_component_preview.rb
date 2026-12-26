@@ -2,21 +2,19 @@
 
 module Ui
   # @logical_path atoms
-  # A Font Awesome 4 icon, hidden from assistive technology; the text beside it names it. A size
-  # draws the glyph at the height of its square box (md 16px, lg 20px); `inline` keeps the
-  # surrounding font size.
+  # A Lucide icon, hidden from assistive technology; the text beside it names it. A size is its square
+  # box: `sm` 12px, `md` 16px, `lg` 20px.
   #
   # - Level: Atom
   # - Kind: Text
-  # - Used in: admin sidebar items and groups (`md`), button icons (`md`), alerts (`lg`, status tones),
-  #   the admin sidebar toggle (`lg`), the admin header and site switcher carets (`inline`, `muted`),
-  #   game links, news dates and speaker session times (`inline`), and the navigation toggle (`inline`)
+  # - Used in: buttons, menus, selects, the admin sidebar and file inputs (`md`), checkboxes (`sm`), alerts, toasts
+  #   and the menu toggles (`lg`)
   class IconComponentPreview < ViewComponent::Preview
     # An icon by itself, at each size and tone.
     # @param name text
     # @param size select {{ DesignSystem.registry.values(:icon, :size) }}
     # @param tone select {{ DesignSystem.registry.values(:icon, :tone) }}
-    def default(name: "edit", size: :md, tone: :inherit)
+    def default(name: "square-pen", size: :md, tone: :inherit)
       render(Ui::IconComponent.new(name:, size: size.to_sym, tone: tone.to_sym))
     end
 

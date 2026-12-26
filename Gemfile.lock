@@ -266,6 +266,8 @@ GEM
       view_component (>= 2.0)
       yard (~> 0.9)
       zeitwerk (~> 2.5)
+    lucide-rails (0.7.4)
+      railties (>= 4.1.0)
     mail (2.9.1)
       logger
       mini_mime (>= 0.1.1)
@@ -562,6 +564,7 @@ DEPENDENCIES
   lexxy (~> 1.0)
   liveness
   lookbook
+  lucide-rails
   mcp (~> 1.14)
   meta-tags
   mobility (~> 1.3)

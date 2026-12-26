@@ -16,8 +16,8 @@ module Admin
 
       within("ui-toast-region[aria-label='通知']") do
         assert_css "ui-toast[data-type=error]", text: "請先選擇年度網站再操作"
-        assert_css "ui-toast .fa-times-circle"
-        assert_no_css "ui-toast .fa-check-circle"
+        assert_css "ui-toast svg[data-icon=circle-x]"
+        assert_no_css "ui-toast svg[data-icon=circle-check]"
         find("button[aria-label='關閉訊息']").click
       end
 

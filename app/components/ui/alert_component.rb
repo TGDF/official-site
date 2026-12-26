@@ -9,10 +9,10 @@ module Ui
 
     # A status's icon and how urgently assistive technology announces it.
     STATUSES = {
-      destructive: { icon: "times-circle", live: "assertive" },
-      success: { icon: "check-circle", live: "polite" },
-      warning: { icon: "exclamation-triangle", live: "polite" },
-      info: { icon: "info-circle", live: "polite" }
+      destructive: { icon: "circle-x", live: "assertive" },
+      success: { icon: "circle-check", live: "polite" },
+      warning: { icon: "triangle-alert", live: "polite" },
+      info: { icon: "info", live: "polite" }
     }.freeze
     FLASH_TONES = { "alert" => :destructive, "notice" => :success, "warning" => :warning }.freeze
 

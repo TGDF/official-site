@@ -25,15 +25,15 @@ module Ui
     end
 
     test "renders an icon alone, so nothing beside it moves it off centre" do
-      render_inline(ButtonComponent.new(icon: "bars", aria: { label: "Menu" }))
+      render_inline(ButtonComponent.new(icon: "menu", aria: { label: "Menu" }))
 
-      assert_selector "button[aria-label=Menu] > i.fa-bars:only-child", visible: :all
+      assert_selector "button[aria-label=Menu] > svg[data-icon=menu]:only-child", visible: :all
     end
 
     test "renders its icon before its label" do
-      render_inline(ButtonComponent.new(icon: "edit", href: "/rooms/1/edit")) { "Edit" }
+      render_inline(ButtonComponent.new(icon: "square-pen", href: "/rooms/1/edit")) { "Edit" }
 
-      assert_selector "a i.fa-edit[aria-hidden=true]", visible: :all
+      assert_selector "a svg[data-icon=square-pen][aria-hidden=true]", visible: :all
       assert_selector "a span", text: "Edit"
     end
 
