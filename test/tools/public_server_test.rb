@@ -77,7 +77,7 @@ class PublicServerTest < ActiveSupport::TestCase
   end
 
   test "reads tickets, the agenda and the code of conduct" do
-    assert_includes call(year, "tickets"), "## 購票與售價"
+    assert_includes call(year, "tickets"), "## 如何參與"
     assert_includes call(year, "agenda"), "時間皆為台北時間"
     assert_includes call(year, "code_of_conduct"), "coc-help@tgdf.tw"
   end

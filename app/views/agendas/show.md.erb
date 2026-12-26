@@ -1,7 +1,7 @@
 # <%= t(".title") %> - <%= current_site.name %>
 
 <% if current_site.calls_for_proposals?(:agenda) -%>
-<%= render(ProposalFormComponent.new(src: current_site.cfp_form_url)).strip %>
+<%= render(SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url)).strip %>
 <% else -%>
 <%= t(".time_zone") %>
 <% @days.each do |day| -%>

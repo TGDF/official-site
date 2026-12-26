@@ -113,6 +113,24 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "購票與售價"
   end
 
+  test "says what a new year has still to announce" do
+    SubEvent.destroy_all
+    Plan.destroy_all
+    get "/index.md"
+
+    assert_includes response.body, "- 活動日期: 日期未定"
+    assert_includes response.body, "票券尚未公布"
+    assert_not_includes response.body, "NTD $0"
+
+    sites(:main).update!(cfp_on_agenda_mode: true, indie_space_apply_mode: true)
+    { "/agenda.md" => "投稿尚未開始", "/indie_spaces.md" => "報名尚未開始" }.each do |page, sentence|
+      get page
+
+      assert_includes response.body, sentence
+      assert_not_includes response.body, "]()"
+    end
+  end
+
   test "writes only the call for proposals on the home page while the year only calls for proposals" do
     sites(:main).update!(cfp_only_mode: true, cfp_form_url: "https://form.example/cfp",
                          cfp_description: "<p>Send your talk</p>")
@@ -167,7 +185,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
 
     assert_equal "text/markdown", response.media_type
     assert_equal "Accept", response.headers["Vary"]
-    assert_includes response.body, "## 購票與售價"
+    assert_includes response.body, "## 如何參與"
   end
 
   test "points agents from a page's HTML to its Markdown and to the API catalog" do

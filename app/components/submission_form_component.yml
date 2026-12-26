@@ -1,0 +1,20 @@
+zh-TW:
+  empty_description: 開始收件後，表單會放在這裡
+  indie_game:
+    empty: 報名尚未開始
+    heading: 獨立遊戲報名
+    title: 報名表單
+  proposal:
+    empty: 投稿尚未開始
+    heading: 講者投稿
+    title: 投稿表單
+en:
+  empty_description: The form will be here once entries open
+  indie_game:
+    empty: Applications are not open yet
+    heading: Indie Game Application
+    title: Application form
+  proposal:
+    empty: Proposals are not open yet
+    heading: "Call for Proposals"
+    title: "Proposal form"

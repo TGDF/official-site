@@ -31,6 +31,11 @@ class SubEventListComponentPreview < ViewComponent::Preview
     list(1)
   end
 
+  # A year without events yet.
+  def empty
+    list(0)
+  end
+
   private
 
   def list(count, **)

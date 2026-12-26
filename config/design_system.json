@@ -1208,7 +1208,7 @@
         "bar": "sticky bottom-0 z-raised"
       }
     },
-    "proposal_form": {
+    "submission_form": {
       "slots": {
         "panel": "mr-8 mb-4"
       }

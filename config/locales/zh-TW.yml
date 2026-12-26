@@ -423,7 +423,6 @@ zh-TW:
       passkey_deleted: 已刪除通行金鑰。
   indie_spaces:
     index:
-      form_title: 報名表單
       view_video: 觀看影片
   locale:
     name:
@@ -484,6 +483,7 @@ zh-TW:
       title: 事前登錄
     watch_now: 前往參與
   sub_events:
+    dates: 活動日期
     heading: 活動資訊
     undecided: 日期未定
   ticket:

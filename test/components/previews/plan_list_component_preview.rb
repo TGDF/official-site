@@ -13,6 +13,11 @@ class PlanListComponentPreview < ViewComponent::Preview
     render(PlanListComponent.new(site: site))
   end
 
+  # A year with neither plans nor prices yet.
+  def empty
+    render(PlanListComponent.new(site: Site.new))
+  end
+
   # A site with its own plans, which replace the tickets.
   def participate
     plans = [

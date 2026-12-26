@@ -15,7 +15,9 @@
       <%= t("ticket.info.#{@plan}.early_bird_price", price: early_price, date: l(@site.ticket_early_bird_due_to.to_date, format: :long)) %>
     <% end %>
   <% end %>
-  <% card.with_action do %>
-    <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.ticket_buy_link, target: '_blank', class: "w-full")) { t('ticket.buy_now') } %>
+  <% if @site.ticket_buy_link.present? %>
+    <% card.with_action do %>
+      <%= render(Ui::ButtonComponent.new(size: :lg, href: @site.ticket_buy_link, target: '_blank', class: "w-full")) { t('ticket.buy_now') } %>
+    <% end %>
   <% end %>
 <% end %>

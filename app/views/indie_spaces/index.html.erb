@@ -3,8 +3,8 @@
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_hero(**page_hero(title: t('shared.nav.indie_spaces'), word: t('shared.nav.indie_spaces', locale: :en), sliders: @sliders)) %>
   <% if current_site.indie_space_apply_mode? %>
-    <% page.with_section(spacing: 4) do %>
-      <%= render Ui::EmbedComponent.new(src: current_site.indie_space_form_url, title: t('.form_title'), kind: :form, height: 539, id: "JotFormIFrame") %>
+    <% page.with_section(width: :full, spacing: 16) do %>
+      <%= render SubmissionFormComponent.new(kind: :indie_game, src: current_site.indie_space_form_url) %>
     <% end %>
   <% else %>
     <% page.with_section(spacing: 4) do %>

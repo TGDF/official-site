@@ -60,7 +60,6 @@ en:
       weekday: "%a, %b %-d"
   indie_spaces:
     index:
-      form_title: Application form
       view_video: View trailer
   locale:
     name:
@@ -124,6 +123,7 @@ en:
       title: Pre-Register
     watch_now: Go Now
   sub_events:
+    dates: Event Dates
     heading: Event details
     undecided: Date to be announced
   ticket:

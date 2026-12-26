@@ -33,6 +33,14 @@ class PassComponentTest < ViewComponent::TestCase
     assert_text "早鳥票優惠至 2022年08月31日 截止"
   end
 
+  test "leads to where it is sold, and has no button before there is such a place" do
+    render_pass Site.new(ticket_personal_price: 1000, ticket_buy_link: "https://tickets.example")
+    assert_link "立即購票", href: "https://tickets.example"
+
+    render_pass Site.new(ticket_personal_price: 1000)
+    assert_no_selector "a, button"
+  end
+
   private
 
   def create_site(**prices)

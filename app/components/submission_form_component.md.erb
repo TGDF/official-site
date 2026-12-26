@@ -1,0 +1,9 @@
+<% if description? -%>
+<%= helpers.markdown(@description) %>
+
+<% end -%>
+<% if @src.present? -%>
+[<%= text(:title) %>](<%= @src %>)
+<% else -%>
+<%= text(:empty) %>
+<% end -%>

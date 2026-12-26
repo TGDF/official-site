@@ -4,6 +4,8 @@ require "application_system_test_case"
 
 class TicketsTest < ApplicationSystemTestCase
   test "shows the tickets information" do
+    sites(:main).update!(ticket_personal_price: 1000)
+
     visit "/"
 
     assert_text "購票與售價"

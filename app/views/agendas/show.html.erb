@@ -4,7 +4,7 @@
   <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.agenda', locale: :en))) %>
   <% if current_site.calls_for_proposals?(:agenda) %>
     <% page.with_section(width: :full, spacing: 16) do %>
-      <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
+      <%= render SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url) %>
     <% end %>
   <% else %>
     <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, class: look(:stack, gap: 16), data: { controller: "agenda-now" }) do %>

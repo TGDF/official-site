@@ -646,7 +646,7 @@ A [recipe](https://bradfrost.com/blog/post/the-art-of-design-system-recipes/) fi
 
 | Recipe | Filled part | Data |
 |---|---|---|
-| `Pass` | `Card` | A ticket type and its price, from the site's options |
+| `Pass` | `Card` | A ticket type, its price and where it is sold, from the site's options |
 | `Plan` | `Card` | A `Plan` record |
 | `StreamingTrack` | `Card` | A stream's address, or that it is to be announced |
 | `Block` | `Prose` or `Embed` | A `Block` record |
@@ -670,11 +670,11 @@ Each organism is one section of a page, built from the molecules above.
 | `Agenda::Day` | Segmented Control | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
 | `Slider` | Carousel | The slides at the top of the home page, which shows a `Hero` until it has any, and of the indie space and night market in their `Hero` |
-| `SubEventList` | — | When and where the year's events take place and the way to its tickets, on a `Callout` over the home page's slides |
-| `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
+| `SubEventList` | — | When and where the year's events take place and the way to its tickets, on a `Callout` over the home page's slides; undecided until it has any |
+| `PlanList`, `PartnerGroup` | — | Offers or partners of one kind; without offers, that the tickets are to be announced |
 | `NewsArticle` | — | One news article |
 | `SpeakerProfile` | — | One speaker: their picture beside their name, title and description |
-| `ProposalForm` | — | The call for proposals: its form on a bright plate, in a `split` section |
+| `SubmissionForm` | — | Where the year takes proposals or indie games: the form on a bright plate, in a `split` section, or that entries are not open yet |
 
 `Hero` is [Primer Brand's](https://primer.style/brand/components/Hero/) name for the head of a page.
 

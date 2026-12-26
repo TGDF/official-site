@@ -8,8 +8,8 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Media
-  # - Used in: the night market's Twitch block (`block_component`), the call for proposals
-  #   (`proposal_form_component`) and the indie space form (`indie_spaces/index`)
+  # - Used in: the night market's Twitch block (`block_component`), the forms for proposals
+  #   and indie games (`submission_form_component`)
   class EmbedComponentPreview < ViewComponent::Preview
     # Each kind stands in for the other site's page, and says what would be there.
     PAGE = "<body style='margin:0;height:100vh;display:grid;place-content:center;text-align:center;font:16px/1.75 sans-serif;%s'>" \

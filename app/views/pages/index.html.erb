@@ -3,7 +3,7 @@
   <% if current_site.calls_for_proposals?(:home) %>
     <% page.with_hero(**page_hero(title: current_site.name, word: "CFP")) %>
     <% page.with_section(width: :full, spacing: 16) do %>
-      <%= render ProposalFormComponent.new(src: current_site.cfp_form_url, description: current_site.cfp_description) %>
+      <%= render SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url, description: current_site.cfp_description) %>
     <% end %>
   <% else %>
     <% page.with_hero(**page_hero(title: current_site.name, word: "TGDF")) if @sliders.none? %>

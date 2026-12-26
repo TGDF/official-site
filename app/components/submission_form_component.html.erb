@@ -1,0 +1,14 @@
+<%= render Ui::SectionComponent.new(id: @kind.to_s.dasherize, title: text(:heading), level: 2, layout: :split) do %>
+  <% if description? %>
+    <%= render Ui::ProseComponent.new do %>
+      <%= @description %>
+    <% end %>
+  <% end %>
+  <% if @src.present? %>
+    <%= render Ui::SurfaceComponent.new(variant: :offset_accent, padding: :md, class: look(:submission_form, :panel)) do %>
+      <%= render Ui::EmbedComponent.new(src: @src, title: text(:title), kind: :form, height: HEIGHT, id: "JotFormIFrame") %>
+    <% end %>
+  <% else %>
+    <%= render(Ui::EmptyStateComponent.new(variant: :offset_accent, description: t(".empty_description"), class: look(:submission_form, :panel))) { text(:empty) } %>
+  <% end %>
+<% end %>

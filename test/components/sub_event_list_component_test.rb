@@ -30,10 +30,11 @@ class SubEventListComponentTest < ViewComponent::TestCase
     assert_no_link
   end
 
-  test "draws nothing for a year without events" do
+  test "says the dates are undecided for a year without events" do
     render_list
 
-    assert_no_selector "body *"
+    assert_selector "section[aria-label=活動資訊] dt", text: "活動日期"
+    assert_selector "dd", count: 1, text: "日期未定"
   end
 
   private
