@@ -208,7 +208,10 @@ module Admin
       drag(header("R2"), header("R1"))
 
       assert_css "agenda-room:first-of-type", text: "R2"
-      assert_equal %w[R2 R1 Main\ Hall], Room.all.map(&:name)
+      # The column moves as it is dropped, before the server has saved it.
+      page.document.synchronize(Capybara.default_max_wait_time, errors: [ Minitest::Assertion ]) do
+        assert_equal %w[R2 R1 Main\ Hall], Room.all.map(&:name)
+      end
     end
 
     test "opens the room's form with the reason when a move would split a slot" do
