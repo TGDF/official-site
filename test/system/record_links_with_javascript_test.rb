@@ -46,10 +46,10 @@ class RecordLinksWithJavaScriptTest < JavaScriptSystemTestCase
     visit "/sponsors"
     within("article", text: "玄武工作室") do
       link = find_link("更多")
+      assert_equal "更多", link_at(link)
       resting = [ style(link, "text-decoration-thickness"), mark ]
       link.hover
 
-      assert_equal "更多", link_at(link)
       assert_no_resting(resting) { [ style(link, "text-decoration-thickness"), mark ] }
       grown = mark
       find("p", text: "範例夥伴").hover

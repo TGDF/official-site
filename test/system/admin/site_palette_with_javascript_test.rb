@@ -12,7 +12,7 @@ module Admin
       click_on "套用預設配色"
       click_on "更新網站", match: :first
 
-      assert_current_path edit_admin_options_path
+      assert_selector "ui-toast", text: "已更新網站"
       assert_equal "#ffc340", color("site_theme_secondary")
       visit root_path
       assert_selector "body[style*='--theme-secondary: #ffc340'][style*='--theme-on-brand: #ffffff']"
