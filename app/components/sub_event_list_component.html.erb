@@ -1,4 +1,4 @@
-<%= render Ui::CalloutComponent.new(tag: :section, aria: { label: t("sub_events.heading") }) do %>
+<%= render Ui::CalloutComponent.new(tag: :section, overlap: @overlap, aria: { label: t("sub_events.heading") }) do %>
   <div class="<%= look(:sub_event_list) %>">
     <dl class="<%= look(:sub_event_list, :items, items:) %>">
       <%= render SubEventItemComponent.with_collection(@sub_events, class: look(:sub_event_list, :item)) %>

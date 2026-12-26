@@ -12,6 +12,13 @@ class HomeTest < ApplicationSystemTestCase
     assert_text "Demo"
   end
 
+  test "names itself over the year's hatching until it has a slide" do
+    visit "/"
+
+    assert_css "h1", count: 1, text: "Main Site"
+    assert_no_css "#slider"
+  end
+
   test "shows a slide" do
     Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "home")
 

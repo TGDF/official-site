@@ -3,12 +3,6 @@
 require "test_helper"
 
 class SliderComponentTest < ViewComponent::TestCase
-  test "shows the default slide without slides of its own" do
-    render_inline(SliderComponent.new(id: "slider", sliders: Slider.none))
-
-    assert_selector "ui-carousel#slider[aria-label]:not([loop]) ui-carousel-item img.w-full[src*='slide_1']", count: 1
-  end
-
   test "loops through more than one slide, starting at the first slide's interval" do
     sliders = [ 3000, 8000 ].map { |interval| Slider.create!(language: :"zh-TW", page: :home, interval:, image: fixture_file_upload("slide_1.jpg")) }
     render_inline(SliderComponent.new(id: "slider", sliders:))
@@ -22,7 +16,7 @@ class SliderComponentTest < ViewComponent::TestCase
     slider = Slider.create!(language: :"zh-TW", page: :home, image: fixture_file_upload("slide_1.jpg"))
     render_inline(SliderComponent.new(id: "slider", sliders: [ slider ]))
 
-    assert_selector "ui-carousel#slider:not([loop])[interval='5000'] ui-carousel-item", count: 1
+    assert_selector "ui-carousel#slider[aria-label]:not([loop])[interval='5000'] ui-carousel-item", count: 1
   end
 
   test "asks the database for the slides once" do

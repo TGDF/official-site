@@ -1,2 +1,2 @@
-<%= image_tag "sliders/slide_1.jpg", class: "w-full", alt: "" %>
-<%= render(Ui::CalloutComponent.new) { "面板的內容" } %>
+<%= render HeroComponent.new(title: "台北遊戲開發者論壇") %>
+<%= render(Ui::CalloutComponent.new(overlap:)) { "面板的內容" } %>

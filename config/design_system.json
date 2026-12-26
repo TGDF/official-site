@@ -1034,9 +1034,18 @@
       }
     },
     "callout": {
-      "base": [{ "ref": "container" }, "relative z-raised -mt-4 mb-12 md:-mt-16 md:mb-16"],
+      "base": [{ "ref": "container" }, "relative z-raised mb-12 md:-mt-16 md:mb-16"],
       "slots": {
         "panel": "-ml-4 mr-2 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
+      },
+      "variants": {
+        "overlap": {
+          "sm": "max-md:-mt-4",
+          "md": "max-md:-mt-8"
+        }
+      },
+      "defaults": {
+        "overlap": "sm"
       }
     },
     "sub_event_list": {

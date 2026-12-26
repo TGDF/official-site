@@ -612,7 +612,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Figure` | — | A picture with its name on a bar over its foot |
 | `Item` | — | One record on a quiet surface: its label or picture hung off the top corner, its content and a description; `overlap:` lays it over the picture before it |
 | `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
-| `Callout` | — | What a page says first, on the brand panel over the foot of its slides |
+| `Callout` | — | What a page says first, on the brand panel over the foot of its slides, or against its `Hero` |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view; `primary` on the front |
 | `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a trigger showing an avatar or a label |
@@ -669,7 +669,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | Segmented Control | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
-| `Slider` | Carousel | The slides at the top of the home page, and of the indie space and night market in their `Hero` |
+| `Slider` | Carousel | The slides at the top of the home page, which shows a `Hero` until it has any, and of the indie space and night market in their `Hero` |
 | `SubEventList` | — | When and where the year's events take place and the way to its tickets, on a `Callout` over the home page's slides |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |

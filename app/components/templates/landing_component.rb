@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Templates
-  # A front page: sections one after another. Its Hero names it; the home page, led by
-  # its slides, names itself with a visually hidden h1 through `title:`.
+  # A front page: sections one after another. Its Hero names it; the home page, once led
+  # by its slides, names itself with a visually hidden h1 through `title:`.
   class LandingComponent < ViewComponent::Base
     # One section of the page. `width:` places it: in the page's container, so every section shares
     # its edges, or across the full width, such as a strip or a slider. `spacing:` is the space above
