@@ -1,13 +1,13 @@
 <% cache [I18n.locale, @wide, @item] do %>
-  <%= render Ui::SurfaceComponent.new(variant: :muted, tag: :article, class: look(:partner_item, **@axes)) do %>
-    <%= render Ui::SurfaceComponent.new(padding: :sm, class: look(:partner_item, :logo, **@axes)) do %>
-      <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, width: :full) %>
+  <%= render Ui::ItemComponent.new(wide: @wide) do |item| %>
+    <% item.with_media do %>
+      <%= render Ui::SurfaceComponent.new(padding: :sm) do %>
+        <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, width: :full) %>
+      <% end %>
     <% end %>
-    <%= render Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:partner_item, :name, **@axes)) do %>
-      <%= render(Ui::LinkComponent.new(href: url, underline: :none, tone: :inherit, stretched: true, target: "_blank", class: look(:partner_item, :link))) { name } %>
-    <% end %>
+    <%= item.title(name, level: 3, href: url, target: "_blank", class: look(:partner_item, wide: @wide)) %>
     <% if description.present? %>
-      <%= render Ui::ProseComponent.new(class: look(:partner_item, :description, **@axes)) do %>
+      <% item.with_description do %>
         <%= description %>
       <% end %>
     <% end %>

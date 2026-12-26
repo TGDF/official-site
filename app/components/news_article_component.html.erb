@@ -2,9 +2,9 @@
   <div class="<%= look(:news_article, :picture) %>">
     <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: :large, width: :full, cut: :lg) %>
   </div>
-  <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:news_article, :panel)) do %>
-    <%= render(Ui::RibbonComponent.new(tag: :time, datetime: @news.created_at.iso8601, class: look(:news_article, :label))) { l(@news.created_at, format: t(".date")) } %>
-    <%= render(Ui::HeadingComponent.new(level: 1, size: :lg, class: look(:news_article, :title))) { @news.title } %>
+  <%= render Ui::ItemComponent.new(tag: :div, overlap: true, class: look(:news_article, :panel)) do |item| %>
+    <% item.with_label(tag: :time, datetime: @news.created_at.iso8601) { l(@news.created_at, format: t(".date")) } %>
+    <%= item.title(@news.title, level: 1, size: :lg, class: look(:news_article, :title)) %>
   <% end %>
   <%= render Ui::ProseComponent.new(width: :readable, class: look(:news_article, :content)) do %>
     <%= @news.content %>

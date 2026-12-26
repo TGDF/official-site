@@ -2,13 +2,10 @@
 <% description truncate(@speaker.description&.to_plain_text, length: 150) %>
 <% set_meta_tags og: { image: { _: polymorphic_url(@speaker.avatar_url(:v1)), width: 384, height: 384 }, type: 'profile' } %>
 <% breadcrumb :speaker, @speaker %>
-<%= render Templates::ProfileComponent.new(name: @speaker.name, title: @speaker.title, id: "speaker") do |page| %>
+<%= render Templates::ProfileComponent.new do |page| %>
   <% page.with_hero(**page_hero) %>
-  <% page.with_media do %>
-    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full, cut: :lg) %>
-  <% end %>
   <% page.with_sessions(title: t('.sessions'), id: "sessions") do %>
     <%= render SessionItemComponent.with_collection(@speaker.sessions, rooms: @rooms) %>
   <% end %>
-  <%= @speaker.description %>
+  <%= render SpeakerProfileComponent.new(speaker: @speaker, id: "speaker") %>
 <% end %>

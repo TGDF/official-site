@@ -31,7 +31,7 @@ class PartnerItemComponentTest < ViewComponent::TestCase
   test "puts a wide one's logo beside its text" do
     render_item(wide: true)
 
-    assert_empty ApplicationController.helpers.look(:partner_item, wide: true).split - page.find("article")[:class].split
+    assert_empty ApplicationController.helpers.look(:item, wide: true).split - page.find("article")[:class].split
   end
 
   private

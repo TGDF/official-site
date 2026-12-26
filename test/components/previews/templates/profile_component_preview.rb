@@ -3,8 +3,7 @@
 module Templates
   # @logical_path templates
   # @display theme front
-  # A page about one person under its Hero: the picture beside the name as the h1, the title and the description;
-  # then the sessions they give, on the strip across the page under their own title.
+  # A page about one person over the foot of its Hero, then the sessions they give under their own title.
   #
   # - Level: Template
   # - Used in: app/views/speakers/show.html.erb
@@ -13,7 +12,8 @@ module Templates
 
     # A speaker with one session in the agenda and one not yet in a slot.
     def default
-      speaker = with_image(Speaker.new(name: "範例講者", slug: "sample-speaker", title: "Riot games Art Direction Manager"), :avatar)
+      speaker = with_image(Speaker.new(name: "範例講者", slug: "sample-speaker", title: "Riot games Art Direction Manager",
+                                       description: "<p>來自業界的美術總監，分享跨文化團隊的美術方向。</p>"), :avatar)
       day = Day.new(label: "In-Person Day 1", date: Date.new(2026, 7, 15))
       sessions = [ day.slots.build(starts_at: "09:30", ends_at: "10:30").build_session(subject: "《紀念碑谷 3》：鑑往創新，打造現代續作", language: "EN", translated_language: "ZH", translated_type: "subtitle"),
                    Session.new(subject: "跨文化團隊的美術方向", language: "ZH") ]

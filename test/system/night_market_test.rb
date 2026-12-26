@@ -13,8 +13,8 @@ class NightMarketTest < ApplicationSystemTestCase
   test "lists the games" do
     visit_night_market
 
-    assert_css "h3[data-testid=game-name]", text: "遠古神話"
-    assert_css "h3[data-testid=game-name]", text: "九日"
+    assert_css "[data-testid=game-name] h3", text: "遠古神話"
+    assert_css "[data-testid=game-name] h3", text: "九日"
   end
 
   test "shows each team with a link to its website when it has one" do

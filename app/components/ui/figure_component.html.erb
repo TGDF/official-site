@@ -1,0 +1,7 @@
+<%= content_tag(@tag, **@html, class: look(:figure, class: @html[:class])) do %>
+  <%= image %>
+  <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:figure, :bar, size: @size)) do %>
+    <%= render(Ui::HeadingComponent.new(level: @level, size: :sm)) { title } %>
+  <% end %>
+  <%= content %>
+<% end %>

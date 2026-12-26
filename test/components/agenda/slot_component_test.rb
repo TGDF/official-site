@@ -56,7 +56,7 @@ module Agenda
     test "draws a session as a quiet card with its time on a ribbon, and a compact slot as a closer one" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id)))
 
-      assert_equal look(:surface, variant: :muted, class: look(:agenda_slot, :card)).split.sort, classes(page.find("article"))
+      assert_equal look(:surface, variant: :muted, class: look(:item)).split.sort, classes(page.find("article"))
       assert_empty look(:ribbon).split - classes(page.find("article p", text: "10:00–11:00"))
 
       render_inline(SlotComponent.new(slot: place("12:00", "12:15", title: "休息"), compact_below: 30))

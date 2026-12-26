@@ -1,0 +1,7 @@
+<div class="relative flex flex-col">
+  <%= render Ui::ImageComponent.new(record: news, field: :thumbnail, variant: :thumb, width: :full) %>
+  <%= render Ui::ItemComponent.new(overlap:) do |item| %>
+    <% item.with_label { "7/10" } %>
+    <%= item.title("範例標題", level: 3, href: "#") %>
+  <% end %>
+</div>

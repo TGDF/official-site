@@ -1,10 +1,8 @@
-<%= render Ui::SurfaceComponent.new(variant: :muted, tag: :article, class: look(:session_item)) do %>
-  <%= render Ui::RibbonComponent.new(tag: :p, class: look(:session_item, :label)) do %>
-    <%= slot ? slot.day.label : "TBA" %>
-  <% end %>
+<%= render Ui::ItemComponent.new do |item| %>
+  <% item.with_label { slot ? slot.day.label : "TBA" } %>
   <div class="<%= look(:session_item, :body) %>">
     <div class="<%= look(:session_item, :summary) %>">
-      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { @session.subject } %>
+      <%= item.title(@session.subject, level: 3) %>
       <% if facts.any? %>
         <div class="<%= look(:session_item, :facts) %>">
           <% facts.each do |icon, fact| %>

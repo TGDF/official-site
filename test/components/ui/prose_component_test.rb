@@ -17,6 +17,12 @@ module Ui
       assert_selector "article.prose.grow:not(.max-w-none)"
     end
 
+    test "draws its links as a link inside a sentence, under the pointer and the keyboard too" do
+      states = look(:link, underline: :always).split.grep(/underline-offset|transition|duration|ease|hover:|focus-visible:/)
+
+      assert_empty states.map { "prose-a:#{it}" } - look(:prose).split
+    end
+
     private
 
     # The classes the registry gives a look, as the component asks for them.

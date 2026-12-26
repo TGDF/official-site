@@ -1,0 +1,7 @@
+<%= render Ui::ItemComponent.new(wide:) do |item| %>
+  <% item.with_media do %>
+    <%= render Ui::ImageComponent.new(record: partner, field: :logo, variant: :v1, width: :full) %>
+  <% end %>
+  <%= item.title("範例名稱", level: 3, href: "#", class: look(:partner_item, wide:)) %>
+  <% item.with_description { tag.p(safe_join([ "範例說明，", link_to("更多", "#more") ])) } %>
+<% end %>

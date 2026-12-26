@@ -117,6 +117,7 @@
   --opacity-inactive: 50%;
   --opacity-watermark: 8%;
   --outline-width-thick: 2px;
+  --text-decoration-thickness-thick: 2px;
   --outline-offset-1: 0.25rem;
   --ease-base: var(--ease-in-out);
 }
@@ -486,12 +487,16 @@
 /* aria-current is "page" on the current page and "true" on its section. */
 @custom-variant aria-current (&[aria-current]:not([aria-current="false"]));
 
-/* A record's part that holds its title, while the pointer is anywhere the title's stretched link covers. */
+/* A record's part that holds its title, while the pointer is anywhere the title's stretched link covers or
+   on a link above it, or while the keyboard is on that title. */
 @custom-variant record-hover {
   @media (hover: hover) {
-    &:has([data-stretched]:hover) {
+    &:has([data-stretched]:hover), &:has([data-stretched]):hover {
       @slot;
     }
+  }
+  &:has([data-stretched]:focus-visible) {
+    @slot;
   }
 }
 

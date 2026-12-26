@@ -1,0 +1,8 @@
+<%= render Ui::SurfaceComponent.new(variant: :muted, tag: @tag, **@html, class: part(class: @html[:class])) do %>
+  <%= media %>
+  <div class="<%= part(:column) %>">
+    <%= label %>
+    <%= content %>
+  </div>
+  <%= description %>
+<% end %>

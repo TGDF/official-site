@@ -9,7 +9,8 @@ module Agenda
   # says so while it runs, and a break as a ruled line. One speaker comes with their title, several with
   # their names only; only an interpreted session names its languages. A `featured` session, one the
   # whole venue attends, adds its first speaker's picture and takes the reading size. The heading's link
-  # covers the card; the names of several speakers stay above it, each opening their own page.
+  # covers the card; the names of several speakers stay above it, each underlined under the pointer and
+  # opening their own page.
   #
   # A slot shorter than `compact_below` minutes is `data-compact` and shows only its time and
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
@@ -62,11 +63,15 @@ module Agenda
 
     def tags = @session&.tags.to_a
 
-    # The heading's own link, to the first speaker; inside the slot's link it links nowhere else.
-    def href = (speakers.first unless @link)
+    # The plain form's heading, linked to the first speaker unless it is inside the slot's own link.
+    def heading
+      return @slot.heading if @link || speakers.empty?
 
-    # The slot's element on the front, which its page's scripts mark while it runs.
-    def attributes = { **@html, class: look(:agenda_slot, card? ? :card : :break, class: @html[:class]) }
+      render(Ui::LinkComponent.new(href: speakers.first, underline: :none, tone: :inherit)) { @slot.heading }
+    end
+
+    # A break's element on the front, which its page's scripts mark while it runs.
+    def attributes = { **@html, class: look(:agenda_slot, :break, class: @html[:class]) }
 
     # An empty slot is a place on an edged surface; a filled one sits on its muted surface.
     def surface

@@ -18,7 +18,7 @@ class SessionItemComponentTest < ViewComponent::TestCase
     @session.slot.rooms.build(name: "201")
     render_inline(SessionItemComponent.new(session: @session))
 
-    assert_selector "article > p", text: "Day 2"
+    assert_selector "article p", text: "Day 2"
     assert_equal({ "calendar" => "7/16（週四）", "clock" => "11:00–12:00", "map-pin" => "201" }, facts)
 
     render_inline(SessionItemComponent.new(session: Session.new(subject: "TBD")))

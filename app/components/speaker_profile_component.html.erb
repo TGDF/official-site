@@ -1,0 +1,19 @@
+<%= tag.section(**@html, class: look(:speaker_profile, class: @html[:class])) do %>
+  <div class="<%= look(:speaker_profile, :picture) %>">
+    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full, cut: :lg) %>
+  </div>
+  <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:speaker_profile, :panel)) do %>
+    <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:speaker_profile, :name)) do %>
+      <%= render(Ui::HeadingComponent.new(level: 1, size: :lg)) { @speaker.name } %>
+    <% end %>
+    <% if @speaker.title.present? %>
+      <div class="<%= look(:speaker_profile, :title) %>">
+        <%= render Ui::SeparatorComponent.new(tone: :secondary, orientation: :vertical) %>
+        <%= render(Ui::TextComponent.new) { @speaker.title } %>
+      </div>
+    <% end %>
+    <%= render Ui::ProseComponent.new(class: look(:speaker_profile, :description)) do %>
+      <%= @speaker.description %>
+    <% end %>
+  <% end %>
+<% end %>

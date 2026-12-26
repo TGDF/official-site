@@ -219,13 +219,14 @@ Motion shows what answers the pointer and where a part came from. Every movement
 | Movement | Utility | Used by |
 |---|---|---|
 | A colour fades | `transition-colors` | A link, a quiet button, a menu entry |
+| An underline thickens | `decoration-thick` | A link inside a sentence, rich text included, as a dark year's colour is near the text's own |
 | A bright fill crosses along the 45-degree slant | `sweep-*` with `sweep-full` | The primary button, the bar naming a speaker or a game |
 | A corner's mark grows and turns to the primary colour | `corner-size-*` | A quiet surface holding a record |
 | A line draws itself under a label | `sweep-line-*` with `sweep-full` | An entry of the front's header |
 | The checked fill slides to the option picked | `transition-all` | A segmented control |
 | A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |
 
-A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant. A game's text has links of its own, so its title covers only its picture and name; two links never share one spot. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, and ui-sdk waits for the last before hiding the part.
+A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant, under the pointer and the keyboard alike. A link inside it stays above the title's and answers too, while the record keeps its own answer. A game's text has several links, so its title covers only its picture and name. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, and ui-sdk waits for the last before hiding the part.
 
 ### Surfaces
 
@@ -506,6 +507,17 @@ A function differs by composition. An organism adds behaviour and controls aroun
 - (a) The front's grid of one day; the editor is the admin's grid of one day.
 - (b) One slot: its time, title, speakers, language and tags. The front draws it as a card, the editor in the plain form a drag can resize.
 
+### Composition Checks
+
+Parts converge: each is built once from the level below, up to a page. `DesignSystem::Composition` reads which component renders which, and its test in `bin/ci` names the place where that breaks. A component's level is the one its preview is filed under.
+
+| Break | Found as | Mended by |
+|---|---|---|
+| A part is written twice | Two components put the same atoms on one ground, a `Surface`, `Strip` or `Image` | A shared molecule |
+| A level is skipped | A template takes an atom other than its `Surface` or hidden `Heading` | An organism between them |
+| A level is reversed | A component renders a part of a higher level | Moving the part down, or the component up |
+| A part leads nowhere | No page reaches a component | Removing it |
+
 ### Computed Positions
 
 A molecule has a root and named parts, as a ui-sdk component does ([parts and composition](https://ui-sdk.dev/docs/react/parts-and-composition)). A position computed from data, such as a slot's rows and columns, has no class that can name it.
@@ -553,9 +565,9 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 28 | Yes |
-| Molecule | 16 general, 7 domain | No |
+| Molecule | 18 general, 7 domain | No |
 | Recipe | 5 | No |
-| Organism | 17 | No |
+| Organism | 18 | No |
 | Template | 7 | No |
 
 ### Atom Catalogue
@@ -597,6 +609,8 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Alert` | — | A status that stays until it is fixed |
 | `PageHeader` | — | An admin page's title, count and description, and its actions |
 | `SectionHeader` | — | The title of a part of a front page: a ribbon, a note and a hatched rule |
+| `Figure` | — | A picture with its name on a bar over its foot |
+| `Item` | — | One record on a quiet surface: its label or picture hung off the top corner, its content and a description; `overlap:` lays it over the picture before it |
 | `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view; `primary` on the front |
 | `Tabs` | Tabs | Links between views of one page |
@@ -609,20 +623,20 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Toast` | Toast | A notice that leaves by itself |
 | `EmptyState` | — | A list with nothing in it, and how to add |
 
-`SectionHeader` is [Wix's](https://dev.wix.com/docs/wix-design-system/components/layout/section-header-component.md) name for a title with a divider, and `Card` with a header, content and footer is [shadcn/ui's](https://ui.shadcn.com/docs/components/card).
+`SectionHeader` is [Wix's](https://dev.wix.com/docs/wix-design-system/components/layout/section-header-component.md) name for a title with a divider, and `Card` with a header, content and footer is [shadcn/ui's](https://ui.shadcn.com/docs/components/card), as is [`Item`](https://ui.shadcn.com/docs/components/item) with its media, title and description. `Figure` is HTML's [`figure`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption) with its caption.
 
 ### Domain Molecules
 
-A domain molecule draws one record, the same way on both sites.
+A domain molecule draws one record, the same way on both sites. It is built on `Figure` or `Item`, so every record hangs its parts, opens and answers the pointer one way.
 
 | Molecule | Use |
 |---|---|
 | `Agenda::Slot` | A slot in the agenda: rooms on a ribbon, title, speakers, interpretation and tags as badges; a break as a ruled line; `featured:` adds the speaker's picture |
 | `SessionItem` | A speaker's session: its day on a ribbon, title, date, time, rooms and interpretation under icons, tags, description |
 | `NewsItem` | A news entry in a list: its picture under a panel with its date and title; `featured:` is larger, with an excerpt |
-| `SpeakerItem` | A speaker's picture under a bar with the name, then the title |
+| `SpeakerItem` | A `Figure` of a speaker, then their title |
 | `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
-| `Game` | A game: picture under a bar with the name, team, video and description |
+| `Game` | A `Figure` of a game, then its team, video and description |
 
 ### Recipes
 
@@ -656,6 +670,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Slider` | Carousel | The slides at the top of the home page, and of the indie space and night market in their `Hero` |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |
+| `SpeakerProfile` | — | One speaker: their picture beside their name, title and description |
 | `ProposalForm` | — | The call for proposals: its form on a bright plate, in a `split` section |
 
 `Hero` is [Primer Brand's](https://primer.style/brand/components/Hero/) name for the head of a page.
@@ -671,7 +686,7 @@ Each template is one kind of page, shared by both sites.
 | `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
 | `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
 | `Article` | An article over the foot of its `Hero`, above related entries | A news article |
-| `Profile` | A `Hero`, a person's picture over its foot and a `Surface` naming them, then their sessions | A speaker |
+| `Profile` | A person over the foot of its `Hero`, then their sessions | A speaker |
 | `Landing` | A `Hero`, then sections one after another | Other front pages |
 
 ## Behaviour

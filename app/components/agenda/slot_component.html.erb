@@ -1,50 +1,41 @@
-<% heading = capture do %>
-  <% if href %>
-    <%= render(Ui::LinkComponent.new(href:, underline: :none, tone: :inherit, stretched: card?, class: (look(:agenda_slot, :link) if card?))) { @slot.heading } %>
-  <% else %>
-    <%= @slot.heading %>
-  <% end %>
-<% end %>
 <% if card? %>
-  <%= render Ui::SurfaceComponent.new(variant: :muted, tag: @tag, **attributes) do %>
+  <%= render Ui::ItemComponent.new(tag: @tag, **@html) do |item| %>
     <% if picture? %>
-      <div class="<%= look(:agenda_slot, :picture) %>">
+      <% item.with_media(class: look(:agenda_slot, :picture)) do %>
         <%= render Ui::ImageComponent.new(record: speakers.first, field: :avatar, variant: :v1, width: :full, cut: :md) %>
-      </div>
+      <% end %>
     <% end %>
-    <div class="<%= look(:agenda_slot, :column) %>">
-      <%= render Ui::RibbonComponent.new(tag: :p, class: look(:agenda_slot, :label)) do %>
-        <%= tag.span(@rooms || t(".whole_venue"), **test_id("slot-rooms")) %>
-        <span class="<%= look(:agenda_slot, :now) %>"><%= t(".now") %></span>
-        <% unless untimed? %>
-          <span><%= @period %></span>
-        <% end %>
+    <% item.with_label do %>
+      <%= tag.span(@rooms || t(".whole_venue"), **test_id("slot-rooms")) %>
+      <span class="<%= look(:agenda_slot, :now) %>"><%= t(".now") %></span>
+      <% unless untimed? %>
+        <span><%= @period %></span>
       <% end %>
-      <%= tag.div(class: look(:agenda_slot, :body), data: { density: }) do %>
-        <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { heading } %>
-        <% if speakers.any? %>
-          <div>
-            <%= render Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, tag: :p) do %>
-              <%= safe_join(speakers.map { |speaker| render(Ui::LinkComponent.new(href: speaker, underline: :none, tone: :inherit, class: ("relative" if speakers.many?))) { speaker.name } }, t(".separator")) %>
-            <% end %>
-            <% if speakers.one? && speakers.first.title.present? %>
-              <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { speakers.first.title } %>
-            <% end %>
-          </div>
-        <% end %>
-        <% if @session.translated? || tags.any? %>
-          <p class="<%= look(:agenda_slot, :badges) %>">
-            <% if @session.translated? %>
-              <%= render(Ui::BadgeComponent.new(tone: :secondary, icon: "languages")) { @session.languages } %>
-            <% end %>
-            <% tags.each do |session_tag| %>
-              <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
-            <% end %>
-          </p>
-        <% end %>
+    <% end %>
+    <%= tag.div(class: look(:agenda_slot, :body), data: { density: }) do %>
+      <%= item.title(@slot.heading, level: 3, href: (url_for(speakers.first) if speakers.any?)) %>
+      <% if speakers.any? %>
+        <div>
+          <%= render Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, tag: :p) do %>
+            <%= safe_join(speakers.map { |speaker| render(Ui::LinkComponent.new(href: speaker, underline: speakers.many? ? :hover : :none, tone: :inherit, class: ("relative" if speakers.many?))) { speaker.name } }, t(".separator")) %>
+          <% end %>
+          <% if speakers.one? && speakers.first.title.present? %>
+            <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { speakers.first.title } %>
+          <% end %>
+        </div>
       <% end %>
-      <%= content %>
-    </div>
+      <% if @session.translated? || tags.any? %>
+        <p class="<%= look(:agenda_slot, :badges) %>">
+          <% if @session.translated? %>
+            <%= render(Ui::BadgeComponent.new(tone: :secondary, icon: "languages")) { @session.languages } %>
+          <% end %>
+          <% tags.each do |session_tag| %>
+            <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
+          <% end %>
+        </p>
+      <% end %>
+    <% end %>
+    <%= content %>
   <% end %>
 <% elsif break? %>
   <%= content_tag(@tag, **attributes) do %>
@@ -54,7 +45,7 @@
       <% if @rooms %>
         <%= render(Ui::TextComponent.new(size: :sm, **test_id("slot-rooms"))) { @rooms } %>
       <% end %>
-      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:agenda_slot, :break_title))) { heading } %>
+      <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, class: look(:agenda_slot, :break_title))) { @slot.heading } %>
       <%= render(Ui::TextComponent.new(size: :sm, tone: :primary, weight: :strong, class: look(:agenda_slot, :now))) { t(".now") } %>
     </div>
     <%= render Ui::SeparatorComponent.new(class: look(:agenda_slot, :break_rule)) %>

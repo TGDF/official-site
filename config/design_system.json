@@ -82,6 +82,7 @@
       "container": ["width"],
       "border-width": ["thickness"],
       "outline-width": ["thickness"],
+      "text-decoration-thickness": ["thickness"],
       "outline-offset": ["step"],
       "cut": ["size"],
       "shadow": ["level"]
@@ -175,7 +176,7 @@
       }
     },
     "prose": {
-      "base": "prose break-words prose-theme",
+      "base": "prose break-words prose-theme prose-a:underline-offset-4 prose-a:transition-colors prose-a:duration-base prose-a:ease-base prose-a:hover:text-foreground prose-a:hover:decoration-thick prose-a:focus-visible:outline-thick prose-a:focus-visible:outline-offset-1 prose-a:focus-visible:outline-foreground",
       "variants": {
         "width": {
           "readable": null,
@@ -196,7 +197,7 @@
         },
         "underline": {
           "hover": "underline decoration-transparent hover:decoration-current",
-          "always": "underline",
+          "always": "underline hover:decoration-thick",
           "quiet": "underline decoration-input hover:decoration-foreground",
           "none": null
         },
@@ -905,12 +906,8 @@
         "line": "flex min-w-0 items-baseline gap-2 text-start",
         "lines": "flex flex-col gap-1",
         "tags": "flex flex-wrap justify-center gap-1",
-        "card": "relative flex",
-        "link": "after:-top-4 after:-left-2",
-        "picture": "relative -mt-4 mb-4 -ml-2 w-1/3 shrink-0 lg:w-1/6",
-        "column": "z-raised flex min-w-0 flex-1 flex-col",
-        "label": "-mt-3 -ml-2 self-start",
-        "body": "flex grow flex-col gap-2 p-4",
+        "picture": "lg:w-1/6",
+        "body": "flex flex-col gap-2 p-4",
         "badges": "flex flex-wrap gap-1 pt-1",
         "break": "flex flex-col",
         "break_line": "flex flex-wrap items-baseline gap-x-4 lg:px-4 lg:py-3",
@@ -923,8 +920,7 @@
       "base": "relative flex flex-col",
       "slots": {
         "picture": "mr-8",
-        "panel": "z-raised -mt-16 ml-8 flex min-w-0 flex-col",
-        "label": "-mt-3 -ml-2 self-start",
+        "panel": null,
         "body": "flex flex-col gap-3 p-6"
       },
       "variants": {
@@ -943,22 +939,11 @@
       }
     },
     "partner_item": {
-      "base": "relative flex flex-wrap items-start",
-      "slots": {
-        "logo": "-mt-4 mb-4 -ml-2 w-1/3 shrink-0",
-        "link": "after:-top-4 after:-left-2",
-        "name": "mb-4 min-w-0 flex-1 px-4 pt-4",
-        "description": "basis-full px-6 pt-2 pb-6 [&_a]:relative"
-      },
+      "base": "mb-4 px-4 pt-4",
       "variants": {
         "wide": {
           "false": null,
-          "true": {
-            "root": "lg:grid lg:grid-cols-4",
-            "logo": "lg:row-span-2 lg:w-full",
-            "name": "lg:col-span-3 lg:mb-0 lg:px-6 lg:pt-6",
-            "description": "lg:col-span-3"
-          }
+          "true": "lg:mb-0 lg:px-6 lg:pt-6"
         }
       },
       "defaults": {
@@ -966,17 +951,13 @@
       }
     },
     "speaker_item": {
-      "base": "relative flex flex-col self-start",
+      "base": "self-start",
       "slots": {
-        "name": "z-raised -mt-8 mr-3 -ml-2 px-4",
-        "link": "after:-left-2",
         "title": "mt-3 flex gap-3"
       }
     },
     "session_item": {
-      "base": "flex flex-col",
       "slots": {
-        "label": "-mt-3 -ml-2 self-start",
         "body": "flex flex-col gap-4 p-6 lg:grid lg:grid-cols-5 lg:items-baseline lg:gap-12",
         "summary": "flex flex-col gap-4 lg:col-span-2",
         "facts": "flex flex-col gap-1",
@@ -988,8 +969,6 @@
     "game": {
       "base": "flex flex-col",
       "slots": {
-        "name": "z-raised -mt-8 mr-6 -ml-2 px-4",
-        "link": "after:-left-2",
         "body": "-mt-6 flex grow flex-col gap-4 px-6 pt-12 pb-6",
         "credits": "flex justify-between gap-4",
         "team": "min-w-0 break-words"
@@ -1098,6 +1077,51 @@
         "late": "lg:mt-16 lg:-mb-16"
       }
     },
+    "figure": {
+      "base": "relative flex flex-col",
+      "slots": {
+        "bar": "z-raised -mt-8 -ml-2 px-4",
+        "link": "after:-left-2"
+      },
+      "variants": {
+        "size": {
+          "sm": { "bar": "mr-3" },
+          "md": { "bar": "mr-6" }
+        }
+      },
+      "defaults": {
+        "size": "sm"
+      }
+    },
+    "item": {
+      "base": "flex flex-wrap items-start",
+      "slots": {
+        "link": null,
+        "media": "-mt-4 mb-4 -ml-2 w-1/3 shrink-0",
+        "column": "flex min-w-0 flex-1 flex-col",
+        "label": "relative -mt-3 -ml-2 self-start",
+        "description": "basis-full px-6 pt-2 pb-6 [&_a]:relative"
+      },
+      "variants": {
+        "overlap": {
+          "false": { "root": "relative", "link": "after:-top-4 after:-left-2" },
+          "true": "z-raised -mt-16 ml-8 min-w-0"
+        },
+        "wide": {
+          "false": null,
+          "true": {
+            "root": "lg:grid lg:grid-cols-4",
+            "media": "lg:row-span-2 lg:w-full",
+            "column": "lg:col-span-3",
+            "description": "lg:col-span-3"
+          }
+        }
+      },
+      "defaults": {
+        "overlap": false,
+        "wide": false
+      }
+    },
     "card": {
       "base": "flex flex-col",
       "slots": {
@@ -1191,20 +1215,24 @@
       "base": "flex flex-col",
       "slots": {
         "picture": "mr-8 lg:mr-0 lg:w-2/3",
-        "panel": "relative -mt-16 ml-8 flex flex-col lg:ml-auto lg:w-1/2",
-        "label": "-mt-3 -ml-2 self-start",
+        "panel": "lg:ml-auto lg:w-1/2",
         "title": "p-6 lg:p-12",
         "content": "mt-12 lg:mt-16 lg:ml-32"
       }
     },
-    "profile": {
-      "base": [{ "ref": "container" }, "relative z-raised -mt-12 flex flex-col items-start md:-mt-24 lg:flex-row"],
+    "speaker_profile": {
+      "base": "flex flex-col items-start lg:flex-row",
       "slots": {
-        "media": "relative z-raised w-2/3 max-w-sm shrink-0",
+        "picture": "relative z-raised w-2/3 max-w-sm shrink-0",
         "panel": "-mt-12 ml-4 w-full max-w-full self-stretch px-4 pt-4 pb-6 max-lg:w-auto lg:mt-32 lg:-ml-8 lg:min-w-0 lg:flex-1 lg:pt-8 lg:pr-12 lg:pb-12 lg:pl-16",
         "name": "relative z-raised -ml-8 w-fit max-w-full px-4 lg:-mt-16 lg:-ml-24 lg:px-8",
         "title": "mt-4 flex gap-3 lg:mt-6",
-        "description": "mt-4 lg:mt-6",
+        "description": "mt-4 lg:mt-6"
+      }
+    },
+    "profile": {
+      "base": [{ "ref": "container" }, "relative z-raised -mt-12 md:-mt-24"],
+      "slots": {
         "sessions": [{ "ref": "container" }, "my-16 flex flex-col gap-8"],
         "sessions_list": "flex flex-col gap-12"
       }

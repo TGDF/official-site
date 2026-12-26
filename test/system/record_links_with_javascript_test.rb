@@ -39,7 +39,43 @@ class RecordLinksWithJavaScriptTest < JavaScriptSystemTestCase
     end
   end
 
+  test "answers the pointer as a whole card, and on a link above its title's too" do
+    Sponsor.create!(name: "玄武工作室", url: "https://basaltic.example", level: sponsor_levels(:platinum), logo: fixture_file_upload("TGDF.png"),
+                    description: "<p>範例夥伴，<a href='https://more.example'>更多</a></p>")
+
+    visit "/sponsors"
+    within("article", text: "玄武工作室") do
+      link = find_link("更多")
+      resting = [ style(link, "text-decoration-thickness"), mark ]
+      link.hover
+
+      assert_equal "更多", link_at(link)
+      assert_no_resting(resting) { [ style(link, "text-decoration-thickness"), mark ] }
+      grown = mark
+      find("p", text: "範例夥伴").hover
+
+      assert_equal grown, mark
+      assert_equal "玄武工作室", link_at(find("img"))
+    end
+  end
+
   private
+
+  def style(part, property) = page.evaluate_script("getComputedStyle(arguments[0]).getPropertyValue(arguments[1])", part, property)
+
+  # The size of the mark on the card's corner, which grows while the card answers.
+  def mark = style(find(:xpath, "."), "background-size")
+
+  # Waits until every value has left its resting one and stopped moving.
+  def assert_no_resting(resting)
+    page.document.synchronize(Capybara.default_max_wait_time, errors: [ Minitest::Assertion ]) do
+      before = yield
+      sleep 0.05
+      after = yield
+      assert_equal before, after
+      resting.zip(after).each { |old, new| assert_not_equal old, new }
+    end
+  end
 
   # The text of the link a pointer meets at the middle of a part.
   def link_at(part)

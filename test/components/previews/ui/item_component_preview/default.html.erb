@@ -1,0 +1,4 @@
+<%= render Ui::ItemComponent.new do |item| %>
+  <% item.with_label { "Day 1" } %>
+  <div class="<%= look(:stack, gap: 2) %>"><%= item.title("範例標題", level: 3, href: "#") %></div>
+<% end %>

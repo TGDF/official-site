@@ -1,10 +1,7 @@
-<%= render Templates::ProfileComponent.new(name: speaker.name, title: speaker.title) do |page| %>
+<%= render Templates::ProfileComponent.new do |page| %>
   <% page.with_hero %>
-  <% page.with_media do %>
-    <%= render Ui::ImageComponent.new(record: speaker, field: :avatar, variant: :v1, width: :full, cut: :lg) %>
-  <% end %>
   <% page.with_sessions(title: t("speakers.show.sessions")) do %>
     <%= render SessionItemComponent.with_collection(sessions) %>
   <% end %>
-  <p>來自業界的美術總監，分享跨文化團隊的美術方向。</p>
+  <%= render SpeakerProfileComponent.new(speaker:) %>
 <% end %>

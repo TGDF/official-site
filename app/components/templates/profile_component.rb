@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Templates
-  # A page about one person: their picture over the foot of the page's Hero, their name as the h1
-  # on a bar over the picture's corner, and their title and description, given as content, on a quiet panel;
-  # then what they take part in, under its own title. Side by side on large screens, the picture above the
-  # panel on smaller ones.
+  # A page about one person, given as content over the foot of its Hero, then what they take part in, under its
+  # own title.
   class ProfileComponent < ViewComponent::Base
     include LooksHelper
 
@@ -26,14 +24,12 @@ module Templates
     end
 
     renders_one :hero, "HeroComponent"
-    renders_one :media
     renders_one :sessions, SessionsComponent
 
-    def initialize(name:, title: nil, **html)
-      super()
-      @name = name
-      @title = title
-      @html = html
+    def call
+      # The content runs first, as it is where a caller fills the slots.
+      person = content
+      safe_join([ hero, tag.div(person, class: look(:profile)), sessions ].compact)
     end
   end
 end
