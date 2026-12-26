@@ -52,6 +52,9 @@ en:
         page in Markdown. Times are Taipei time (UTC+08:00).
   block_types:
     night_market: Nightmarket Festival
+  date:
+    formats:
+      weekday: "%a, %b %-d"
   indie_spaces:
     index:
       form_title: Application form

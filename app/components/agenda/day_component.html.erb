@@ -1,6 +1,6 @@
 <%= tag.div(**@html, class: look(:agenda_day, class: @html[:class]),
                      data: { density: "compact", controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
-  <%= render Ui::SectionHeaderComponent.new(title: @day.label, note: @day.date.to_s, level: 2) %>
+  <%= render Ui::SectionHeaderComponent.new(title: @day.label, note: l(@day.date, format: :weekday), level: 2) %>
   <% if @rooms.size > 1 %>
     <%= render Ui::SegmentedControlComponent.new(label: t(".filter"), name: "room", tone: :primary, class: look(:agenda_day, :filter),
                                                  data: { action: "valuechange->agenda-filter#show" }) do |control| %>

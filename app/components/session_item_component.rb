@@ -20,7 +20,7 @@ class SessionItemComponent < ViewComponent::Base
 
   # What to know before going, each under the icon that names its kind.
   def facts
-    { "calendar" => slot && l(slot.day.date, format: t(".date")), "clock" => slot&.period, "map-pin" => slot && place,
+    { "calendar" => slot && l(slot.day.date, format: :weekday), "clock" => slot&.period, "map-pin" => slot && place,
       "languages" => ([ @session.languages, translation ].join(" ") if @session.translated?) }.compact_blank
   end
 

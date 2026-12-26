@@ -598,8 +598,8 @@
             "item": "px-3 py-1 data-checked:bg-background data-checked:text-foreground"
           },
           "primary": {
-            "root": "bg-muted",
-            "item": "px-4 data-checked:cut-sm data-checked:cut-fill-primary data-checked:text-primary-foreground"
+            "root": "bg-muted max-lg:h-control-lg",
+            "item": "grow px-4 data-checked:cut-sm data-checked:cut-fill-primary data-checked:text-primary-foreground"
           }
         }
       },
@@ -848,7 +848,7 @@
         { "ref": "container" }
       ],
       "slots": {
-        "grid": "flex flex-col gap-8 lg:grid lg:gap-y-6",
+        "grid": "flex flex-col gap-8 lg:grid",
         "section": "flex gap-x-4 gap-y-6 lg:contents scroll-mt-site-header-height",
         "start": "flex max-lg:sticky max-lg:top-site-header-height max-lg:z-raised max-lg:items-center max-lg:gap-4 max-lg:bg-background max-lg:py-2 lg:flex-col",
         "time": "-ml-2 lg:hidden",
@@ -856,7 +856,7 @@
         "rule": "flex-1 lg:hidden",
         "now": "hidden max-lg:in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header-height",
-        "filter": "self-center max-w-full overflow-x-auto",
+        "filter": "max-w-full overflow-x-auto lg:self-center",
         "jump": "fixed right-gutter bottom-4 z-raised mb-8"
       },
       "variants": {
@@ -954,7 +954,7 @@
       "base": "flex flex-col",
       "slots": {
         "label": "-mt-3 -ml-2 self-start",
-        "body": "flex flex-col gap-4 p-6 lg:grid lg:grid-cols-5 lg:gap-12",
+        "body": "flex flex-col gap-4 p-6 lg:grid lg:grid-cols-5 lg:items-baseline lg:gap-12",
         "summary": "flex flex-col gap-4 lg:col-span-2",
         "facts": "flex flex-col gap-1",
         "fact": "flex items-start gap-2",

@@ -389,6 +389,9 @@ zh-TW:
       summary: 台北遊戲開發者論壇（TGDF）本年度的官方網站，每一頁都有 Markdown 版。時間皆為台北時間（UTC+08:00）。
   block_types:
     night_market: 遊戲夜市
+  date:
+    formats:
+      weekday: "%-m/%-d（%a）"
   devise:
     failure:
       deactivated: 此帳號已停用。
