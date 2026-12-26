@@ -137,6 +137,44 @@
   transition-duration: var(--motion-duration);
 }
 
+/* A shape's fill is a gradient, which moves only through properties the browser knows the type of. */
+@property --tw-cut-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-corner-fill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@utility transition-fill {
+  transition-property: color, --tw-cut-fill, --tw-corner-fill, --tw-sweep, background-size;
+}
+
+/* A second colour that covers a cut fill from its top left corner on once the part is `sweep-full`. The
+   front moves it across; the admin starts it across the whole part, so only its colour changes. */
+@utility sweep-* {
+  --tw-sweep-fill: --value(--color-*);
+}
+
+@utility sweep-full {
+  --tw-sweep: 100%;
+}
+
+/* A line under a label, drawn from its start. */
+@utility sweep-line-* {
+  background: linear-gradient(--value(--color-*), --value(--color-*)) 0 calc(100% - 0.25rem) / var(--tw-sweep) 2px no-repeat;
+}
+
 /*
  * Shapes Tailwind has no utility for. Each is a 45-degree gradient, so it needs no layer of its own and
  * never clips a focus outline; a stop half a pixel wide keeps its edge smooth. 0.7071 turns a side
@@ -149,7 +187,10 @@
 /* A fill without its top left and bottom right corners. */
 @utility cut-* {
   --tw-cut: calc(--value(--cut-*) * 0.7071);
-  background-image: linear-gradient(135deg, transparent calc(var(--tw-cut) - 0.25px), var(--tw-cut-fill) calc(var(--tw-cut) + 0.25px) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
+  --tw-swept: max(var(--tw-sweep), var(--theme-sweep));
+  --tw-swept-fill: color-mix(in oklab, var(--tw-sweep-fill, var(--tw-cut-fill)) max(var(--tw-sweep), 100% - var(--theme-sweep)), var(--tw-cut-fill));
+  --tw-swept-to: clamp(var(--tw-cut) + 0.25px, var(--tw-swept), 100% - var(--tw-cut) - 0.25px);
+  background-image: linear-gradient(135deg, transparent calc(var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-swept-fill) min(100%, var(--tw-swept) * 20), var(--tw-cut-fill)) calc(var(--tw-cut) + 0.25px), var(--tw-swept-fill) calc(var(--tw-cut) + 0.25px) var(--tw-swept-to), var(--tw-cut-fill) var(--tw-swept-to) calc(100% - var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-swept-fill) max(0%, (var(--tw-swept) - 95%) * 20), var(--tw-cut-fill)) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
 }
 
 /* A picture without its top left corner, and the frame around it marking that corner. The page shows
@@ -166,7 +207,11 @@
 
 /* A fill without its bottom right corner. */
 @utility cut-br-* {
-  background-image: linear-gradient(135deg, var(--tw-cut-fill) calc(100% - --value(--cut-*) * 0.7071 - 0.25px), transparent calc(100% - --value(--cut-*) * 0.7071 + 0.25px));
+  --tw-cut: calc(--value(--cut-*) * 0.7071);
+  --tw-swept: max(var(--tw-sweep), var(--theme-sweep));
+  --tw-swept-fill: color-mix(in oklab, var(--tw-sweep-fill, var(--tw-cut-fill)) max(var(--tw-sweep), 100% - var(--theme-sweep)), var(--tw-cut-fill));
+  --tw-swept-to: min(var(--tw-swept), 100% - var(--tw-cut) - 0.25px);
+  background-image: linear-gradient(135deg, var(--tw-swept-fill) var(--tw-swept-to), var(--tw-cut-fill) var(--tw-swept-to) calc(100% - var(--tw-cut) - 0.25px), color-mix(in oklab, var(--tw-swept-fill) max(0%, (var(--tw-swept) - 95%) * 20), var(--tw-cut-fill)) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
 }
 
 /* A fill without its bottom left corner. */
@@ -220,10 +265,16 @@
 
 /* The mark in a quiet surface's bottom right corner. */
 @utility corner-br-* {
-  background-image: linear-gradient(to top left, --value(--color-*) 50%, transparent 50%);
+  --tw-corner-fill: --value(--color-*);
+  background-image: linear-gradient(to top left, var(--tw-corner-fill) 50%, transparent 50%);
   background-position: bottom right;
   background-size: var(--theme-corner) var(--theme-corner);
   background-repeat: no-repeat;
+}
+
+/* The size that mark grows to. */
+@utility corner-size-* {
+  background-size: --value(--cut-*) --value(--cut-*);
 }
 
 @utility hatch {
@@ -270,6 +321,7 @@
   --theme-cut-md: 2rem;
   --theme-cut-lg: 4rem;
   --theme-corner: 1rem;
+  --theme-sweep: 0%;
   --theme-shadow-offset: 0.5rem;
   --theme-site-logo-height: 3rem;
 }
@@ -361,6 +413,7 @@
   --theme-cut-md: 0px;
   --theme-cut-lg: 0px;
   --theme-corner: 0px;
+  --theme-sweep: 100%;
 }
 
 [data-theme="admin"], [data-theme="admin"] [data-tone="default"] {
@@ -389,7 +442,7 @@
   --theme-link: var(--theme-on-brand);
   --theme-muted: var(--theme-brand-hover);
   --theme-muted-foreground: var(--theme-on-brand);
-  --theme-muted-hover: var(--theme-brand-hover);
+  --theme-muted-hover: color-mix(in oklab, var(--theme-brand) 85%, var(--theme-on-brand));
   --theme-border: var(--theme-on-brand);
   --theme-input: var(--theme-on-brand);
 }
@@ -432,6 +485,18 @@
 
 /* aria-current is "page" on the current page and "true" on its section. */
 @custom-variant aria-current (&[aria-current]:not([aria-current="false"]));
+
+/* A record's part that holds its title, while the pointer is anywhere the title's stretched link covers. */
+@custom-variant record-hover {
+  @media (hover: hover) {
+    &:has([data-stretched]:hover) {
+      @slot;
+    }
+  }
+}
+
+/* The first frame of what opens and the last of what closes, as ui-sdk marks them. */
+@custom-variant transit (&:is([data-starting-style], [data-ending-style]));
 
 /* Rich text colours follow the theme tokens, so on the strip they follow its inverse scope. */
 @utility prose-theme {

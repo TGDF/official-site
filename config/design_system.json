@@ -31,6 +31,12 @@
       "rotate-180",
       "transition-colors",
       "transition-transform",
+      "transition-opacity",
+      "transition-all",
+      "transition",
+      "opacity-0",
+      "decoration-transparent",
+      "decoration-current",
       "-translate-y-1/2",
       "translate-x-(--drag-x)",
       "ring-0",
@@ -85,8 +91,9 @@
     "focus": "focus-visible:outline-thick focus-visible:outline-offset-1 focus-visible:outline-foreground",
     "disabled": "disabled:pointer-events-none disabled:opacity-inactive",
     "invalid": "aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive",
-    "hover": "hover:bg-muted-hover hover:text-foreground",
-    "quiet": "hover:text-foreground",
+    "eased": "duration-base ease-base",
+    "hover": "transition-colors @eased hover:bg-muted-hover hover:text-foreground",
+    "quiet": "transition-colors @eased hover:text-foreground",
     "highlighted": "data-highlighted:bg-muted data-highlighted:text-foreground",
     "selected": "aria-selected:bg-selected aria-selected:text-selected-foreground",
     "current": "aria-current:bg-selected aria-current:text-selected-foreground",
@@ -179,19 +186,25 @@
       "base": "underline-offset-4 @focus",
       "variants": {
         "tone": {
-          "primary": "text-link hover:text-foreground",
-          "inherit": "hover:text-link"
+          "primary": "text-link transition-colors @eased hover:text-foreground",
+          "inherit": "transition-colors @eased hover:text-link",
+          "plain": null
         },
         "underline": {
-          "hover": "hover:underline",
+          "hover": "underline decoration-transparent hover:decoration-current",
           "always": "underline",
           "quiet": "underline decoration-input hover:decoration-foreground",
           "none": null
+        },
+        "stretched": {
+          "false": null,
+          "true": "after:absolute after:inset-0"
         }
       },
       "defaults": {
         "tone": "primary",
-        "underline": "hover"
+        "underline": "hover",
+        "stretched": false
       }
     },
     "badge": {
@@ -345,9 +358,9 @@
       },
       "variants": {
         "variant": {
-          "primary": "cut-sm",
-          "outline": "border-thin border-input bg-background hover:bg-muted-hover",
-          "ghost": "hover:bg-muted-hover"
+          "primary": "cut-sm transition-fill @eased hover:sweep-full",
+          "outline": "border-thin border-input bg-background transition-colors @eased hover:bg-muted-hover",
+          "ghost": "transition-colors @eased hover:bg-muted-hover"
         },
         "tone": {
           "default": null,
@@ -370,14 +383,14 @@
             "variant": "primary",
             "tone": "default"
           },
-          "class": "cut-fill-primary text-primary-foreground hover:cut-fill-primary-hover hover:text-primary-hover-foreground"
+          "class": "cut-fill-primary sweep-primary-hover text-primary-foreground hover:text-primary-hover-foreground"
         },
         {
           "when": {
             "variant": "primary",
             "tone": "destructive"
           },
-          "class": "cut-fill-destructive text-destructive-foreground hover:cut-fill-destructive-hover"
+          "class": "cut-fill-destructive sweep-destructive-hover text-destructive-foreground"
         },
         {
           "when": {
@@ -475,7 +488,7 @@
       "variants": {
         "variant": {
           "outline": "border-thin border-border bg-background",
-          "muted": "bg-muted text-foreground corner-br-border @current_time",
+          "muted": "bg-muted text-foreground corner-br-border transition-fill @eased record-hover:corner-br-primary record-hover:corner-size-md @current_time",
           "status": "border-thin border-border bg-muted",
           "accent": "bg-secondary",
           "brand": "bg-secondary cut-fill-background cut-br-md text-foreground shadow-accent",
@@ -525,7 +538,7 @@
       },
       "compound": [
         { "when": { "tone": "brand", "cut": "none" }, "class": "bg-background" },
-        { "when": { "tone": "brand", "cut": "sm" }, "class": "cut-fill-background cut-br-sm" },
+        { "when": { "tone": "brand", "cut": "sm" }, "class": "cut-fill-background cut-br-sm sweep-primary transition-fill @eased record-hover:sweep-full record-hover:text-primary-foreground" },
         { "when": { "tone": "muted", "cut": "none" }, "class": "bg-muted" },
         { "when": { "tone": "muted", "cut": "lg" }, "class": "cut-fill-muted cut-bl-lg" }
       ],
@@ -748,7 +761,7 @@
         "group": "group/disclosure flex flex-col data-open:bg-muted",
         "group_label": "flex-1 group-data-open/disclosure:font-semibold",
         "group_items": "hidden flex-col pb-2 group-data-open/disclosure:flex",
-        "group_caret": "transition-transform duration-base ease-base group-data-open/disclosure:rotate-180",
+        "group_caret": "transition-transform @eased group-data-open/disclosure:rotate-180",
         "section_label": [
           {
             "ref": "text",

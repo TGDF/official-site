@@ -115,7 +115,7 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | State | `--opacity-*`, `--outline-*` | `opacity-inactive`, `outline-offset-1` |
 | Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
 
-Tailwind has no namespace for durations, so `duration-base` is an `@utility` reading `--motion-duration`, which is `0ms` under `prefers-reduced-motion`. `prose-theme` is the other utility: it points the typography plugin's colours at the theme slots.
+`prose-theme` is a utility without a namespace: it points the typography plugin's colours at the theme slots.
 
 ### Colour Roles
 
@@ -204,13 +204,25 @@ The front cuts corners and slants labels at 45 degrees; the admin keeps every pa
 | `cut-bl-lg` with `cut-fill-*` | The ticket plans' ground, without its bottom left corner | 64px |
 | `cut-tl-md`, `cut-tl-lg` | A picture without its top left corner | 32px, 64px |
 | `corner-tl-*` | The bright mark in that corner, on the picture's frame, and the page's ground up to the cut | 0.64 of the cut |
-| `corner-br-*` | The mark in a quiet surface's corner | 16px |
+| `corner-br-*` | The mark in a quiet surface's corner | 16px, grown to 32px |
 | `ribbon-*` with `ribbon-corner-*` | A slanted band, its mark and the page's ground between them, 8px taller than its lines | — |
 | `slant-band-*`, `slant-picture-*` in a `slant-frame` | The key visual behind its bright band, hanging from the top edge or standing on the bottom one | As steep as its frame is high |
 | `slide-crop-top`, `slide-crop-bottom` | The part of a slide the key visual shows | — |
 | `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
 
 A fill is a gradient, not a clipped box, so a focus outline stays whole.
+
+### Motion
+
+Motion shows what answers the pointer and where a part came from. Every movement takes 150ms on one curve, which the fragment `@eased` sets. Tailwind has no namespace for durations, so `duration-base` reads `--motion-duration`, `0ms` under `prefers-reduced-motion`.
+
+| Movement | Utility | Used by |
+|---|---|---|
+| A colour fades | `transition-colors` | A link, a quiet button, a menu entry |
+| A bright fill crosses along the 45-degree slant | `sweep-*` with `sweep-full` | The primary button, the bar naming a speaker |
+| A corner's mark grows and turns to the primary colour | `corner-size-*` | A quiet surface holding a record |
+
+A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant.
 
 ### Surfaces
 
@@ -287,7 +299,8 @@ A `data-tone` gives one region its own colours, so every atom in it keeps its de
 | `inverse` | `background` | The brand |
 | `inverse` | `foreground`, `muted-foreground`, `border`, `input`, `link` | The brand's foreground |
 | `inverse` | `primary`, `primary-hover` | The secondary colour; the brand's foreground |
-| `inverse` | `muted`, `muted-hover` | The brand's hover colour |
+| `inverse` | `muted` | The brand's hover colour |
+| `inverse` | `muted-hover` | The brand with 15% of its foreground, so it shows in every year |
 | `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
 | `default` | Every slot above | The page's own again |
 
@@ -366,6 +379,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | Fragment | State | Set by |
 |---|---|---|
 | `focus`, `disabled`, `invalid` | Keyboard focus; unavailable; failed validation | `:focus-visible`, `disabled`, `aria-invalid` |
+| `eased` | The time and curve of every movement | — |
 | `hover`, `quiet` | Under the pointer | `:hover` |
 | `highlighted`, `selected` | Under keys in a list; chosen | `data-highlighted`, `aria-selected` |
 | `current` | The current page or item | `aria-current` |

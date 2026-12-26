@@ -10,14 +10,14 @@ module DesignSystem
 
     # Which namespaces a utility prefix reads. A prefix may read several: `text-*` is a colour or a type token.
     UTILITIES = [
-      [ /\A(?:bg|text|border#{SIDE}|ring|outline|fill|stroke|placeholder|divide|decoration|caret|accent|cut-fill|corner-br|ribbon-corner|ribbon)-(.+)\z/, %w[color] ],
+      [ /\A(?:bg|text|border#{SIDE}|ring|outline|fill|stroke|placeholder|divide|decoration|caret|accent|cut-fill|corner-br|sweep-line|sweep|ribbon-corner|ribbon)-(.+)\z/, %w[color] ],
       [ /\Atext-(.+)\z/, %w[text] ],
       [ /\Afont-(.+)\z/, %w[font-weight font] ],
       [ /\A(?:(?:scroll-)?[pm][xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end|h|size|min-h|max-h|(?:min-|max-)?(?:inline|block)|basis|translate-[xy])-(.+)\z/,
         %w[spacing] ],
       [ /\A(?:min-|max-)?w-(.+)\z/, %w[container spacing] ],
       [ /\Arounded#{SIDE}-(.+)\z/, %w[radius] ],
-      [ /\A(?:cut-tl|cut-br|cut-bl|corner-tl|slant-(?:band|picture)-(?:top|bottom)|cut)-(.+)\z/, %w[cut] ],
+      [ /\A(?:cut-tl|cut-br|cut-bl|corner-tl|corner-size|slant-(?:band|picture)-(?:top|bottom)|cut)-(.+)\z/, %w[cut] ],
       [ /\Ashadow-(.+)\z/, %w[shadow] ],
       [ /\Az-(.+)\z/, %w[z-index] ],
       [ /\Aopacity-(.+)\z/, %w[opacity] ],
