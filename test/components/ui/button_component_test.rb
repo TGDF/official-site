@@ -46,7 +46,7 @@ module Ui
     test "defaults to a primary md control" do
       render_inline(ButtonComponent.new) { "Go" }
 
-      assert_selector "button.bg-primary.h-control-md.text-body-sm.font-semibold"
+      assert_selector "button.cut-fill-primary.cut-sm.h-control-md.text-body-sm.font-semibold"
     end
 
     test "takes layout from its caller and refuses a look" do

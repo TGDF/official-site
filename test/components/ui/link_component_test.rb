@@ -8,26 +8,26 @@ module Ui
       render_inline(LinkComponent.new(href: "/news/1")) { "Read" }
 
       assert_equal look(:link), page.find("a[href='/news/1']", text: "Read")[:class]
-      assert_selector "a.text-primary.hover\\:underline"
+      assert_selector "a.text-link.hover\\:underline"
     end
 
     test "keeps the caller's layout and attributes" do
       render_inline(LinkComponent.new(href: "mailto:a@b.c", underline: :none, class: "w-full", target: "_blank")) { "Mail" }
 
-      assert_selector "a.w-full.hover\\:text-link-hover[target=_blank]", text: "Mail"
+      assert_selector "a.w-full.hover\\:text-foreground[target=_blank]", text: "Mail"
     end
 
     test "underlines a link inside a sentence" do
       render_inline(LinkComponent.new(href: "mailto:a@b.c", underline: :always)) { "Mail" }
 
-      assert_selector "a.underline.text-primary", text: "Mail"
+      assert_selector "a.underline.text-link", text: "Mail"
     end
 
     test "every link shares the colour, at rest and under the pointer, and keyboard focus" do
-      %i[hover always none].each do |underline|
+      %i[hover always quiet none].each do |underline|
         render_inline(LinkComponent.new(href: "/", underline:)) { "Go" }
 
-        assert_selector "a.text-primary.hover\\:text-link-hover.focus-visible\\:outline-thick"
+        assert_selector "a.text-link.hover\\:text-foreground.focus-visible\\:outline-thick"
       end
     end
 

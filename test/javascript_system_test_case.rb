@@ -20,6 +20,14 @@ class JavaScriptSystemTestCase < ApplicationSystemTestCase
 
   private
 
+  # How far below an element's top WebDriver counts its offsets from: the centre of the part inside
+  # the window, which is not the element's own once it runs past the window's edge.
+  def centre_in_view(element)
+    evaluate_script(<<~JS, element)
+      (({ top, bottom }) => (Math.max(top, 0) + Math.min(bottom, window.innerHeight)) / 2 - top)(arguments[0].getBoundingClientRect())
+    JS
+  end
+
   def save_failed_console_log
     lines = page.driver.browser.logs.get(:browser).map { |entry| "#{entry.time.iso8601(3)} #{entry.level} #{entry.message}" }
     path = Rails.root.join("tmp/screenshots/failures_#{name}.console.log")

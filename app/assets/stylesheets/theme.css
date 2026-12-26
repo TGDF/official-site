@@ -23,7 +23,8 @@
   --color-primary: var(--theme-primary);
   --color-primary-foreground: var(--theme-primary-foreground);
   --color-primary-hover: var(--theme-primary-hover);
-  --color-link-hover: var(--theme-link-hover);
+  --color-primary-hover-foreground: var(--theme-primary-hover-foreground);
+  --color-link: var(--theme-link);
   --color-secondary: var(--theme-secondary);
   --color-secondary-foreground: var(--theme-secondary-foreground);
   --color-muted: var(--theme-muted);
@@ -40,9 +41,14 @@
   --color-success: #15803d;
   --color-warning: #92400e;
   --color-info: var(--color-blue-500);
-  --color-info-foreground: var(--color-white);
   --color-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
 
+  --text-display: var(--theme-text-display);
+  --text-display--line-height: var(--theme-text-display-leading);
+  --text-display--font-weight: var(--font-weight-semibold);
+  --text-display-sm: var(--theme-text-display-sm);
+  --text-display-sm--line-height: var(--theme-text-display-sm-leading);
+  --text-display-sm--font-weight: var(--font-weight-semibold);
   --text-heading-lg: var(--theme-text-heading-lg);
   --text-heading-lg--line-height: var(--theme-text-heading-lg-leading);
   --text-heading-lg--font-weight: var(--font-weight-semibold);
@@ -93,7 +99,12 @@
   --border-width-thin: 1px;
   --border-width-thick: 2px;
 
+  --cut-sm: var(--theme-cut-sm);
+  --cut-md: var(--theme-cut-md);
+  --cut-lg: var(--theme-cut-lg);
+
   --shadow-floating: var(--shadow-lg);
+  --shadow-offset: 1rem 1rem 0 var(--theme-border);
 
   --z-index-raised: 10;
   --z-index-sticky: 20;
@@ -122,22 +133,84 @@
   transition-duration: var(--motion-duration);
 }
 
+/*
+ * Shapes Tailwind has no utility for. Each is a 45-degree gradient, so it needs no layer of its own and
+ * never clips a focus outline; a stop half a pixel wide keeps its edge smooth. 0.7071 turns a side
+ * into its distance along the gradient.
+ */
+@utility cut-fill-* {
+  --tw-cut-fill: --value(--color-*);
+}
+
+/* A fill without its top left and bottom right corners. */
+@utility cut-* {
+  --tw-cut: calc(--value(--cut-*) * 0.7071);
+  background-image: linear-gradient(135deg, transparent calc(var(--tw-cut) - 0.25px), var(--tw-cut-fill) calc(var(--tw-cut) + 0.25px) calc(100% - var(--tw-cut) - 0.25px), transparent calc(100% - var(--tw-cut) + 0.25px));
+}
+
+/* A picture without its top left corner, and the frame around it marking that corner. */
+@utility cut-tl-* {
+  --tw-cut: --value(--cut-*);
+  clip-path: polygon(var(--tw-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--tw-cut));
+}
+
+@utility corner-tl-* {
+  --tw-corner: calc(--value(--cut-*) * 0.64);
+  background: linear-gradient(to bottom right, var(--theme-secondary) 50%, transparent 50%) top left / var(--tw-corner) var(--tw-corner) no-repeat;
+}
+
+/* The mark in a quiet surface's bottom right corner. */
+@utility corner-br {
+  background-image: linear-gradient(to top left, var(--theme-border) 50%, transparent 50%);
+  background-position: bottom right;
+  background-size: var(--theme-corner) var(--theme-corner);
+  background-repeat: no-repeat;
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(135deg, var(--theme-border) 0 0.25rem, transparent 0.25rem 0.75rem);
+}
+
+/* A label on a slanted band, as tall as its line and 4px on each side, behind a small mark. */
+@utility ribbon-* {
+  --tw-ribbon-height: calc(1lh + 0.5rem);
+  --tw-ribbon-slant: calc(var(--tw-ribbon-height) * 0.7071);
+  --tw-ribbon-mark: calc(var(--tw-ribbon-slant) * 0.64);
+  height: var(--tw-ribbon-height);
+  padding-inline: var(--tw-ribbon-height);
+  background-image: linear-gradient(135deg, var(--tw-ribbon-corner) calc(var(--tw-ribbon-mark) - 0.25px), transparent calc(var(--tw-ribbon-mark) + 0.25px) calc(var(--tw-ribbon-slant) - 0.25px), --value(--color-*) calc(var(--tw-ribbon-slant) + 0.25px) calc(100% - var(--tw-ribbon-slant) - 0.25px), transparent calc(100% - var(--tw-ribbon-slant) + 0.25px));
+}
+
+@utility ribbon-corner-* {
+  --tw-ribbon-corner: --value(--color-*);
+}
+
 /* What every page starts from: the fixed slots and the reading text sizes. */
 [data-theme] {
   --theme-background: var(--color-white);
   --theme-foreground: #111;
   --theme-primary: var(--theme-brand);
   --theme-primary-foreground: var(--theme-on-brand);
-  --theme-primary-hover: var(--theme-brand-hover);
+  --theme-primary-hover: var(--theme-secondary);
+  --theme-primary-hover-foreground: var(--theme-secondary-foreground);
+  --theme-link: var(--theme-brand);
   --theme-muted: #f0f0f0;
   --theme-muted-foreground: #525252;
   --theme-muted-hover: #e5e5e5;
   --theme-border: #d4d4d4;
   --theme-input: #737373;
-  --theme-selected: color-mix(in oklab, var(--theme-brand) 8%, var(--color-white));
-  --theme-selected-foreground: var(--theme-brand-hover);
+  --theme-selected: var(--theme-secondary);
+  --theme-selected-foreground: var(--theme-secondary-foreground);
   --theme-gutter: 1rem;
+  --theme-cut-sm: 0.75rem;
+  --theme-cut-md: 2rem;
+  --theme-cut-lg: 4rem;
+  --theme-corner: 1rem;
 
+  --theme-text-display: 2.25rem;
+  --theme-text-display-leading: 2.75rem;
+  --theme-text-display-sm: 2.25rem;
+  --theme-text-display-sm-leading: 2.75rem;
   --theme-text-heading-lg: 2.25rem;
   --theme-text-heading-lg-leading: 2.75rem;
   --theme-text-heading-md: 1.75rem;
@@ -148,6 +221,16 @@
   --theme-text-body-leading: 1.5rem;
   --theme-text-body-sm: 0.875rem;
   --theme-text-body-sm-leading: 1.25rem;
+}
+
+/* The display sizes are as large as a page's heading on a phone, and take their own from Tailwind's md. */
+@media (width >= 48rem) {
+  [data-theme] {
+    --theme-text-display: 3.75rem;
+    --theme-text-display-leading: 4.5rem;
+    --theme-text-display-sm: 2.75rem;
+    --theme-text-display-sm-leading: 3.25rem;
+  }
 }
 
 /* Text keeps its names and changes size with its region: reading size by default, compact where a
@@ -161,12 +244,12 @@
   --theme-text-heading-sm-leading: 1.5rem;
 }
 
-/* The palettes: the front's own, which a year may replace, and the admin's, whose page has a wider edge. */
+/* The palettes: the front's own, which a year may replace, and the admin's. The admin keeps its actions
+   black in every year, its page has a wider edge, and its parts have no cut corners. */
 [data-theme="front"] {
   --theme-brand: var(--color-red-500);
   --theme-on-brand: var(--color-white);
   --theme-brand-hover: var(--color-red-600);
-  --theme-link-hover: var(--color-red-700);
   --theme-secondary: var(--color-gray-800);
   --theme-secondary-foreground: var(--color-white);
 }
@@ -175,25 +258,35 @@
   --theme-brand: #262626;
   --theme-on-brand: var(--color-white);
   --theme-brand-hover: #525252;
-  --theme-link-hover: #525252;
+  --theme-primary: #262626;
+  --theme-primary-foreground: var(--color-white);
+  --theme-primary-hover: #525252;
+  --theme-primary-hover-foreground: var(--color-white);
+  --theme-link: var(--theme-foreground);
   --theme-selected: var(--theme-brand);
   --theme-selected-foreground: var(--theme-on-brand);
-  --theme-secondary: var(--color-gray-800);
-  --theme-secondary-foreground: var(--color-white);
+  --theme-secondary: var(--color-white);
+  --theme-secondary-foreground: #111;
   --theme-gutter: 1.5rem;
+  --theme-cut-sm: 0px;
+  --theme-cut-md: 0px;
+  --theme-cut-lg: 0px;
+  --theme-corner: 0px;
 }
 
 /*
  * A tone gives one region its own colours, so every atom in it keeps its default look. On a strip the
- * brand is the background and trades places with its foreground: a primary button turns white, text
- * and rules follow the strip's foreground.
+ * brand is the background: a primary button takes the secondary colour, and text, links and rules take
+ * the strip's foreground.
  */
 [data-tone="inverse"] {
   --theme-background: var(--theme-brand);
   --theme-foreground: var(--theme-on-brand);
-  --theme-primary: var(--theme-on-brand);
-  --theme-primary-foreground: var(--theme-brand);
+  --theme-primary: var(--theme-secondary);
+  --theme-primary-foreground: var(--theme-secondary-foreground);
   --theme-primary-hover: var(--theme-on-brand);
+  --theme-primary-hover-foreground: var(--theme-brand);
+  --theme-link: var(--theme-on-brand);
   --theme-muted: var(--theme-brand-hover);
   --theme-muted-foreground: var(--theme-on-brand);
   --theme-muted-hover: var(--theme-brand-hover);
@@ -245,7 +338,7 @@
   --tw-prose-body: var(--theme-foreground);
   --tw-prose-headings: var(--theme-foreground);
   --tw-prose-lead: var(--theme-muted-foreground);
-  --tw-prose-links: var(--theme-primary);
+  --tw-prose-links: var(--theme-link);
   --tw-prose-bold: var(--theme-foreground);
   --tw-prose-counters: var(--theme-muted-foreground);
   --tw-prose-bullets: var(--theme-muted-foreground);

@@ -4,9 +4,9 @@ require "test_helper"
 
 module Ui
   class SurfaceComponentTest < ViewComponent::TestCase
-    test "rests on the page as a raised card, unpadded unless the caller pads it" do
+    test "rests on the page as an edged panel, unpadded unless the caller pads it" do
       render_inline(SurfaceComponent.new) { "Body" }
-      assert_equal look_classes(:surface, variant: :raised, padding: :none), classes_of("div")
+      assert_equal look_classes(:surface, variant: :outline, padding: :none), classes_of("div")
 
       render_inline(SurfaceComponent.new(variant: :muted, padding: :sm)) { "Track" }
       assert_equal look_classes(:surface, variant: :muted, padding: :sm), classes_of("div")

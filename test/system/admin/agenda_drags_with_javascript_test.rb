@@ -207,12 +207,12 @@ module Admin
       Slot.create!(day: @day, starts_at:, ends_at:, room_ids: rooms.map(&:id), **attributes)
     end
 
-    # A point as WebDriver moves to it: an element, and an offset from its centre.
+    # A point as WebDriver moves to it: an element, and an offset from its centre in view.
     def at(room, time)
       lane = find("agenda-lane[value='#{room.id}']", visible: :all)
       hour, minute = time.split(":").map(&:to_i)
       row = ((hour * 60) + minute - (9 * 60)) / 5
-      [ lane, 0, (row * ROW) + (ROW / 2) - (lane.native.size.height / 2) ]
+      [ lane, 0, (row * ROW) + (ROW / 2) - centre_in_view(lane).floor ]
     end
 
     def edge(handle) = find("agenda-edge[value$=':#{handle}']", visible: :all)

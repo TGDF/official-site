@@ -4,19 +4,11 @@ require "test_helper"
 
 module Ui
   class BadgeComponentTest < ViewComponent::TestCase
-    test "labels with the tone's colours" do
-      render_inline(BadgeComponent.new(tone: :info)) { "zh-TW" }
+    test "labels a record in one grey, as tall in any font, and never breaks" do
+      render_inline(BadgeComponent.new(class: "lg:hidden")) { "zh-TW" }
 
-      assert_equal look(:badge, tone: :info), page.find("span", text: "zh-TW")[:class]
-      assert_selector "span.bg-info.text-info-foreground"
-    end
-
-    test "every tone is as tall in any font at the caption role and never breaks" do
-      %i[primary info].each do |tone|
-        render_inline(BadgeComponent.new(tone:)) { "Tag" }
-
-        assert_selector "span.inline-flex.h-6.text-body-sm.whitespace-nowrap"
-      end
+      assert_equal look(:badge, class: "lg:hidden"), page.find("span", text: "zh-TW")[:class]
+      assert_selector "span.inline-flex.h-6.text-body-sm.whitespace-nowrap"
     end
 
     private

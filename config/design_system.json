@@ -22,6 +22,7 @@
       "list-inside",
       "list-disc",
       "underline",
+      "underline-offset-4",
       "antialiased",
       "border-dashed",
       "border-0",
@@ -55,11 +56,11 @@
       ],
       "on": "foreground",
       "state": "hover",
-      "category": ["heading", "body"],
+      "category": ["display", "heading", "body"],
       "size": ["sm", "md", "lg"],
       "weight": ["regular", "medium", "semibold", "bold"],
       "thickness": ["thin", "thick"],
-      "level": ["floating"],
+      "level": ["floating", "offset"],
       "step": ["px", "1", "2", "3", "4", "6", "8", "16", "32"],
       "edge": "gutter",
       "scaled": ["control", "icon"],
@@ -69,7 +70,7 @@
       "width": ["3xs", "2xs", "sm", "md", "lg"]
     },
     "names": {
-      "color": ["role", "role-on", "role-state"],
+      "color": ["role", "role-on", "role-state", "role-state-on"],
       "text": ["category", "category-size", "glyph-size"],
       "font-weight": ["weight"],
       "spacing": ["step", "edge", "scaled-size", "bar-measure"],
@@ -78,6 +79,7 @@
       "ring-width": ["thickness"],
       "outline-width": ["thickness"],
       "outline-offset": ["step"],
+      "cut": ["size"],
       "shadow": ["level"]
     }
   },
@@ -120,6 +122,7 @@
     "heading": {
       "variants": {
         "size": {
+          "display": "text-display",
           "lg": "text-heading-lg",
           "md": "text-heading-md",
           "sm": "text-heading-sm"
@@ -138,6 +141,7 @@
       "variants": {
         "size": {
           "inherit": null,
+          "display-sm": "text-display-sm",
           "md": "text-body",
           "sm": "text-body-sm"
         },
@@ -145,7 +149,8 @@
           "muted": "text-muted-foreground",
           "inherit": null,
           "primary": "text-primary",
-          "destructive": "text-destructive"
+          "destructive": "text-destructive",
+          "warning": "text-warning"
         },
         "weight": {
           "normal": null,
@@ -169,11 +174,12 @@
       }
     },
     "link": {
-      "base": "text-primary hover:text-link-hover @focus",
+      "base": "text-link hover:text-foreground underline-offset-4 @focus",
       "variants": {
         "underline": {
           "hover": "hover:underline",
           "always": "underline",
+          "quiet": "underline decoration-input hover:decoration-foreground",
           "none": null
         }
       },
@@ -182,17 +188,37 @@
       }
     },
     "badge": {
-      "base": "inline-flex h-6 items-center px-2 text-body-sm whitespace-nowrap",
+      "base": "inline-flex h-6 items-center bg-muted-foreground px-2 text-body-sm text-background whitespace-nowrap"
+    },
+    "ribbon": {
+      "base": "inline-flex items-center gap-2 font-semibold whitespace-nowrap",
       "variants": {
+        "size": {
+          "sm": "text-body-sm",
+          "md": "text-body",
+          "lg": "text-heading-md"
+        },
         "tone": {
-          "primary": "bg-primary text-primary-foreground",
-          "secondary": "bg-secondary text-secondary-foreground",
-          "info": "bg-info text-info-foreground"
+          "primary": "ribbon-primary ribbon-corner-secondary text-primary-foreground",
+          "secondary": "ribbon-secondary ribbon-corner-link text-secondary-foreground"
         }
       },
       "defaults": {
+        "size": "sm",
         "tone": "primary"
       }
+    },
+    "status_indicator": {
+      "base": "inline-flex items-center gap-2 whitespace-nowrap before:size-3 before:shrink-0",
+      "variants": {
+        "tone": {
+          "success": "before:bg-success",
+          "muted": "before:border-thick before:border-muted-foreground"
+        }
+      },
+      "required": [
+        "tone"
+      ]
     },
     "icon": {
       "base": "fa",
@@ -217,14 +243,35 @@
     },
     "image": {
       "base": "block h-auto",
+      "slots": {
+        "frame": "block"
+      },
       "variants": {
         "width": {
-          "auto": "max-w-full",
-          "full": "w-full"
+          "auto": {
+            "root": "max-w-full",
+            "frame": "w-fit max-w-full"
+          },
+          "full": {
+            "root": "w-full",
+            "frame": "w-full"
+          }
+        },
+        "cut": {
+          "none": null,
+          "md": {
+            "root": "cut-tl-md",
+            "frame": "corner-tl-md"
+          },
+          "lg": {
+            "root": "cut-tl-lg",
+            "frame": "corner-tl-lg"
+          }
         }
       },
       "defaults": {
-        "width": "auto"
+        "width": "auto",
+        "cut": "none"
       }
     },
     "embed": {
@@ -245,16 +292,14 @@
       }
     },
     "site_mark": {
-      "base": "inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary",
-      "slots": {
-        "dot": "block size-4 rounded-full bg-primary-foreground"
-      }
+      "base": "inline-block size-icon-lg shrink-0 bg-secondary"
     },
     "separator": {
       "variants": {
         "variant": {
           "solid": null,
-          "dashed": "border-dashed"
+          "dashed": "border-dashed",
+          "hatch": "h-3 border-0 hatch"
         },
         "tone": {
           "default": "border-border",
@@ -272,14 +317,14 @@
       }
     },
     "button": {
-      "base": "inline-flex items-center justify-center gap-2 cursor-pointer @focus @disabled font-semibold whitespace-nowrap text-body-sm",
+      "base": "inline-flex items-center justify-center gap-2 cursor-pointer @focus @disabled font-semibold whitespace-nowrap",
       "slots": {
         "form": "inline-block"
       },
       "variants": {
         "variant": {
-          "primary": null,
-          "outline": "border-thin border-input hover:bg-muted-hover",
+          "primary": "cut-sm",
+          "outline": "border-thin border-input bg-background hover:bg-muted-hover",
           "ghost": "hover:bg-muted-hover"
         },
         "tone": {
@@ -287,9 +332,9 @@
           "destructive": null
         },
         "size": {
-          "sm": "h-control-sm px-3",
-          "md": "h-control-md px-4",
-          "lg": "h-control-lg px-4"
+          "sm": "h-control-sm px-3 text-body-sm",
+          "md": "h-control-md px-4 text-body-sm",
+          "lg": "h-control-lg px-6 text-body"
         }
       },
       "defaults": {
@@ -303,21 +348,21 @@
             "variant": "primary",
             "tone": "default"
           },
-          "class": "bg-primary text-primary-foreground hover:bg-primary-hover"
+          "class": "cut-fill-primary text-primary-foreground hover:cut-fill-primary-hover hover:text-primary-hover-foreground"
         },
         {
           "when": {
             "variant": "primary",
             "tone": "destructive"
           },
-          "class": "bg-destructive text-destructive-foreground hover:bg-destructive-hover"
+          "class": "cut-fill-destructive text-destructive-foreground hover:cut-fill-destructive-hover"
         },
         {
           "when": {
             "variant": "outline",
             "tone": "default"
           },
-          "class": "text-muted-foreground"
+          "class": "text-foreground"
         },
         {
           "when": {
@@ -331,7 +376,7 @@
             "variant": "ghost",
             "tone": "default"
           },
-          "class": "text-muted-foreground"
+          "class": "text-foreground"
         },
         {
           "when": {
@@ -396,9 +441,9 @@
       "base": "break-words @empty @current_time",
       "variants": {
         "variant": {
-          "raised": "border-thin border-border bg-background",
-          "outline": "border-thin border-border",
-          "muted": "bg-muted text-foreground"
+          "outline": "border-thin border-border bg-background",
+          "muted": "bg-muted text-foreground corner-br",
+          "offset": "border-thin border-border bg-background shadow-offset"
         },
         "padding": {
           "none": null,
@@ -410,7 +455,7 @@
         }
       },
       "defaults": {
-        "variant": "raised",
+        "variant": "outline",
         "padding": "none"
       }
     },
@@ -424,11 +469,10 @@
       }
     },
     "strip": {
-      "base": "break-words aria-[current=time]:bg-background aria-[current=time]:text-foreground",
+      "base": "break-words aria-[current=time]:bg-secondary aria-[current=time]:text-secondary-foreground",
       "variants": {
         "tone": {
           "brand": "bg-background text-foreground",
-          "secondary": "bg-secondary text-secondary-foreground",
           "muted": "bg-muted text-foreground"
         },
         "size": {
@@ -458,14 +502,14 @@
       }
     },
     "nav_item": {
-      "base": "inline-flex items-center gap-2 px-3 py-2 text-body @focus text-muted-foreground @hover @current"
+      "base": "inline-flex items-center gap-2 px-4 py-2 text-body text-foreground @focus @hover @current"
     },
     "tab": {
-      "base": "inline-flex items-center whitespace-nowrap border-b-thick border-transparent px-3 py-2 text-body-sm font-semibold text-muted-foreground @quiet data-selected:border-primary data-selected:text-foreground @focus"
+      "base": "inline-flex items-center whitespace-nowrap border-b-thick border-transparent py-2 text-body text-muted-foreground @quiet data-selected:border-foreground data-selected:font-semibold data-selected:text-foreground @focus"
     },
     "tabs": {
       "slots": {
-        "list": "relative -mb-px flex overflow-x-auto"
+        "list": "relative -mb-px flex gap-6 overflow-x-auto"
       }
     },
     "menu_item": {
@@ -473,7 +517,7 @@
       "variants": {
         "tone": {
           "default": "text-foreground @highlighted",
-          "primary": "text-primary data-highlighted:bg-muted data-highlighted:text-link-hover"
+          "primary": "text-primary data-highlighted:bg-muted data-highlighted:text-foreground"
         }
       },
       "defaults": {
@@ -493,21 +537,16 @@
       "base": "min-w-16 px-4 py-3 text-body",
       "variants": {
         "weight": {
-          "normal": null,
+          "normal": "text-muted-foreground",
           "strong": "font-semibold"
-        },
-        "tone": {
-          "inherit": null,
-          "muted": "text-muted-foreground"
         }
       },
       "defaults": {
-        "weight": "normal",
-        "tone": "inherit"
+        "weight": "normal"
       }
     },
     "table_header_cell": {
-      "base": "whitespace-nowrap px-4 py-3 text-left text-body-sm font-semibold text-muted-foreground"
+      "base": "whitespace-nowrap px-4 py-2 text-left text-body-sm font-semibold text-muted-foreground"
     },
     "stack": {
       "base": "flex flex-col",
@@ -709,7 +748,7 @@
         "session": [
           {
             "ref": "surface",
-            "variant": "raised",
+            "variant": "outline",
             "padding": "xs"
           },
           "block @hover @selected @focus @carried"
@@ -723,14 +762,7 @@
       ],
       "slots": {
         "grid": "flex flex-col gap-2 lg:grid lg:gap-1",
-        "room": [
-          {
-            "ref": "strip",
-            "tone": "secondary",
-            "size": "sm"
-          },
-          "hidden px-4 text-center lg:block"
-        ],
+        "room": "hidden px-4 text-center lg:block",
         "time": "hidden lg:block py-4 pr-4",
         "section": "flex flex-col gap-2 lg:contents scroll-mt-site-header-height",
         "start": "sticky top-site-header-height z-raised flex items-baseline gap-2 lg:hidden px-4",

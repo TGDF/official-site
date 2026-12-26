@@ -3,8 +3,9 @@
 module Ui
   # A button or a link that looks like one. With `method:` it submits through `button_to`.
   # Its look is the registry's `button` (config/design_system.json), three independent axes:
-  # how prominent it is (`variant:`), its colour (`tone:`) and its box (`size:`). On the primary
-  # strip the inverse tone scope turns the primary button white, so it needs no variant of its own.
+  # how prominent it is (`variant:`), its colour (`tone:`) and its box (`size:`). A primary
+  # button has the theme's cut corners. On a strip the inverse tone scope turns it to the secondary
+  # colour, so it needs no variant of its own.
   class ButtonComponent < ViewComponent::Base
     include LooksHelper
 

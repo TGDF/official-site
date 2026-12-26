@@ -1,6 +1,6 @@
 # Design System
 
-The front site and the admin share one design system: one token vocabulary, one registry of looks and one set of components. No component belongs to a site. Where the sites must differ, a palette gives a different colour.
+The front site and the admin share one design system: one token vocabulary, one registry of looks and one set of components. No component belongs to a site. Where the sites must differ, a palette gives a different colour or cut.
 
 | Site part | Shells | Theme |
 |---|---|---|
@@ -98,7 +98,7 @@ A token names a design value, and `theme.css` holds only tokens: `@theme inline`
 - (a) Tailwind's scales, and its colours or a hex of our own.
 - (b) `--theme-*`, for a value that a palette or a tone changes. A fixed token, such as `--spacing-4`, has one value and no slot.
 
-`@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base` and two utilities.
+`@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base` and the utilities below.
 
 ### Token Groups
 
@@ -110,7 +110,7 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Type | `--text-*`, `--font-*`, `--font-weight-*` | `text-heading-md`, `font-semibold` |
 | Spacing | `--spacing-*` | `gap-2`, `px-4`, `h-control-md` |
 | Width | `--container-*` | `max-w-lg` |
-| Shape | `--border-width-*` | `border-thin` |
+| Shape | `--border-width-*`, `--cut-*` | `border-thin`, `cut-sm` |
 | Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
 | State | `--opacity-*`, `--ring-width-*`, `--outline-*` | `opacity-inactive`, `ring-thick`, `outline-offset-1` |
 | Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
@@ -124,29 +124,35 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 | Role | Use |
 |---|---|
 | `background`, `foreground` | The page, every panel on it, their text and the focus outline |
-| `primary` | The main action |
-| `secondary`, `muted`, `track` | A filled, a quiet or hovered, and a recessed surface |
-| `selected` | The current or selected item and its text: a tint of the brand on the front, the brand itself in the admin |
+| `primary` | The main action: the year's dark colour on the front, black in the admin in every year |
+| `secondary` | The year's bright colour, under dark text: a small mark, what runs now, an action on the brand |
+| `link` | A link: the year's dark colour on the front, the text's own in the admin |
+| `muted`, `track` | A quiet or hovered surface, and a recessed one |
+| `selected` | The current or selected item and its text: the bright colour on the front, the dark one in the admin |
 | `border` | A rule, or the edge of a panel |
 | `input` | The edge of a control, which must show at 3:1 against the page |
 | `destructive`, `success`, `warning`, `info` | Status |
 | `scrim` | The shade behind a dialog |
 
-The brand is no role of its own: it is the slot `--theme-brand`, which `primary` and `selected` read and an `inverse` tone paints as the ground.
+The brand is no role of its own: it is the slot `--theme-brand`, which the front's `primary` and `link` and the admin's `selected` read, and an `inverse` tone paints as the ground.
 
-A state is the role with its suffix, as `primary-hover` or `muted-hover`. Markup never adds an opacity modifier such as `/90`. A panel stands out by its edge, and greys are neutral, so no year's colours clash with them.
+A state is the role with its suffix, as `primary-hover` or `muted-hover`, and `primary-hover-foreground` is the text on it, since a dark button turns bright. Markup never adds an opacity modifier such as `/90`. A panel stands out by its edge, and greys are neutral, so no year's colours clash with them.
 
 ### Text Sizes
 
-Five sizes name what the text is, and the region decides how large that is. `data-density="compact"` marks a region where a person works through many small parts: the whole admin, and an agenda day. Every other region is `comfortable`, set for reading.
+Seven sizes name what the text is, and the region decides how large that is. `data-density="compact"` marks a region where a person works through many small parts: the whole admin, and an agenda day. Every other region is `comfortable`, set for reading.
 
 | Token | Names | Comfortable | Compact |
 |---|---|---|---|
+| `display` | A front page, at its top | 60px / 72px | The same |
+| `display-sm` | A figure standing alone, such as a price | 44px / 52px | The same |
 | `heading-lg` | The page | 36px / 44px | 28px / 36px |
 | `heading-md` | A part of the page | 28px / 36px | 20px / 28px |
 | `heading-sm` | One record in a list | 20px / 28px | 16px / 24px |
 | `body` | Text | 16px / 24px | 16px / 24px |
 | `body-sm` | A label, hint or badge | 14px / 20px | 14px / 20px |
+
+On a phone both display sizes are 36px / 44px.
 
 The typeface is IBM Plex Sans TC at two weights, 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
 
@@ -171,11 +177,12 @@ A token's name is a combination its namespace allows. The registry file's `token
 
 | Namespace | Combination | Example |
 |---|---|---|
-| Colour | role, role-`foreground`, role-`hover` | `primary-hover` |
+| Colour | role, role-`foreground`, role-`hover`, role-`hover`-`foreground` | `primary-hover` |
 | Text | category, category-size, `icon`-size | `heading-lg` |
 | Font weight | A weight | `semibold` |
 | Border, ring and outline width | A thickness | `thin` |
 | Outline offset | A step | `1` |
+| Cut | A size | `sm` |
 | Shadow | A level | `floating` |
 | Spacing | A step, the page's edge, a scaled part and its size, a bar and its `height` | `4`, `gutter`, `control-md`, `topbar-height` |
 | Container | A width | `3xs` |
@@ -184,20 +191,35 @@ A value gets a name of its own when changing it must change other parts too, eve
 
 A token that nothing uses is refused too. So is one that makes Tailwind reread a layout class: `--spacing-block` would turn `inline-block` into a size.
 
+### Shapes
+
+The front cuts corners and slants labels at 45 degrees; the admin keeps every part square, so its cuts are 0. A part names the cut and its theme gives the size. Tailwind has no utility for these shapes, so `theme.css` adds them.
+
+| Utility | Draws | Front size |
+|---|---|---|
+| `cut-sm` with `cut-fill-*` | A fill without its top left and bottom right corners | 12px |
+| `cut-tl-md`, `cut-tl-lg` | A picture without its top left corner | 32px, 64px |
+| `corner-tl-*` | The bright mark in that corner, on the picture's frame | 0.64 of the cut |
+| `corner-br` | The mark in a quiet surface's corner | 16px |
+| `ribbon-*` with `ribbon-corner-*` | A slanted band and its mark, 8px taller than its line | — |
+| `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
+
+A fill is a gradient, not a clipped box, so a focus outline stays whole.
+
 ### Surfaces
 
 A part rests on the page on a `Surface`, picked by its `variant:`, or floats over it on the registry's `overlay`, picked by its `level:`. shadcn/ui and Material 3 likewise treat surfaces as roles that components apply.
 
 | Panel | Look | Fill, elevation |
 |---|---|---|
-| Panel on the page | `surface` `raised` | `background`, a `border` edge |
+| Panel on the page, record card | `surface` `outline` | `background`, a `border` edge |
 | Menu, popover, carried copy | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
-| Record card, ticket card | `surface` `outline` | None, a `border` edge |
+| Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px (`shadow-offset`) |
 | Sidebar | `sidebar` `frame` | `background`, flat |
 | Admin page and sign-in ground | `shell` | `muted`, flat; its panels stand out as `background` |
-| Agenda slot | `surface` `muted` | `muted`, flat |
+| Agenda slot | `surface` `muted` | `muted`, flat, its corner marked on the front |
 | Breadcrumb | `strip` `muted` | `muted`, flat |
 | Segment track | `segment` | `track`, flat; dark enough for the checked option to stand out |
 
@@ -234,14 +256,14 @@ An earlier year's slides stay off the ratios, because its key visuals are drawn 
 
 ## Themes
 
-A theme is a palette: the six colours a year may change. The admin is one more palette, so any part renders the same on either site and only the brand differs.
+A theme is a palette: the five colours a year may change. A year is a dark colour, `brand`, and a bright one, `secondary`. The admin is one more palette: it takes the year's two colours for its strip, its site mark and the current item, and keeps its own black for actions and links.
 
 ```css
 [data-theme="front"] { --theme-brand: var(--color-red-500); }
 [data-theme="admin"] { --theme-brand: #262626; }
 ```
 
-`[data-theme]` sets every other slot once for both. Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
+`[data-theme]` sets every other slot once for both, and the admin replaces those that keep it plain. Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
 
 ### Tone Scope
 
@@ -249,21 +271,22 @@ A `data-tone` gives one region its own colours, so every atom in it keeps its de
 
 | Tone | Slot | Inside the scope |
 |---|---|---|
-| `inverse` | `background`, `primary-foreground` | The brand |
-| `inverse` | `foreground`, `muted-foreground`, `border`, `input`, `primary` | The brand's foreground |
+| `inverse` | `background` | The brand |
+| `inverse` | `foreground`, `muted-foreground`, `border`, `input`, `link` | The brand's foreground |
+| `inverse` | `primary`, `primary-hover` | The secondary colour; the brand's foreground |
 | `inverse` | `muted`, `muted-hover` | The brand's hover colour |
 | `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
 
-The `Strip` atom sets `inverse`, so a primary button on the strip turns white and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each.
+The `Strip` atom sets `inverse`, so a primary button on the strip turns bright and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each.
 
 ### Site Palette
 
-Each year may set six front slots of its own in the admin's 佈景 section, so its colours follow its key visual. `<body>` carries them as an inline style, which outranks the theme and reaches every slot derived from them.
+Each year may set five slots of its own in the admin's 佈景 section, so its colours follow its key visual. `<body>` carries them on both sites as an inline style, which outranks the theme and reaches every slot derived from them.
 
 | Site option | Slot |
 |---|---|
 | `theme_brand`, `theme_brand_hover` | `--theme-brand`, `--theme-brand-hover` |
-| `theme_on_brand`, `theme_link_hover` | `--theme-on-brand`, `--theme-link-hover` |
+| `theme_on_brand` | `--theme-on-brand` |
 | `theme_secondary`, `theme_secondary_foreground` | `--theme-secondary`, `--theme-secondary-foreground` |
 
 A colour is a hex, the only form the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` is the front theme, each Tailwind colour fitted to sRGB as browsers fit it. Every year stores its colours, and a new one takes the default on its first options save. A later default so leaves past years as they were shown.
@@ -337,7 +360,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
 
-Running now rings a surface, turns a strip to the brand colour and tones text primary. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
+Running now rings a surface, turns a strip to the secondary colour and tones text primary. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
 ### Look Helper
 
@@ -407,9 +430,9 @@ An axis describes one aspect of the part itself, and the same aspect has the sam
 | Axis | Says | Values |
 |---|---|---|
 | `tone` | Its colour | `primary`, `muted`, `destructive` |
-| `variant` | How prominent it is, or how its edge is drawn | `primary`, `outline`, `ghost`; `solid`, `dashed` |
+| `variant` | How prominent it is, or how it is drawn | `primary`, `outline`, `ghost`; `solid`, `dashed`, `hatch` |
 | `size`, `padding` | A step of one scale | `sm`, `md`, `lg` |
-| `weight`, `underline`, `width` | That property | `strong`, `always`, `full` |
+| `weight`, `underline`, `width`, `cut` | That property | `strong`, `quiet`, `full`, `md` |
 
 Every value of an axis sets the same properties on one scale; one that does not is brought onto the scale. A value never names a use or a site. A state is an attribute, never a value. Where a part sits, aligns, wraps or hides is layout its caller adds.
 
@@ -497,7 +520,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 
 | Level | Rows | Names a look |
 |---|---|---|
-| Atom | 26 | Yes |
+| Atom | 28 | Yes |
 | Molecule | 15 general, 9 domain | No |
 | Recipe | 5 | No |
 | Organism | 16 | No |
@@ -513,20 +536,24 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Text` | — | Text at a size and tone, a label or a hint |
 | `Prose` | — | Rich text from the editor |
 | `Link` | Native `<a>` | Goes to another page |
-| `Badge` | — | A short label on a record |
+| `Badge` | — | A short grey label on a record, such as its language |
+| `Ribbon` | — | A label on a slanted band: on a card's edge, as a section's title or the current page |
+| `StatusIndicator` | — | A record's state: a word behind a filled or hollow square |
 | `Icon` | — | A glyph beside the text naming it |
-| `Image` | — | An attached picture at its variant's size |
+| `Image` | — | An attached picture at its variant's size, its corner cut or not |
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
-| `SiteMark` | — | The mark standing for the site beside its name |
-| `Separator` | Separator | Divides content |
+| `SiteMark` | — | A square in the year's bright colour, beside the site's name |
+| `Separator` | Separator | Divides content; `hatch` fills the space beside a title |
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
-| `Surface`, `Strip` | — | The bare ground a card or panel is built on; the brand, secondary or muted strip across the page |
+| `Surface`, `Strip` | — | The bare ground a card or panel is built on; the brand or muted strip across the page |
 
-`NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
+`NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `Ribbon` takes its name from a label attached to an element, as in [Semantic UI](https://semantic-ui.com/elements/label.html) and [Ant Design](https://ant.design/components/badge); a title and the current page are our own uses of it. `StatusIndicator` is [Carbon's](https://carbondesignsystem.com/patterns/status-indicator-pattern/) and [Cloudscape's](https://cloudscape.design/components/status-indicator/) name.
+
+`TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
 
 ### Molecule Catalogue
 
@@ -632,7 +659,7 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
 | Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
-| Palette | A preset button, or the hover suggestion button | Every picker's value, or the two hover pickers' |
+| Palette | A preset button, or the hover suggestion button | Every picker's value, or the hover picker's |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |

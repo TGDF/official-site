@@ -15,7 +15,7 @@ module Ui
 
       assert_selector "ui-alert-dialog-close[value=cancel] + ui-alert-dialog-close[value=confirm]", visible: :all
       assert_selector "ui-alert-dialog-close[value=cancel] button[type=button]", text: "取消", visible: :all
-      assert_selector "ui-alert-dialog-close[value=confirm] button.bg-destructive[type=button]", text: "刪除", visible: :all
+      assert_selector "ui-alert-dialog-close[value=confirm] button.cut-fill-destructive[type=button]", text: "刪除", visible: :all
     end
 
     test "stays closed until asked" do

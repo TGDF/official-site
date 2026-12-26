@@ -29,14 +29,14 @@ module Ui
       assert_selector "ui-menu-item > a[href='/session'][data-turbo-method=delete]", text: "Sign out"
     end
 
-    test "changes only the text colour and its highlight between tones" do
+    test "changes only the text colour between tones" do
       default, primary = %i[default primary].map do |tone|
         render_inline(MenuItemComponent.new(href: "/", current: true, tone:)) { "Item" }
         page.find("a")[:class].split
       end
 
-      assert_equal %w[text-foreground data-highlighted:text-foreground], default - primary
-      assert_equal %w[text-primary data-highlighted:text-link-hover], primary - default
+      assert_equal %w[text-foreground], default - primary
+      assert_equal %w[text-primary], primary - default
     end
   end
 end

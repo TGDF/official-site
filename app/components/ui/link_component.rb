@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 module Ui
-  # A link in the primary colour. `underline:` says when it is underlined: on hover, always
-  # as inside a sentence, or never as on a name or an image.
+  # A link in the year's dark colour, or the text's own in the admin, turning to the text's under the
+  # pointer. `underline:` says when it is underlined: on hover, always as inside a sentence, quietly as
+  # on a record's name in a list, or never as on an image.
   class LinkComponent < ViewComponent::Base
     include LooksHelper
 

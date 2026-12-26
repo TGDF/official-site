@@ -4,8 +4,8 @@ require "test_helper"
 
 module Ui
   class TableCellComponentTest < ViewComponent::TestCase
-    test "draws the value at its weight and tone" do
-      [ {}, { weight: :strong }, { tone: :muted } ].each do |axes|
+    test "draws the value at its weight" do
+      [ {}, { weight: :strong } ].each do |axes|
         render_inline(TableCellComponent.new(**axes)) { "1" }
 
         assert_equal look(:table_cell, **axes), classes(page.find("td"))

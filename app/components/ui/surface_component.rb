@@ -2,8 +2,9 @@
 
 module Ui
   # The bare ground a part sits on: its fill, edge and padding, never what it holds
-  # (docs/design-system.md#surfaces). A raised surface rests on the page, an outline frames a record and a
-  # muted one fills a slot of the agenda. A place with nothing in it yet is `data-empty`, drawn with a
+  # (docs/design-system.md#surfaces). An outline surface is a white panel with an edge, a
+  # muted one a quiet ground whose corner the front marks, and an offset one lies on a plate shifted by
+  # 16px, which its parent leaves room for. A place with nothing in it yet is `data-empty`, drawn with a
   # dashed edge. What a person may do with a part belongs to the feature that offers it, as in the
   # registry's `agenda_editor`. What floats over the page, such as a menu or a dialog, is its `overlay`.
   #
@@ -11,7 +12,7 @@ module Ui
   class SurfaceComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :raised, padding: :none, tag: :div, **html)
+    def initialize(variant: :outline, padding: :none, tag: :div, **html)
       super()
       @axes = { variant:, padding: }
       @tag = tag

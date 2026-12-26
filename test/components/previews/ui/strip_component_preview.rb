@@ -2,8 +2,8 @@
 
 module Ui
   # @logical_path atoms
-  # A full-width strip in the brand, secondary or muted colour, at three heights of space above and below.
-  # The brand and secondary ones are an inverse tone scope, so what sits on them draws in their foreground.
+  # A full-width strip in the brand or muted colour, at three heights of space above and below.
+  # The brand one is an inverse tone scope, so what sits on it draws in its foreground.
   #
   # - Level: Atom
   # - Kind: Frames
@@ -16,7 +16,7 @@ module Ui
       render_with_template(locals: { tone: tone.to_sym, size: size.to_sym })
     end
 
-    # Two times of the agenda: the second runs now, so it turns from the secondary to the brand colour.
+    # Two times of the agenda: the second runs now, so it turns from the brand to the secondary colour.
     def current_time
       render_with_template
     end

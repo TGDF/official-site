@@ -15,7 +15,7 @@
   <% end %>
   <%= tag.div(class: look(:agenda_day, :grid), style: grid_style, data: { agenda_filter_target: "grid" }) do %>
     <% @rooms.each.with_index(2) do |room, column| %>
-      <%= tag.div(class: look(:agenda_day, :room), style: "grid-row: 1; grid-column: #{column}", data: { room: room.id, agenda_filter_target: "room" }) do %>
+      <%= render Ui::StripComponent.new(size: :sm, class: look(:agenda_day, :room), style: "grid-row: 1; grid-column: #{column}", data: { room: room.id, agenda_filter_target: "room" }) do %>
         <%= render(Ui::TextComponent.new(tone: :inherit, weight: :strong)) { room.name } %>
       <% end %>
     <% end %>
@@ -25,7 +25,7 @@
     <% end %>
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
       <%= tag.div(class: look(:agenda_day, :section), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
-        <%= render Ui::StripComponent.new(tone: :secondary, size: :sm, class: look(:agenda_day, :start),
+        <%= render Ui::StripComponent.new(size: :sm, class: look(:agenda_day, :start),
                                          data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
           <%= render(Ui::TextComponent.new(size: :md, tone: :inherit, weight: :strong, tag: :time, datetime: clock(starting.first.starts_at))) { clock(starting.first.starts_at) } %>
           <%= render(Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, class: look(:agenda_day, :now))) { t(".now") } %>

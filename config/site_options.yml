@@ -60,8 +60,6 @@ default: &default
       type: string
     - name: on_brand
       type: string
-    - name: link_hover
-      type: string
     - name: secondary
       type: string
     - name: secondary_foreground

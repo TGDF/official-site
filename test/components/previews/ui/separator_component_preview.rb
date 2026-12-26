@@ -11,7 +11,7 @@ module Ui
   # - Used in: `app/components/news_item_component.html.erb`, `app/views/speakers/show.html.erb`,
   #   `app/components/agenda/editor_component.html.erb`
   class SeparatorComponentPreview < ViewComponent::Preview
-    # A line between two parts: solid or dashed, in the border colour or in the text's own.
+    # A line between two parts: solid, dashed or a band of hatching, in the border colour or in the text's own.
     # @param variant select {{ DesignSystem.registry.values(:separator, :variant) }}
     # @param tone select {{ DesignSystem.registry.values(:separator, :tone) }}
     # @param orientation select {{ DesignSystem.registry.values(:separator, :orientation) }}

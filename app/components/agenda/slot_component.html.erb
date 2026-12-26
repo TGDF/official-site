@@ -10,7 +10,7 @@
 <% placed = capture do %>
   <% if @rooms && detailed? %>
     <%= tag.div(class: look(:agenda_slot, :place)) do %>
-      <%= render(Ui::BadgeComponent.new(tone: :secondary, class: "lg:hidden", **test_id("slot-rooms"))) { @rooms } %>
+      <%= render(Ui::BadgeComponent.new(class: "lg:hidden", **test_id("slot-rooms"))) { @rooms } %>
       <%= period %>
     <% end %>
   <% else %>
@@ -50,7 +50,7 @@
       <% end %>
     <% end %>
     <% if @session&.language.present? %>
-      <p><%= render(Ui::BadgeComponent.new(tone: :info)) { language } %></p>
+      <p><%= render(Ui::BadgeComponent.new) { language } %></p>
     <% end %>
     <% if tags.any? %>
       <p class="<%= look(:agenda_slot, :tags) %>">

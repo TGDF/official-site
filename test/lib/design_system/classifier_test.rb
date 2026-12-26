@@ -12,6 +12,7 @@ class DesignSystem::ClassifierTest < ActiveSupport::TestCase
       "text-primary" => :token, "hover:bg-primary-hover" => :token, "p-4" => :token, "-mb-px" => :token,
       "text-icon-md!" => :token, "shadow-floating" => :token, "z-overlay" => :token, "border-b-thin" => :token,
       "font-semibold" => :token, "duration-base" => :token, "max-w-lg" => :token, "scroll-mt-site-header-height" => :token,
+      "hover:cut-fill-primary-hover" => :token, "cut-tl-md" => :token, "ribbon-corner-primary" => :token, "cut-xl" => :raw,
       "truncate" => :layout, "text-center" => :layout, "border-dashed" => :keyword, "underline" => :keyword, "-translate-y-1/2" => :keyword,
       "fa-calendar" => :vendor, "prose" => :vendor,
       "p-5" => :raw, "text-sm" => :raw, "bg-red-500" => :raw, "w-[3px]" => :raw, "rounded-lg" => :raw, "w-1/5" => :raw

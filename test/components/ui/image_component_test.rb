@@ -22,6 +22,12 @@ module Ui
       assert_selector "img.w-full:not(.max-w-full)"
     end
 
+    test "cuts a corner inside a frame that marks it and takes the caller's place" do
+      render_inline(ImageComponent.new(record: speakers(:speaker), field: :avatar, variant: :v1, cut: :md, class: "self-start", alt: "Speaker"))
+
+      assert_selector "span.corner-tl-md.self-start > img.cut-tl-md:not(.self-start)[alt='Speaker']"
+    end
+
     test "gives a fitted variant no fixed box" do
       render_inline(ImageComponent.new(record: sites(:main), field: :logo, variant: :default))
 

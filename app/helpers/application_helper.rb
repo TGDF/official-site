@@ -22,6 +22,6 @@ module ApplicationHelper
 
   # The year's own colours for the theme slots it sets, which outrank the theme's defaults on <body>.
   def palette_style
-    current_site.palette.map { |slot, color| "--theme-#{slot}: #{color}" }.join("; ").presence
+    current_site&.palette.to_h.map { |slot, color| "--theme-#{slot}: #{color}" }.join("; ").presence
   end
 end

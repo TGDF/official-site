@@ -11,13 +11,6 @@ module Ui
       assert_equal look(:strip, size: :sm), classes(page.find("h1"))
     end
 
-    test "fills a quieter strip in the secondary colour" do
-      render_inline(StripComponent.new(tone: :secondary, size: :sm)) { "13:30" }
-
-      assert_equal look(:strip, tone: :secondary, size: :sm), classes(page.find("div[data-tone=inverse]"))
-      assert_not_equal look(:strip, size: :sm), look(:strip, tone: :secondary, size: :sm)
-    end
-
     test "keeps the page's own colours on a muted strip" do
       render_inline(StripComponent.new(tone: :muted, size: :md, tag: :nav)) { "Trail" }
 

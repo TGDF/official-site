@@ -12,7 +12,7 @@
         <% if passkey.last_used_at %>
           <%= render(Ui::TableCellComponent.new) { l(passkey.last_used_at, format: :short) } %>
         <% else %>
-          <%= render(Ui::TableCellComponent.new(tone: :muted)) { '—' } %>
+          <%= render(Ui::TableCellComponent.new) { '—' } %>
         <% end %>
         <%= render Ui::TableCellComponent.new do %>
           <%= render Ui::RowActionsComponent.new do %>

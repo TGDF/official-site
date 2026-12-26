@@ -7,7 +7,8 @@ require "test_helper"
 class DesignSystem::StylesheetTest < ActiveSupport::TestCase
   STATEMENTS = /\A@(?:import|plugin|source|custom-variant)\s/
   SCOPES = /\A(?:@theme inline|:root|\[data-theme(?:="[a-z]+")?\]|\[data-(?:tone|density)="[a-z]+"\])\z/
-  UTILITIES = %w[duration-base prose-theme].freeze
+  MEDIA = /\A@media \((?:prefers-reduced-motion: reduce|width >= 48rem)\)\z/
+  UTILITIES = %w[duration-base prose-theme cut-fill-* cut-* cut-tl-* corner-tl-* corner-br hatch ribbon-* ribbon-corner-*].freeze
   # Markup the app does not render: rich text arrives wrapped in .trix-content.
   CONTENT = [ ".prose > .trix-content > :first-child", ".prose > .trix-content > :last-child" ].freeze
 
@@ -15,7 +16,7 @@ class DesignSystem::StylesheetTest < ActiveSupport::TestCase
     offenses = rules(Rails.root.join("app/assets/stylesheets/theme.css").read).filter_map do |selector, body|
       next if selector.match?(STATEMENTS) || CONTENT.include?(selector) || selector == "@layer base"
       next if selector.match?(SCOPES) && declarations(body).all? { it.start_with?("--") }
-      next if selector.start_with?("@media (prefers-reduced-motion") && rules(body).all? { |inner, decls| inner == ":root" && declarations(decls).all? { it.start_with?("--") } }
+      next if selector.match?(MEDIA) && rules(body).all? { |inner, decls| inner.match?(SCOPES) && declarations(decls).all? { it.start_with?("--") } }
       next if UTILITIES.include?(selector[/\A@utility (\S+)\z/, 1])
 
       selector

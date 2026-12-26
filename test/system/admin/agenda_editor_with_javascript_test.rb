@@ -180,11 +180,11 @@ module Admin
       page.driver.browser.action.move_to(*start).click_and_hold.move_to(*finish).release.perform
     end
 
-    # The middle of a time's five-minute row, from the lane's centre as WebDriver measures offsets.
+    # The middle of a time's five-minute row, from the point WebDriver measures the lane's offsets from.
     def offset(lane, time)
       hour, minute = time.split(":").map(&:to_i)
       row = ((hour * 60) + minute - (9 * 60)) / 5
-      (row * ROW) + (ROW / 2) - (lane.native.size.height / 2)
+      (row * ROW) + (ROW / 2) - centre_in_view(lane).floor
     end
   end
 end

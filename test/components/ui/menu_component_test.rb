@@ -11,12 +11,12 @@ module Ui
       assert_selector "ui-menu > ui-menu-content[hidden] ui-menu-item[as-child] > a[href='/profile']", text: "Profile", visible: :all
     end
 
-    test "shows the avatar, the label and a caret on its trigger" do
+    test "shows the site's mark, the label and a caret on its trigger" do
       render_inline(MenuComponent.new) do |menu|
         menu.with_trigger(avatar: :site) { "TGDF 2026" }
       end
 
-      assert_selector "button > span[class*=rounded] + span.truncate", text: "TGDF 2026"
+      assert_selector "button > span.bg-secondary + span.truncate", text: "TGDF 2026"
       assert_selector "button > span.truncate + i.fa-caret-down.ml-auto"
     end
 

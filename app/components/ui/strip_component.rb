@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
 module Ui
-  # A full-width strip in the brand colour, or in the secondary or muted colour for a quieter mark. The brand
-  # and secondary ones are an inverse tone scope (`data-tone="inverse"`), so every atom on them keeps its
-  # default look in the strip's colours: text, rules, outlines and focus rings draw in the strip's
-  # foreground, and a primary button turns to it. The size is its space above and below; its content keeps
+  # A full-width strip in the brand colour, or in the muted colour for a quieter mark. The brand one is an
+  # inverse tone scope (`data-tone="inverse"`), so every atom on it keeps its default look in the strip's
+  # colours: text, links, rules and focus outlines draw in the strip's foreground, and a primary button
+  # in the secondary colour. The size is its space above and below; its content keeps
   # its own space at the sides, as the page's container does. Marked `aria-current="time"`, a strip turns
-  # to the brand colour, as the agenda's start time does while its slots run.
+  # to the secondary colour, as the agenda's start time does while its slots run.
   class StripComponent < ViewComponent::Base
     include LooksHelper
 
@@ -25,6 +25,6 @@ module Ui
 
     private
 
-    def data = { tone: ("inverse" unless @tone == :muted), **@html.fetch(:data, {}) }.compact
+    def data = { tone: ("inverse" if @tone == :brand), **@html.fetch(:data, {}) }.compact
   end
 end

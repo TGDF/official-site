@@ -5,6 +5,5 @@ default:
   brand: "#fb2c36"
   brand_hover: "#e7000b"
   on_brand: "#ffffff"
-  link_hover: "#c10007"
   secondary: "#1e2939"
   secondary_foreground: "#ffffff"

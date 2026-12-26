@@ -16,10 +16,12 @@ module Ui
   class ImageComponentPreview < ViewComponent::Preview
     include PreviewImages
 
-    # A speaker avatar at the 384px variant; full width stretches it across its frame.
+    # A speaker avatar at the 384px variant; full width stretches it across its frame, and a cut takes
+    # its corner off on the front.
     # @param width select {{ DesignSystem.registry.values(:image, :width) }}
-    def default(width: :auto)
-      render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym))
+    # @param cut select {{ DesignSystem.registry.values(:image, :cut) }}
+    def default(width: :auto, cut: :none)
+      render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym, cut: cut.to_sym))
     end
   end
 end

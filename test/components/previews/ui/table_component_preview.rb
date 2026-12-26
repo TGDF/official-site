@@ -14,13 +14,12 @@ module Ui
       render_with_template
     end
 
-    # A record's values, the place at the weight and tone chosen, beside its strong number and muted date;
+    # A record's values, the place at the weight chosen, beside its strong number;
     # the row dims once the record is disabled.
     # @param weight select {{ DesignSystem.registry.values(:table_cell, :weight) }}
-    # @param tone select {{ DesignSystem.registry.values(:table_cell, :tone) }}
     # @param disabled toggle
-    def cells(weight: :normal, tone: :inherit, disabled: false)
-      render_with_template(locals: { weight: weight.to_sym, tone: tone.to_sym, disabled: })
+    def cells(weight: :normal, disabled: false)
+      render_with_template(locals: { weight: weight.to_sym, disabled: })
     end
 
     # The news: a long Chinese title that wraps inside its column.

@@ -7,8 +7,8 @@
     <%= render Ui::TableRowComponent.new(disabled:) do %>
       <%= render(Ui::TableCellComponent.new(weight: :strong)) { "12" } %>
       <%= render(Ui::TableCellComponent.new) { "Day 1" } %>
-      <%= render(Ui::TableCellComponent.new(tone: :muted)) { "2026-07-16" } %>
-      <%= render(Ui::TableCellComponent.new(weight:, tone:)) { "國際會議廳" } %>
+      <%= render(Ui::TableCellComponent.new) { "2026-07-16" } %>
+      <%= render(Ui::TableCellComponent.new(weight:)) { "國際會議廳" } %>
     <% end %>
   <% end %>
 <% end %>

@@ -102,7 +102,6 @@ zh-TW:
         survey_url: 問卷網址
         theme_brand: 品牌色
         theme_brand_hover: 品牌色（滑過）
-        theme_link_hover: 連結（滑過）
         theme_on_brand: 品牌色上的文字
         theme_secondary: 次要色
         theme_secondary_foreground: 次要色上的文字
@@ -238,7 +237,7 @@ zh-TW:
         survey: 問卷
         survey_description: 設定問卷連結與開放時間
         theme: 佈景
-        theme_description: 設定前台的配色；套用預設配色或依品牌色建議滑過色後，仍可逐一調整
+        theme_description: 設定這一年的配色，前台與後台都會套用；套用預設配色或依品牌色建議滑過色後，仍可逐一調整
         ticket: 票券
         ticket_description: 設定票價與購票連結
     passkeys:

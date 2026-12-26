@@ -6,12 +6,12 @@ module Ui
   #
   # - Level: Atom
   # - Kind: Frames
-  # - Used in: admin pages (`raised`), agenda slots (`muted`), speaker, partner, game and ticket cards (`outline`)
+  # - Used in: admin pages and speaker, partner, game and ticket cards (`outline`), agenda slots (`muted`)
   class SurfaceComponentPreview < ViewComponent::Preview
     # A surface at each fill and padding.
     # @param variant select {{ DesignSystem.registry.values(:surface, :variant) }}
     # @param padding select {{ DesignSystem.registry.values(:surface, :padding) }}
-    def default(variant: :raised, padding: :md)
+    def default(variant: :outline, padding: :md)
       render(Ui::SurfaceComponent.new(variant: variant.to_sym, padding: padding.to_sym)) { "內容" }
     end
 
