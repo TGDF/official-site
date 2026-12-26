@@ -25,8 +25,8 @@ module Agenda
 
       render_day
 
-      assert_selector "article[style='grid-row: 2 / 4; grid-column: 2 / 4']", text: "Keynote"
-      assert_selector "article[style='grid-row: 2 / 3; grid-column: 1 / 2']", text: "短講"
+      assert_selector "article[style='grid-row: 2 / 4; grid-column: 3 / 5']", text: "Keynote"
+      assert_selector "article[style='grid-row: 2 / 3; grid-column: 2 / 3']", text: "短講"
     end
 
     test "keeps a break alone on the line of its start time, and sessions or several breaks below theirs" do
@@ -60,13 +60,27 @@ module Agenda
       assert_no_selector "article[data-rooms]"
     end
 
-    test "shows when a slot ends below its start-time heading, and its whole period from lg up" do
-      place("09:00", "10:30", @rooms[0], title: "報到")
+    test "names each period once, and the whole time of a session that fills only a part of it" do
+      place("09:00", "10:00", *@rooms, title: "報到")
+      place("10:00", "11:00", @rooms[0], session: talk("整場"))
+      place("10:00", "10:20", @rooms[1], session: talk("前段"))
+      place("10:20", "11:00", @rooms[1], session: talk("後段"))
 
       render_day
 
-      assert_selector "article span.lg\\:hidden", text: "到 10:30"
-      assert_selector "article span.hidden.lg\\:inline", text: "09:00 - 10:30"
+      starts = page.all("[data-agenda-filter-target=section] > div:not(.lg\\:hidden)")
+      assert_equal [ [ "09:00", "到 10:00" ], [ "10:00", "到 11:00" ] ], starts.map { |start| [ start.find("time.lg\\:block").text, start.find("span", text: "到").text ] }
+      assert_equal({ "整場" => "R1", "前段" => "R2 10:00 - 10:20", "後段" => "R2 10:20 - 11:00" },
+                   page.all("article:has(h3 a)").to_h { |slot| [ slot.find("h3").text.strip, slot.all("p:first-child > span:not(.hidden)").map(&:text).join(" ") ] })
+    end
+
+    test "names the room of a session where the venue is one room" do
+      place("10:00", "11:00", @rooms[0], session: sessions(:keynote))
+      @rooms = @rooms.first(1)
+
+      render_day
+
+      assert_selector "article [data-testid=slot-rooms]", text: "R1"
     end
 
     test "gives each slot, start time and row its times, and each slot its rooms, for the scripts" do
@@ -100,7 +114,7 @@ module Agenda
 
       render_day
 
-      sequence = page.all("time, article h3", visible: :all).map { _1.text(:all).strip }
+      sequence = page.all("time.lg\\:hidden, article h3", visible: :all).map { _1.text(:all).strip }
       assert_equal %w[09:00 報到 10:00 短講 閃電 10:30 接續], sequence
     end
 
@@ -132,6 +146,8 @@ module Agenda
     def place(starts_at, ends_at, *rooms, **attributes)
       Slot.create!(day: @day, starts_at:, ends_at:, room_ids: rooms.map(&:id), **attributes)
     end
+
+    def talk(subject) = Session.create!(subject:, description: "介紹", language: "ZH", speakers: [ speakers(:speaker) ])
 
     def render_day(**)
       day = Day.includes(slots: [ :rooms, { session: %i[speakers tags] } ]).find(@day.id)

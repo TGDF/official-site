@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 module Agenda
-  # One day of the agenda as a grid from lg: a column per room in order, a row between each
+  # One day of the agenda as a grid from lg: a column of start times, then one per room in order, a row between each
   # pair of consecutive start or end times, and each slot spanning its time and its
   # rooms. Placement comes from the data, so it is an inline style rather than a class.
   # Below lg the grid becomes a list in start order, in a section per start time whose
   # heading, a ribbon, stays below the site header while the section scrolls by; a break alone shares its
-  # line. Each slot names its time and its rooms, unless it holds every room, so the grid has no headings of its own. Only slots that show something appear.
+  # line. The column names periods: slots that overlap make one, from the first start to the last end, and
+  # a slot shorter than its period names its own time. Each slot names its rooms, so the rooms have no
+  # headings of their own. Only slots that show something appear.
   #
   # The day carries what its scripts read: each slot's times and rooms, for marking the slots running
   # now (`agenda-now`) and for showing one room's (`agenda-filter`).
@@ -34,16 +36,42 @@ module Agenda
     # Every start and end of the day's slots, in order: row n runs from the nth to the next.
     def boundaries = @boundaries ||= slots.flat_map { |slot| [ slot.starts_at, slot.ends_at ] }.uniq.sort
 
-    # `agenda-filter` narrows the rooms it hides through --agenda-columns.
-    def grid_style = "grid-template-columns: var(--agenda-columns, repeat(#{@rooms.size}, minmax(0, 1fr)))"
+    # `agenda-filter` narrows the rooms it hides through --agenda-columns, and closes the gaps they leave
+    # through --agenda-gap, which the column of start times then takes in.
+    def grid_style
+      "column-gap: var(--agenda-gap, 1rem); " \
+        "grid-template-columns: calc(7rem - var(--agenda-gap, 1rem)) var(--agenda-columns, repeat(#{@rooms.size}, minmax(0, 1fr)))"
+    end
 
     def placement(slot)
       span = columns(slot)
-      "grid-row: #{row(slot.starts_at)} / #{row(slot.ends_at)}; grid-column: #{span.min + 1} / #{span.max + 2}"
+      "grid-row: #{row(slot.starts_at)} / #{row(slot.ends_at)}; grid-column: #{span.min + 2} / #{span.max + 3}"
     end
 
-    # A slot over every room of the day names none: it is the whole venue's, shown whichever room is picked.
-    def room_names(slot) = rooms_of(slot)&.map(&:name)&.join(", ")
+    def start_placement(slots) = "grid-row: #{row(slots.first.starts_at)}; grid-column: 1"
+
+    # The day's periods, each a range of time no slot crosses the edge of.
+    def periods
+      @periods ||= slots.each_with_object([]) do |slot, periods|
+        if periods.any? && slot.starts_at < periods.last.end
+          periods[-1] = periods.last.begin..[ periods.last.end, slot.ends_at ].max
+        else
+          periods << (slot.starts_at..slot.ends_at)
+        end
+      end
+    end
+
+    # The period opening at a start time; other start times fall inside one.
+    def period_from(starts_at) = periods.find { |period| period.begin == starts_at }
+
+    def fills_period?(slot) = periods.include?(slot.starts_at..slot.ends_at)
+
+    # A slot over every room of the day names none: it is the whole venue's, shown whichever room is
+    # picked. Where the venue is one room, its sessions name that.
+    def room_names(slot)
+      rooms = rooms_of(slot) || (@rooms if @rooms.one? && slot.session)
+      rooms&.map(&:name)&.join(", ")
+    end
 
     def room_ids(slot) = rooms_of(slot)&.map(&:id)&.join(" ")
 

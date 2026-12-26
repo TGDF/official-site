@@ -2,7 +2,9 @@ zh-TW:
   all: 全部
   filter: 依會議室篩選
   now: 進行中
+  until: 到 %{time}
 en:
   all: All
   filter: Filter by room
   now: Now
+  until: until %{time}

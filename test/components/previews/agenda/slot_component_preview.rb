@@ -5,8 +5,8 @@ module Agenda
   # @display theme front
   # @display max_width 20rem
   # One slot of the agenda, on the front's day and in the admin's editor. The front draws a session
-  # as a card with its rooms and time on a ribbon, then its heading, speakers, language and tags, and a
-  # break as a ruled line. A slot shorter than `compact_below` minutes shows only its time and heading; a
+  # as a card with its rooms on a ribbon, then its heading, speakers, interpretation and tags, and a
+  # break as a ruled line. On a day it names its time only where its row does not. A slot shorter than `compact_below` minutes shows only its time and heading; a
   # slot holding nothing yet shows only its time, as an empty place.
   #
   # - Level: Domain Molecule
@@ -57,7 +57,7 @@ module Agenda
     def talk(starts_at, ends_at)
       slot(starts_at, ends_at).tap do |slot|
         session = slot.build_session(subject: "《紀念碑谷 3》：鑑往創新，打造現代續作", language: "ZH", translated_language: "EN")
-        session.speakers.build(name: "範例講者", slug: "sample-speaker")
+        session.speakers.build(name: "範例講者", title: "範例工作室 遊戲設計師", slug: "sample-speaker")
         session.tags.build(name: "遊戲設計")
       end
     end

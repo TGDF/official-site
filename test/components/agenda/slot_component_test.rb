@@ -12,15 +12,45 @@ module Agenda
       @talk.tags << tags(:game_design)
     end
 
-    test "shows a session as its heading, linked to its first speaker, with its speakers, language and tags" do
+    test "shows a session as its heading, linked to its first speaker, with its speaker and their title, languages and tags" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), rooms: "R1"))
 
       assert_selector "article h3", text: "開幕演講"
       assert_link "開幕演講", href: "/speakers/sample-speaker"
       assert_link speakers(:speaker).name
-      assert_text "ZH → EN"
+      assert_text speakers(:speaker).title
+      assert_selector "article span:has(> svg[data-icon=languages])", text: "ZH → EN"
       assert_text "遊戲設計"
       assert_selector "article [data-testid=slot-rooms]", text: "R1"
+    end
+
+    test "names several speakers without their titles, and no language when nothing is interpreted" do
+      @talk.update!(translated_language: nil)
+      SessionSpeaker.create!(session: @talk, speaker: Speaker.create!(name: "第二位", title: "製作人", slug: "second", description: "介紹", avatar: fixture_file_upload("Aotoki.jpg")))
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.reload.id), rooms: "R1"))
+
+      assert_selector "article p", text: "#{speakers(:speaker).name}、第二位"
+      assert_no_text "製作人"
+      assert_no_text "ZH"
+    end
+
+    test "names its time unless it is untimed, where a break still names its end below lg" do
+      talk = place("10:00", "11:00", session_id: @talk.id)
+      render_inline(SlotComponent.new(slot: talk))
+      assert_selector "article p", text: "10:00 - 11:00"
+
+      render_inline(SlotComponent.new(slot: talk, untimed: true))
+      assert_no_text "11:00"
+
+      render_inline(SlotComponent.new(slot: place("12:00", "13:00", title: "休息"), untimed: true))
+      assert_selector "article span.lg\\:hidden", text: "到 13:00"
+    end
+
+    test "says on its ribbon that it is the whole venue's, and that it runs" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), aria: { current: "time" }))
+
+      assert_selector "article [data-testid=slot-rooms]", text: "全場"
+      assert_selector "article[aria-current=time] p span", text: "進行中"
     end
 
     test "draws a session as a quiet card with its time on a ribbon, and a compact slot as a closer one" do

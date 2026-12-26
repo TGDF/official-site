@@ -2,8 +2,8 @@
 
 # @logical_path molecules
 # @display theme front
-# One of a speaker's sessions on their page, on a quiet card: when and where it runs or TBA on
-# a ribbon, its title, the language it is given in with how it is translated, its tags and its description.
+# One of a speaker's sessions on their page, on a quiet card: its day or TBA on a ribbon, its title, its
+# date, time and rooms, how it is interpreted when it is, its tags and its description.
 #
 # - Level: Domain Molecule
 # - Kind: Domain

@@ -269,7 +269,9 @@
   --theme-cut-lg: 4rem;
   --theme-corner: 1rem;
   --theme-site-logo-height: 3rem;
+}
 
+[data-theme], [data-density="comfortable"] {
   --theme-text-display-lg: 7rem;
   --theme-text-display: 2.25rem;
   --theme-text-display-leading: 2.75rem;
@@ -292,6 +294,9 @@
   [data-theme] {
     --theme-gutter: 2rem;
     --theme-site-logo-height: 4rem;
+  }
+
+  [data-theme], [data-density="comfortable"] {
     --theme-text-display-lg: 12rem;
     --theme-text-display: 3.75rem;
     --theme-text-display-leading: 4.5rem;
@@ -320,7 +325,8 @@
 }
 
 /* Text keeps its names and changes size with its region: reading size by default, compact where a
-   person works through many small parts, as in the admin and on the agenda. */
+   person works through many small parts, as in the admin and on the agenda. A part inside a compact
+   region that is read on its own takes the reading size back with "comfortable". */
 [data-density="compact"] {
   --theme-text-heading-lg: 1.75rem;
   --theme-text-heading-lg-leading: 2.25rem;

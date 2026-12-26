@@ -53,7 +53,7 @@ class SpeakersTest < ApplicationSystemTestCase
 
     visit_john
 
-    assert_text "Day1 10:00 - 10:30"
+    assert_text(/Day1.*7\/10（週三）.*10:00 - 10:30.*R0/m)
   end
 
   test "shows TBA for a talk without a slot" do

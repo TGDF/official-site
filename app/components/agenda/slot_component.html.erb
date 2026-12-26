@@ -1,10 +1,3 @@
-<% period = capture do %>
-  <% if headed? %>
-    <%= tag.span(ending, class: "lg:hidden") %><%= tag.span(@period, class: "hidden lg:inline") %>
-  <% else %>
-    <span><%= @period %></span>
-  <% end %>
-<% end %>
 <% heading = capture do %>
   <% if href %>
     <%= render(Ui::LinkComponent.new(href:, underline: :none, tone: :inherit)) { @slot.heading } %>
@@ -21,27 +14,35 @@
     <% end %>
     <div class="<%= look(:agenda_slot, :column) %>">
       <%= render Ui::RibbonComponent.new(tag: :p, class: look(:agenda_slot, :label)) do %>
-        <% if @rooms %>
-          <%= tag.span(@rooms, **test_id("slot-rooms")) %>
+        <%= tag.span(@rooms || t(".whole_venue"), **test_id("slot-rooms")) %>
+        <span class="<%= look(:agenda_slot, :now) %>"><%= t(".now") %></span>
+        <% unless untimed? %>
+          <span><%= @period %></span>
         <% end %>
-        <%= period %>
       <% end %>
-      <div class="<%= look(:agenda_slot, :body) %>">
+      <%= tag.div(class: look(:agenda_slot, :body), data: { density: }) do %>
         <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { heading } %>
         <% if speakers.any? %>
-          <%= render Ui::TextComponent.new(size: :sm, tone: :inherit, tag: :p) do %>
-            <% speakers.each_with_index do |speaker, index| %>
-              <%= render(Ui::LinkComponent.new(href: speaker, underline: :none, tone: :inherit)) { speaker.name } %><%= ", " if index < speakers.size - 1 %>
+          <div>
+            <%= render Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, tag: :p) do %>
+              <%= safe_join(speakers.map { |speaker| render(Ui::LinkComponent.new(href: speaker, underline: :none, tone: :inherit)) { speaker.name } }, t(".separator")) %>
             <% end %>
-          <% end %>
+            <% if speakers.one? && speakers.first.title.present? %>
+              <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { speakers.first.title } %>
+            <% end %>
+          </div>
         <% end %>
-        <% if @session.languages.present? || tags.any? %>
-          <%= render Ui::TextComponent.new(size: :sm, tag: :p, class: look(:agenda_slot, :details)) do %>
-            <%= render(Ui::TextComponent.new(size: :sm, tone: :primary, weight: :strong)) { @session.languages } %>
-            <span><%= tags.map(&:name).join(t(".separator")) %></span>
-          <% end %>
+        <% if @session.translated? || tags.any? %>
+          <p class="<%= look(:agenda_slot, :badges) %>">
+            <% if @session.translated? %>
+              <%= render(Ui::BadgeComponent.new(tone: :secondary, icon: "languages")) { @session.languages } %>
+            <% end %>
+            <% tags.each do |session_tag| %>
+              <%= render(Ui::BadgeComponent.new) { session_tag.name } %>
+            <% end %>
+          </p>
         <% end %>
-      </div>
+      <% end %>
       <%= content %>
     </div>
   <% end %>
@@ -49,7 +50,7 @@
   <%= content_tag(@tag, **attributes) do %>
     <%= render Ui::SeparatorComponent.new(class: look(:agenda_slot, :break_rule)) %>
     <div class="<%= look(:agenda_slot, :break_line) %>">
-      <%= render(Ui::TextComponent.new(size: :sm)) { period } %>
+      <%= render(Ui::TextComponent.new(size: :sm, class: ("lg:hidden" if untimed?))) { untimed? ? ending : @period } %>
       <% if @rooms %>
         <%= render(Ui::TextComponent.new(size: :sm, **test_id("slot-rooms"))) { @rooms } %>
       <% end %>
@@ -62,7 +63,7 @@
 <% else %>
   <%= render surface do %>
     <% lines = capture do %>
-      <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: ("shrink-0" if compact?))) { period } %>
+      <%= render(Ui::TextComponent.new(size: :sm, tag: :p, class: ("shrink-0" if compact?))) { @period } %>
       <% unless empty? %>
         <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, tone: speakers.any? ? :inherit : :primary, class: ("min-w-0 truncate" if compact?))) { heading } %>
       <% end %>

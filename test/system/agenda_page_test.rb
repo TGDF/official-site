@@ -11,14 +11,14 @@ class AgendaPageTest < ApplicationSystemTestCase
     @day = Day.create!(label: "Day1", date: "2026-07-15")
   end
 
-  test "tells two half-hour sessions apart by their slots" do
+  test "tells two half-hour sessions apart by their start times" do
     place_talk "John", "Early Talk", "15:00", "15:30"
     place_talk "Jane", "Later Talk", "15:30", "16:00"
 
     visit "/agenda"
 
-    assert_selector "article", text: /15:00 - 15:30.*Early Talk.*John/m
-    assert_selector "article", text: /15:30 - 16:00.*Later Talk.*Jane/m
+    assert_selector "[data-agenda-filter-target=section]", text: /15:00.*到 15:30.*Early Talk.*John/m
+    assert_selector "[data-agenda-filter-target=section]", text: /15:30.*到 16:00.*Later Talk.*Jane/m
   end
 
   test "links a session to its first speaker" do

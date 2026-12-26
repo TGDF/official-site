@@ -13,15 +13,20 @@
   <%= tag.div(class: look(:agenda_day, :grid), style: grid_style, data: { agenda_filter_target: "grid", rooms: @rooms.map(&:id).join(" ") }) do %>
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
       <%= tag.div(class: look(:agenda_day, :section, line: line?(starting)), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
-        <%= tag.div(class: look(:agenda_day, :start), data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
+        <% period = period_from(starting.first.starts_at) %>
+        <%= tag.div(class: look(:agenda_day, :start, line: line?(starting), opens: period.present?), style: start_placement(starting), data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
           <%= render(Ui::RibbonComponent.new(size: :lg, tag: :time, datetime: clock(starting.first.starts_at), class: look(:agenda_day, :time))) { clock(starting.first.starts_at) } %>
+          <%= tag.time(clock(starting.first.starts_at), datetime: clock(starting.first.starts_at), class: look(:agenda_day, :clock)) %>
+          <% if period %>
+            <%= render(Ui::TextComponent.new(size: :sm, class: ("hidden lg:block" if line?(starting)))) { t(".until", time: clock(period.end)) } %>
+          <% end %>
           <% unless line?(starting) %>
             <%= render(Ui::TextComponent.new(size: :sm, weight: :strong, tone: :primary, class: look(:agenda_day, :now))) { t(".now") } %>
             <%= render Ui::SeparatorComponent.new(variant: :hatch, class: look(:agenda_day, :rule)) %>
           <% end %>
         <% end %>
         <% starting.each do |slot| %>
-          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), headed: true, featured: featured?(slot), style: placement(slot), class: look(:agenda_day, :slot),
+          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), style: placement(slot), class: look(:agenda_day, :slot),
                                                data: { starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), agenda_filter_target: "slot" }) %>
         <% end %>
       <% end %>

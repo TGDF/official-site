@@ -8,7 +8,7 @@
     <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full, cut: :lg) %>
   <% end %>
   <% page.with_sessions(title: t('.sessions'), id: "sessions") do %>
-    <%= render SessionItemComponent.with_collection(@speaker.sessions) %>
+    <%= render SessionItemComponent.with_collection(@speaker.sessions, rooms: @rooms) %>
   <% end %>
   <%= @speaker.description %>
 <% end %>

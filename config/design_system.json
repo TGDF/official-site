@@ -847,12 +847,13 @@
         { "ref": "container" }
       ],
       "slots": {
-        "grid": "flex flex-col gap-8 lg:grid lg:gap-x-4 lg:gap-y-6",
+        "grid": "flex flex-col gap-8 lg:grid lg:gap-y-6",
         "section": "flex gap-x-4 gap-y-6 lg:contents scroll-mt-site-header-height",
-        "start": "sticky top-site-header-height z-raised flex items-center gap-4 bg-background py-2 lg:hidden",
-        "time": "-ml-2",
-        "rule": "flex-1",
-        "now": "hidden in-aria-[current=time]:inline",
+        "start": "flex max-lg:sticky max-lg:top-site-header-height max-lg:z-raised max-lg:items-center max-lg:gap-4 max-lg:bg-background max-lg:py-2 lg:flex-col",
+        "time": "-ml-2 lg:hidden",
+        "clock": [{ "ref": "heading", "size": "md" }, "hidden lg:block"],
+        "rule": "flex-1 lg:hidden",
+        "now": "hidden max-lg:in-aria-[current=time]:inline",
         "slot": "scroll-mt-site-header-height",
         "filter": "self-center max-w-full overflow-x-auto",
         "jump": "fixed right-gutter bottom-4 z-raised mb-8"
@@ -860,11 +861,16 @@
       "variants": {
         "line": {
           "false": { "section": "flex-col" },
-          "true": { "section": "flex-wrap items-center" }
+          "true": { "section": "flex-wrap items-center", "start": "lg:justify-center" }
+        },
+        "opens": {
+          "true": null,
+          "false": { "start": "lg:hidden" }
         }
       },
       "defaults": {
-        "line": false
+        "line": false,
+        "opens": true
       }
     },
     "agenda_slot": {
@@ -881,10 +887,10 @@
         "tags": "flex flex-wrap justify-center gap-1",
         "card": "flex",
         "picture": "-mt-4 mb-4 -ml-2 w-1/3 shrink-0 lg:w-1/6",
-        "column": "flex min-w-0 flex-1 flex-col",
+        "column": "relative flex min-w-0 flex-1 flex-col",
         "label": "-mt-3 -ml-2 self-start",
         "body": "flex grow flex-col gap-2 p-4",
-        "details": "mt-auto pt-2",
+        "badges": "flex flex-wrap gap-1 pt-1",
         "break": "flex flex-col",
         "break_line": "flex flex-wrap items-baseline gap-x-4 lg:px-4 lg:py-3",
         "break_rule": "hidden lg:block",
@@ -949,6 +955,9 @@
         "label": "-mt-3 -ml-2 self-start",
         "body": "flex flex-col gap-4 p-6 lg:grid lg:grid-cols-5 lg:gap-12",
         "summary": "flex flex-col gap-4 lg:col-span-2",
+        "facts": "flex flex-col gap-1",
+        "fact": "flex items-start gap-2",
+        "badges": "flex flex-wrap gap-1",
         "description": "lg:col-span-3"
       }
     },

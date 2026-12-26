@@ -2,7 +2,9 @@ zh-TW:
   now: 進行中
   separator: 、
   until: 到 %{time}
+  whole_venue: 全場
 en:
   now: Now
   separator: ", "
   until: until %{time}
+  whole_venue: All rooms

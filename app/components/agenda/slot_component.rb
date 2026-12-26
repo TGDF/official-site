@@ -5,16 +5,17 @@ module Agenda
   # holds. A session is the slot's heading and links to its first speaker, since a session has no page of
   # its own; a break shows its title. A slot holding neither is `data-empty` and shows only its time.
   #
-  # The front draws a session as a card, its rooms and time on a ribbon that turns bright while it runs,
-  # and a break as a ruled line. A `featured` session, one the whole venue attends, adds its first
-  # speaker's picture.
+  # The front draws a session as a card, its rooms, or the whole venue, on a ribbon that turns bright and
+  # says so while it runs, and a break as a ruled line. One speaker comes with their title, several with
+  # their names only; only an interpreted session names its languages. A `featured` session, one the
+  # whole venue attends, adds its first speaker's picture and takes the reading size.
   #
   # A slot shorter than `compact_below` minutes is `data-compact` and shows only its time and
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
   # with their content, so by default no slot is compact.
   #
-  # On the front's day a start-time heading names the slot's start below lg, so a `headed` slot
-  # shows only when it ends there, and its whole period from lg up.
+  # A slot names when it starts and ends. On the front's day the period it fills is named beside it, so an
+  # `untimed` slot leaves that out; a break then names its end below lg, where nothing else does.
   #
   # The editor gives the slot its own part: `tag:` names the element, `link:` the options of the one
   # link its time and heading become, so a press on it opens the slot's form and its speakers stay
@@ -22,13 +23,13 @@ module Agenda
   class SlotComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(slot:, rooms: nil, headed: false, featured: false, compact_below: nil, tag: :article, link: nil, **html)
+    def initialize(slot:, rooms: nil, untimed: false, featured: false, compact_below: nil, tag: :article, link: nil, **html)
       super()
       @slot = slot
       @session = slot.session
       @rooms = rooms
       @period = slot.period
-      @headed = headed
+      @untimed = untimed
       @featured = featured
       @compact_below = compact_below
       @tag = tag
@@ -46,9 +47,11 @@ module Agenda
 
     def empty? = @session.nil? && @slot.title.blank?
 
-    def headed? = @headed
+    def untimed? = @untimed
 
     def ending = t(".until", time: @slot.ends_at.strftime("%H:%M"))
+
+    def density = ("comfortable" if @featured)
 
     def compact? = @compact_below.present? && minutes < @compact_below
 

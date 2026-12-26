@@ -13,30 +13,40 @@ class SessionItemComponentTest < ViewComponent::TestCase
     assert_empty look(:heading, size: :sm).split - page.find("article h3", text: "開幕演講")[:class].split
   end
 
-  test "runs at its day, time and rooms, or TBA before it has a slot" do
+  test "runs on its day, at its date, time and rooms, or TBA before it has a slot" do
     @session.slot = Day.new(label: "Day 2", date: Date.new(2026, 7, 16)).slots.build(starts_at: "11:00", ends_at: "12:00")
     @session.slot.rooms.build(name: "201")
     render_inline(SessionItemComponent.new(session: @session))
 
-    assert_equal [ "Day 2", "11:00 - 12:00", "201" ], page.all("article > p span").map(&:text)
+    assert_selector "article > p", text: "Day 2"
+    assert_equal({ "calendar" => "7/16（週四）", "clock" => "11:00 - 12:00", "map-pin" => "201" }, facts)
 
     render_inline(SessionItemComponent.new(session: Session.new(subject: "TBD")))
 
     assert_text "TBA"
+    assert_empty facts
   end
 
-  test "names its language and how it is translated" do
+  test "says so when it takes every room of the venue" do
+    rooms = %w[201 202].map { |name| Room.new(name:) }
+    @session.slot = Day.new(label: "Day 2", date: Date.new(2026, 7, 16)).slots.build(starts_at: "11:00", ends_at: "12:00", rooms:)
+    render_inline(SessionItemComponent.new(session: @session, rooms:))
+
+    assert_equal "全場", facts["map-pin"]
+  end
+
+  test "names its languages and how it is interpreted" do
     @session.assign_attributes(language: "EN", translated_language: "ZH", translated_type: "subtitle")
     render_inline(SessionItemComponent.new(session: @session))
 
-    assert_equal [ "EN → ZH", "演講附帶中文字幕" ], page.all("article div p > span").map(&:text)
+    assert_equal "EN → ZH 演講附帶中文字幕", facts["languages"]
   end
 
-  test "says nothing of language when none is given" do
-    @session.assign_attributes(language: nil, translated_language: nil)
+  test "says nothing of language when it is not interpreted" do
+    @session.assign_attributes(language: "ZH", translated_language: nil)
     render_inline(SessionItemComponent.new(session: @session))
 
-    assert_no_selector "article div p > span"
+    assert_nil facts["languages"]
   end
 
   test "lists its tags" do
@@ -47,6 +57,9 @@ class SessionItemComponentTest < ViewComponent::TestCase
   end
 
   private
+
+  # Each fact by the icon before it.
+  def facts = page.all("article p:has(svg)").to_h { |fact| [ fact.find("svg")["data-icon"], fact.text.strip ] }
 
   def look(...) = ApplicationController.helpers.look(...)
 end

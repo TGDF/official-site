@@ -140,7 +140,7 @@ A state is the role with its suffix, as `primary-hover` or `muted-hover`, and `p
 
 ### Text Sizes
 
-Seven sizes name what the text is, and the region decides how large that is. `data-density="compact"` marks a region where a person works through many small parts: the whole admin, and an agenda day. Every other region is `comfortable`, set for reading.
+Seven sizes name what the text is, and the region decides how large that is. `data-density="compact"` marks a region where a person works through many small parts: the whole admin, and an agenda day. Every other region is `comfortable`, set for reading; a part inside a compact one takes that size back with `data-density="comfortable"`, as a session for the whole venue does.
 
 | Token | Names | Comfortable | Compact |
 |---|---|---|---|
@@ -599,8 +599,8 @@ A domain molecule draws one record, the same way on both sites.
 
 | Molecule | Use |
 |---|---|
-| `Agenda::Slot` | A slot in the agenda: rooms and time on a ribbon, title, speakers, language, tags; a break as a ruled line; `featured:` adds the speaker's picture |
-| `SessionItem` | A speaker's session: day, time and rooms on a ribbon, title, language and translation, tags, description |
+| `Agenda::Slot` | A slot in the agenda: rooms on a ribbon, title, speakers, interpretation and tags as badges; a break as a ruled line; `featured:` adds the speaker's picture |
+| `SessionItem` | A speaker's session: its day on a ribbon, title, date, time, rooms and interpretation under icons, tags, description |
 | `NewsItem` | A news entry in a list: its picture under a panel with its date and title; `featured:` is larger, with an excerpt |
 | `SpeakerItem` | A speaker's picture under a bar with the name, then the title |
 | `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
@@ -633,7 +633,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Table` | — | Records in rows; below `md` each row is a block, its values beside their columns' names |
 | `Form` | — | A record's errors, fields on panels or in sections, and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
-| `Agenda::Day` | Segmented Control | A day: a grid of rooms by time, below lg a list under start-time ribbons; a room filter |
+| `Agenda::Day` | Segmented Control | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
 | `Slider` | Carousel | The slides at the top of the home page, and of the indie space and night market in their `Hero` |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |

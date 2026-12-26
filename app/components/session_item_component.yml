@@ -1,11 +1,11 @@
 zh-TW:
+  date: "%-m/%-d（%a）"
   lang:
     en: 英文
     jp: 日文
     zh: 中文
   in_language: 語言
   rooms: 場地
-  separator: 、
   speakers: 講者
   tags: 標籤
   time_zone: （台北時間，UTC+08:00）
@@ -13,14 +13,15 @@ zh-TW:
   sentence: 逐句翻譯為%{to}
   subtitle: 演講附帶%{to}字幕
   synchronize: 同步翻譯為%{to}
+  whole_venue: 全場
 en:
+  date: "%a, %b %-d"
   lang:
     en: English
     jp: Japanese
     zh: Mandarin/Chinese
   in_language: Language
   rooms: Rooms
-  separator: ", "
   speakers: Speakers
   tags: Tags
   time_zone: " (Taipei time, UTC+08:00)"
@@ -28,3 +29,4 @@ en:
   sentence: " (consecutively interpreted into %{to})"
   subtitle: " (accompanied with %{to} subtitles.)"
   synchronize: " (simultaneously interpreted into %{to})"
+  whole_venue: All rooms

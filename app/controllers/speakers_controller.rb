@@ -9,5 +9,6 @@ class SpeakersController < ApplicationController
 
   def show
     @speaker = Speaker.with_session_details.friendly.find(params[:id])
+    @rooms = Room.all
   end
 end

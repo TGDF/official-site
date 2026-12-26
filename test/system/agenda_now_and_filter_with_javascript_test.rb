@@ -46,6 +46,7 @@ class AgendaNowAndFilterWithJavaScriptTest < JavaScriptSystemTestCase
     assert_selector "article", text: "Second"
     assert_no_selector "article", text: "First"
     assert_operator box(find("article", text: "Second"))["width"], :>, width * 1.5
+    assert_equal box(find("article", text: "Keynote")).slice("left", "right"), box(find("article", text: "Second")).slice("left", "right")
 
     find("ui-segmented-control-item", text: "全部").click
     assert_selector "article", text: "First"
