@@ -466,7 +466,7 @@
       }
     },
     "checkbox": {
-      "base": "inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center border-thin border-input bg-background text-primary-foreground data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary @focus @disabled @invalid",
+      "base": "inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center border-thin border-input bg-background text-primary-foreground transition-colors @motion data-checked:border-primary data-checked:bg-primary data-indeterminate:border-primary data-indeterminate:bg-primary @focus @disabled @invalid",
       "slots": {
         "indicator": "group hidden data-checked:inline-flex data-indeterminate:inline-flex",
         "check": "contents group-data-indeterminate:hidden",
@@ -592,7 +592,7 @@
       }
     },
     "menu_item": {
-      "base": "flex w-full h-control-sm items-center gap-2 px-3 text-left text-body @current @focus",
+      "base": "flex w-full h-control-sm items-center gap-2 px-3 text-left text-body transition-colors @motion @current @focus",
       "variants": {
         "tone": {
           "default": "text-foreground @highlighted",
@@ -606,17 +606,17 @@
     "segment": {
       "base": "inline-flex h-control-md",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap text-body-sm font-semibold text-muted-foreground @quiet @focus"
+        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap text-body-sm font-semibold text-muted-foreground @focus"
       },
       "variants": {
         "tone": {
           "default": {
             "root": "items-center gap-1 bg-track p-1",
-            "item": "px-3 py-1 data-checked:bg-background data-checked:text-foreground"
+            "item": "px-3 py-1 @quiet data-checked:bg-background data-checked:text-foreground"
           },
           "primary": {
             "root": "bg-muted max-lg:h-control-lg",
-            "item": "grow px-4 data-checked:cut-sm data-checked:cut-fill-primary data-checked:text-primary-foreground"
+            "item": "grow px-4 cut-sm transition-fill @motion hover:text-foreground data-checked:cut-fill-primary data-checked:text-primary-foreground"
           }
         }
       },
@@ -942,10 +942,10 @@
     "partner_item": {
       "base": "relative flex flex-wrap items-start",
       "slots": {
-        "logo": "-mt-4 -ml-2 w-1/3 shrink-0",
+        "logo": "-mt-4 mb-4 -ml-2 w-1/3 shrink-0",
         "link": "after:-top-4 after:-left-2",
-        "name": "min-w-0 flex-1 px-4 pt-4",
-        "description": "basis-full p-6 [&_a]:relative"
+        "name": "mb-4 min-w-0 flex-1 px-4 pt-4",
+        "description": "basis-full px-6 pt-2 pb-6 [&_a]:relative"
       },
       "variants": {
         "wide": {
@@ -953,8 +953,8 @@
           "true": {
             "root": "lg:grid lg:grid-cols-4",
             "logo": "lg:row-span-2 lg:w-full",
-            "name": "lg:col-span-3 lg:px-6 lg:pt-6",
-            "description": "lg:col-span-3 lg:pt-2"
+            "name": "lg:col-span-3 lg:mb-0 lg:px-6 lg:pt-6",
+            "description": "lg:col-span-3"
           }
         }
       },
