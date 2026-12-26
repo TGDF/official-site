@@ -2,7 +2,7 @@
   <nav id="main-menu">
     <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
-      <%= render Ui::LinkComponent.new(href: root_path, underline: :none, class: "inline-block shrink-0 mr-auto xl:mr-0") do %>
+      <%= render Ui::LinkComponent.new(href: root_path, underline: :none, class: "inline-block min-w-0 mr-auto xl:shrink-0 xl:mr-0") do %>
         <%= tag.span(class: look(:navigation, :logo)) do %>
           <%= render Ui::ImageComponent.new(record: current_site, field: :logo, variant: :default, alt: current_site.name, tone: :inverse, class: "max-h-full w-auto") %>
         <% end %>
