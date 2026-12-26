@@ -1,11 +1,4 @@
 <%= render Ui::SidebarComponent.new(open:) do |sidebar| %>
-  <% sidebar.with_header do %>
-    <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
-      <% menu.with_trigger(avatar: :site) { "TGDF 2026" } %>
-      <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
-      <% menu.with_item(href: "#") { "TGDF 2025" } %>
-    <% end %>
-  <% end %>
   <%= render Ui::NavItemComponent.new(name: "總覽", path: "#", icon: "tachometer") %>
   <%= render Ui::SidebarSectionComponent.new(label: "一般") do %>
     <%= render Ui::SidebarGroupComponent.new(id: "news-submenu", label: "新聞", icon: "newspaper-o") do |group| %>

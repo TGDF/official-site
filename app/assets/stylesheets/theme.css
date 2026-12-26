@@ -192,7 +192,7 @@
 }
 
 /* What every page starts from: the fixed slots and the reading text sizes. */
-[data-theme] {
+[data-theme], [data-tone="default"] {
   --theme-background: var(--color-white);
   --theme-foreground: #111;
   --theme-primary: var(--theme-brand);
@@ -207,6 +207,9 @@
   --theme-input: #737373;
   --theme-selected: var(--theme-secondary);
   --theme-selected-foreground: var(--theme-secondary-foreground);
+}
+
+[data-theme] {
   --theme-gutter: 1rem;
   --theme-cut-sm: 0.75rem;
   --theme-cut-md: 2rem;
@@ -270,13 +273,6 @@
   --theme-brand: #262626;
   --theme-on-brand: var(--color-white);
   --theme-brand-hover: #525252;
-  --theme-primary: #262626;
-  --theme-primary-foreground: var(--color-white);
-  --theme-primary-hover: #525252;
-  --theme-primary-hover-foreground: var(--color-white);
-  --theme-link: var(--theme-foreground);
-  --theme-selected: var(--theme-brand);
-  --theme-selected-foreground: var(--theme-on-brand);
   --theme-secondary: var(--color-white);
   --theme-secondary-foreground: #111;
   --theme-gutter: 1.5rem;
@@ -286,10 +282,21 @@
   --theme-corner: 0px;
 }
 
+[data-theme="admin"], [data-theme="admin"] [data-tone="default"] {
+  --theme-primary: #262626;
+  --theme-primary-foreground: var(--color-white);
+  --theme-primary-hover: #525252;
+  --theme-primary-hover-foreground: var(--color-white);
+  --theme-link: var(--theme-foreground);
+  --theme-selected: var(--theme-brand);
+  --theme-selected-foreground: var(--theme-on-brand);
+}
+
 /*
  * A tone gives one region its own colours, so every atom in it keeps its default look. On a strip the
  * brand is the background: a primary button takes the secondary colour, and text, links and rules take
- * the strip's foreground.
+ * the strip's foreground. A panel opening from such a region, as a menu does, is `default` again, since
+ * it floats over the page.
  */
 [data-tone="inverse"] {
   --theme-background: var(--theme-brand);

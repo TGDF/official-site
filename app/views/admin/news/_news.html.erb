@@ -1,10 +1,9 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { news.id.to_s } %>
   <%= render Ui::TableCellComponent.new(weight: :strong) do %>
     <%= render(Ui::LinkComponent.new(href: edit_admin_news_path(news), underline: :quiet)) { news.title } %>
   <% end %>
-  <%= render(Ui::TableCellComponent.new) { news.author.display_name } %>
-  <%= render Ui::TableCellComponent.new do %>
+  <%= render(Ui::TableCellComponent.new(label: News.human_attribute_name(:author))) { news.author.display_name } %>
+  <%= render Ui::TableCellComponent.new(label: News.human_attribute_name(:status)) do %>
     <%= render(Ui::StatusIndicatorComponent.new(tone: news.published? ? :success : :muted)) { News.human_attribute_name("status.#{news.status}") } %>
   <% end %>
   <%= render Ui::TableCellComponent.new do %>

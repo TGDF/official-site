@@ -2,16 +2,20 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= render Ui::FormComponent.new(model: [:admin, game]) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do |panels| %>
+      <% panels.with_aside do %>
+        <%= f.field(:thumbnail) { f.image_field :thumbnail, variant: :thumb } %>
+      <% end %>
+      <% panels.with_aside do %>
+        <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
+      <% end %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>
       <%= f.field(:team) { f.text_field :team } %>
       <%= f.field(:website) { f.url_field :website } %>
       <%= f.field(:video) { f.url_field :video } %>
-      <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
-      <%= f.field(:thumbnail) { f.image_field :thumbnail, variant: :thumb } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: polymorphic_path([:admin, game.class]))) { t('admin.shared.cancel') } %>
     <% end %>

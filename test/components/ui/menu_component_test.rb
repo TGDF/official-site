@@ -11,12 +11,12 @@ module Ui
       assert_selector "ui-menu > ui-menu-content[hidden] ui-menu-item[as-child] > a[href='/profile']", text: "Profile", visible: :all
     end
 
-    test "shows the site's mark, the label and a caret on its trigger" do
+    test "shows the label and a caret on its trigger" do
       render_inline(MenuComponent.new) do |menu|
-        menu.with_trigger(avatar: :site) { "TGDF 2026" }
+        menu.with_trigger { "TGDF 2026" }
       end
 
-      assert_selector "button > span.bg-secondary + span.truncate", text: "TGDF 2026"
+      assert_selector "button > span.truncate:first-child", text: "TGDF 2026"
       assert_selector "button > span.truncate + i.fa-caret-down.ml-auto"
     end
 
@@ -36,10 +36,10 @@ module Ui
       assert_selector "ui-menu[default-open] > ui-menu-content:not([hidden])"
     end
 
-    test "draws its panel as a floating card lined up with the trigger's edge" do
+    test "draws its panel as a floating card in the page's own colours, lined up with the trigger's edge" do
       render_menu(align: :start)
 
-      assert_selector "ui-menu-content.bg-background.shadow-floating[align=start][side-offset='8']", visible: :all
+      assert_selector "ui-menu-content.bg-background.shadow-floating[data-tone=default][align=start][side-offset='8']", visible: :all
     end
 
     test "labels its items with the header" do

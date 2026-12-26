@@ -1,13 +1,13 @@
-<%= render Ui::FormComponent.new(model: user) do |f| %>
+<%= render Ui::FormComponent.new(model: user, html: { class: "lg:w-2/3" }) do |f| %>
   <%= f.errors %>
 
-  <%= f.body do %>
+  <%= f.panels do %>
     <%= f.field(:email) { f.email_field :email } %>
 
     <%= f.check_box_field :super_admin %>
   <% end %>
 
-  <%= f.actions do %>
+  <%= f.actions(bar: true) do %>
     <%= f.submit %>
     <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_users_path)) { t('admin.shared.cancel') } %>
   <% end %>

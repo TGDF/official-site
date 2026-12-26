@@ -1,10 +1,10 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= render Ui::FormComponent.new(model: [:admin, tag]) do |f| %>
+  <%= render Ui::FormComponent.new(model: [:admin, tag], html: { class: "lg:w-2/3" }) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_tags_path)) { t('admin.shared.cancel') } %>
     <% end %>

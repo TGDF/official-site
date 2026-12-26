@@ -3,7 +3,8 @@
 module Ui
   # The form of one record: its errors, its body of fields and its actions, one rhythm apart
   # (docs/design-system.md#forms). It takes `form_with`'s options and yields a Ui::FormBuilder,
-  # whose `errors`, `body` and `actions` render the parts, and `section` groups a long form's fields:
+  # whose `errors`, `body` and `actions` render the parts. A page sets its fields on `panels`, and `section`
+  # groups a long form's fields:
   #
   #   render Ui::FormComponent.new(model: [:admin, tag]) do |f|
   #     f.errors + f.body { f.field(:name) { f.text_field :name } } + f.actions { f.submit }
@@ -28,15 +29,49 @@ module Ui
       end
     end
 
-    # The submit and cancel buttons at the end of a form, under a rule; they wrap on a narrow screen.
+    # The fields of a page's form on Surfaces: what the record is about, given as content, and beside it
+    # from lg what an administrator sets once, such as its picture or its order, in one `aside` each.
+    class PanelsComponent < ViewComponent::Base
+      include LooksHelper
+
+      renders_many :asides
+
+      def call
+        main = panel(content, class: look(:form, :main))
+        tag.div(class: look(:form, :panels)) do
+          asides? ? main + tag.div(safe_join(asides.map { panel(it.to_s) }), class: look(:form, :aside)) : main
+        end
+      end
+
+      private
+
+      def panel(fields, **)
+        render(Ui::SurfaceComponent.new(padding: :lg, **)) { render(BodyComponent.new) { fields } }
+      end
+    end
+
+    # The submit and cancel buttons at the end of a form; they wrap on a narrow screen. In a dialog or a
+    # section they follow a rule. `bar:` puts them on a Surface of their own, which stays at the foot of the
+    # screen while a page's form scrolls.
     class ActionsComponent < ViewComponent::Base
       include LooksHelper
 
+      def initialize(bar: false)
+        super()
+        @bar = bar
+      end
+
       def call
+        return tag.footer(class: look(:form, :bar)) { render(Ui::SurfaceComponent.new(padding: :md)) { buttons } } if @bar
+
         tag.footer(class: look(:stack, gap: 4)) do
-          render(Ui::SeparatorComponent.new) + tag.div(content, class: look(:row, gap: 3, wrap: true, justify: :end))
+          render(Ui::SeparatorComponent.new) + buttons
         end
       end
+
+      private
+
+      def buttons = tag.div(content, class: look(:row, gap: 3, wrap: true, justify: :end))
     end
 
     # One group of a long form's fields under its title and description, ending in its own submit;

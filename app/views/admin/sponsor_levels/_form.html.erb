@@ -1,11 +1,11 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= render Ui::FormComponent.new(model: [:admin, sponsor_level]) do |f| %>
+  <%= render Ui::FormComponent.new(model: [:admin, sponsor_level], html: { class: "lg:w-2/3" }) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
       <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_sponsor_levels_path)) { t('admin.shared.cancel') } %>
     <% end %>

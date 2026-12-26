@@ -219,6 +219,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px (`shadow-offset`) |
+| Topbar | `topbar` | The brand, flat |
 | Sidebar | `sidebar` `frame` | `background`, flat |
 | Admin page and sign-in ground | `shell` | `muted`, flat; its panels stand out as `background` |
 | Session, news, partner, game | `surface` `muted` | `muted`, flat, its corner marked on the front |
@@ -259,7 +260,7 @@ An earlier year's slides stay off the ratios, because its key visuals are drawn 
 
 ## Themes
 
-A theme is a palette: the five colours a year may change. A year is a dark colour, `brand`, and a bright one, `secondary`. The admin is one more palette: it takes the year's two colours for its strip, its site mark and the current item, and keeps its own black for actions and links.
+A theme is a palette: the five colours a year may change. A year is a dark colour, `brand`, and a bright one, `secondary`. The admin is one more palette: it takes the year's two colours for its bar and the current item, and keeps its own black for actions and links.
 
 ```css
 [data-theme="front"] { --theme-brand: var(--color-red-500); }
@@ -279,8 +280,9 @@ A `data-tone` gives one region its own colours, so every atom in it keeps its de
 | `inverse` | `primary`, `primary-hover` | The secondary colour; the brand's foreground |
 | `inverse` | `muted`, `muted-hover` | The brand's hover colour |
 | `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
+| `default` | Every slot above | The page's own again |
 
-The `Strip` atom sets `inverse`, so a primary button on the strip turns bright and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each.
+The `Strip` atom and the `Topbar` set `inverse`, so a primary button on the strip turns bright and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each. A `Menu`'s panel floats over the page, so it is `default` even when its trigger sits on the bar.
 
 ### Site Palette
 
@@ -523,7 +525,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 
 | Level | Rows | Names a look |
 |---|---|---|
-| Atom | 28 | Yes |
+| Atom | 27 | Yes |
 | Molecule | 16 general, 7 domain | No |
 | Recipe | 5 | No |
 | Organism | 16 | No |
@@ -546,7 +548,6 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Image` | — | An attached picture at its variant's size, its corner cut or not |
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
-| `SiteMark` | — | A square in the year's bright colour, beside the site's name |
 | `Separator` | Separator | Divides content; `hatch` fills the space beside a title, a `secondary` one marks a line of text |
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
@@ -571,7 +572,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view |
 | `Tabs` | Tabs | Links between views of one page |
-| `Menu` | Menu | Actions or links from a trigger showing an avatar and a label |
+| `Menu` | Menu | Actions or links from a trigger showing an avatar or a label |
 | `SidebarGroup` | Collapsible | Navigation entries that expand |
 | `SidebarSection` | — | A labelled group of sidebar entries, ruled off from the ones above |
 | `Breadcrumb` | — | The trail from the home page |
@@ -614,11 +615,12 @@ Each organism is one section of a page, built from the molecules above.
 | Organism | ui-sdk component | Use |
 |---|---|---|
 | `Navigation` | Collapsible | The front site's header |
-| `Topbar` | — | The bar across the top of an admin page |
+| `Topbar` | — | The bar across the top of every admin page, in the year's dark colour: the site switch, then the account |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot |
 | `Section` | — | A section of a front page under its `SectionHeader` |
-| `Table`, `Form` | — | Records in rows; a record's errors, fields, sections and actions |
+| `Table` | — | Records in rows; below `md` each row is a block, its values beside their columns' names |
+| `Form` | — | A record's errors, fields on panels or in sections, and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | Segmented Control | A day: a grid, below lg a list under start-time strips; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
@@ -634,7 +636,7 @@ Each template is one kind of page, shared by both sites.
 | Template | Holds | Views |
 |---|---|---|
 | `List` | `PageHeader`, a `Table` in a `Surface` | Admin indexes |
-| `Form` | `PageHeader`, a `Form` in a `Surface` | Admin new and edit |
+| `Form` | `PageHeader`, a `Form` on its panels | Admin new and edit |
 | `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
 | `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
 | `Article` | An article above related entries | A news article |
@@ -735,23 +737,30 @@ An empty slot dropped on the unscheduled ones changes nothing.
 
 ```erb
 <%= f.errors %>
-<%= f.body do %>
-  <%= f.field(:title, hint: t('.title_hint')) { f.text_field :title } %>
+<%= f.panels do |panels| %>
+  <% panels.with_aside do %>
+    <%= f.field(:order, hint: t('.order_hint')) { f.number_field :order } %>
+  <% end %>
+  <%= f.field(:title) { f.text_field :title } %>
 <% end %>
-<%= f.actions do %>
+<%= f.actions(bar: true) do %>
   <%= f.submit %>
 <% end %>
 ```
 
 | Builder method | Renders |
 |---|---|
-| `body` | The `Form`'s body: fields one rhythm apart, in 1–3 columns |
+| `panels` | A page's fields on `Surface`s: what the record is about, and beside it an `aside` for each group set once, such as a picture or the order |
+| `body` | The fields of a dialog or a section, one rhythm apart, in 1–3 columns |
 | `field` | Label, control and hint in `Ui::FieldComponent` |
 | `check_box_field` | A checkbox before its label |
 | `image_field` | File input, the attached image at `variant:` and remove checkbox |
 | `color_field` | `Ui::ColorPickerComponent`, from `default:` when the record has no colour |
-| `errors`, `actions` | `FormErrors`, and the `Form`'s actions |
+| `errors` | `FormErrors` |
+| `actions` | The actions under a rule; `bar:` keeps a page's in sight at the foot of the screen |
 | `section` | A titled group of a long form's fields, ending in a submit |
+
+An input is as wide as its value needs: a number, date or time by itself, a short text such as a name through `width:`.
 
 Admin controllers set it as the default builder. A form outside them passes `builder: Ui::FormBuilder` ([ViewComponent known issues](https://viewcomponent.org/known_issues.html)).
 

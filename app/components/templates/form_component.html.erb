@@ -1,5 +1,5 @@
 <div class="<%= look(:form_page) %>">
   <%= render Ui::PageHeaderComponent.new(title: @title, description: @description) %>
   <%= tabs %>
-  <%= render(Ui::SurfaceComponent.new(padding: :lg)) { content } %>
+  <%= content %>
 </div>

@@ -1,16 +1,18 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= render Ui::FormComponent.new(model: [:admin, session]) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
+    <%= f.panels do |panels| %>
+      <% panels.with_aside do %>
+        <%= f.field(:language) { f.select :language, Session.languages.keys.map { |l| [Session.human_attribute_name("language.#{l}"), l] } } %>
+        <%= f.field(:translated_language) { f.select :translated_language, Session.translated_languages.keys.map { |l| [Session.human_attribute_name("translated_language.#{l}"), l] }, { include_blank: true } } %>
+        <%= f.field(:translated_type) { f.select :translated_type, Session.translated_types.keys.map { |type| [Session.human_attribute_name("translated_type.#{type}"), type] }, { include_blank: true } } %>
+        <%= f.field(:tags) { f.collection_select :tag_ids, Tag.all, :id, :name, {}, multiple: true } %>
+      <% end %>
       <%= f.field(:subject) { f.text_field :subject } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>
       <%= f.field(:speakers) { f.collection_select :speaker_ids, Speaker.all, :id, :name, {}, multiple: true } %>
-      <%= f.field(:language) { f.select :language, Session.languages.keys.map { |l| [Session.human_attribute_name("language.#{l}"), l] } } %>
-      <%= f.field(:translated_language) { f.select :translated_language, Session.translated_languages.keys.map { |l| [Session.human_attribute_name("translated_language.#{l}"), l] }, { include_blank: true } } %>
-      <%= f.field(:translated_type) { f.select :translated_type, Session.translated_types.keys.map { |type| [Session.human_attribute_name("translated_type.#{type}"), type] }, { include_blank: true } } %>
-      <%= f.field(:tags) { f.collection_select :tag_ids, Tag.all, :id, :name, {}, multiple: true } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_sessions_path)) { t('admin.shared.cancel') } %>
     <% end %>

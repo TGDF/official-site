@@ -1,14 +1,16 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= render Ui::FormComponent.new(model: [:admin, plan]) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do |panels| %>
+      <% panels.with_aside do %>
+        <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
+      <% end %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
       <%= f.field(:content) { rich_textarea_for(f, :content) } %>
       <%= f.field(:button_label) { f.text_field :button_label } %>
       <%= f.field(:button_target) { f.text_field :button_target } %>
-      <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_plans_path)) { t('admin.shared.cancel') } %>
     <% end %>

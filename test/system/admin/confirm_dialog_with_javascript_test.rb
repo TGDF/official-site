@@ -82,7 +82,7 @@ module Admin
         click_on "停用"
       end
 
-      within(:xpath, "//tr[td='editor@example.com']") { assert_button "恢復" }
+      within(:xpath, "//tr[td[normalize-space()='editor@example.com']]") { assert_button "恢復" }
       assert AdminUser.find_by!(email: "editor@example.com").deactivated?
     end
 

@@ -1,0 +1,14 @@
+<%= render Ui::FormComponent.new(model: Speaker.new(name: "王光昊", slug: "wang", order: 1), url: "#") do |f| %>
+  <%= f.panels do |panels| %>
+    <% panels.with_aside do %>
+      <%= f.field(:slug) { f.text_field :slug } %>
+      <%= f.field(:order, hint: t("admin.shared.order_help")) { f.number_field :order } %>
+    <% end %>
+    <%= f.field(:name) { f.text_field :name, width: :lg } %>
+    <%= f.field(:title) { f.text_field :title } %>
+  <% end %>
+  <%= f.actions(bar: true) do %>
+    <%= f.submit %>
+    <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { t("admin.shared.cancel") } %>
+  <% end %>
+<% end %>

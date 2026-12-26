@@ -1,15 +1,13 @@
 <%= render Ui::SurfaceComponent.new do %>
   <%= render Ui::TableComponent.new do |table| %>
-    <% table.with_column { "#" } %>
     <% table.with_column { "電子信箱" } %>
     <% table.with_column { "超級管理員" } %>
     <% table.with_column { "停用時間" } %>
     <% table.with_column { "操作" } %>
     <%= render Ui::TableRowComponent.new do %>
-      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "1" } %>
       <%= render(Ui::TableCellComponent.new(weight: :strong)) { "admin@example.com" } %>
-      <%= render(Ui::TableCellComponent.new) { "是" } %>
-      <%= render(Ui::TableCellComponent.new) { "" } %>
+      <%= render(Ui::TableCellComponent.new(label: "超級管理員")) { "是" } %>
+      <%= render(Ui::TableCellComponent.new(label: "停用時間")) { "" } %>
       <%= render Ui::TableCellComponent.new do %>
         <%= render Ui::RowActionsComponent.new do %>
           <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>
@@ -17,10 +15,9 @@
       <% end %>
     <% end %>
     <%= render Ui::TableRowComponent.new(disabled: true) do %>
-      <%= render(Ui::TableCellComponent.new(weight: :strong)) { "2" } %>
       <%= render(Ui::TableCellComponent.new(weight: :strong)) { "a-very-long-administrator-address@tgdf-example.org" } %>
-      <%= render(Ui::TableCellComponent.new) { "否" } %>
-      <%= render(Ui::TableCellComponent.new) { "12月03日 16:04" } %>
+      <%= render(Ui::TableCellComponent.new(label: "超級管理員")) { "否" } %>
+      <%= render(Ui::TableCellComponent.new(label: "停用時間")) { "12月03日 16:04" } %>
       <%= render Ui::TableCellComponent.new do %>
         <%= render Ui::RowActionsComponent.new do %>
           <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: "edit", href: "#")) { "編輯" } %>

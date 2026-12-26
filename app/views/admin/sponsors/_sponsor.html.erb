@@ -1,8 +1,9 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { sponsor.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { sponsor.name } %>
-  <%= render(Ui::TableCellComponent.new) { sponsor.level.name } %>
-  <%= render(Ui::TableCellComponent.new) { sponsor.order.to_s } %>
+  <%= render Ui::TableCellComponent.new(weight: :strong) do %>
+    <%= render(Ui::LinkComponent.new(href: edit_admin_sponsor_path(sponsor), underline: :quiet)) { sponsor.name } %>
+  <% end %>
+  <%= render(Ui::TableCellComponent.new(label: Sponsor.human_attribute_name(:level))) { sponsor.level.name } %>
+  <%= render(Ui::TableCellComponent.new(label: Sponsor.human_attribute_name(:order))) { sponsor.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_sponsor_path(sponsor))) { t('admin.shared.edit') } %>

@@ -7,10 +7,10 @@
     <% end %>
   <% end %>
   <%= render Ui::FormComponent.new(model: Tag.new(name: "Programming"), url: "#") do |f| %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: "#")) { t("admin.shared.cancel") } %>
     <% end %>

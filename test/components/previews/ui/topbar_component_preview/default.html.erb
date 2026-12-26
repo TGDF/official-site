@@ -1,4 +1,11 @@
 <%= render Ui::TopbarComponent.new do %>
+  <div class="min-w-0">
+    <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
+      <% menu.with_trigger { "TGDF 2026" } %>
+      <% menu.with_item(href: "#", current: true) { "TGDF 2026" } %>
+      <% menu.with_item(href: "#") { "TGDF 2025" } %>
+    <% end %>
+  </div>
   <%= render Ui::MenuComponent.new(label: "帳號", width: :auto) do |menu| %>
     <% menu.with_trigger(avatar: ->(size) { AdminUser.new(email: "admin@example.com").avatar(size:) }) %>
     <% menu.with_header { "admin@example.com" } %>

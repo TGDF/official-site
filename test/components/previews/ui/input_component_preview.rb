@@ -15,8 +15,9 @@ module Ui
     # @param as select [text_field, date_field, time_field]
     # @param placeholder text
     # @param invalid toggle
-    def default(as: :text_field, placeholder: "例如：第一會議室", invalid: false)
-      render(Ui::InputComponent.new(object_name: :room, method: :name, as: as.to_sym, placeholder:,
+    # @param width select {{ DesignSystem.registry.values(:input, :width) }}
+    def default(as: :text_field, placeholder: "例如：第一會議室", invalid: false, width: :full)
+      render(Ui::InputComponent.new(object_name: :room, method: :name, as: as.to_sym, width: width.to_sym, placeholder:,
                                      aria: { invalid: invalid.presence }))
     end
 

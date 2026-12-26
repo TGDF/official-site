@@ -1,13 +1,13 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
-  <%= render Ui::FormComponent.new(model: [:admin, menu_item]) do |f| %>
+  <%= render Ui::FormComponent.new(model: [:admin, menu_item], html: { class: "lg:w-2/3" }) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
       <%= f.field(:link) { f.text_field :link } %>
       <%= f.check_box_field :visible %>
     <% end %>
     <%= f.hidden_field :menu_id, value: 'secondary' %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_menu_items_path)) { t('admin.shared.cancel') } %>
     <% end %>

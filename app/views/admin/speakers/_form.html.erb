@@ -1,15 +1,19 @@
 <% Mobility.with_locale(admin_current_resource_locale) do %>
   <%= render Ui::FormComponent.new(model: [:admin, speaker]) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
-      <%= f.field(:slug) { f.text_field :slug } %>
+    <%= f.panels do |panels| %>
+      <% panels.with_aside do %>
+        <%= f.field(:avatar) { f.image_field :avatar, variant: :v1 } %>
+      <% end %>
+      <% panels.with_aside do %>
+        <%= f.field(:slug) { f.text_field :slug } %>
+        <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
+      <% end %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
       <%= f.field(:title) { f.text_field :title } %>
-      <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>
-      <%= f.field(:avatar) { f.image_field :avatar, variant: :v1 } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_speakers_path)) { t('admin.shared.cancel') } %>
     <% end %>

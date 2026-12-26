@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Templates
-  # An admin page holding one Form, given as content: the title is the page's h1, and the switch
-  # between the record's locales sits above the surface the form rests on.
+  # An admin page holding one Form, given as content on its panels: the title is the page's h1, and the
+  # switch between the record's locales sits above the panels.
   class FormComponent < ViewComponent::Base
     include LooksHelper
 

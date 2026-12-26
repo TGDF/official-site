@@ -1,7 +1,7 @@
 {
   "classes": {
     "layout": [
-      "block|inline-block|inline|flex|inline-flex|grid|inline-grid|contents|hidden|table|table-row|table-cell|flow-root|list-item",
+      "block|inline-block|inline|flex|inline-flex|grid|inline-grid|contents|hidden|table|table-row|table-row-group|table-header-group|table-cell|flow-root|list-item",
       "static|fixed|absolute|relative|sticky|isolate|visible|invisible",
       "(?:inset(?:-[xy])?|top|right|bottom|left|start|end)-(?:0|auto|full)",
       "overflow(?:-[xy])?-(?:auto|hidden|visible|scroll|clip)|overscroll(?:-[xy])?-(?:auto|contain|none)",
@@ -295,9 +295,6 @@
         "image": "block size-full object-cover"
       }
     },
-    "site_mark": {
-      "base": "inline-block size-icon-lg shrink-0 bg-secondary"
-    },
     "separator": {
       "variants": {
         "variant": {
@@ -396,7 +393,18 @@
       ]
     },
     "input": {
-      "base": "w-full border-thin border-input h-control-md px-3 py-1 text-body placeholder:text-muted-foreground focus:border-input focus:ring-0 @focus @disabled @invalid"
+      "base": "w-full border-thin border-input h-control-md px-3 py-1 text-body placeholder:text-muted-foreground focus:border-input focus:ring-0 @focus @disabled @invalid",
+      "variants": {
+        "width": {
+          "sm": "max-w-32",
+          "md": "max-w-3xs",
+          "lg": "max-w-sm",
+          "full": null
+        }
+      },
+      "defaults": {
+        "width": "full"
+      }
     },
     "select": {
       "slots": {
@@ -506,7 +514,7 @@
       ]
     },
     "topbar": {
-      "base": "flex h-topbar-height items-center justify-end gap-4 border-b-thin border-border bg-background px-gutter"
+      "base": "flex h-topbar-height shrink-0 items-center justify-between gap-4 bg-background pr-gutter pl-16 text-foreground lg:pl-1"
     },
     "alert": {
       "base": "flex items-center justify-between gap-3 border-thin border-border p-4 bg-muted text-muted-foreground",
@@ -557,10 +565,13 @@
       }
     },
     "table_row": {
-      "base": "border-b-thin border-border data-disabled:text-muted-foreground"
+      "base": "flex flex-col border-b-thin border-border py-2 in-[tbody]:last:border-0 data-disabled:text-muted-foreground md:table-row"
     },
     "table_cell": {
-      "base": "min-w-16 px-4 py-3 text-body",
+      "base": "flex min-w-16 gap-2 px-4 py-1 text-body md:table-cell md:py-2",
+      "slots": {
+        "label": [{ "ref": "text", "size": "sm" }, "w-1/4 shrink-0 md:hidden"]
+      },
       "variants": {
         "weight": {
           "normal": "text-muted-foreground",
@@ -683,10 +694,8 @@
     "sidebar": {
       "slots": {
         "toggle": "fixed top-3 left-3 z-sticky lg:hidden",
-        "panel": "fixed top-topbar-height bottom-0 left-0 z-raised hidden w-2xs lg:static lg:flex lg:h-screen lg:shrink-0 group-data-open/sidebar:flex",
+        "panel": "fixed top-topbar-height bottom-0 left-0 z-raised hidden w-2xs lg:static lg:flex lg:shrink-0 group-data-open/sidebar:flex",
         "frame": "flex min-w-0 flex-1 flex-col bg-background break-words",
-        "header": "flex h-topbar-height shrink-0 flex-col",
-        "header_row": "flex min-h-0 flex-1 items-center px-4 py-3",
         "nav": "flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto py-2",
         "section": "flex flex-col",
         "section_rule": "my-2",
@@ -949,14 +958,18 @@
       }
     },
     "row_actions": {
-      "base": "-mx-3 flex items-center gap-1 whitespace-nowrap"
+      "base": "-mx-3 flex flex-wrap items-center gap-1 whitespace-nowrap md:flex-nowrap"
     },
     "empty_state": {
       "base": "flex flex-col items-center gap-4 p-6 text-center"
     },
     "form": {
       "slots": {
-        "body": "grid gap-x-6 gap-y-4"
+        "body": "grid gap-x-6 gap-y-4",
+        "panels": "flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-6",
+        "main": "min-w-0 flex-1",
+        "aside": "flex flex-col gap-4 lg:w-2xs lg:shrink-0",
+        "bar": "sticky bottom-0 z-raised"
       }
     },
     "proposal_form": {
@@ -967,7 +980,7 @@
     "shell": {
       "slots": {
         "footer": "mt-8 mb-4 px-gutter text-center",
-        "admin_main": "flex-1 overflow-auto overscroll-contain bg-muted p-gutter",
+        "admin_main": "min-w-0 flex-1 overflow-auto overscroll-contain bg-muted p-gutter",
         "login": "flex min-h-screen items-center justify-center bg-muted",
         "login_notice": "fixed inset-x-4 top-4 z-overlay mx-auto max-w-md shadow-floating"
       }

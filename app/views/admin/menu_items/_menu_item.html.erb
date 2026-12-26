@@ -1,10 +1,11 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { menu_item.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { menu_item.name } %>
-  <%= render Ui::TableCellComponent.new do %>
+  <%= render Ui::TableCellComponent.new(weight: :strong) do %>
+    <%= render(Ui::LinkComponent.new(href: edit_admin_menu_item_path(menu_item), underline: :quiet)) { menu_item.name } %>
+  <% end %>
+  <%= render Ui::TableCellComponent.new(label: MenuItem.human_attribute_name(:link)) do %>
     <%= render(Ui::LinkComponent.new(href: menu_item.link, target: '_blank')) { menu_item.link } %>
   <% end %>
-  <%= render(Ui::TableCellComponent.new) { menu_item.visible?.to_s } %>
+  <%= render(Ui::TableCellComponent.new(label: MenuItem.human_attribute_name(:visible))) { menu_item.visible?.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_menu_item_path(menu_item))) { t('admin.shared.edit') } %>

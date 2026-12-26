@@ -88,6 +88,12 @@ module Ui
       @template.render(Ui::FormComponent::BodyComponent.new(columns:), &)
     end
 
+    # A page's fields on panels, what is set once beside the rest:
+    # `f.panels { |panels| panels.with_aside { f.field(:order) { … } } … }`.
+    def panels(&)
+      @template.render(Ui::FormComponent::PanelsComponent.new, &)
+    end
+
     # A group of a long form's fields under its title and description, ending in a submit:
     # `f.section(title:, description:) { f.body { … } }`.
     def section(title:, description:, &)
@@ -100,9 +106,9 @@ module Ui
       @template.render(Ui::FormErrorsComponent.new(object))
     end
 
-    # The Form's actions, under a rule.
-    def actions(&)
-      @template.render(Ui::FormComponent::ActionsComponent.new, &)
+    # The Form's actions, under a rule, or with `bar:` on a panel at the foot of the screen.
+    def actions(bar: false, &)
+      @template.render(Ui::FormComponent::ActionsComponent.new(bar:), &)
     end
 
     private

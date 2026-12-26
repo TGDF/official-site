@@ -1,13 +1,13 @@
 <div class="overflow-x-auto">
-  <table class="w-full">
-    <thead>
+  <table class="block w-full md:table">
+    <thead class="hidden md:table-header-group">
       <%= render Ui::TableRowComponent.new do %>
         <% columns.each do |column| %>
           <%= column %>
         <% end %>
       <% end %>
     </thead>
-    <tbody>
+    <tbody class="block md:table-row-group">
       <%= content %>
     </tbody>
   </table>

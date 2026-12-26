@@ -1,4 +1,4 @@
-<%= render Templates::ListComponent.new(title: WebauthnCredential.model_name.human, description: t('.description')) do |page| %>
+<%= render Templates::ListComponent.new(title: WebauthnCredential.model_name.human, description: t('.description'), count: @passkeys.size) do |page| %>
   <% page.with_action(icon: 'plus', href: new_admin_user_passkey_path) { t('admin.shared.new_title', model: WebauthnCredential.model_name.human) } %>
   <% page.with_table do |table| %>
     <% table.with_column { WebauthnCredential.human_attribute_name(:name) } %>
@@ -8,11 +8,11 @@
     <% @passkeys.each do |passkey| %>
       <%= render Ui::TableRowComponent.new do %>
         <%= render(Ui::TableCellComponent.new(weight: :strong)) { passkey.name } %>
-        <%= render(Ui::TableCellComponent.new) { l(passkey.created_at, format: :short) } %>
+        <%= render(Ui::TableCellComponent.new(label: WebauthnCredential.human_attribute_name(:created_at))) { l(passkey.created_at, format: :short) } %>
         <% if passkey.last_used_at %>
-          <%= render(Ui::TableCellComponent.new) { l(passkey.last_used_at, format: :short) } %>
+          <%= render(Ui::TableCellComponent.new(label: WebauthnCredential.human_attribute_name(:last_used_at))) { l(passkey.last_used_at, format: :short) } %>
         <% else %>
-          <%= render(Ui::TableCellComponent.new) { '—' } %>
+          <%= render(Ui::TableCellComponent.new(label: WebauthnCredential.human_attribute_name(:last_used_at))) { '—' } %>
         <% end %>
         <%= render Ui::TableCellComponent.new do %>
           <%= render Ui::RowActionsComponent.new do %>

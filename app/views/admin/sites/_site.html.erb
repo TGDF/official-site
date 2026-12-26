@@ -1,7 +1,8 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { site.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { site.name } %>
-  <%= render Ui::TableCellComponent.new do %>
+  <%= render Ui::TableCellComponent.new(weight: :strong) do %>
+    <%= render(Ui::LinkComponent.new(href: edit_admin_site_path(site), underline: :quiet)) { site.name } %>
+  <% end %>
+  <%= render Ui::TableCellComponent.new(label: Site.human_attribute_name(:domain)) do %>
     <%= render(Ui::LinkComponent.new(href: root_url(host: site.domain), target: '_blank')) { site.domain } %>
   <% end %>
   <%= render Ui::TableCellComponent.new do %>

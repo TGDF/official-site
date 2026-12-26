@@ -1,6 +1,6 @@
-<%= render Templates::ListComponent.new(title: AdminUser.model_name.human, description: t('admin.shared.index_description', model: AdminUser.model_name.human)) do |page| %>
+<%= render Templates::ListComponent.new(title: AdminUser.model_name.human, description: t('admin.shared.index_description', model: AdminUser.model_name.human), count: @users.size) do |page| %>
+  <% page.with_action(icon: 'plus', href: new_admin_user_path) { t('admin.shared.new_title', model: AdminUser.model_name.human) } %>
   <% page.with_table do |table| %>
-    <% table.with_column { '#' } %>
     <% table.with_column { AdminUser.human_attribute_name(:email) } %>
     <% table.with_column { AdminUser.human_attribute_name(:super_admin) } %>
     <% table.with_column { AdminUser.human_attribute_name(:deactivated_at) } %>

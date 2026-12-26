@@ -37,6 +37,30 @@ module Ui
       assert_equal [ DesignSystem.registry.look(:form, :body).split ], classes.values.uniq
     end
 
+    test "sets a page's fields on a main panel, with a panel beside it for each aside" do
+      render_inline(FormComponent::PanelsComponent.new) do |panels|
+        panels.with_aside { "Picture" }
+        panels.with_aside { "Order" }
+        "Name"
+      end
+
+      assert_selector "div > div.border-thin:first-child > div.grid", text: /\AName\z/
+      assert_equal %w[Picture Order], page.all("div.border-thin + div > div.border-thin > div.grid").map(&:text)
+    end
+
+    test "leaves out the column of asides when every field is on the main panel" do
+      render_inline(FormComponent::PanelsComponent.new) { "Name" }
+
+      assert_selector "div.border-thin", count: 1
+    end
+
+    test "keeps the actions of a page's form on a bar at the foot of the screen" do
+      render_inline(FormComponent::ActionsComponent.new(bar: true)) { "Save" }
+
+      assert_selector "footer.sticky.bottom-0 > div.border-thin > div.justify-end", text: "Save"
+      assert_no_selector "hr"
+    end
+
     test "draws the rule above the actions with a separator" do
       render_inline(FormComponent::ActionsComponent.new) { "Save" }
 

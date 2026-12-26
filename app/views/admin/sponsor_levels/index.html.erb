@@ -1,12 +1,12 @@
-<%= render Templates::ListComponent.new(title: SponsorLevel.model_name.human, description: t('admin.shared.index_description', model: SponsorLevel.model_name.human)) do |page| %>
+<%= render Templates::ListComponent.new(title: SponsorLevel.model_name.human, description: t('admin.shared.index_description', model: SponsorLevel.model_name.human), count: @levels.size) do |page| %>
   <% if @levels.empty? %>
     <% page.with_empty_state do |empty| %>
       <% empty.with_action(icon: 'plus', href: new_admin_sponsor_level_path) { t('admin.shared.new_title', model: SponsorLevel.model_name.human) } %>
       <%= t('admin.shared.empty', model: SponsorLevel.model_name.human) %>
     <% end %>
   <% else %>
+    <% page.with_action(icon: 'plus', href: new_admin_sponsor_level_path) { t('admin.shared.new_title', model: SponsorLevel.model_name.human) } %>
     <% page.with_table do |table| %>
-      <% table.with_column { '#' } %>
       <% table.with_column { SponsorLevel.human_attribute_name(:name) } %>
       <% table.with_column { SponsorLevel.human_attribute_name(:order) } %>
       <% table.with_column { t('admin.shared.actions') } %>

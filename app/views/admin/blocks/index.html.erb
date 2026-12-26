@@ -1,12 +1,12 @@
-<%= render Templates::ListComponent.new(title: Block.model_name.human, description: t('admin.shared.index_description', model: Block.model_name.human)) do |page| %>
+<%= render Templates::ListComponent.new(title: Block.model_name.human, description: t('admin.shared.index_description', model: Block.model_name.human), count: @blocks.size) do |page| %>
   <% if @blocks.empty? %>
     <% page.with_empty_state do |empty| %>
       <% empty.with_action(icon: 'plus', href: new_admin_block_path) { t('admin.shared.new_title', model: Block.model_name.human) } %>
       <%= t('admin.shared.empty', model: Block.model_name.human) %>
     <% end %>
   <% else %>
+    <% page.with_action(icon: 'plus', href: new_admin_block_path) { t('admin.shared.new_title', model: Block.model_name.human) } %>
     <% page.with_table do |table| %>
-      <% table.with_column { '#' } %>
       <% table.with_column { Block.human_attribute_name(:content) } %>
       <% table.with_column { Block.human_attribute_name(:language) } %>
       <% table.with_column { Block.human_attribute_name(:page) } %>

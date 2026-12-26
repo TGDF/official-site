@@ -1,19 +1,11 @@
 <%= tag.ui_collapsible(class: "group/sidebar contents", "default-open": @open || nil, data: { open: @open || nil, controller: "sidebar" }) do %>
-  <%= tag.ui_collapsible_trigger do %>
+  <%= tag.ui_collapsible_trigger(data: { tone: "inverse" }) do %>
     <%= render Ui::ButtonComponent.new(variant: :ghost, size: :lg, class: look(:sidebar, :toggle), aria: { label: t(".toggle"), expanded: @open.to_s, controls: "admin-sidebar" }) do %>
       <%= render Ui::IconComponent.new(name: "bars", size: :lg) %>
     <% end %>
   <% end %>
   <%= tag.ui_collapsible_panel(id: "admin-sidebar", class: look(:sidebar, :panel)) do %>
     <aside class="<%= look(:sidebar, :frame) %>">
-      <% if header? %>
-        <div class="<%= look(:sidebar, :header) %>">
-          <div class="<%= look(:sidebar, :header_row) %>">
-            <%= header %>
-          </div>
-          <%= render Ui::SeparatorComponent.new %>
-        </div>
-      <% end %>
       <nav class="<%= look(:sidebar, :nav) %>" aria-label="<%= t(".nav") %>">
         <%= content %>
       </nav>

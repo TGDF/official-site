@@ -1,3 +1,5 @@
 <%= render Templates::FormComponent.new(title: t('.title'), description: t('.description')) do %>
-  <%= render 'form' %>
+  <%= render Ui::SurfaceComponent.new(padding: :lg) do %>
+    <%= render 'form' %>
+  <% end %>
 <% end %>

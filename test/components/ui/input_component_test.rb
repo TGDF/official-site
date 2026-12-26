@@ -12,14 +12,16 @@ module Ui
       assert_no_selector "[object]"
     end
 
-    test "gives every helper the same box, one line tall" do
+    test "gives every helper the same box, one line tall, a number, date or time only as wide as its value" do
       boxes = %i[text_field date_field time_field number_field password_field].to_h do |as|
         render_inline(InputComponent.new(object_name: :room, method: :name, as:))
         [ as, page.first("input")[:class].split ]
       end
 
-      assert_equal 1, boxes.values.uniq.size
-      assert_equal look(:input).split, boxes[:date_field]
+      assert_equal 1, boxes.values.map { |box| box - %w[max-w-32 max-w-3xs] }.uniq.size
+      assert_equal look(:input).split, boxes[:text_field]
+      assert_equal look(:input, width: :sm).split, boxes[:number_field]
+      assert_equal look(:input, width: :md).split, boxes[:date_field]
       assert_includes boxes[:date_field], "h-control-md"
     end
 

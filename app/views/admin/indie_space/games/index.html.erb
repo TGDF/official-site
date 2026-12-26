@@ -1,12 +1,12 @@
-<%= render Templates::ListComponent.new(title: IndieSpace::Game.model_name.human, description: t('admin.shared.index_description', model: IndieSpace::Game.model_name.human)) do |page| %>
+<%= render Templates::ListComponent.new(title: IndieSpace::Game.model_name.human, description: t('admin.shared.index_description', model: IndieSpace::Game.model_name.human), count: @games.size) do |page| %>
   <% if @games.empty? %>
     <% page.with_empty_state do |empty| %>
       <% empty.with_action(icon: 'plus', href: new_admin_indie_space_game_path) { t('admin.shared.new_title', model: IndieSpace::Game.model_name.human) } %>
       <%= t('admin.shared.empty', model: IndieSpace::Game.model_name.human) %>
     <% end %>
   <% else %>
+    <% page.with_action(icon: 'plus', href: new_admin_indie_space_game_path) { t('admin.shared.new_title', model: IndieSpace::Game.model_name.human) } %>
     <% page.with_table do |table| %>
-      <% table.with_column { '#' } %>
       <% table.with_column { IndieSpace::Game.human_attribute_name(:name) } %>
       <% table.with_column { IndieSpace::Game.human_attribute_name(:team) } %>
       <% table.with_column { IndieSpace::Game.human_attribute_name(:order) } %>

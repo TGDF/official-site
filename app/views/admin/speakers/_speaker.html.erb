@@ -1,7 +1,8 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { speaker.id.to_s } %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { speaker.name } %>
-  <%= render(Ui::TableCellComponent.new) { speaker.order.to_s } %>
+  <%= render Ui::TableCellComponent.new(weight: :strong) do %>
+    <%= render(Ui::LinkComponent.new(href: edit_admin_speaker_path(speaker), underline: :quiet)) { speaker.name } %>
+  <% end %>
+  <%= render(Ui::TableCellComponent.new(label: Speaker.human_attribute_name(:order))) { speaker.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_speaker_path(speaker))) { t('admin.shared.edit') } %>

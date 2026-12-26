@@ -1,4 +1,15 @@
 <%= render Ui::TopbarComponent.new do %>
+  <div class="min-w-0">
+    <%= render Ui::MenuComponent.new(align: :start) do |menu| %>
+      <% menu.with_trigger { tenant_site? ? current_site.name : t('site_name') } %>
+      <% navbar_sites.each do |site| %>
+        <% menu.with_item(href: admin_root_url(host: site.domain), current: site == current_site) { site.name } %>
+      <% end %>
+      <% if current_admin_user.super_admin? %>
+        <% menu.with_footer_item(href: admin_sites_url(host: Settings.site.default_domain), tone: :primary) { t('admin.shared.sidebar.view_all_sites') } %>
+      <% end %>
+    <% end %>
+  </div>
   <%= render Ui::MenuComponent.new(label: t('.account'), width: :auto) do |menu| %>
     <% menu.with_trigger(avatar: ->(size) { current_admin_user.avatar(size:) }) %>
     <% menu.with_header { current_admin_user.email } %>

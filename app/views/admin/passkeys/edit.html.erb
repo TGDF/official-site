@@ -1,10 +1,10 @@
 <%= render Templates::FormComponent.new(title: t('admin.shared.edit_title', model: WebauthnCredential.model_name.human)) do %>
-  <%= render Ui::FormComponent.new(model: @passkey, url: admin_passkey_path(@passkey)) do |f| %>
+  <%= render Ui::FormComponent.new(model: @passkey, url: admin_passkey_path(@passkey), html: { class: "lg:w-2/3" }) do |f| %>
     <%= f.errors %>
-    <%= f.body do %>
-      <%= f.field(:name) { f.text_field :name } %>
+    <%= f.panels do %>
+      <%= f.field(:name) { f.text_field :name, width: :lg } %>
     <% end %>
-    <%= f.actions do %>
+    <%= f.actions(bar: true) do %>
       <%= f.submit %>
       <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_passkeys_path)) { t('admin.shared.cancel') } %>
     <% end %>

@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 module Ui
-  # The admin's navigation: a header, the navigation as content, and a footer line of caption text
+  # The admin's navigation: the entries as content, and a footer line of caption text
   # behind an icon, such as the running version, on a flat Surface ruled
   # off from the page by a vertical Separator. It is the panel of a ui-sdk Collapsible. Below lg it
-  # opens over the page, under the top bar, from a toggle Button there; from lg it stays beside the
+  # opens over the page, under the top bar, from a toggle Button on that bar; from lg it stays beside the
   # page, which the sidebar controller keeps open. `open` renders it opened below lg, as the
   # toggle shows it. The registry's `sidebar` places its parts.
   class SidebarComponent < ViewComponent::Base
@@ -26,7 +26,6 @@ module Ui
       end
     end
 
-    renders_one :header
     renders_one :footer, FooterComponent
 
     def initialize(open: false)

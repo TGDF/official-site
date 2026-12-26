@@ -19,6 +19,17 @@ module Ui
       assert_selector "tr[data-disabled]"
     end
 
+    test "names a value's column beside it below md, unless there is no value" do
+      render_inline(TableCellComponent.new(label: "Author")) { "admin" }
+
+      assert_selector "td > span.md\\:hidden", text: "Author"
+      assert_no_selector "td.max-md\\:hidden"
+
+      render_inline(TableCellComponent.new(label: "Author")) { "" }
+
+      assert_selector "td.max-md\\:hidden"
+    end
+
     test "draws its header cells and rows from the registry" do
       render_inline(TableComponent.new) do |table|
         table.with_column { "Name" }

@@ -1,12 +1,12 @@
-<%= render Ui::FormComponent.new(model: [:admin, slider]) do |f| %>
+<%= render Ui::FormComponent.new(model: [:admin, slider], html: { class: "lg:w-2/3" }) do |f| %>
   <%= f.errors %>
-  <%= f.body do %>
+  <%= f.panels do %>
     <%= f.field(:image) { f.image_field :image, variant: current_site.slider_variant(:thumb) } %>
     <%= f.field(:language) { f.select :language, Slider.languages.map { |lang, _| [t("locale.name.#{lang}"), lang] } } %>
     <%= f.field(:page) { f.select :page, Slider.pages.map { |page, _| [t("shared.nav.#{page}"), page] } } %>
     <%= f.field(:interval) { f.number_field :interval } %>
   <% end %>
-  <%= f.actions do %>
+  <%= f.actions(bar: true) do %>
     <%= f.submit %>
     <%= render(Ui::ButtonComponent.new(variant: :outline, href: admin_sliders_path)) { t('admin.shared.cancel') } %>
   <% end %>

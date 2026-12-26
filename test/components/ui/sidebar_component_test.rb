@@ -10,23 +10,20 @@ module Ui
       assert_equal look(:sidebar, :section_label), classes(page.find("div", text: "General", exact_text: true))
     end
 
-    test "frames the header, navigation and footer behind a toggle" do
+    test "frames the navigation and footer behind a toggle on the bar" do
       render_inline(SidebarComponent.new) do |sidebar|
-        sidebar.with_header { "Site" }
         sidebar.with_footer(icon: "info-circle") { "Version" }
         "Nav"
       end
 
-      toggle = page.find("ui-collapsible-trigger button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]")
+      toggle = page.find("ui-collapsible-trigger[data-tone=inverse] button[aria-label='選單'][aria-expanded=false][aria-controls=admin-sidebar]")
       assert_empty look(:sidebar, :toggle) - toggle[:class].split
       assert_selector "ui-collapsible-panel#admin-sidebar > aside.bg-background + hr[aria-orientation=vertical]"
-      assert_selector "aside > div > div + hr", visible: :all
-      assert_selector "aside > div", text: "Site"
       assert_selector "aside > nav[aria-label='側邊選單']", text: "Nav"
       assert_selector "aside > hr + div > div.text-body-sm > i.fa-info-circle + span", text: "Version"
     end
 
-    test "leaves out the header and footer it is not given" do
+    test "leaves out the footer it is not given" do
       render_inline(SidebarComponent.new) { "Nav" }
 
       assert_no_selector "aside > div"

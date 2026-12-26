@@ -1,10 +1,9 @@
 <%= render Ui::TableRowComponent.new do %>
-  <%= render(Ui::TableCellComponent.new(weight: :strong)) { slider.id.to_s } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::ImageComponent.new(record: slider, field: :image, variant: current_site.slider_variant(:preview)) %>
   <% end %>
-  <%= render(Ui::TableCellComponent.new) { t("locale.name.#{slider.language}") } %>
-  <%= render(Ui::TableCellComponent.new) { t("shared.nav.#{slider.page}") } %>
+  <%= render(Ui::TableCellComponent.new(label: Slider.human_attribute_name(:language))) { t("locale.name.#{slider.language}") } %>
+  <%= render(Ui::TableCellComponent.new(label: Slider.human_attribute_name(:page))) { t("shared.nav.#{slider.page}") } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_slider_path(slider))) { t('admin.shared.edit') } %>

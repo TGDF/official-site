@@ -3,8 +3,8 @@
 require "javascript_system_test_case"
 
 module Admin
-  # An index table keeps Chinese labels on one line and scrolls inside its card when the screen is
-  # narrower than the table, instead of breaking labels per glyph or being clipped by the card.
+  # An index table keeps Chinese labels on one line instead of breaking them per glyph, and on a phone
+  # sets each record as a block, so nothing is out of sight at the side.
   class IndexTablesWithJavascriptTest < JavaScriptSystemTestCase
     setup do
       Capybara.app_host = "http://admin.example.localhost"
@@ -39,22 +39,22 @@ module Admin
       assert_in_delta 0, offset, 1
     end
 
-    test "scrolls a table wider than its card instead of clipping it" do
-      page.driver.browser.manage.window.resize_to(390, 800)
+    test "sets each row as a block with its columns named on a phone" do
+      resize_to_phone
       visit admin_users_path
 
-      clipped = page.evaluate_script(<<~JS)
-        [...document.querySelectorAll("main *")].filter(e => getComputedStyle(e).overflowX === "hidden" && e.scrollWidth > e.clientWidth).length
-      JS
-      scrolls = page.evaluate_script(<<~JS)
-        (() => { const frame = document.querySelector("table").parentElement; return frame.scrollWidth > frame.clientWidth && getComputedStyle(frame).overflowX === "auto"; })()
-      JS
-
-      assert_equal 0, clipped
-      assert scrolls
+      assert_no_selector "thead"
+      assert_selector "tbody tr td span", text: AdminUser.human_attribute_name(:super_admin)
+      assert_equal 0, evaluate_script("(() => { const frame = document.querySelector('table').parentElement; return frame.scrollWidth - frame.clientWidth; })()")
+    ensure
+      page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
     end
 
     private
+
+    def resize_to_phone
+      page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 390, height: 800, deviceScaleFactor: 1, mobile: false)
+    end
 
     def line_counts(selector)
       page.evaluate_script(<<~JS)

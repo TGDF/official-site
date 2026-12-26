@@ -6,7 +6,8 @@ require "test_helper"
 # registry, so CSS gives the tokens their values and nothing else.
 class DesignSystem::StylesheetTest < ActiveSupport::TestCase
   STATEMENTS = /\A@(?:import|plugin|source|custom-variant)\s/
-  SCOPES = /\A(?:@theme inline|:root|\[data-theme(?:="[a-z]+")?\]|\[data-(?:tone|density)="[a-z]+"\])\z/
+  SCOPE = /\[data-theme(?:="[a-z]+")?\]|(?:\[data-theme="[a-z]+"\] )?\[data-(?:tone|density)="[a-z]+"\]/
+  SCOPES = /\A(?:@theme inline|:root|(?:#{SCOPE})(?:, (?:#{SCOPE}))*)\z/
   MEDIA = /\A@media \((?:prefers-reduced-motion: reduce|width >= 48rem)\)\z/
   UTILITIES = %w[duration-base prose-theme cut-fill-* cut-* cut-tl-* cut-br-* corner-tl-* corner-br-* hatch ribbon-* ribbon-corner-*].freeze
   # Markup the app does not render: rich text arrives wrapped in .trix-content.

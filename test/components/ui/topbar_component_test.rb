@@ -4,10 +4,10 @@ require "test_helper"
 
 module Ui
   class TopbarComponentTest < ViewComponent::TestCase
-    test "lines its content up at the end of the bar" do
+    test "draws its content in the colours of the year's dark bar" do
       render_inline(TopbarComponent.new) { "Menu" }
 
-      assert_equal look(:topbar), classes(page.find("header", text: "Menu"))
+      assert_equal look(:topbar), classes(page.find("header[data-tone=inverse]", text: "Menu"))
     end
 
     private

@@ -1,12 +1,12 @@
-<%= render Templates::ListComponent.new(title: Slider.model_name.human, description: t('admin.shared.index_description', model: Slider.model_name.human)) do |page| %>
+<%= render Templates::ListComponent.new(title: Slider.model_name.human, description: t('admin.shared.index_description', model: Slider.model_name.human), count: @sliders.size) do |page| %>
   <% if @sliders.empty? %>
     <% page.with_empty_state do |empty| %>
       <% empty.with_action(icon: 'plus', href: new_admin_slider_path) { t('admin.shared.new_title', model: Slider.model_name.human) } %>
       <%= t('admin.shared.empty', model: Slider.model_name.human) %>
     <% end %>
   <% else %>
+    <% page.with_action(icon: 'plus', href: new_admin_slider_path) { t('admin.shared.new_title', model: Slider.model_name.human) } %>
     <% page.with_table do |table| %>
-      <% table.with_column { '#' } %>
       <% table.with_column { Slider.human_attribute_name(:image) } %>
       <% table.with_column { Slider.human_attribute_name(:language) } %>
       <% table.with_column { Slider.human_attribute_name(:page) } %>
