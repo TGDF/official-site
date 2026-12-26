@@ -9,8 +9,8 @@ module Agenda
   # says so while it runs, and a break as a ruled line. One speaker comes with their title, several with
   # their names only; only an interpreted session names its languages. A `featured` session, one the
   # whole venue attends, adds its first speaker's picture and takes the reading size. The heading's link
-  # covers the card; the names of several speakers stay above it, each underlined under the pointer and
-  # opening their own page.
+  # covers the card; every speaker's name stays above it, underlined under the pointer and opening their
+  # own page.
   #
   # A slot shorter than `compact_below` minutes is `data-compact` and shows only its time and
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow

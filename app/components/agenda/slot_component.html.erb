@@ -17,7 +17,7 @@
       <% if speakers.any? %>
         <div>
           <%= render Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, tag: :p) do %>
-            <%= safe_join(speakers.map { |speaker| render(Ui::LinkComponent.new(href: speaker, underline: speakers.many? ? :hover : :none, tone: :inherit, class: ("relative" if speakers.many?))) { speaker.name } }, t(".separator")) %>
+            <%= safe_join(speakers.map { |speaker| render(Ui::LinkComponent.new(href: speaker, tone: :inherit, class: "relative")) { speaker.name } }, t(".separator")) %>
           <% end %>
           <% if speakers.one? && speakers.first.title.present? %>
             <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { speakers.first.title } %>

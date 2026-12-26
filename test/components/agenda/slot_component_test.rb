@@ -64,6 +64,12 @@ module Agenda
       assert_equal look(:surface, variant: :muted, padding: :xs, class: look(:agenda_slot)).split.sort, classes(page.find("article"))
     end
 
+    test "keeps one speaker's name a link of its own above the card's, as several speakers' are" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id)))
+
+      assert_selector "article p a.relative.hover\\:decoration-current:not([data-stretched])", text: speakers(:speaker).name
+    end
+
     test "shows the first speaker of a featured session" do
       speakers(:speaker).update!(avatar: fixture_file_upload("Aotoki.jpg"))
       with_request_url("/") { render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), featured: true)) }
