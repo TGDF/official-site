@@ -498,7 +498,7 @@
           "muted": "bg-muted text-foreground corner-br-border transition-fill @motion record-hover:corner-br-primary record-hover:corner-size-md @current_time",
           "status": "border-thin border-border bg-muted",
           "accent": "bg-secondary",
-          "brand": "bg-secondary cut-fill-background cut-br-md text-foreground shadow-accent",
+          "brand": "relative isolate text-foreground before:absolute before:top-4 before:-right-8 before:-bottom-4 before:left-8 before:-z-raised before:bg-secondary after:absolute after:inset-0 after:-z-raised after:cut-fill-background after:cut-br-md",
           "offset": "border-thin border-border bg-background shadow-offset",
           "offset_accent": "border-thin border-border bg-background shadow-accent"
         },
@@ -978,7 +978,7 @@
     },
     "navigation": {
       "slots": {
-        "header": "sticky top-0 z-sticky bg-background text-foreground",
+        "header": "sticky top-0 z-sticky -mb-px bg-background text-foreground",
         "bar": [{ "ref": "container" }, "group/menu flex items-center gap-4 py-2"],
         "logo": "flex h-site-logo-height items-center",
         "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex max-xl:transition max-xl:duration-base max-xl:ease-base max-xl:data-starting-style:flex max-xl:data-ending-style:flex max-xl:data-starting-style:opacity-0 max-xl:data-ending-style:opacity-0 max-xl:data-starting-style:-translate-y-2 max-xl:data-ending-style:-translate-y-2 xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
@@ -1034,14 +1034,14 @@
       }
     },
     "callout": {
-      "base": [{ "ref": "container" }, "relative z-raised mb-12 md:-mt-16 md:mb-16"],
+      "base": [{ "ref": "container" }, "relative z-raised mb-12 md:mb-16"],
       "slots": {
         "panel": "-ml-4 mr-2 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
       },
       "variants": {
         "overlap": {
-          "sm": "max-md:-mt-4",
-          "md": "max-md:-mt-8"
+          "sm": "-mt-4 md:-mt-16",
+          "md": "-mt-12 md:-mt-24"
         }
       },
       "defaults": {

@@ -238,7 +238,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Menu, popover, carried copy | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
-| A page's title over its slides | `surface` `brand` | The year's dark colour without its bottom right corner, on a bright plate shifted by 32px and 16px (`shadow-accent`) |
+| A page's title over its slides | `surface` `brand` | The year's dark colour without its bottom right corner, on a bright plate shifted by 32px and 16px, each a layer of its own so neither shows at the other's edge |
 | Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px, 8px on a phone so it stays off the screen's edge (`shadow-offset`) |
 | Alert | `surface` `status` | `muted` in its tone's tint, a `border` edge |
 | The call for proposals' form | `surface` `offset_accent` | As `offset`, on the year's bright plate (`shadow-accent`) |
