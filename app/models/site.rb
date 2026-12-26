@@ -8,7 +8,7 @@ class Site < ApplicationRecord
   has_rich_text :cfp_description
 
   has_one_image :logo, variants: ImageVariants::SITE_LOGO, default: "logo.png"
-  has_one_image :figure, variants: ImageVariants::SITE_FIGURE, default: "about/about-img.jpg"
+  has_one_image :figure, variants: ImageVariants::SITE_FIGURE
 
   SiteOption.each do |option|
     store_attribute :options, option[:name], option[:type]

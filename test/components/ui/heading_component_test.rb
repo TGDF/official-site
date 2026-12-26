@@ -21,6 +21,12 @@ module Ui
       assert_selector "h3.text-heading-sm.text-primary.text-center.truncate"
     end
 
+    test "takes the muted tone" do
+      render_inline(HeadingComponent.new(level: 3, size: :sm, tone: :muted)) { "Not announced yet" }
+
+      assert_selector "h3.text-heading-sm.text-muted-foreground"
+    end
+
     test "takes only layout from the caller" do
       assert_raises(DesignSystem::Registry::Error) do
         render_inline(HeadingComponent.new(level: 2, size: :md, class: "my-8")) { "Title" }

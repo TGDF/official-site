@@ -28,6 +28,14 @@ module Ui
       assert_selector "span.corner-tl-md.self-start > img.cut-tl-md:not(.self-start)[alt='Speaker']"
     end
 
+    test "hatches the box its picture will take until there is one" do
+      render_inline(ImageComponent.new(record: Speaker.new, field: :avatar, variant: :v1, width: :full, cut: :md, alt: "Speaker"))
+
+      assert_no_selector "img"
+      assert_selector "span.corner-tl-md > svg[data-empty][aria-hidden='true'][width='384'][height='384'].w-full.h-auto.cut-tl-md"
+      assert_includes rendered_content, 'viewBox="0 0 384 384"'
+    end
+
     test "gives a fitted variant no fixed box" do
       render_inline(ImageComponent.new(record: sites(:main), field: :logo, variant: :default))
 

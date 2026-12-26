@@ -24,5 +24,11 @@ module Ui
     def default(width: :auto, cut: :none, tone: :default)
       render(Ui::ImageComponent.new(record: with_image(Speaker.new, :avatar), field: :avatar, variant: :v1, width: width.to_sym, cut: cut.to_sym, tone: tone.to_sym))
     end
+
+    # A record still without its picture: the box it will take, hatched, at the site figure's 16:9.
+    # @param cut select {{ DesignSystem.registry.values(:image, :cut) }}
+    def empty(cut: :lg)
+      render(Ui::ImageComponent.new(record: Site.new, field: :figure, variant: :default, width: :full, cut: cut.to_sym))
+    end
   end
 end

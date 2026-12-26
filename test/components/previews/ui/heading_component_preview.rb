@@ -2,7 +2,8 @@
 
 module Ui
   # @logical_path atoms
-  # A heading at one of four sizes, in the text's colour or the primary one. The caller aligns,
+  # A heading at one of four sizes, in the text's colour, the primary one or the muted one of what is
+  # not announced yet. The caller aligns,
   # truncates or hides it.
   #
   # - Level: Atom

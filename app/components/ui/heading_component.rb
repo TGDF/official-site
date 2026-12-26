@@ -2,7 +2,7 @@
 
 module Ui
   # A heading, sized by what it names: a front page at its top (`display`), a page (`lg`), a part of the page (`md`) or one record
-  # (`sm`). The caller names its level in the page outline, and places, aligns or hides it
+  # (`sm`). `tone: :muted` names what is not announced yet. The caller names its level in the page outline, and places, aligns or hides it
   # through `class:`.
   class HeadingComponent < ViewComponent::Base
     include LooksHelper

@@ -140,6 +140,7 @@
         },
         "tone": {
           "inherit": null,
+          "muted": "text-muted-foreground",
           "primary": "text-primary"
         }
       },
@@ -278,7 +279,7 @@
       }
     },
     "image": {
-      "base": "block h-auto",
+      "base": "block h-auto data-empty:bg-muted data-empty:hatch",
       "slots": {
         "frame": "block"
       },
