@@ -285,10 +285,10 @@ An earlier year's slides stay off the ratios, because its key visuals are drawn 
 
 ## Themes
 
-A theme is a palette: the five colours a year may change. A year is a dark colour, `brand`, and a bright one, `secondary`. The admin is one more palette: it takes the year's two colours for its bar and the current item, and keeps its own black for actions and links.
+A theme is a palette: the four colours a year may change. A year is a dark colour, `brand`, and a bright one, `secondary`. The admin is one more palette: it takes the year's two colours for its bar and the current item, and keeps its own black for actions and links.
 
 ```css
-[data-theme="front"] { --theme-brand: var(--color-red-500); }
+[data-theme="front"] { --theme-brand: #262626; --theme-secondary: #ffc340; }
 [data-theme="admin"] { --theme-brand: #262626; }
 ```
 
@@ -303,7 +303,7 @@ A `data-tone` gives one region its own colours, so every atom in it keeps its de
 | `inverse` | `background` | The brand |
 | `inverse` | `foreground`, `muted-foreground`, `border`, `input`, `link` | The brand's foreground |
 | `inverse` | `primary`, `primary-hover` | The secondary colour; the brand's foreground |
-| `inverse` | `muted` | The brand's hover colour |
+| `inverse` | `muted` | The brand with 8% of its foreground |
 | `inverse` | `muted-hover` | The brand with 15% of its foreground, so it shows in every year |
 | `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
 | `default` | Every slot above | The page's own again |
@@ -312,15 +312,15 @@ The `Strip` atom and the `Topbar` set `inverse`, so a primary button on the stri
 
 ### Site Palette
 
-Each year may set five slots of its own in the admin's 佈景 section, so its colours follow its key visual. `<body>` carries them on both sites as an inline style, which outranks the theme and reaches every slot derived from them.
+Each year may set four slots of its own in the admin's 佈景 section, so its colours follow its key visual. `<body>` carries them on both sites as an inline style, which outranks the theme and reaches every slot derived from them.
 
 | Site option | Slot |
 |---|---|
-| `theme_brand`, `theme_brand_hover` | `--theme-brand`, `--theme-brand-hover` |
+| `theme_brand` | `--theme-brand` |
 | `theme_on_brand` | `--theme-on-brand` |
 | `theme_secondary`, `theme_secondary_foreground` | `--theme-secondary`, `--theme-secondary-foreground` |
 
-A colour is a hex, the only form the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` is the front theme, each Tailwind colour fitted to sRGB as browsers fit it. Every year stores its colours, and a new one takes the default on its first options save. A later default so leaves past years as they were shown.
+A colour is a hex, the only form the site accepts, so a value cannot carry other CSS. `config/theme_presets.yml` names whole palettes an admin applies at once. Its `default` is the front theme, a black and a yellow no year owns, so a year still to choose its colours is plain to see. Every year stores its colours, and a new one takes the default on its first options save. A later default so leaves past years as they were shown.
 
 ## Looks
 
@@ -715,7 +715,7 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
 | Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
-| Palette | A preset button, or the hover suggestion button | Every picker's value, or the hover picker's |
+| Palette | A preset button | Every picker's value |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |

@@ -1,9 +1,8 @@
 # The front theme's colour presets an admin may apply to a year (docs/design-system.md#themes).
-# Each names a hex for every theme option; `default` is the front theme in theme.css, each Tailwind
-# colour fitted to sRGB as browsers fit it.
+# Each names a hex for every theme option; `default` is the front theme in theme.css, a black and a yellow
+# no year owns, so a year still to choose its colours is plain to see.
 default:
-  brand: "#fb2c36"
-  brand_hover: "#e7000b"
+  brand: "#262626"
   on_brand: "#ffffff"
-  secondary: "#1e2939"
-  secondary_foreground: "#ffffff"
+  secondary: "#ffc340"
+  secondary_foreground: "#111111"

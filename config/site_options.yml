@@ -56,8 +56,6 @@ default: &default
   theme:
     - name: brand
       type: string
-    - name: brand_hover
-      type: string
     - name: on_brand
       type: string
     - name: secondary

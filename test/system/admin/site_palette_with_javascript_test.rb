@@ -13,19 +13,9 @@ module Admin
       click_on "更新網站", match: :first
 
       assert_current_path edit_admin_options_path
-      assert_equal "#1e2939", color("site_theme_secondary")
-      assert_equal "#e7000b", color("site_theme_brand_hover")
+      assert_equal "#ffc340", color("site_theme_secondary")
       visit root_path
-      assert_selector "body[style*='--theme-secondary: #1e2939'][style*='--theme-on-brand: #ffffff']"
-    end
-
-    test "suggests the hover colour from the brand colour when asked, never while it is picked" do
-      visit edit_admin_options_path
-      set_color "site_theme_brand", "#3b82f6"
-
-      assert_equal "#e7000b", color("site_theme_brand_hover")
-      click_on "依品牌色建議滑過色"
-      assert_equal "#286fe1", color("site_theme_brand_hover")
+      assert_selector "body[style*='--theme-secondary: #ffc340'][style*='--theme-on-brand: #ffffff']"
     end
 
     private

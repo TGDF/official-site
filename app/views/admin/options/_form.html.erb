@@ -73,7 +73,6 @@
               <%= t('admin.options.form.apply_preset', name: t("admin.options.form.presets.#{preset.name}")) %>
             <% end %>
           <% end %>
-          <%= render(Ui::ButtonComponent.new(variant: :outline, size: :sm, data: { action: "palette#suggest" })) { t('admin.options.form.suggest_hovers') } %>
         <% end %>
         <% defaults = ThemePreset.find(ThemePreset::DEFAULT).options %>
         <% Site::THEME_COLORS.each do |name| %>

@@ -396,17 +396,15 @@
 /* The palettes: the front's own, which a year may replace, and the admin's. The admin keeps its actions
    black in every year, its page has a wider edge, and its parts have no cut corners. */
 [data-theme="front"] {
-  --theme-brand: var(--color-red-500);
-  --theme-on-brand: var(--color-white);
-  --theme-brand-hover: var(--color-red-600);
-  --theme-secondary: var(--color-gray-800);
-  --theme-secondary-foreground: var(--color-white);
+  --theme-brand: #262626;
+  --theme-on-brand: #ffffff;
+  --theme-secondary: #ffc340;
+  --theme-secondary-foreground: #111111;
 }
 
 [data-theme="admin"] {
   --theme-brand: #262626;
   --theme-on-brand: var(--color-white);
-  --theme-brand-hover: #525252;
   --theme-secondary: var(--color-white);
   --theme-secondary-foreground: #111;
   --theme-gutter: 1.5rem;
@@ -441,7 +439,7 @@
   --theme-primary-hover: var(--theme-on-brand);
   --theme-primary-hover-foreground: var(--theme-brand);
   --theme-link: var(--theme-on-brand);
-  --theme-muted: var(--theme-brand-hover);
+  --theme-muted: color-mix(in oklab, var(--theme-brand) 92%, var(--theme-on-brand));
   --theme-muted-foreground: var(--theme-on-brand);
   --theme-muted-hover: color-mix(in oklab, var(--theme-brand) 85%, var(--theme-on-brand));
   --theme-border: var(--theme-on-brand);
