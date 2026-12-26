@@ -1037,7 +1037,7 @@
     "callout": {
       "base": [{ "ref": "container" }, "relative z-raised mb-12 md:mb-16"],
       "slots": {
-        "panel": "-ml-4 mr-2 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
+        "panel": "-ml-4 mr-4 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
       },
       "variants": {
         "overlap": {
