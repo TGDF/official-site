@@ -1109,7 +1109,7 @@
         "panel": "relative -mt-16 ml-8 flex flex-col lg:ml-auto lg:w-1/2",
         "label": "-mt-3 -ml-2 self-start",
         "title": "p-6 lg:p-12",
-        "content": "mt-12"
+        "content": "mt-12 lg:mt-16 lg:ml-32"
       }
     },
     "profile": {

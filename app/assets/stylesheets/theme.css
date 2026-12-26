@@ -205,9 +205,9 @@
 }
 
 @utility slide-crop-top {
-  top: -45%;
+  top: min(-45%, -16cqw);
   left: min(-12%, 62cqw - 153cqh);
-  height: 260%;
+  height: max(260%, 93cqw);
   min-width: 112%;
 }
 
