@@ -51,6 +51,15 @@ class SessionItemComponentTest < ViewComponent::TestCase
     assert_not_includes markdown, "201"
   end
 
+  test "names every language a session can be given in" do
+    Session.languages.each_key do |language|
+      @session.language = language
+      markdown = ApplicationController.new.tap { it.request = vc_test_request }.render_to_string(SessionItemComponent.new(session: @session), formats: :md, layout: false)
+
+      assert_match(/^- 語言: \p{Han}+/, markdown)
+    end
+  end
+
   test "names its languages and how it is interpreted" do
     @session.assign_attributes(language: "EN", translated_language: "ZH", translated_type: "subtitle")
     render_inline(SessionItemComponent.new(session: @session))

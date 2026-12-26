@@ -2,6 +2,7 @@ zh-TW:
   lang:
     en: 英文
     jp: 日文
+    kr: 韓文
     zh: 中文
   in_language: 語言
   rooms: 場地
@@ -17,6 +18,7 @@ en:
   lang:
     en: English
     jp: Japanese
+    kr: Korean
     zh: Mandarin/Chinese
   in_language: Language
   rooms: Rooms
