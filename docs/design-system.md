@@ -214,15 +214,17 @@ A fill is a gradient, not a clipped box, so a focus outline stays whole.
 
 ### Motion
 
-Motion shows what answers the pointer and where a part came from. Every movement takes 150ms on one curve, which the fragment `@eased` sets. Tailwind has no namespace for durations, so `duration-base` reads `--motion-duration`, `0ms` under `prefers-reduced-motion`.
+Motion shows what answers the pointer and where a part came from. Every movement takes 150ms on one curve, which the fragment `@motion` sets. Tailwind has no namespace for durations, so `duration-base` reads `--motion-duration`, `0ms` under `prefers-reduced-motion`.
 
 | Movement | Utility | Used by |
 |---|---|---|
 | A colour fades | `transition-colors` | A link, a quiet button, a menu entry |
 | A bright fill crosses along the 45-degree slant | `sweep-*` with `sweep-full` | The primary button, the bar naming a speaker |
 | A corner's mark grows and turns to the primary colour | `corner-size-*` | A quiet surface holding a record |
+| A line draws itself under a label | `sweep-line-*` with `sweep-full` | An entry of the front's header |
+| A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |
 
-A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant.
+A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, which the `transit` variant reads, and ui-sdk waits for it before hiding the part.
 
 ### Surfaces
 
@@ -379,7 +381,8 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | Fragment | State | Set by |
 |---|---|---|
 | `focus`, `disabled`, `invalid` | Keyboard focus; unavailable; failed validation | `:focus-visible`, `disabled`, `aria-invalid` |
-| `eased` | The time and curve of every movement | — |
+| `motion` | The time and curve of every movement | — |
+| `fade`, `slide_down`, `slide_up`, `slide_left` | Opening or closing | `data-starting-style`, `data-ending-style` |
 | `hover`, `quiet` | Under the pointer | `:hover` |
 | `highlighted`, `selected` | Under keys in a list; chosen | `data-highlighted`, `aria-selected` |
 | `current` | The current page or item | `aria-current` |

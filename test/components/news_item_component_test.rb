@@ -23,10 +23,12 @@ class NewsItemComponentTest < ViewComponent::TestCase
     assert_selector "time[datetime]", text: "8/31"
   end
 
-  test "keeps the picture's link out of the tab order, leaving one link per entry" do
+  test "stretches its one link, the title, over the entry and its picture" do
     render_item(create_news(title: "報名即將開始"))
 
-    assert_selector "a[tabindex='-1'][aria-hidden='true'] > img[width='640'][height='360']"
+    assert_selector "article.relative a", count: 1
+    assert_selector "a[data-stretched]", text: "報名即將開始"
+    assert_selector "article img[width='640'][height='360']"
   end
 
   test "adds an excerpt in plain text to the featured entry only" do

@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # A news entry in a list: its picture, and its date and title on a panel over the picture's corner. The
-# featured one, first in its list, is larger and adds an excerpt. The picture repeats the title's link for
-# pointer users only, so keyboard and screen reader users meet one link per entry.
+# featured one, first in its list, is larger and adds an excerpt. The title's link covers
+# the entry, so all of it opens the news.
 class NewsItemComponent < ViewComponent::Base
   include LooksHelper
 

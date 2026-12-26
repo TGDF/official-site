@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# A speaker card on the speakers page: the avatar under a bar with the name linking to the speaker,
-# then the speaker's title. The avatar repeats the name's link for pointer
-# users only, so keyboard and screen reader users meet one link per speaker.
+# A speaker card on the speakers page: the avatar under a bar with the speaker's name,
+# then the speaker's title. The name's link covers the card, so all of it opens the speaker and
+# turns the bar bright under the pointer.
 class SpeakerItemComponent < ViewComponent::Base
   include LooksHelper
 

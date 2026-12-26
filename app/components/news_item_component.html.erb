@@ -1,13 +1,13 @@
 <% cache [I18n.locale, @heading_level, @featured, @news] do %>
   <article class="<%= look(:news_item, **@axes) %>">
-    <%= link_to url_for(@news), class: look(:news_item, :picture, **@axes), tabindex: -1, aria: { hidden: true } do %>
+    <div class="<%= look(:news_item, :picture, **@axes) %>">
       <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: @featured ? :large : :thumb, width: :full) %>
-    <% end %>
+    </div>
     <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:news_item, :panel, **@axes)) do %>
       <%= render(Ui::RibbonComponent.new(tag: :time, datetime: created_at.iso8601, class: look(:news_item, :label))) { l(created_at, format: t(".date")) } %>
       <div class="<%= look(:news_item, :body, **@axes) %>">
         <%= render(Ui::HeadingComponent.new(level: @heading_level, size: @featured ? :md : :sm)) do %>
-          <%= render(Ui::LinkComponent.new(href: url_for(@news), underline: :none, tone: :inherit)) { @news.title } %>
+          <%= render(Ui::LinkComponent.new(href: url_for(@news), underline: :none, tone: :inherit, stretched: true)) { @news.title } %>
         <% end %>
         <% if @featured %>
           <%= render(Ui::TextComponent.new(tag: :p, size: :md)) { excerpt } %>

@@ -9,22 +9,17 @@ class SpeakerItemComponentTest < ViewComponent::TestCase
     assert_link "詹承翰"
   end
 
-  test "links the speaker avatar" do
-    render_speaker create_speaker("詹承翰")
-
-    assert_selector "a img"
-  end
-
   test "fills the card's width with the avatar" do
     render_speaker create_speaker("詹承翰")
 
     assert_selector "img.w-full[width='384'][height='384']"
   end
 
-  test "keeps the avatar link out of the tab order, leaving one link per speaker" do
+  test "stretches its one link, the name, over the card" do
     render_speaker create_speaker("詹承翰")
 
-    assert_selector "a[tabindex='-1'][aria-hidden='true'] img"
+    assert_selector "article.relative a", count: 1
+    assert_selector "a[data-stretched]", text: "詹承翰"
   end
 
   test "shows the given speaker title" do
