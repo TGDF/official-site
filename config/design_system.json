@@ -200,6 +200,7 @@
           "hover": "underline decoration-transparent hover:decoration-current",
           "always": "underline hover:decoration-thick",
           "quiet": "underline decoration-input hover:decoration-foreground",
+          "sweep": "inline-block pb-2 transition-fill @motion sweep-line-primary hover:sweep-full",
           "none": null
         },
         "stretched": {
@@ -980,7 +981,7 @@
         "header": "sticky top-0 z-sticky bg-background text-foreground",
         "bar": [{ "ref": "container" }, "group/menu flex items-center gap-4 py-2"],
         "logo": "flex h-site-logo-height items-center",
-        "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
+        "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex max-xl:transition max-xl:duration-base max-xl:ease-base max-xl:data-starting-style:flex max-xl:data-ending-style:flex max-xl:data-starting-style:opacity-0 max-xl:data-ending-style:opacity-0 max-xl:data-starting-style:-translate-y-2 max-xl:data-ending-style:-translate-y-2 xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
         "items": "flex flex-col max-xl:px-gutter max-xl:pt-4 xl:flex-row",
         "actions": "flex flex-wrap items-center gap-4 max-xl:px-gutter max-xl:py-6 xl:ml-auto xl:flex-nowrap",
         "visual": "relative min-h-32 flex-1 xl:hidden"

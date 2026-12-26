@@ -1,5 +1,5 @@
 <% cache [I18n.locale, @item] do %>
-  <%= render Ui::LinkComponent.new(href: url, underline: :none, target: "_blank", class: "inline-block") do %>
+  <%= render Ui::LinkComponent.new(href: url, tone: :monochrome, underline: :sweep, target: "_blank") do %>
     <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
   <% end %>
 <% end %>

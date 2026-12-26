@@ -222,9 +222,9 @@ Motion shows what answers the pointer and where a part came from. Every movement
 | An underline thickens | `decoration-thick` | A link inside a sentence, rich text included, as a dark year's colour is near the text's own |
 | A bright fill crosses along the 45-degree slant | `sweep-*` with `sweep-full` | The primary button, the bar naming a speaker or a game |
 | A corner's mark grows and turns to the primary colour | `corner-size-*` | A quiet surface holding a record |
-| A line draws itself under a label | `sweep-line-*` with `sweep-full` | An entry of the front's header |
+| A line draws itself under a label or a logo | `sweep-line-*` with `sweep-full` | An entry of the front's header, a partner's logo |
 | The checked fill slides to the option picked | `transition-all` | A segmented control |
-| A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |
+| A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog, toast and the front's menu on a phone |
 
 A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant, under the pointer and the keyboard alike. A link inside it stays above the title's and answers too, while the record keeps its own answer. A game's text has several links, so its title covers only its picture and name. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, and ui-sdk waits for the last before hiding the part.
 
