@@ -219,7 +219,7 @@ Motion shows what answers the pointer and where a part came from. Every movement
 | Movement | Utility | Used by |
 |---|---|---|
 | A colour fades | `transition-colors` | A link, a quiet button, a menu entry |
-| A bright fill crosses along the 45-degree slant | `sweep-*` with `sweep-full` | The primary button, the bar naming a speaker |
+| A bright fill crosses along the 45-degree slant | `sweep-*` with `sweep-full` | The primary button, the bar naming a speaker or a game |
 | A corner's mark grows and turns to the primary colour | `corner-size-*` | A quiet surface holding a record |
 | A line draws itself under a label | `sweep-line-*` with `sweep-full` | An entry of the front's header |
 | A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |

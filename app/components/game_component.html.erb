@@ -1,7 +1,7 @@
 <article class="<%= look(:game) %>">
-  <%= thumbnail_image %>
+  <%= render Ui::ImageComponent.new(record: @game, field: :thumbnail, variant: :thumb, width: :full, cut: :md) %>
   <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:game, :name)) do %>
-    <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, **test_id("game-name"))) { name } %>
+    <%= render(Ui::HeadingComponent.new(level: 3, size: :sm, **test_id("game-name"))) { title } %>
   <% end %>
   <%= render Ui::SurfaceComponent.new(variant: :muted, class: look(:game, :body)) do %>
     <div class="<%= look(:game, :credits) %>">
@@ -11,7 +11,7 @@
       <% end %>
     </div>
     <% if description.present? %>
-      <%= render Ui::ProseComponent.new(**test_id("game-description")) do %>
+      <%= render Ui::ProseComponent.new(class: look(:game, :description), **test_id("game-description")) do %>
         <%= description %>
       <% end %>
     <% end %>

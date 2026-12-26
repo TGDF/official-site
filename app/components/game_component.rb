@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
-# A game card: its picture under a bar naming it, then its team, video and description. The picture and team link to the game's
-# website, its label to the video it has; the team of a game without a website is muted text.
+# A game card: its picture under a bar naming it, then its team, video and description. Its name's link
+# covers the card and opens the game's website, which the team links to as well; the video keeps its own
+# link above it. A game without a website links nowhere but its video, and its team is muted text.
 class GameComponent < ViewComponent::Base
   include ViewComponent::Translatable
   include LooksHelper
@@ -13,14 +14,11 @@ class GameComponent < ViewComponent::Base
     @game = game
   end
 
-  def thumbnail_image
-    image = render(Ui::ImageComponent.new(record: @game, field: :thumbnail, variant: :thumb, width: :full, cut: :md,
-                                          alt: website.present? ? name : ""))
-    return image if website.blank?
+  # The game's name, whose link covers the card when the game has a website.
+  def title
+    return name if website.blank?
 
-    tag.div(class: "flex") do
-      render(Ui::LinkComponent.new(href: website, underline: :none, target: "_blank", rel: "noopener", class: "inline-block w-full")) { image }
-    end
+    render(Ui::LinkComponent.new(href: website, underline: :none, tone: :plain, stretched: true, target: "_blank", rel: "noopener", class: look(:game, :link))) { name }
   end
 
   # A credit, linked when the game has its address.
@@ -28,7 +26,7 @@ class GameComponent < ViewComponent::Base
     render(Ui::TextComponent.new(size: :sm)) do
       next label if link.blank?
 
-      render(Ui::LinkComponent.new(href: link, underline: :always, target: "_blank", rel: "noopener")) { label }
+      render(Ui::LinkComponent.new(href: link, underline: :always, target: "_blank", rel: "noopener", class: look(:game, :credit))) { label }
     end
   end
 end

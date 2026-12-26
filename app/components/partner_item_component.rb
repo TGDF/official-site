@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# A partner in its level: its logo in a frame hung off the corner of a quiet card, its name linking to the
-# partner and its description. A `wide` one takes the level's whole row, its logo beside its text.
+# A partner in its level: its logo in a frame hung off the corner of a quiet card, its name and its description.
+# The name's link covers the card, under any link of the description. A `wide` one takes the level's whole row, its logo beside its text.
 class PartnerItemComponent < ViewComponent::Base
   include LooksHelper
 

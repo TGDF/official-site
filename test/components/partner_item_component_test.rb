@@ -3,17 +3,17 @@
 require "test_helper"
 
 class PartnerItemComponentTest < ViewComponent::TestCase
-  test "draws the partner logo at its variant size, its link out of the tab order" do
+  test "draws the partner logo at its variant size" do
     render_item
 
     assert_selector "img[width='288'][height='128']"
-    assert_selector "a[tabindex='-1'][aria-hidden='true'] > img"
   end
 
-  test "links the partner name" do
+  test "stretches its one link, the name, over the card" do
     render_item
 
-    assert_link "唯晶科技"
+    assert_selector "article.relative a", count: 1
+    assert_selector "a[data-stretched]", text: "唯晶科技"
   end
 
   test "leaves out the description a partner does not have" do
