@@ -19,6 +19,13 @@ module Ui
       assert_selector "tr[data-disabled]"
     end
 
+    test "heads a group of rows across the table with its count" do
+      render_inline(TableGroupComponent.new(columns: 3, count: "2 場")) { "Day 1" }
+
+      assert_selector "tr > th[colspan='3'][scope=colgroup]", text: "Day 1"
+      assert_selector "th > span", text: "2 場"
+    end
+
     test "names a value's column beside it below md, unless there is no value" do
       render_inline(TableCellComponent.new(label: "Author")) { "admin" }
 

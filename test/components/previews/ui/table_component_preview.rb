@@ -22,6 +22,11 @@ module Ui
       render_with_template(locals: { weight: weight.to_sym, disabled: })
     end
 
+    # The sessions: rows in groups, one for each day.
+    def grouped
+      render_with_template
+    end
+
     # The news: a long Chinese title that wraps inside its column.
     def long_title
       render_with_template

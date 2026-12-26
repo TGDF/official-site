@@ -9,7 +9,7 @@
   <% end %>
   <% if @speaker.title.present? %>
     <div class="<%= look(:speaker_item, :title) %>">
-      <%= render Ui::SeparatorComponent.new(tone: :secondary, orientation: :vertical, class: "h-auto") %>
+      <%= render Ui::SeparatorComponent.new(tone: :secondary, orientation: :vertical) %>
       <%= render(Ui::TextComponent.new(size: :sm)) { @speaker.title } %>
     </div>
   <% end %>

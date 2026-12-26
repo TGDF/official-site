@@ -20,8 +20,14 @@ class Speaker < ApplicationRecord
   # A speaker's page: their description and each of their sessions in detail.
   scope :with_session_details, -> { includes(:rich_text_translations, sessions: Session::DETAILS).strict_loading }
 
+  # The admin's list: each speaker with their picture and when their sessions run.
+  scope :with_schedule, -> { with_attached_avatar.includes(sessions: { slot: :day }).strict_loading }
+
   validates :name, :slug, :description, presence: true
   validates_uniqueness_to_tenant :slug
+
+  # Their sessions in the order they run, those without a slot last.
+  def schedule = sessions.partition(&:slot).flat_map { it.sort_by(&:schedule_order) }
 
   # FriendlyId clears the slug on dup; a copy keeps it so a clash with this year's
   # speakers fails instead of minting a new one.

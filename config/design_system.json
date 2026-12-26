@@ -157,6 +157,7 @@
         },
         "weight": {
           "normal": null,
+          "regular": "font-regular",
           "strong": "font-semibold"
         }
       },
@@ -317,7 +318,7 @@
         },
         "orientation": {
           "horizontal": null,
-          "vertical": "h-full border-t-0"
+          "vertical": "h-auto self-stretch border-t-0"
         }
       },
       "compound": [
@@ -470,7 +471,8 @@
           "muted": "bg-muted text-foreground corner-br-border @current_time",
           "accent": "bg-secondary",
           "brand": "bg-secondary cut-fill-background cut-br-md text-foreground shadow-accent",
-          "offset": "border-thin border-border bg-background shadow-offset"
+          "offset": "border-thin border-border bg-background shadow-offset",
+          "offset_accent": "border-thin border-border bg-background shadow-accent"
         },
         "padding": {
           "none": null,
@@ -602,6 +604,13 @@
         "weight": "normal"
       }
     },
+    "table_group": {
+      "base": "block border-b-thin border-border bg-muted md:table-row",
+      "slots": {
+        "count": "ml-3",
+        "cell": "block px-4 py-2 text-left text-body-sm font-semibold md:table-cell"
+      }
+    },
     "table_header_cell": {
       "base": "whitespace-nowrap px-4 py-2 text-left text-body-sm font-semibold text-muted-foreground"
     },
@@ -664,6 +673,11 @@
           "8": "gap-8",
           "12": "gap-12",
           "16": "gap-16"
+        },
+        "stagger": {
+          "none": null,
+          "3": "*:relative gap-y-12 lg:gap-y-16 lg:pb-16 lg:*:nth-[3n+2]:top-16",
+          "5": "*:relative pb-12 max-lg:*:even:top-8 lg:*:nth-[5n+2]:top-12 lg:*:nth-[5n+4]:top-12"
         }
       }
     },
@@ -764,13 +778,15 @@
     },
     "agenda_editor": {
       "slots": {
+        "layout": "flex flex-col gap-4 md:flex-row md:items-start",
+        "canvas": "min-w-0 overflow-x-auto md:flex-1",
         "tray": [
           {
             "ref": "surface",
             "variant": "outline",
             "padding": "sm"
           },
-          "border-dashed @drop_target sticky top-4 flex max-h-screen w-3xs shrink-0 flex-col gap-2 overflow-y-auto group"
+          "border-dashed @drop_target flex max-h-32 shrink-0 flex-col gap-2 overflow-y-auto group md:sticky md:top-4 md:max-h-screen md:w-3xs"
         ],
         "room_column": "col-(--column) row-start-1 flex items-center mx-px mb-2 gap-1",
         "room": [
@@ -792,9 +808,9 @@
           "border-dashed @drop_target pointer-events-none col-(--column) row-(--row) m-px"
         ],
         "hold": "flex-1 min-h-4",
-        "edge_x": "absolute inset-y-0 w-2",
-        "edge_y": "absolute inset-x-0 bottom-0 h-2",
-        "slot": "relative overflow-hidden col-(--column) row-(--row) m-px @resized @moved",
+        "edge_x": "absolute inset-y-0 w-2 max-md:touch-auto!",
+        "edge_y": "absolute inset-x-0 bottom-0 h-2 max-md:touch-auto!",
+        "slot": "relative overflow-hidden col-(--column) row-(--row) m-px @resized @moved max-md:touch-auto",
         "session": [
           {
             "ref": "surface",
@@ -946,7 +962,10 @@
         "body": [{ "ref": "container" }, "relative -mt-16 lg:col-start-1 lg:row-start-1 lg:mt-0 lg:pt-32"],
         "panel": "lg:w-1/2",
         "title": "-mt-4 -ml-2 flex lg:-ml-8",
-        "prose": "p-6 lg:p-12"
+        "prose": "p-6 lg:p-12",
+        "split": [{ "ref": "container" }, "mt-16 first:mt-0 lg:mt-24 lg:grid lg:grid-cols-3 lg:items-start lg:gap-12"],
+        "text": "flex flex-col gap-4 not-first:mt-6 lg:col-span-2 lg:col-start-2 lg:not-first:mt-0",
+        "notice": "px-6 lg:px-8"
       }
     },
     "breadcrumb": {
@@ -1052,6 +1071,15 @@
       "slots": {
         "title": "-ml-2 flex min-w-0",
         "rule": "flex-1"
+      },
+      "variants": {
+        "rule": {
+          "always": null,
+          "narrow": { "rule": "lg:hidden" }
+        }
+      },
+      "defaults": {
+        "rule": "always"
       }
     },
     "row_actions": {
@@ -1071,7 +1099,7 @@
     },
     "proposal_form": {
       "slots": {
-        "body": [{ "ref": "container" }, "py-8"]
+        "panel": "mr-8 mb-4"
       }
     },
     "shell": {
@@ -1117,13 +1145,13 @@
       }
     },
     "profile": {
-      "base": [{ "ref": "container" }, "my-8"],
+      "base": [{ "ref": "container" }, "relative z-raised -mt-12 flex flex-col items-start md:-mt-24 lg:flex-row"],
       "slots": {
-        "row": "flex flex-col lg:flex-row lg:gap-8",
-        "media": "lg:w-1/4",
-        "main": "flex-1",
-        "name": "my-2",
-        "description": "my-4",
+        "media": "relative z-raised w-2/3 max-w-sm shrink-0",
+        "panel": "-mt-12 ml-4 w-full max-w-full self-stretch px-4 pt-4 pb-6 max-lg:w-auto lg:mt-32 lg:-ml-8 lg:min-w-0 lg:flex-1 lg:pt-8 lg:pr-12 lg:pb-12 lg:pl-16",
+        "name": "relative z-raised -ml-8 w-fit max-w-full px-4 lg:-mt-16 lg:-ml-24 lg:px-8",
+        "title": "mt-4 flex gap-3 lg:mt-6",
+        "description": "mt-4 lg:mt-6",
         "sessions": [{ "ref": "container" }, "my-16 flex flex-col gap-8"],
         "sessions_list": "flex flex-col gap-12"
       }

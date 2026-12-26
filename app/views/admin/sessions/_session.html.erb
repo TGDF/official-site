@@ -1,7 +1,21 @@
+<%# locals: (session:, room_count:) %>
+<% slot = session.slot %>
 <%= render Ui::TableRowComponent.new do %>
+  <%= render Ui::TableCellComponent.new(label: t('admin.sessions.index.time')) do %>
+    <% if slot %>
+      <span class="whitespace-nowrap"><%= slot.period %></span>
+    <% else %>
+      <%= render(Ui::TextComponent.new(tone: :warning, weight: :strong)) { t('admin.shared.unscheduled') } %>
+    <% end %>
+  <% end %>
   <%= render Ui::TableCellComponent.new(weight: :strong) do %>
     <%= render(Ui::LinkComponent.new(href: edit_admin_session_path(session), underline: :quiet)) { session.subject } %>
   <% end %>
+  <%= render(Ui::TableCellComponent.new(label: Session.human_attribute_name(:speakers))) { session.speakers.map(&:name).join("、") } %>
+  <%= render(Ui::TableCellComponent.new(label: Room.model_name.human)) do %>
+    <%= slot.rooms.many? && slot.rooms.size == room_count ? tag.span(t('admin.slots.form.all_rooms'), class: "whitespace-nowrap") : slot.rooms.map(&:name).join("、") if slot %>
+  <% end %>
+  <%= render(Ui::TableCellComponent.new(label: Session.human_attribute_name(:language))) { tag.span(session.languages, class: "whitespace-nowrap") } %>
   <%= render Ui::TableCellComponent.new do %>
     <%= render Ui::RowActionsComponent.new do %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :sm, icon: 'edit', href: edit_admin_session_path(session))) { t('admin.shared.edit') } %>

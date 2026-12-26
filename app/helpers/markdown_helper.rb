@@ -11,6 +11,8 @@ module MarkdownHelper
   def html_markdown(html)
     fragment = Nokogiri::HTML5.fragment(html)
     fragment.css("img").each { |image| image.replace(image["alt"].to_s) }
+    # What a page hides from screen readers is decoration, such as the rule beside a section's title.
+    fragment.css("[aria-hidden=true]").each(&:remove)
     # Editors space paragraphs apart with empty ones, which carry no text an agent needs.
     fragment.css("p").each { |paragraph| paragraph.remove if paragraph.text.gsub(/[[:space:]]/, "").empty? }
     tidy(fragment)

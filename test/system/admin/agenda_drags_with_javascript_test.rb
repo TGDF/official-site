@@ -32,6 +32,26 @@ module Admin
       assert_equal sessions(:keynote), slot.session
     end
 
+    test "scrolls the page instead of moving a slot touched on a phone" do
+      slot = place("10:00", "11:00", @first, title: "報到")
+      phone = { width: 390, height: 844, deviceScaleFactor: 1, mobile: true }
+      browser = page.driver.browser
+      browser.execute_cdp("Emulation.setDeviceMetricsOverride", **phone)
+      browser.execute_cdp("Emulation.setTouchEmulationEnabled", enabled: true)
+      visit admin_agenda_path
+      execute_script("arguments[0].scrollIntoView({ block: 'center' })", find("agenda-slot"))
+      top = -> { evaluate_script("document.querySelector('agenda-slot').getBoundingClientRect().top") }
+      before = top.call
+
+      swipe_up(find("agenda-slot"), 120)
+
+      assert_operator top.call, :<, before - 50
+      assert_equal "10:00", Slot.find(slot.id).starts_at.strftime("%H:%M")
+    ensure
+      browser&.execute_cdp("Emulation.setTouchEmulationEnabled", enabled: false)
+      browser&.execute_cdp("Emulation.clearDeviceMetricsOverride")
+    end
+
     test "moves a slot held by its session, with the session" do
       slot = place("10:00", "11:00", @first, session_id: sessions(:keynote).id)
       visit admin_agenda_path
@@ -202,6 +222,14 @@ module Admin
     end
 
     private
+
+    def swipe_up(element, distance)
+      x, y = evaluate_script("(({ x, y, width, height }) => [ x + width / 2, y + height / 2 ])(arguments[0].getBoundingClientRect())", element)
+      touch = ->(type, *points) { page.driver.browser.execute_cdp("Input.dispatchTouchEvent", type:, touchPoints: points) }
+      touch.call("touchStart", { x:, y: })
+      1.upto(10) { |step| touch.call("touchMove", { x:, y: y - (distance * step / 10) }) }
+      touch.call("touchEnd")
+    end
 
     def place(starts_at, ends_at, *rooms, **attributes)
       Slot.create!(day: @day, starts_at:, ends_at:, room_ids: rooms.map(&:id), **attributes)

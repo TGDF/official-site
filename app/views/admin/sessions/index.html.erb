@@ -7,9 +7,16 @@
   <% else %>
     <% page.with_action(icon: 'plus', href: new_admin_session_path) { t('admin.shared.new_title', model: Session.model_name.human) } %>
     <% page.with_table do |table| %>
+      <% table.with_column { t('.time') } %>
       <% table.with_column { Session.human_attribute_name(:subject) } %>
+      <% table.with_column { Session.human_attribute_name(:speakers) } %>
+      <% table.with_column { Room.model_name.human } %>
+      <% table.with_column { Session.human_attribute_name(:language) } %>
       <% table.with_column { t('admin.shared.actions') } %>
-      <%= render @sessions %>
+      <% @days.each do |day, sessions| %>
+        <%= render(Ui::TableGroupComponent.new(columns: 6, count: t('.count', count: sessions.size))) { day ? day.label : t('admin.shared.unscheduled') } %>
+        <%= render sessions, room_count: @room_count %>
+      <% end %>
     <% end %>
   <% end %>
 <% end %>

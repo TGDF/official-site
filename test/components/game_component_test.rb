@@ -6,7 +6,7 @@ class GameComponentTest < ViewComponent::TestCase
   test "shows the game name" do
     render_game
 
-    assert_selector "h2", text: "遠古神話"
+    assert_selector "h3", text: "遠古神話"
   end
 
   test "shows the game description" do

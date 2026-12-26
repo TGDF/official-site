@@ -5,7 +5,9 @@ module Admin
     before_action :find_session, except: %i[index new create]
 
     def index
-      @sessions = Session.all
+      @sessions = Session.with_schedule
+      @days = @sessions.sort_by(&:schedule_order).group_by { it.slot&.day }
+      @room_count = Room.count
     end
 
     def new

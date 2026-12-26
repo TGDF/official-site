@@ -5,7 +5,7 @@ module Admin
     before_action :find_speaker, except: %i[index new create]
 
     def index
-      @speakers = Speaker.all
+      @speakers = Speaker.with_schedule
     end
 
     def new

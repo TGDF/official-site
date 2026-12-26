@@ -9,10 +9,11 @@ module Ui
   # - Used in: app/components/ui/section_component.rb, app/components/agenda/day_component.html.erb,
   #   app/components/partner_group_component.html.erb, and the Article and Profile templates
   class SectionHeaderComponentPreview < ViewComponent::Preview
-    # A title alone.
+    # A title alone. A `narrow` rule goes from lg, where the title stands beside its content.
     # @param title text
-    def default(title: "最新消息")
-      render(Ui::SectionHeaderComponent.new(title:, level: 2))
+    # @param rule select {{ DesignSystem.registry.values(:section_header, :rule) }}
+    def default(title: "最新消息", rule: :always)
+      render(Ui::SectionHeaderComponent.new(title:, level: 2, rule: rule.to_sym))
     end
 
     # A day of the agenda, with its date beside it.

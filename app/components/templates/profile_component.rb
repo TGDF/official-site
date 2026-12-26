@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 module Templates
-  # A page about one person: their picture beside their name as the page's h1, their title and their
-  # description, given as content; then what they take part in, under its own title. Side by side on large screens, the picture above the rest on smaller ones.
+  # A page about one person: their picture over the foot of the page's Hero, their name as the h1
+  # on a bar over the picture's corner, and their title and description, given as content, on a quiet panel;
+  # then what they take part in, under its own title. Side by side on large screens, the picture above the
+  # panel on smaller ones.
   class ProfileComponent < ViewComponent::Base
     include LooksHelper
 

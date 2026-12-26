@@ -5,9 +5,9 @@
 <%= render Templates::ProfileComponent.new(name: @speaker.name, title: @speaker.title, id: "speaker") do |page| %>
   <% page.with_hero(**page_hero) %>
   <% page.with_media do %>
-    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full) %>
+    <%= render Ui::ImageComponent.new(record: @speaker, field: :avatar, variant: :v1, width: :full, cut: :lg) %>
   <% end %>
-  <% page.with_sessions(title: t('.sessions_by', speaker: @speaker.name), id: "sessions") do %>
+  <% page.with_sessions(title: t('.sessions'), id: "sessions") do %>
     <%= render SessionItemComponent.with_collection(@speaker.sessions) %>
   <% end %>
   <%= @speaker.description %>

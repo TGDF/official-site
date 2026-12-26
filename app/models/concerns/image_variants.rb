@@ -4,7 +4,9 @@
 # size an image is shown at has a name here, on one of four ratios (docs/design-system.md#image).
 module ImageVariants
   AVATAR = {
-    v1: { resize_to_fill: [ 384, 384 ] }
+    v1: { resize_to_fill: [ 384, 384 ] },
+    # A speaker's row in the admin's table.
+    preview: { resize_to_fill: [ 48, 48 ] }
   }.freeze
 
   GAME_THUMBNAIL = {

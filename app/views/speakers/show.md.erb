@@ -6,6 +6,6 @@
 <% end -%>
 <%= markdown(@speaker.description) %>
 
-## <%= t(".sessions_by", speaker: @speaker.name) %>
+## <%= t(".sessions") %>
 
 <%= render(SessionItemComponent.with_collection(@speaker.sessions)).strip %>

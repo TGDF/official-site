@@ -1,6 +1,30 @@
+<% first, *others = speaker.schedule %>
 <%= render Ui::TableRowComponent.new do %>
   <%= render Ui::TableCellComponent.new(weight: :strong) do %>
-    <%= render(Ui::LinkComponent.new(href: edit_admin_speaker_path(speaker), underline: :quiet)) { speaker.name } %>
+    <div class="<%= look(:row, gap: 3, align: :center) %>">
+      <%= render Ui::ImageComponent.new(record: speaker, field: :avatar, variant: :preview, class: "shrink-0") %>
+      <div class="<%= look(:stack, align: :start) %>">
+        <%= render(Ui::LinkComponent.new(href: edit_admin_speaker_path(speaker), underline: :quiet)) { speaker.name } %>
+        <%= render(Ui::TextComponent.new(size: :sm, weight: :regular)) { speaker.title } if speaker.title.present? %>
+      </div>
+    </div>
+  <% end %>
+  <%= render Ui::TableCellComponent.new(label: Speaker.human_attribute_name(:sessions)) do %>
+    <% if first %>
+      <div class="<%= look(:stack) %>">
+        <%= first.subject %>
+        <%= render(Ui::TextComponent.new(size: :sm)) { t('.more', count: others.size) } if others.any? %>
+      </div>
+    <% else %>
+      <%= render(Ui::TextComponent.new(tone: :warning, weight: :strong)) { t('.no_sessions') } %>
+    <% end %>
+  <% end %>
+  <%= render(Ui::TableCellComponent.new(label: t('admin.speakers.index.time'))) do %>
+    <% if first&.slot %>
+      <span class="whitespace-nowrap"><%= first.slot.day.label %> <%= first.slot.starts_at.strftime("%H:%M") %></span>
+    <% elsif first %>
+      <%= t('admin.shared.unscheduled') %>
+    <% end %>
   <% end %>
   <%= render(Ui::TableCellComponent.new(label: Speaker.human_attribute_name(:order))) { speaker.order.to_s } %>
   <%= render Ui::TableCellComponent.new do %>

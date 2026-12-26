@@ -77,6 +77,8 @@ en:
       partner:
         heading: Partner
   shared:
+    games:
+      title: Games
     nav:
       agenda: Agenda
       cfp: CFP
@@ -95,7 +97,7 @@ en:
       speakers: Speakers
       title: Speakers
     show:
-      sessions_by: Sessions by %{speaker}
+      sessions: Sessions
   sponsors:
     index:
       description: Introduction to our partners and sponsors.

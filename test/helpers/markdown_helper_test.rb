@@ -15,6 +15,10 @@ class MarkdownHelperTest < ActionView::TestCase
     assert_equal "Stage photo\n\nAfter", markdown(news.content)
   end
 
+  test "drops what a page hides from screen readers" do
+    assert_equal "## Rules\n\nBe kind", html_markdown(%(<h2>Rules</h2><hr aria-hidden="true"><p>Be kind</p>))
+  end
+
   test "drops paragraphs that hold only spacing" do
     news = news_with("<p>Before</p><p>&nbsp;</p><p>After</p>")
 

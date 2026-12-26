@@ -1,0 +1,13 @@
+<%= render Ui::SurfaceComponent.new do %>
+  <%= render Ui::TableComponent.new do |table| %>
+    <% table.with_column { "時間" } %>
+    <% table.with_column { "主題" } %>
+    <% { "Day 1" => "開幕演講", "Day 2" => "閉幕演講" }.each do |day, subject| %>
+      <%= render(Ui::TableGroupComponent.new(columns: 2, count: "1 場")) { day } %>
+      <%= render Ui::TableRowComponent.new do %>
+        <%= render(Ui::TableCellComponent.new(label: "時間")) { "09:30 - 10:30" } %>
+        <%= render(Ui::TableCellComponent.new(weight: :strong)) { subject } %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

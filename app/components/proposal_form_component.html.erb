@@ -1,10 +1,10 @@
-<section id="proposal">
+<%= render Ui::SectionComponent.new(id: "proposal", title: t(".heading"), level: 2, layout: :split) do %>
   <% if description? %>
-    <div class="<%= look(:proposal_form, :body) %>">
-      <%= render Ui::ProseComponent.new do %>
-        <%= @description %>
-      <% end %>
-    </div>
+    <%= render Ui::ProseComponent.new do %>
+      <%= @description %>
+    <% end %>
   <% end %>
-  <%= render Ui::EmbedComponent.new(src: @src, title: t(".title"), kind: :form, height: HEIGHT, id: "JotFormIFrame") %>
-</section>
+  <%= render Ui::SurfaceComponent.new(variant: :offset_accent, padding: :md, class: look(:proposal_form, :panel)) do %>
+    <%= render Ui::EmbedComponent.new(src: @src, title: t(".title"), kind: :form, height: HEIGHT, id: "JotFormIFrame") %>
+  <% end %>
+<% end %>

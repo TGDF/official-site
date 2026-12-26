@@ -134,6 +134,7 @@ zh-TW:
         name: 名稱
         order: 排序
         remove_avatar: 移除頭像
+        sessions: 議程
         slug: 網址代稱
         title: 職稱
       sponsor:
@@ -244,6 +245,10 @@ zh-TW:
       index:
         description: 用來登入後台的通行金鑰，每台裝置一把；最後一把無法刪除
         destroy_confirm: 確定要刪除這把通行金鑰嗎？刪除後那台裝置就無法登入。
+    sessions:
+      index:
+        count: "%{count} 場"
+        time: 時間
     shared:
       actions: 操作
       cancel: 取消
@@ -305,6 +310,7 @@ zh-TW:
         users: 管理員
         view_all_sites: 檢視全部網站
       source_site: 來源年份
+      unscheduled: 尚未排入
       'yes': 是
     slots:
       form:
@@ -312,6 +318,12 @@ zh-TW:
         rooms_hint: 勾選頭尾兩間會自動補滿中間的場地，時段只能佔用相鄰的場地
         session_hint: 只列出還沒排入的議程
         title_hint: 沒有議程時顯示，例如「午休」；兩者都空白時前台不顯示
+    speakers:
+      index:
+        time: 時間
+      speaker:
+        more: 另有 %{count} 場
+        no_sessions: 尚無議程
     users:
       deactivate:
         self: 不能停用自己的帳號
@@ -411,6 +423,8 @@ zh-TW:
       partner:
         heading: 合作夥伴
   shared:
+    games:
+      title: 展出遊戲
     nav:
       agenda: 議程表
       cfp: 講題徵集
@@ -429,7 +443,7 @@ zh-TW:
       speakers: 講者列表
       title: 講者一覽
     show:
-      sessions_by: "%{speaker}的議程"
+      sessions: 議程
   sponsors:
     index:
       description: 合作夥伴、贊助單位詳細介紹。

@@ -3,7 +3,7 @@
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.agenda', locale: :en))) %>
   <% if current_site.calls_for_proposals?(:agenda) %>
-    <% page.with_section(width: :full) do %>
+    <% page.with_section(width: :full, spacing: 16) do %>
       <%= render ProposalFormComponent.new(src: current_site.cfp_form_url) %>
     <% end %>
   <% else %>

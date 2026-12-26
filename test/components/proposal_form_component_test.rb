@@ -17,6 +17,12 @@ class ProposalFormComponentTest < ViewComponent::TestCase
     assert_text "Hello World"
   end
 
+  test "names the form with a heading" do
+    render_form(src: SRC)
+
+    assert_selector "#proposal h2", text: "講者投稿"
+  end
+
   private
 
   def render_form(**options)

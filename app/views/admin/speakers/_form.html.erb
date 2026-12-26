@@ -9,6 +9,19 @@
         <%= f.field(:slug) { f.text_field :slug } %>
         <%= f.field(:order, hint: t('admin.shared.order_help')) { f.number_field :order } %>
       <% end %>
+      <% if speaker.schedule.any? %>
+        <% panels.with_aside do %>
+          <%= render(Ui::HeadingComponent.new(level: 2, size: :sm)) { Speaker.human_attribute_name(:sessions) } %>
+          <% speaker.schedule.each do |session| %>
+            <div class="<%= look(:stack, gap: 1, align: :start) %>">
+              <%= render(Ui::LinkComponent.new(href: edit_admin_session_path(session), underline: :quiet)) { session.subject } %>
+              <%= render(Ui::TextComponent.new(size: :sm)) do %>
+                <%= session.slot ? [session.slot.day.label, session.slot.period, session.slot.rooms.map(&:name).join("、")].join(" ") : t('admin.shared.unscheduled') %>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
       <%= f.field(:name) { f.text_field :name, width: :lg } %>
       <%= f.field(:title) { f.text_field :title } %>
       <%= f.field(:description) { rich_textarea_for(f, :description) } %>

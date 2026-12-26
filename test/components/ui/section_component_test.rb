@@ -32,6 +32,17 @@ module Ui
       assert_selector "h2", text: "<b>x</b>News"
     end
 
+    test "sets a split section's title beside its text, which stands alone without a title" do
+      render_inline(SectionComponent.new(title: "守則內容", layout: :split)) { "請遵守" }
+
+      assert_selector "section > div:has(h2) + div", text: "請遵守"
+
+      render_inline(SectionComponent.new(layout: :split)) { "請遵守" }
+
+      assert_no_selector "h2"
+      assert_selector "section > div", text: "請遵守"
+    end
+
     private
 
     def look(*, **) = DesignSystem.registry.look(*, **).split.sort

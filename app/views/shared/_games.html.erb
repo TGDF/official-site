@@ -1,4 +1,9 @@
 <%# locals: (games:) %>
-<div class="<%= look(:grid, gap: 8, class: "lg:grid-cols-3") %>">
-  <%= render GameComponent.with_collection(games) %>
-</div>
+<% if games.any? %>
+  <div class="<%= look(:stack, gap: 8) %>">
+    <%= render Ui::SectionHeaderComponent.new(title: t("shared.games.title"), level: 2) %>
+    <div class="<%= look(:grid, gap: 8, stagger: 3, class: "lg:grid-cols-3") %>">
+      <%= render GameComponent.with_collection(games) %>
+    </div>
+  </div>
+<% end %>

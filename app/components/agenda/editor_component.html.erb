@@ -8,7 +8,7 @@
     <% end %>
   <% end %>
   <%= writer %>
-  <div class="<%= look(:row, gap: 4, align: :start) %>">
+  <div class="<%= look(:agenda_editor, :layout) %>">
     <%= tag.agenda_tray(class: look(:agenda_editor, :tray), aria: { label: t(".unscheduled") }, data: { list: "tray" }) do %>
       <%= render(Ui::HeadingComponent.new(level: 3, size: :md)) { t(".unscheduled") } %>
       <%= render(Ui::TextComponent.new(tone: :inherit, size: :sm, weight: :strong, tag: :p, class: "hidden group-data-active:block")) { t(".release_to_unschedule") } %>
@@ -19,7 +19,7 @@
         <%= render(Ui::EmptyStateComponent.new) { t(".all_scheduled") } %>
       <% end %>
     <% end %>
-    <div class="min-w-0 flex-1 overflow-x-auto">
+    <div class="<%= look(:agenda_editor, :canvas) %>">
       <%= tag.div(class: "relative grid select-none", style: grid_style, data: { grid: true }) do %>
         <agenda-rooms aria-label="<%= t(".rooms") %>">
           <% @rooms.each.with_index(2) do |room, column| %>

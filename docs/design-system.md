@@ -154,7 +154,7 @@ Seven sizes name what the text is, and the region decides how large that is. `da
 
 On a phone both display sizes are 36px / 44px, and headings take their compact sizes in every region.
 
-The typeface is IBM Plex Sans TC at two weights, 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
+The typeface is IBM Plex Sans TC at two weights, `regular` 400 and `semibold` 600. Headings, labels and buttons are semibold. `plex.css` declares it and jsDelivr serves the files, so each shell links both.
 
 ### Steps
 
@@ -224,6 +224,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | A page's title over its slides | `surface` `brand` | The year's dark colour without its bottom right corner, on a bright plate shifted by 32px and 16px (`shadow-accent`) |
 | Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px (`shadow-offset`) |
+| The call for proposals' form | `surface` `offset_accent` | As `offset`, on the year's bright plate (`shadow-accent`) |
 | Topbar | `topbar` | The brand, flat |
 | Sidebar | `sidebar` `frame` | `background`, flat |
 | Admin page and sign-in ground | `shell` | `muted`, flat; its panels stand out as `background` |
@@ -564,7 +565,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 
 `NavItem`, `Tab`, `MenuItem` and `Segment` are one entry of a navigation, tabs, a menu or a segmented control. `Ribbon` takes its name from a label attached to an element, as in [Semantic UI](https://semantic-ui.com/elements/label.html) and [Ant Design](https://ant.design/components/badge); a title and the current page are our own uses of it. `StatusIndicator` is [Carbon's](https://carbondesignsystem.com/patterns/status-indicator-pattern/) and [Cloudscape's](https://cloudscape.design/components/status-indicator/) name.
 
-`TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header.
+`TableRow`, `TableCell` and `TableHeaderCell` draw a table's row, value and column header, and `TableGroup` the heading of a group of its rows, such as a day's sessions.
 
 ### Molecule Catalogue
 
@@ -626,16 +627,16 @@ Each organism is one section of a page, built from the molecules above.
 | `Topbar` | — | The bar across the top of every admin page, in the year's dark colour: the site switch, then the account |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot: the logo, the header's pages and the copyright line, beside the key visual |
-| `Section` | — | A section of a front page under its `SectionHeader`; one led by a figure puts both on a panel over it |
+| `Section` | — | A section of a front page under its `SectionHeader`; one led by a figure puts both on a panel over it, and a `split` one sets its title beside a text to read |
 | `Table` | — | Records in rows; below `md` each row is a block, its values beside their columns' names |
 | `Form` | — | A record's errors, fields on panels or in sections, and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | Segmented Control | A day: a grid of rooms by time, below lg a list under start-time ribbons; a room filter |
-| `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
+| `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
 | `Slider` | Carousel | The slides at the top of the home page, and of the indie space and night market in their `Hero` |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |
-| `ProposalForm` | — | The call for proposals |
+| `ProposalForm` | — | The call for proposals: its form on a bright plate, in a `split` section |
 
 `Hero` is [Primer Brand's](https://primer.style/brand/components/Hero/) name for the head of a page.
 
@@ -650,7 +651,7 @@ Each template is one kind of page, shared by both sites.
 | `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
 | `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
 | `Article` | An article over the foot of its `Hero`, above related entries | A news article |
-| `Profile` | A `Hero`, a person, then their sessions | A speaker |
+| `Profile` | A `Hero`, a person's picture over its foot and a `Surface` naming them, then their sessions | A speaker |
 | `Landing` | A `Hero`, then sections one after another | Other front pages |
 
 ## Behaviour

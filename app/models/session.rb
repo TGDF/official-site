@@ -20,6 +20,9 @@ class Session < ApplicationRecord
   DETAILS = [ :speakers, :tags, :rich_text_translations, { slot: %i[day rooms] } ].freeze
   scope :with_details, -> { includes(DETAILS).strict_loading }
 
+  # The admin's list: each session with its speakers and the day and rooms of its slot.
+  scope :with_schedule, -> { includes(:speakers, slot: %i[day rooms]).strict_loading }
+
   enum :language, {
     ZH: 1,
     EN: 2,
@@ -41,6 +44,9 @@ class Session < ApplicationRecord
   }, prefix: :translated
 
   validates :subject, :description, presence: true
+
+  # Sorts sessions by when they run, those without a slot first.
+  def schedule_order = slot ? [ 1, slot.day.date, slot.day_id, slot.starts_at, slot.ends_at, id ] : [ 0, id ]
 
   # A session counts as translated only when its translation targets a
   # different language than the original; same-language entries (e.g. a

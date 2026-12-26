@@ -12,8 +12,8 @@ module Templates
 
       assert_selector "section#speaker h1", text: "Aotoki"
       assert_selector "section#speaker", text: "Avatar"
-      assert_selector "h1 + span", text: "Developer"
-      assert_selector "h1 ~ div.prose", text: "Bio"
+      assert_selector "div:has(> h1) + div span", text: "Developer"
+      assert_selector "section#speaker div.prose", text: "Bio"
     end
 
     test "lists the sessions under their title" do

@@ -9,6 +9,8 @@
     <% page.with_action(icon: 'plus', href: new_admin_speaker_path) { t('admin.shared.new_title', model: Speaker.model_name.human) } %>
     <% page.with_table do |table| %>
       <% table.with_column { Speaker.human_attribute_name(:name) } %>
+      <% table.with_column { Speaker.human_attribute_name(:sessions) } %>
+      <% table.with_column { t('.time') } %>
       <% table.with_column { Speaker.human_attribute_name(:order) } %>
       <% table.with_column { t('admin.shared.actions') } %>
       <%= render @speakers %>
