@@ -10,7 +10,7 @@ module Admin
       test "updates the indie space description" do
         visit_admin "設定", group: "獨立遊戲空間"
         fill_in_form :site, indie_space_description: "The Indie Space Description"
-        submit_with "更新網站"
+        submit_with "儲存"
         visit "/indie_spaces"
 
         assert_text "The Indie Space Description"

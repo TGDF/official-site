@@ -32,6 +32,7 @@ import ToastController from "../assets/javascripts/controllers/toast_controller"
 import TabsController from "../assets/javascripts/controllers/tabs_controller"
 import AgendaEditorController from "../assets/javascripts/controllers/agenda_editor_controller"
 import PaletteController from "../assets/javascripts/controllers/palette_controller"
+import SectionStatusFormController from "../assets/javascripts/controllers/section_status_form_controller"
 
 // Initialize Stimulus
 const application = Application.start()
@@ -43,6 +44,7 @@ application.register("toast", ToastController)
 application.register("tabs", TabsController)
 application.register("agenda-editor", AgendaEditorController)
 application.register("palette", PaletteController)
+application.register("section-status-form", SectionStatusFormController)
 
 // Lexxy, the Action Text editor; its toolbar keeps to what CKEditor offered
 import * as Lexxy from "@37signals/lexxy"

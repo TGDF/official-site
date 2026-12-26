@@ -46,6 +46,7 @@
     <%= admin_sidebar_treeview :plans, icon: 'box' do |group| %>
       <% group.with_item(href: admin_plans_path, icon: 'list') { t('.list') } %>
       <% group.with_item(href: new_admin_plan_path, icon: 'plus') { t('.new') } %>
+      <% group.with_item(href: edit_admin_ticket_options_path, icon: 'settings') { t('.ticket_options') } %>
     <% end %>
 
     <%= admin_sidebar_treeview :sponsor, icon: 'banknote' do |group| %>
@@ -68,6 +69,7 @@
       <% group.with_item(href: new_admin_session_path, icon: 'plus') { t('.new') } %>
       <% group.with_item(href: admin_tags_path, icon: 'tags') { t('.tags') } %>
       <% group.with_item(href: new_admin_tag_path, icon: 'plus') { t('.new_tag') } %>
+      <% group.with_item(href: edit_admin_proposal_options_path, icon: 'settings') { t('.proposal_options') } %>
     <% end %>
 
     <%= admin_sidebar_treeview :indie_space, icon: 'gamepad-2' do |group| %>
@@ -81,7 +83,8 @@
       <% group.with_item(href: new_admin_night_market_game_path, icon: 'plus') { t('.new') } %>
     <% end %>
 
-    <!-- Options (Standalone Item) -->
+    <!-- Standalone Items -->
+    <%= admin_sidebar_item t('.section_statuses'), edit_admin_section_statuses_path, icon: 'eye' %>
     <%= admin_sidebar_item t('.options'), edit_admin_options_path, icon: 'settings' %>
   <% end %>
 <% end %>

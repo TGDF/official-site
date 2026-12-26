@@ -26,30 +26,39 @@ class Site < ApplicationRecord
   scope :recent, -> { order(updated_at: :desc) }
   default_scope -> { order(created_at: :desc) }
 
-  # The parts of a year's site that its options open, close or turn into a call for proposals.
-  SECTIONS = %i[home news speakers agenda sponsors tickets indie_spaces night_market code_of_conduct].freeze
+  # The parts of a year's site an administrator opens, each with the statuses it can take, stored in the option
+  # `<section>_status` (docs/multi-tenancy.md#site-sections). The home page never closes.
+  SECTION_STATUSES = {
+    home: %i[call_for_submissions open],
+    agenda: %i[closed call_for_submissions to_be_announced open],
+    speakers: %i[closed to_be_announced open],
+    indie_spaces: %i[closed call_for_submissions open],
+    night_market: %i[closed open],
+    news: %i[closed open],
+    sponsors: %i[closed open],
+    tickets: %i[closed open]
+  }.freeze
+  SECTION_STATUSES.each { |section, statuses| validates :"#{section}_status", inclusion: { in: statuses.map(&:to_s) }, allow_blank: true }
+
+  # Until it is set to a status it can take, a section is closed, and the home page is open.
+  def section_status(section)
+    return :open if section == :code_of_conduct
+
+    statuses = SECTION_STATUSES.fetch(section) { raise ArgumentError, "Unknown section #{section.inspect}" }
+    set = public_send(:"#{section}_status")
+    statuses.find { |status| status.to_s == set } || (statuses.include?(:closed) ? :closed : :open)
+  end
 
   # Whether the year shows a section to the public. The navigation, the pages, their Markdown, the MCP
   # tools and the sitemap all ask this, so a closed section is hidden from every one of them.
-  def open?(section)
-    case section
-    when :home, :code_of_conduct then true
-    when :news, :speakers, :agenda, :sponsors, :tickets then !cfp_only_mode?
-    when :indie_spaces then !cfp_only_mode? && !indie_space_disabled?
-    when :night_market then !cfp_only_mode? && night_market_enabled?
-    else raise ArgumentError, "Unknown section #{section.inspect}"
-    end
-  end
+  def open?(section) = section_status(section) != :closed
 
-  # Whether an open section shows the year's call for proposals in place of its own content.
-  def calls_for_proposals?(section)
-    case section
-    when :home then cfp_only_mode?
-    when :agenda then cfp_on_agenda_mode?
-    when *SECTIONS then false
-    else raise ArgumentError, "Unknown section #{section.inspect}"
-    end
-  end
+  # Whether an open section takes entries, proposals or indie games, in place of its own content.
+  def calls_for_submissions?(section) = section_status(section) == :call_for_submissions
+
+  # Whether what a section holds may show, on its own page and wherever another page names it. An agenda taking
+  # proposals has no page of its own to show, but a speaker's page may tell when they speak.
+  def announced?(section) = %i[closed to_be_announced].exclude?(section_status(section))
 
   # Where the year sells its tickets: nowhere while the section is closed or once the event streams.
   def ticket_sale_url

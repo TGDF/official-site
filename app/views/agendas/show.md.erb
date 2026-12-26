@@ -1,6 +1,6 @@
 # <%= t(".title") %> - <%= current_site.name %>
 
-<% if current_site.calls_for_proposals?(:agenda) -%>
+<% if current_site.calls_for_submissions?(:agenda) -%>
 <%= render(SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url)).strip %>
 <% elsif @days.empty? -%>
 <%= t(".empty") %>
@@ -16,7 +16,7 @@
 - <%= t(".rooms") %>: <%= slot.rooms.map(&:name).join(", ") %>
 <% if slot.session -%>
 - <%= t(".session_id") %>: <%= slot.session.id %>
-<% if slot.session.speakers.any? -%>
+<% if slot.session.speakers.any? && current_site.announced?(:speakers) -%>
 - <%= t(".speakers") %>: <%= slot.session.speakers.map { |speaker| "[#{speaker.name}](#{speaker_url(speaker, format: :md)})" }.join(", ") %>
 <% end -%>
 <% if slot.session.language.present? -%>

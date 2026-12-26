@@ -13,7 +13,7 @@ class EmptyPagesTest < ActionDispatch::IntegrationTest
     "/night_market" => [ Game, "展出遊戲尚未公布" ]
   }.freeze
 
-  setup { sites(:main).update!(night_market_enabled: true) }
+  setup { sites(:main).update!(night_market_status: "open") }
 
   PAGES.each do |path, (model, sentence)|
     test "says what is still to come on #{path} until it has content" do

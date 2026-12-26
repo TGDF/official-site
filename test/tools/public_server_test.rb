@@ -83,7 +83,7 @@ class PublicServerTest < ActiveSupport::TestCase
   end
 
   test "answers only the code of conduct while the year only calls for proposals" do
-    sites(:main).update!(cfp_only_mode: true)
+    sites(:main).update!(**only_proposals)
 
     [ [ "tickets", {} ], [ "agenda", {} ], [ "agenda", { action: "get", id: sessions(:keynote).id } ],
       [ "speakers", {} ], [ "speakers", { action: "get", slug: "sample-speaker" } ], [ "news", {} ],
@@ -96,8 +96,29 @@ class PublicServerTest < ActiveSupport::TestCase
     assert_includes call(year, "code_of_conduct"), "coc-help@tgdf.tw"
   end
 
+  test "says what is still to be announced without giving it" do
+    sites(:main).update!(speakers_status: "to_be_announced", agenda_status: "to_be_announced")
+
+    assert_includes call(year, "speakers"), "講者名單尚未公布"
+    assert_includes call(year, "agenda"), "議程尚未公布"
+    [ [ "speakers", { slug: "sample-speaker" } ], [ "agenda", { id: sessions(:keynote).id } ] ].each do |name, arguments|
+      result = call_result(year, name, action: "get", **arguments)
+
+      assert result["isError"], name
+      assert_includes result.dig("content", 0, "text"), "The #{name} of #{TEST_SITE_DOMAIN} is still to be announced."
+    end
+  end
+
+  test "keeps a session's speakers back until they are announced" do
+    SessionSpeaker.create!(session: sessions(:keynote), speaker: speakers(:speaker))
+    assert_includes call(year, "agenda", action: "get", id: sessions(:keynote).id), "範例講者"
+
+    sites(:main).update!(speakers_status: "to_be_announced")
+    assert_not_includes call(year, "agenda", action: "get", id: sessions(:keynote).id), "範例講者"
+  end
+
   test "gives the call for proposals instead of the agenda while the agenda takes proposals" do
-    sites(:main).update!(cfp_on_agenda_mode: true, cfp_form_url: "https://form.example/cfp")
+    sites(:main).update!(agenda_status: "call_for_submissions", cfp_form_url: "https://form.example/cfp")
 
     assert_includes call(apex, "agenda", event: TEST_SITE_DOMAIN), "[投稿表單](https://form.example/cfp)"
   end

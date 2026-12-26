@@ -25,7 +25,7 @@ class NavigationComponentPreview < ViewComponent::Preview
   # @param open toggle
   def default(buttons: 1, locale: "zh-TW", open: false)
     buttons = buttons.to_i
-    site = Site.new(name: "TGDF", domain: "preview.localhost", ticket_buy_link: ("#" if buttons.positive?))
+    site = Site.new(name: "TGDF", domain: "preview.localhost", tickets_status: "open", ticket_buy_link: ("#" if buttons.positive?))
     secondary_items = BUTTONS.first([ buttons - 1, 0 ].max).map { { name: it, path: "#" } }
 
     render_with_template(template: "navigation_component_preview/navigation",

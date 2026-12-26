@@ -11,7 +11,7 @@ class AgendaTool < ApplicationTool
   self.actions = %w[list get]
   argument :id, "integer", "The session ID from list; get needs it."
 
-  def list(**) = render(template: "agendas/show", assigns: { days: with_tenant { Day.with_schedule.to_a } })
+  def list(**) = render(template: "agendas/show", assigns: { days: with_tenant { @site.announced?(:agenda) ? Day.with_schedule.to_a : [] } })
 
   def get(id: nil)
     return error("get needs id. Call agenda with action list for the session IDs.") unless id

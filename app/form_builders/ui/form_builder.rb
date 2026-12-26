@@ -48,10 +48,15 @@ module Ui
     end
 
     # A radio and label per option in a ui-sdk Radio Group, which sends the checked value as `method`: the
-    # attribute's own, or `checked`. The options stand in a row, unless `class:` lays them out.
+    # attribute's own, or `checked`. The options stand in a row, unless `class:` lays them out, with
+    # `item_classes` placing an option by its value.
     def collection_radio_buttons(method, collection, value_method, text_method, options = {}, html_options = {})
       checked = options.fetch(:checked) { object&.public_send(method) }.to_s
-      radios = collection.map { |item| radio_item(item.public_send(value_method).to_s, item.public_send(text_method), checked) }
+      item_classes = options.fetch(:item_classes, {})
+      radios = collection.map do |item|
+        value = item.public_send(value_method)
+        radio_item(value.to_s, item.public_send(text_method), checked, class: item_classes[value])
+      end
 
       @template.tag.ui_radio_group(@template.safe_join(radios), **html_options, name: field_name(method), "default-value": checked.presence,
                                                                 class: html_options[:class] || @template.look(:row, gap: 8, wrap: true))
@@ -104,14 +109,6 @@ module Ui
       @template.render(Ui::FormComponent::PanelsComponent.new, &)
     end
 
-    # A group of a long form's fields under its title and description, ending in a submit:
-    # `f.section(title:, description:) { f.body { … } }`.
-    def section(title:, description:, &)
-      @template.render(Ui::FormComponent::SectionComponent.new(title:, description:)) do
-        @template.capture(&) + actions { submit }
-      end
-    end
-
     def errors
       @template.render(Ui::FormErrorsComponent.new(object))
     end
@@ -133,9 +130,10 @@ module Ui
     end
 
     # An option's radio and text in one label, the text strong while the radio is checked.
-    def radio_item(value, text, checked)
+    def radio_item(value, text, checked, **html)
       radio = @template.render(Ui::RadioComponent.new(value:, checked: value == checked))
-      @template.tag.label(radio + @template.tag.span(text, class: @template.look(:radio, :label)), class: @template.look(:row, gap: 2, align: :center))
+      @template.tag.label(radio + @template.tag.span(text, class: @template.look(:radio, :label)),
+                          class: @template.look(:row, gap: 2, align: :center, class: html[:class]))
     end
 
     # A record's checkbox and label in the group, which names it.

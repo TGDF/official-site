@@ -1,0 +1,22 @@
+zh-TW:
+  changed_html: 已改 %{number} 項，尚未儲存
+  holds: 現有內容
+  presets:
+    call_for_submissions: 只徵稿
+    closed: 未開放
+    label: 一次填好：
+    open: 全部公開
+  save: 儲存
+  section: 項目
+  status: 對外狀態
+en:
+  changed_html: "%{number} changed, not saved yet"
+  holds: Holds
+  presets:
+    call_for_submissions: Call for proposals only
+    closed: Not open
+    label: "Fill in:"
+    open: All public
+  save: Save
+  section: Section
+  status: Public status

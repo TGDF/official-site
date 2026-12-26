@@ -26,7 +26,7 @@
           <% end %>
         <% end %>
         <% starting.each do |slot| %>
-          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), style: placement(slot), class: look(:agenda_day, :slot),
+          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), tba: @tba, style: placement(slot), class: look(:agenda_day, :slot),
                                                data: { starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), agenda_filter_target: "slot" }) %>
         <% end %>
       <% end %>

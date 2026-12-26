@@ -1,6 +1,6 @@
 # <%= current_site.name %>
 
-<% if current_site.calls_for_proposals?(:home) -%>
+<% if current_site.calls_for_submissions?(:home) -%>
 <%= render("pages/index/events", events: @sub_events).strip %>
 
 <%= render(SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url, description: current_site.cfp_description)).strip %>
@@ -8,9 +8,11 @@
 <%= current_site.description.present? ? markdown(current_site.description) : html_markdown(t("site_introduce")) %>
 
 <%= render("pages/index/events", events: @sub_events).strip %>
+<% if current_site.open?(:tickets) -%>
 
 <%= render("pages/index/tickets", plans: @plans).strip %>
-<% if @news.exists? -%>
+<% end -%>
+<% if current_site.open?(:news) && @news.exists? -%>
 
 ## <%= t(".news.heading") %>
 
@@ -18,7 +20,7 @@
 - [<%= news.title %>](<%= news_url(news, format: :md) %>) (<%= l(news.created_at.to_date, format: :long) %>)
 <% end -%>
 <% end -%>
-<% if @sponsors.any? -%>
+<% if current_site.open?(:sponsors) && @sponsors.any? -%>
 
 ## <%= t(".partner.heading") %>
 

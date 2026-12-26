@@ -17,7 +17,7 @@ module Admin
     def permitted_params
       params
         .require(:site)
-        .permit(:indie_space_description)
+        .permit(:indie_space_description, :indie_space_form_url)
     end
   end
 end

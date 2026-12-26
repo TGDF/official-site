@@ -1,5 +1,5 @@
 # <%= t("shared.nav.indie_spaces") %> - <%= current_site.name %>
-<% if current_site.indie_space_apply_mode? -%>
+<% if current_site.calls_for_submissions?(:indie_spaces) -%>
 
 <%= render(SubmissionFormComponent.new(kind: :indie_game, src: current_site.indie_space_form_url)).strip %>
 <% else -%>

@@ -1,0 +1,11 @@
+<%# locals: (site:) %>
+<%= form_with model: site, url: "#", builder: Ui::FormBuilder do |f| %>
+  <%= render SectionStatusFormComponent.new(form: f) do |form| %>
+    <% form.with_section(:home, settings_path: "#") { "輪播 3 張" } %>
+    <% form.with_section(:agenda, settings_path: "#") { "2 天，48 場" } %>
+    <% form.with_section(:speakers) { "53 位" } %>
+    <% form.with_section(:indie_spaces, settings_path: "#") { "還沒有遊戲" } %>
+    <% form.with_section(:night_market) { "還沒有遊戲" } %>
+    <% form.with_section(:news) { "2 則" } %>
+  <% end %>
+<% end %>

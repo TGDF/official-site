@@ -16,7 +16,7 @@ class MenuTest < ApplicationSystemTestCase
   end
 
   test "hides the menu when CFP mode is enabled" do
-    sites(:main).update!(cfp_only_mode: true)
+    sites(:main).update!(**only_proposals)
 
     visit "/"
 

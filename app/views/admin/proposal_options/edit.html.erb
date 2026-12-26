@@ -1,0 +1,12 @@
+<%= render Templates::FormComponent.new(title: t('.title'), description: t('.description')) do %>
+  <%= render Ui::FormComponent.new(model: current_site, url: admin_proposal_options_path) do |f| %>
+    <%= f.errors %>
+    <%= f.panels do %>
+      <%= f.field(:cfp_form_url) { f.url_field :cfp_form_url } %>
+      <%= f.field(:cfp_description) { rich_textarea_for(f, :cfp_description) } %>
+    <% end %>
+    <%= f.actions(bar: true) do %>
+      <%= f.submit t('admin.shared.save') %>
+    <% end %>
+  <% end %>
+<% end %>

@@ -23,7 +23,7 @@
             <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { speakers.first.title } %>
           <% end %>
         </div>
-      <% elsif @tba == :speakers %>
+      <% elsif @tba == :speakers && @session.speakers.any? %>
         <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t(".speakers_tba") } %>
       <% end %>
       <% if languages || tags.any? %>

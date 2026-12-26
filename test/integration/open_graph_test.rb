@@ -22,7 +22,7 @@ class OpenGraphTest < ActionDispatch::IntegrationTest
   end
 
   test "shares and shows the slides at 2:1 once the year chooses it" do
-    sites(:main).update!(slider_two_to_one: true, night_market_enabled: true)
+    sites(:main).update!(slider_two_to_one: true, night_market_status: "open")
     { home: root_path(lang: :en), indie_spaces: indie_spaces_path(lang: :en), night_market: night_market_index_path(lang: :en) }.each do |page, path|
       slide = Slider.create!(language: :en, page:, image: fixture_file_upload("slide_1.jpg"))
       get path

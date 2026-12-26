@@ -1,7 +1,23 @@
 main:
   name: { zh-TW: Main Site }
   domain: <%= TEST_SITE_DOMAIN %>
+  options:
+    home_status: open
+    agenda_status: open
+    speakers_status: open
+    indie_spaces_status: open
+    news_status: open
+    sponsors_status: open
+    tickets_status: open
 
 other:
   name: { zh-TW: Other Site }
   domain: other.example.localhost
+  options:
+    home_status: open
+    agenda_status: open
+    speakers_status: open
+    indie_spaces_status: open
+    news_status: open
+    sponsors_status: open
+    tickets_status: open

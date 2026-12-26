@@ -1,0 +1,16 @@
+<%= render Ui::SurfaceComponent.new(padding: :lg) do %>
+  <div class="<%= look(:stack, gap: 4) %>">
+    <div class="<%= look(:row, gap: 3, justify: :between, align: :center) %>">
+      <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { t(".title") } %>
+      <%= render(Ui::ButtonComponent.new(variant: :outline, size: :sm, icon: "settings", href: helpers.edit_admin_section_statuses_path)) { t(".change") } %>
+    </div>
+    <dl class="<%= look(:grid, gap: 4, class: "grid-cols-2 md:grid-cols-4") %>">
+      <% Site::SECTION_STATUSES.each_key do |section| %>
+        <div>
+          <dt><%= render(Ui::TextComponent.new(size: :sm)) { name(section) } %></dt>
+          <dd><%= render(Ui::StatusIndicatorComponent.new(tone: tone(section))) { status(section) } %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </div>
+<% end %>

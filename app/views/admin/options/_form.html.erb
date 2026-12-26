@@ -1,70 +1,19 @@
 <%= render Ui::FormComponent.new(model: current_site, url: admin_options_path) do |f| %>
   <%= f.errors %>
-
-  <%= f.section(title: t('admin.options.form.general'), description: t('admin.options.form.general_description')) do %>
+  <%= f.panels do %>
     <%= f.body do %>
       <%= f.field(:google_analytics_id) { f.text_field :google_analytics_id } %>
       <%= f.field(:slider_two_to_one) { f.select :slider_two_to_one, [[t('admin.options.form.slider_legacy'), false], [t('admin.options.form.slider_two_to_one'), true]] } %>
     <% end %>
-  <% end %>
-
-  <%= f.section(title: t('admin.options.form.ticket'), description: t('admin.options.form.ticket_description')) do %>
-    <%= f.body(columns: 3) do %>
-      <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
-        <%= f.field(:"ticket_#{field}") { f.number_field :"ticket_#{field}" } %>
-      <% end %>
-      <%= f.field(:ticket_early_bird_due_to) { f.date_field :ticket_early_bird_due_to } %>
-      <%= f.field(:ticket_buy_link) { f.url_field :ticket_buy_link } %>
-    <% end %>
-  <% end %>
-
-  <%= f.section(title: t('admin.options.form.streaming'), description: t('admin.options.form.streaming_description')) do %>
-    <%= f.body(columns: 2) do %>
-      <%= f.field(:streaming_enabled) { f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-      <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
-        <%= f.field(:"streaming_#{track}") { f.url_field :"streaming_#{track}" } %>
-      <% end %>
-    <% end %>
-  <% end %>
-
-  <%= f.section(title: t('admin.options.form.call_for_paper'), description: t('admin.options.form.cfp_description')) do %>
-    <%= f.body(columns: 2) do %>
-      <% [:cfp_only_mode, :cfp_on_agenda_mode].each do |opt| %>
-        <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-      <% end %>
-      <div class="md:col-span-2">
-        <%= f.field(:cfp_form_url) { f.url_field :cfp_form_url } %>
-      </div>
-      <div class="md:col-span-2">
-        <%= f.field(:cfp_description) { rich_textarea_for(f, :cfp_description) } %>
-      </div>
-    <% end %>
-  <% end %>
-
-  <%= f.section(title: t('admin.options.form.indie_space'), description: t('admin.options.form.indie_space_description')) do %>
-    <%= f.body(columns: 2) do %>
-      <% [:indie_space_disabled, :indie_space_apply_mode].each do |opt| %>
-        <%= f.field(opt) { f.select opt, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-      <% end %>
-      <div class="md:col-span-2">
-        <%= f.field(:indie_space_form_url) { f.url_field :indie_space_form_url } %>
-      </div>
-    <% end %>
-  <% end %>
-
-  <%= f.section(title: t('admin.options.form.night_market'), description: t('admin.options.form.night_market_description')) do %>
-    <%= f.body do %>
-      <%= f.field(:night_market_enabled) { f.select :night_market_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
-    <% end %>
-  <% end %>
-
-  <%= f.section(title: t('admin.options.form.survey'), description: t('admin.options.form.survey_description')) do %>
+    <%= render Ui::SeparatorComponent.new %>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { t('admin.options.form.survey') } %>
     <%= f.body(columns: 2) do %>
       <%= f.field(:survey_url) { f.url_field :survey_url } %>
       <%= f.field(:survey_enabled_at) { f.date_field :survey_enabled_at } %>
     <% end %>
-  <% end %>
-  <%= f.section(title: t('admin.options.form.theme'), description: t('admin.options.form.theme_description')) do %>
+    <%= render Ui::SeparatorComponent.new %>
+    <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { t('admin.options.form.theme') } %>
+    <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t('admin.options.form.theme_description') } %>
     <%= tag.div(class: "contents", data: { controller: "palette", palette_presets_value: ThemePreset.all.to_h { [it.name, it.colors] }.to_json }) do %>
       <%= f.body(columns: 2) do %>
         <%= tag.div(class: look(:row, gap: 2, wrap: true, class: "md:col-span-2")) do %>
@@ -82,5 +31,8 @@
         <% end %>
       <% end %>
     <% end %>
+  <% end %>
+  <%= f.actions(bar: true) do %>
+    <%= f.submit t('admin.shared.save') %>
   <% end %>
 <% end %>

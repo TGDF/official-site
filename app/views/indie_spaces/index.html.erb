@@ -2,7 +2,7 @@
 <% breadcrumb :indie_spaces %>
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_hero(**page_hero(title: t('shared.nav.indie_spaces'), word: t('shared.nav.indie_spaces', locale: :en), sliders: @sliders)) %>
-  <% if current_site.indie_space_apply_mode? %>
+  <% if current_site.calls_for_submissions?(:indie_spaces) %>
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render SubmissionFormComponent.new(kind: :indie_game, src: current_site.indie_space_form_url) %>
     <% end %>

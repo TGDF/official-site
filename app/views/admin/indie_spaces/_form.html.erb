@@ -2,10 +2,11 @@
   <%= render Ui::FormComponent.new(model: current_site, url: admin_indie_space_path) do |f| %>
     <%= f.errors %>
     <%= f.panels do %>
+      <%= f.field(:indie_space_form_url) { f.url_field :indie_space_form_url } %>
       <%= f.field(:indie_space_description) { rich_textarea_for(f, :indie_space_description) } %>
     <% end %>
     <%= f.actions(bar: true) do %>
-      <%= f.submit %>
+      <%= f.submit t('admin.shared.save') %>
     <% end %>
   <% end %>
 <% end %>

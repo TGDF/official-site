@@ -1,0 +1,13 @@
+<%= render Templates::FormComponent.new(title: t('.title'), description: t('.description')) do %>
+  <%= render Ui::FormComponent.new(model: current_site, url: admin_section_statuses_path) do |f| %>
+    <%= f.errors %>
+    <% missing_forms = { home: (edit_admin_proposal_options_path if current_site.cfp_form_url.blank?),
+                         agenda: (edit_admin_proposal_options_path if current_site.cfp_form_url.blank?),
+                         indie_spaces: (edit_admin_indie_space_path if current_site.indie_space_form_url.blank?) } %>
+    <%= render SectionStatusFormComponent.new(form: f) do |form| %>
+      <% section_contents.each do |section, count| %>
+        <% form.with_section(section, settings_path: missing_forms[section]) { section_holds(section, count) } %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

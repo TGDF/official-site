@@ -1,0 +1,28 @@
+<%= tag.div(class: look(:stack, gap: 6), data: { controller: "section-status-form", section_status_form_presets_value: presets.to_json }) do %>
+  <%= render Ui::SurfaceComponent.new(padding: :lg) do %>
+    <div class="<%= look(:stack, gap: 4) %>">
+      <div class="<%= look(:row, gap: 2, wrap: true, align: :center) %>">
+        <%= render(Ui::TextComponent.new(size: :sm)) { t(".presets.label") } %>
+        <% PRESETS.each_key do |preset| %>
+          <%= render(Ui::ButtonComponent.new(variant: :outline, size: :sm, data: { action: "section-status-form#apply", section_status_form_preset_param: preset })) { t(".presets.#{preset}") } %>
+        <% end %>
+      </div>
+      <%= render Ui::TableComponent.new do |table| %>
+        <% table.with_column { t(".section") } %>
+        <% table.with_column { t(".holds") } %>
+        <% table.with_column { t(".status") } %>
+        <% sections.each do |section| %>
+          <%= section %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+  <%= @form.actions(bar: true) do %>
+    <div aria-live="polite" class="<%= look(:row, align: :center, gap: 1) %>">
+      <span hidden data-section-status-form-target="changed">
+        <%= render(Ui::TextComponent.new(size: :sm)) { t(".changed_html", number: tag.span(0, data: { section_status_form_target: "count" })) } %>
+      </span>
+    </div>
+    <%= @form.submit t(".save") %>
+  <% end %>
+<% end %>

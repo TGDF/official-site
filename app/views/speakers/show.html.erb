@@ -5,7 +5,7 @@
 <%= render Templates::ProfileComponent.new do |page| %>
   <% page.with_hero(**page_hero) %>
   <% page.with_sessions(title: t('.sessions'), id: "sessions") do %>
-    <%= render SessionItemComponent.with_collection(@speaker.sessions, rooms: @rooms) %>
+    <%= render SessionItemComponent.with_collection(@speaker.sessions, rooms: @rooms, tba: !current_site.announced?(:agenda)) %>
   <% end %>
   <%= render SpeakerProfileComponent.new(speaker: @speaker, id: "speaker") %>
 <% end %>

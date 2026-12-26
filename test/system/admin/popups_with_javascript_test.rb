@@ -17,6 +17,7 @@ module Admin
     end
 
     test "opens a select's choices the server rendered closed" do
+      visit edit_admin_ticket_options_path
       assert_no_selector "ui-select-content"
       find_button(id: "site_streaming_enabled").click
 

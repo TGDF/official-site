@@ -1,0 +1,10 @@
+zh-TW:
+  holds: 現有內容
+  no_form: 還沒有表單網址，前台會顯示尚未開始
+  original: 原本：%{status}
+  set_up: 前往設定
+en:
+  holds: Holds
+  no_form: There is no form yet, so the site says entries are not open
+  original: "Was: %{status}"
+  set_up: Set it up

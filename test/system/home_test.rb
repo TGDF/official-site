@@ -29,7 +29,7 @@ class HomeTest < ApplicationSystemTestCase
 
   test "shows the slides and the dates over the call for proposals" do
     Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "home")
-    sites(:main).update!(cfp_only_mode: true)
+    sites(:main).update!(**only_proposals)
 
     visit "/"
 

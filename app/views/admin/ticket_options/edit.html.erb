@@ -1,0 +1,26 @@
+<%= render Templates::FormComponent.new(title: t('.title'), description: t('.description')) do %>
+  <%= render Ui::FormComponent.new(model: current_site, url: admin_ticket_options_path) do |f| %>
+    <%= f.errors %>
+    <%= f.panels do %>
+      <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { t('admin.ticket_options.edit.ticket') } %>
+      <%= f.body(columns: 3) do %>
+        <% [:early_personal_price, :personal_price, :early_group_price, :group_price, :early_student_price, :student_price].each do |field| %>
+          <%= f.field(:"ticket_#{field}") { f.number_field :"ticket_#{field}" } %>
+        <% end %>
+        <%= f.field(:ticket_early_bird_due_to) { f.date_field :ticket_early_bird_due_to } %>
+        <%= f.field(:ticket_buy_link) { f.url_field :ticket_buy_link } %>
+      <% end %>
+      <%= render Ui::SeparatorComponent.new %>
+      <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { t('admin.ticket_options.edit.streaming') } %>
+      <%= f.body(columns: 2) do %>
+        <%= f.field(:streaming_enabled) { f.select :streaming_enabled, [[t('admin.shared.no'), false], [t('admin.shared.yes'), true]] } %>
+        <% [:track_1_url, :track_2_url, :track_3_url].each do |track| %>
+          <%= f.field(:"streaming_#{track}") { f.url_field :"streaming_#{track}" } %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= f.actions(bar: true) do %>
+      <%= f.submit t('admin.shared.save') %>
+    <% end %>
+  <% end %>
+<% end %>

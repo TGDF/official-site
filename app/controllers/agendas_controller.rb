@@ -5,6 +5,6 @@ class AgendasController < ApplicationController
 
   def show
     @rooms = Room.all
-    @days = Day.with_schedule
+    @days = current_site.announced?(:agenda) ? Day.with_schedule : Day.none
   end
 end

@@ -11,7 +11,7 @@ class SpeakersTool < ApplicationTool
   self.actions = %w[list get]
   argument :slug, "string", "The speaker's slug, the last part of their link in list; get needs it."
 
-  def list(**) = render(template: "speakers/index", assigns: { speakers: with_tenant { Speaker.all.to_a } })
+  def list(**) = render(template: "speakers/index", assigns: { speakers: with_tenant { @site.announced?(:speakers) ? Speaker.all.to_a : [] } })
 
   def get(slug: nil)
     return error("get needs slug. Call speakers with action list for the speaker links.") unless slug

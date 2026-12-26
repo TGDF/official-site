@@ -639,7 +639,7 @@
       }
     },
     "table_row": {
-      "base": "flex flex-col border-b-thin border-border py-2 transition-colors @motion in-[tbody]:has-[a]:hover:bg-muted in-[tbody]:last:border-0 data-disabled:text-muted-foreground md:table-row"
+      "base": "flex flex-col border-b-thin border-border py-2 transition-colors @motion in-[tbody]:has-[a]:not-has-[ui-radio-group]:hover:bg-muted in-[tbody]:last:border-0 data-disabled:text-muted-foreground md:table-row"
     },
     "table_cell": {
       "base": "flex min-w-16 gap-2 px-4 py-1 text-body md:table-cell md:py-2",
@@ -1213,6 +1213,13 @@
         "main": "min-w-0 flex-1",
         "aside": "flex flex-col gap-4 lg:w-2xs lg:shrink-0",
         "bar": "sticky bottom-0 z-raised"
+      }
+    },
+    "section_status_item": {
+      "slots": {
+        "statuses": "grid grid-cols-2 gap-y-3 py-1 max-md:gap-x-4 md:w-md md:grid-cols-4",
+        "choice": "flex grow flex-col gap-x-8 gap-y-1 xl:flex-row xl:items-center",
+        "original": "xl:w-32"
       }
     },
     "submission_form": {

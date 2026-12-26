@@ -53,13 +53,13 @@ class SitemapsTest < ActionDispatch::IntegrationTest
   end
 
   test "leaves out the indie spaces page when the site has closed indie spaces" do
-    visit_sitemap(indie_space_disabled: true)
+    visit_sitemap(indie_spaces_status: "closed")
 
     assert_empty(locations.select { |location| location.include?("/indie_spaces") })
   end
 
   test "lists only the home page while the year only calls for proposals" do
-    visit_sitemap(cfp_only_mode: true)
+    visit_sitemap(**only_proposals)
 
     assert_equal [ "http://#{TEST_SITE_DOMAIN}/", "http://#{TEST_SITE_DOMAIN}/en" ], locations
   end

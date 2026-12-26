@@ -639,6 +639,7 @@ A domain molecule draws one record, the same way on both sites. A record that op
 | `SpeakerItem` | A `Figure` of a speaker, then their title; without one, those not announced yet |
 | `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
 | `Game` | A `Figure` of a game, then its team, video and description |
+| `SectionStatusItem` | A section in a `SectionStatusForm`: what it holds, a radio for each status it can take, what it was before a change and where a missing form is set |
 | `SubEventItem` | One event of the year in a description list: its name, its dates large, its place |
 
 ### Recipes
@@ -666,7 +667,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Footer` | — | The front site's foot: the logo, the header's pages and the copyright line, beside the key visual |
 | `Section` | — | A section of a front page under its `SectionHeader`; one led by a figure puts both on a panel over it, and a `split` one sets its title beside a text to read |
 | `Table` | — | Records in rows; below `md` each row is a block, its values beside their columns' names |
-| `Form` | — | A record's errors, fields on panels or in sections, and actions |
+| `Form` | — | A record's errors, fields on panels, and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | Segmented Control | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
@@ -676,6 +677,8 @@ Each organism is one section of a page, built from the molecules above.
 | `NewsArticle` | — | One news article |
 | `SpeakerProfile` | — | One speaker: their picture beside their name, title and description |
 | `SubmissionForm` | — | Where the year takes proposals or indie games: the form on a bright plate, in a `split` section, or that entries are not open yet |
+| `SectionStatusForm` | Radio, Table | What the public sees of each section of a year's site: presets, a row a section, and the changes not saved yet |
+| `SectionStatusList` | — | What the public sees of each section now, to read, and the way to change it |
 
 `Hero` is [Primer Brand's](https://primer.style/brand/components/Hero/) name for the head of a page.
 
@@ -717,6 +720,7 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
 | Palette | A preset button | Every picker's value |
+| Section status form | A status group's `valuechange`, a preset button | Its row's notes and the count of changes; every group's value |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |
@@ -801,7 +805,7 @@ An empty slot dropped on the unscheduled ones changes nothing.
 | Builder method | Renders |
 |---|---|
 | `panels` | A page's fields on `Surface`s: what the record is about, and beside it an `aside` for each group set once, such as a picture or the order |
-| `body` | The fields of a dialog or a section, one rhythm apart, in 1–3 columns |
+| `body` | The fields of a dialog or a group, one rhythm apart, in 1–3 columns |
 | `field` | Label, control and hint in `Ui::FieldComponent` |
 | `check_box_field` | A checkbox before its label |
 | `collection_radio_buttons` | A `Ui::RadioComponent` and its label for each option, in one group |
@@ -809,7 +813,6 @@ An empty slot dropped on the unscheduled ones changes nothing.
 | `color_field` | `Ui::ColorPickerComponent`, from `default:` when the record has no colour |
 | `errors` | `FormErrors` |
 | `actions` | The actions under a rule; `bar:` keeps a page's in sight at the foot of the screen |
-| `section` | A titled group of a long form's fields, ending in a submit |
 
 An input is as wide as its value needs: a number, date or time by itself, a short text such as a name through `width:`.
 

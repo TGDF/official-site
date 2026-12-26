@@ -8,4 +8,4 @@
 
 ## <%= t(".sessions") %>
 
-<%= render(SessionItemComponent.with_collection(@speaker.sessions)).strip %>
+<%= render(SessionItemComponent.with_collection(@speaker.sessions, tba: !current_site.announced?(:agenda))).strip %>

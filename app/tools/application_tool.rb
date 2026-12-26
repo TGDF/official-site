@@ -47,6 +47,7 @@ class ApplicationTool
     @site ||= Site.find_by(domain: event)
     return error("No event at #{event}. Call the events tool for the event domains.") unless @site
     return error("The #{section.to_s.humanize(capitalize: false)} section of #{@site.domain} is not open yet.") unless @site.open?(section)
+    return error("The #{section} of #{@site.domain} is still to be announced.") if action == "get" && !@site.announced?(section)
 
     Rails.error.set_context(mcp_tool: self.class.tool_name, mcp_action: action, mcp_event: @site.domain)
     @locale = locale

@@ -1,0 +1,23 @@
+<%= render Ui::TableRowComponent.new do %>
+  <%= render(Ui::TableCellComponent.new(weight: :strong)) { label } %>
+  <%= render(Ui::TableCellComponent.new(label: t(".holds"))) { content } %>
+  <%= render Ui::TableCellComponent.new do %>
+    <div class="<%= look(:section_status_item, :choice) %>">
+      <div class="<%= look(:stack, gap: 1) %>">
+        <%= @form.collection_radio_buttons(attribute, options, :first, :last, { checked: @status, item_classes: STATUSES },
+                                           { aria: { label: label }, class: look(:section_status_item, :statuses),
+                                             data: { section_status_form_target: "group", action: "valuechange->section-status-form#change" } }) %>
+        <% if @settings_path %>
+          <div hidden data-section-status-form-target="noForm">
+            <%= render(Ui::TextComponent.new(size: :sm, tone: :destructive)) { t(".no_form") } %>
+            <%= render(Ui::TextComponent.new(size: :sm, tone: :inherit)) { render(Ui::LinkComponent.new(href: @settings_path, underline: :always)) { t(".set_up") } } %>
+          </div>
+        <% end %>
+      </div>
+      <%# Beside the radios its room is kept, so they stay in place when it shows. %>
+      <div class="<%= look(:section_status_item, :original) %>">
+        <span hidden data-section-status-form-target="original"><%= render(Ui::TextComponent.new(size: :sm, class: "whitespace-nowrap")) { t(".original", status: status_name(@status)) } %></span>
+      </div>
+    </div>
+  <% end %>
+<% end %>

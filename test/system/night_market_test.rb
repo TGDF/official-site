@@ -5,7 +5,7 @@ require "application_system_test_case"
 class NightMarketTest < ApplicationSystemTestCase
   # Uploads from test/fixtures/files, as the Cucumber steps did.
   setup do
-    sites(:main).update!(night_market_enabled: true)
+    sites(:main).update!(night_market_status: "open")
     NightMarket::Game.create!(name: "遠古神話", description: "範例遊戲", team: "玄武工作室", website: "https://basaltic.tw", video: "https://www.youtube.com/watch?v=QBYZAZlH9cw", thumbnail: fixture_file_upload("TGDF.png"))
     NightMarket::Game.create!(name: "九日", description: "範例遊戲", team: "赤燭", website: "", video: "", thumbnail: fixture_file_upload("TGDF.png"))
   end

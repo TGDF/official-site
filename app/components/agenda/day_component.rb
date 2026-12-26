@@ -10,6 +10,8 @@ module Agenda
   # a slot shorter than its period names its own time. Each slot names its rooms, so the rooms have no
   # headings of their own. Only slots that show something appear.
   #
+  # `tba:` is what every slot keeps back while it is to be announced, as its `:speakers`.
+  #
   # The day carries what its scripts read: each slot's times and rooms, for marking the slots running
   # now (`agenda-now`) and for showing one room's (`agenda-filter`).
   class DayComponent < ViewComponent::Base
@@ -21,10 +23,11 @@ module Agenda
 
     with_collection_parameter :day
 
-    def initialize(day:, rooms:, **html)
+    def initialize(day:, rooms:, tba: nil, **html)
       super()
       @day = day
       @rooms = rooms
+      @tba = tba
       @html = html
     end
 

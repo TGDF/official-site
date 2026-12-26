@@ -78,22 +78,24 @@ zh-TW:
         subtitle: 字幕
         synchronize: 同步翻譯
       site:
+        agenda_status: 議程
         cfp_description: 徵稿說明
         cfp_form_url: 徵稿表單網址
-        cfp_on_agenda_mode: 議程頁改為徵稿
-        cfp_only_mode: 只開放徵稿
         description: 描述
         domain: 網域
         figure: 主視覺
         google_analytics_id: Google Analytics ID
-        indie_space_apply_mode: 開放報名
+        home_status: 首頁
         indie_space_description: 獨立遊戲空間介紹
-        indie_space_disabled: 關閉獨立遊戲空間
         indie_space_form_url: 報名表單網址
+        indie_spaces_status: 獨立遊戲空間
         logo: Logo
         name: 名稱
-        night_market_enabled: 啟用遊戲夜市
+        news_status: 新聞
+        night_market_status: 遊戲夜市
         slider_two_to_one: 輪播尺寸
+        speakers_status: 講者
+        sponsors_status: 合作夥伴
         streaming_enabled: 啟用直播
         streaming_track_1_url: 第一軌直播網址
         streaming_track_2_url: 第二軌直播網址
@@ -112,6 +114,35 @@ zh-TW:
         ticket_group_price: 團體票價
         ticket_personal_price: 一般票價
         ticket_student_price: 學生票價
+        tickets_status: 票券
+      site/agenda_status:
+        call_for_submissions: 徵稿
+        closed: 關閉
+        open: 公開
+        to_be_announced: 尚未公布
+      site/home_status:
+        call_for_submissions: 徵稿
+        open: 一般首頁
+      site/indie_spaces_status:
+        call_for_submissions: 報名
+        closed: 關閉
+        open: 公開
+      site/news_status:
+        closed: 關閉
+        open: 公開
+      site/night_market_status:
+        closed: 關閉
+        open: 公開
+      site/speakers_status:
+        closed: 關閉
+        open: 公開
+        to_be_announced: 尚未公布
+      site/sponsors_status:
+        closed: 關閉
+        open: 公開
+      site/tickets_status:
+        closed: 關閉
+        open: 公開
       slider:
         image: 圖片
         interval: 輪播間隔（毫秒）
@@ -223,38 +254,52 @@ zh-TW:
       tenant_only: 請先選擇年度網站再操作
     indie_spaces:
       edit:
-        description: 設定獨立遊戲空間的介紹
+        description: 設定獨立遊戲空間的介紹和報名表單
         title: 獨立遊戲空間
     options:
       edit:
-        description: 設定這個年度網站的功能與連結
+        description: 設定這個年度網站的分析、問卷和配色
         title: 年度設定
       form:
         apply_preset: 套用%{name}配色
-        call_for_paper: 徵稿
-        cfp_description: 設定徵稿模式與表單
-        general: 一般設定
-        general_description: 設定網站的基本資訊
-        indie_space: 獨立遊戲空間
-        indie_space_description: 設定獨立遊戲空間的報名
-        night_market: 遊戲夜市
-        night_market_description: 設定遊戲夜市
         presets:
           default: 預設
         slider_legacy: 1920×850（舊年度）
         slider_two_to_one: 1920×960（2:1）
-        streaming: 直播
-        streaming_description: 設定直播與各軌連結
         survey: 問卷
-        survey_description: 設定問卷連結與開放時間
-        theme: 佈景
-        theme_description: 設定這一年的配色，前台與後台都會套用；套用預設配色後，仍可逐一調整
-        ticket: 票券
-        ticket_description: 設定票價與購票連結
+        theme: 配色
+        theme_description: 前台與後台都會套用；套用預設配色後，仍可逐一調整
     passkeys:
       index:
         description: 用來登入後台的通行金鑰，每台裝置一把；最後一把無法刪除
         destroy_confirm: 確定要刪除這把通行金鑰嗎？刪除後那台裝置就無法登入。
+    proposal_options:
+      edit:
+        description: 設定講者投稿的說明和表單
+        title: 徵稿設定
+    section_statuses:
+      edit:
+        description: 設定這個年度每個項目對外顯示的內容
+        title: 開放狀態
+      holds:
+        agenda: "%{days} 天，%{number} 場"
+        home: 輪播 %{number} 張
+        indie_spaces: "%{number} 款遊戲"
+        names:
+          agenda: 議程
+          home: 輪播
+          indie_spaces: 遊戲
+          news: 已發布的新聞
+          night_market: 遊戲
+          speakers: 講者
+          sponsors: 夥伴
+          tickets: 方案
+        news: "%{number} 則"
+        night_market: "%{number} 款遊戲"
+        nothing: 還沒有%{name}
+        speakers: "%{number} 位"
+        sponsors: "%{number} 個"
+        tickets: "%{number} 個方案"
     sessions:
       index:
         count: "%{count} 場"
@@ -289,6 +334,7 @@ zh-TW:
       order_help: 數字越小越前面
       preview: 預覽
       resource_locale: 內容語言
+      save: 儲存
       sidebar:
         agenda: 議程
         agenda_editor: 議程編輯
@@ -310,6 +356,8 @@ zh-TW:
         night_market: 遊戲夜市
         options: 設定
         plans: 方案
+        proposal_options: 徵稿設定
+        section_statuses: 開放狀態
         sites: 網站
         slider: 輪播
         speaker: 講者
@@ -318,6 +366,7 @@ zh-TW:
         system: 系統
         tags: 標籤
         tenant_features: 年度功能
+        ticket_options: 票券與直播
         users: 管理員
         view_all_sites: 檢視全部網站
       source_site: 來源年份
@@ -342,6 +391,12 @@ zh-TW:
         starts_on_help: 留空時首頁顯示「日期未定」
       index:
         description: 首頁輪播下方的活動名稱、日期和地點
+    ticket_options:
+      edit:
+        description: 設定票價、購票連結和各軌直播
+        streaming: 直播
+        ticket: 票券
+        title: 票券與直播
     users:
       deactivate:
         self: 不能停用自己的帳號

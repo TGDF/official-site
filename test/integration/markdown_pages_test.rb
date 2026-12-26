@@ -24,7 +24,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "writes the call for proposals instead of the agenda while the agenda takes proposals" do
-    sites(:main).update!(cfp_on_agenda_mode: true, cfp_form_url: "https://form.example/cfp")
+    sites(:main).update!(agenda_status: "call_for_submissions", cfp_form_url: "https://form.example/cfp")
 
     get "/agenda.md"
 
@@ -122,7 +122,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "票券尚未公布"
     assert_not_includes response.body, "NTD $0"
 
-    sites(:main).update!(cfp_on_agenda_mode: true, indie_space_apply_mode: true)
+    sites(:main).update!(agenda_status: "call_for_submissions", indie_spaces_status: "call_for_submissions")
     { "/agenda.md" => "投稿尚未開始", "/indie_spaces.md" => "報名尚未開始" }.each do |page, sentence|
       get page
 
@@ -132,7 +132,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
   end
 
   test "writes only the dates and the call for proposals on the home page while the year only calls for proposals" do
-    sites(:main).update!(cfp_only_mode: true, cfp_form_url: "https://form.example/cfp",
+    sites(:main).update!(**only_proposals, cfp_form_url: "https://form.example/cfp",
                          cfp_description: "<p>Send your talk</p>")
 
     get "/index.md"
@@ -158,14 +158,14 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "## [獨立遊戲](https://game.example)\n\n- 團隊: 獨立工作室\n- 影片: https://video.example\n\nA puzzle"
     assert_not_includes response.body, "夜市遊戲"
 
-    sites(:main).update!(indie_space_apply_mode: true, indie_space_form_url: "https://form.example")
+    sites(:main).update!(indie_spaces_status: "call_for_submissions", indie_space_form_url: "https://form.example")
     get "/indie_spaces.md"
     assert_includes response.body, "[報名表單](https://form.example)"
     assert_not_includes response.body, "獨立遊戲]"
   end
 
   test "writes the night market blocks and games" do
-    sites(:main).update!(night_market_enabled: true)
+    sites(:main).update!(night_market_status: "open")
     blocks(:night_market_text).update!(content: "<p>Open at dusk</p>")
     Block.create!(page: :night_market, language: "zh-TW", component_type: :twitch_live, content: "tgdf_official", order: 1)
 

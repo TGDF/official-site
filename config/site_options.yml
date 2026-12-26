@@ -1,4 +1,28 @@
 default: &default
+  home:
+    - name: status
+      type: string
+  agenda:
+    - name: status
+      type: string
+  speakers:
+    - name: status
+      type: string
+  indie_spaces:
+    - name: status
+      type: string
+  night_market:
+    - name: status
+      type: string
+  news:
+    - name: status
+      type: string
+  sponsors:
+    - name: status
+      type: string
+  tickets:
+    - name: status
+      type: string
   google:
     - name: analytics_id
       type: string
@@ -8,20 +32,9 @@ default: &default
   cfp:
     - name: form_url
       type: string
-    - name: only_mode
-      type: boolean
-    - name: on_agenda_mode
-      type: boolean
   indie_space:
-    - name: disabled
-      type: boolean
     - name: form_url
       type: string
-    - name: apply_mode
-      type: boolean
-  night_market:
-    - name: enabled
-      type: boolean
   ticket:
     - name: student_price
       type: integer

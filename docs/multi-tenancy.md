@@ -19,16 +19,24 @@ On a host without a site, admin site content redirects to the dashboard.
 
 ## Site Sections
 
-A site opens or closes each section of its year through its options. `Site#open?(section)` holds the rule, so the navigation, the pages, their Markdown, the MCP tools and the sitemap all hide a closed section. Its pages answer 404, and its tool answers an error.
+An administrator sets what the public sees of each section of a year on the admin's 開放狀態 page. Each section keeps one status in the option `<section>_status`, so sections combine freely, while one section is always in one state. `Site::SECTION_STATUSES` lists what each may take.
 
-| Section | Open while |
-|---|---|
-| `home`, `code_of_conduct` | always |
-| `news`, `speakers`, `agenda`, `sponsors`, `tickets` | not `cfp_only_mode` |
-| `indie_spaces` | not `cfp_only_mode`, not `indie_space_disabled` |
-| `night_market` | not `cfp_only_mode`, `night_market_enabled` |
+| Status | Public sees | Taken by |
+|---|---|---|
+| `closed` | Nothing: a 404, an MCP error, no menu entry | Every section but `home` |
+| `call_for_submissions` | The form for proposals or indie games | `home`, `agenda`, `indie_spaces` |
+| `to_be_announced` | A page saying so, as before there is any content | `agenda`, `speakers` |
+| `open` | Its content | Every section |
 
-`Site#calls_for_proposals?(section)` tells whether an open section shows the call for proposals in place of its content. The home page does so under `cfp_only_mode`, the agenda under `cfp_on_agenda_mode`.
+A new year has its home page open and every other section closed. `code_of_conduct` is always open.
+
+| `Site` asks | True while | Used by |
+|---|---|---|
+| `open?(section)` | It is not `closed` | Navigation, pages, Markdown, MCP tools, sitemap |
+| `calls_for_submissions?(section)` | It takes entries in place of its content | The home, agenda and indie space pages |
+| `announced?(section)` | Its content may show | Pages naming another section's content |
+
+Two sections name each other's content. The agenda keeps speakers back until they are announced, and a speaker's page keeps session times back until the agenda is.
 
 ## Tenant Scope
 

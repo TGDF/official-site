@@ -2,7 +2,7 @@
 <% breadcrumb :agenda %>
 <%= render Templates::LandingComponent.new do |page| %>
   <% page.with_hero(**page_hero(title: title(t('.title')), word: t('shared.nav.agenda', locale: :en))) %>
-  <% if current_site.calls_for_proposals?(:agenda) %>
+  <% if current_site.calls_for_submissions?(:agenda) %>
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render SubmissionFormComponent.new(kind: :proposal, src: current_site.cfp_form_url) %>
     <% end %>
@@ -12,7 +12,7 @@
     <% end %>
   <% else %>
     <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, class: look(:stack, gap: 16), data: { controller: "agenda-now" }) do %>
-      <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms) %>
+      <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, tba: (:speakers unless current_site.announced?(:speakers))) %>
       <%= render(Ui::ButtonComponent.new(class: look(:agenda_day, :jump), hidden: true,
                                          data: { agenda_now_target: "jump", action: "agenda-now#jump" })) { t(".jump_to_now") } %>
     <% end %>

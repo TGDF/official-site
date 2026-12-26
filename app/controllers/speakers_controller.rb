@@ -3,8 +3,11 @@
 class SpeakersController < ApplicationController
   serves_section :speakers
 
+  # Speakers still to be announced leave the list empty, as before there are any, and have no page.
+  before_action(only: :show) { not_found unless current_site.announced?(:speakers) }
+
   def index
-    @speakers = Speaker.with_attached_avatar
+    @speakers = current_site.announced?(:speakers) ? Speaker.with_attached_avatar : Speaker.none
   end
 
   def show

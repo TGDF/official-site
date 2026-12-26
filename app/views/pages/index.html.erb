@@ -1,6 +1,6 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(current_site.slider_variant)) } } %>
 <%= render Templates::LandingComponent.new(title: (current_site.name if @sliders.any?)) do |page| %>
-  <% proposals = current_site.calls_for_proposals?(:home) %>
+  <% proposals = current_site.calls_for_submissions?(:home) %>
   <% page.with_hero(**page_hero(title: current_site.name, word: proposals ? "CFP" : "TGDF")) if @sliders.none? %>
   <% page.with_section(width: :full) do %>
     <%= render SliderComponent.new(id: 'slider', sliders: @sliders, variant: current_site.slider_variant) if @sliders.any? %>
@@ -14,21 +14,23 @@
     <% page.with_section(width: :full, spacing: 16) do %>
       <%= render 'pages/index/about' %>
     <% end %>
-    <% page.with_section(width: :full, spacing: 16) do %>
-      <% if @plans.any? %>
-        <%= render PlanListComponent.new(site: current_site) do %>
-          <%= render PlanComponent.with_collection(@plans) %>
+    <% if current_site.open?(:tickets) %>
+      <% page.with_section(width: :full, spacing: 16) do %>
+        <% if @plans.any? %>
+          <%= render PlanListComponent.new(site: current_site) do %>
+            <%= render PlanComponent.with_collection(@plans) %>
+          <% end %>
+        <% else %>
+          <%= render PlanListComponent.new(site: current_site) %>
         <% end %>
-      <% else %>
-        <%= render PlanListComponent.new(site: current_site) %>
       <% end %>
     <% end %>
-    <% if @news.exists? %>
+    <% if current_site.open?(:news) && @news.exists? %>
       <% page.with_section(width: :full, spacing: 16) do %>
         <%= render 'pages/index/news', news: @news %>
       <% end %>
     <% end %>
-    <% if Sponsor.exists? %>
+    <% if current_site.open?(:sponsors) && Sponsor.exists? %>
       <% page.with_section(width: :full, spacing: 16) do %>
         <%= render 'pages/index/partner', sponsors: @sponsors %>
       <% end %>

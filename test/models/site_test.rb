@@ -74,41 +74,47 @@ class SiteTest < ActiveSupport::TestCase
     assert_equal({ "brand" => "#fb2c36", "secondary-foreground" => "#fff" }, site.palette)
   end
 
-  test "opens every section but the night market by default" do
-    site = Site.new
-
-    assert_equal %i[home news speakers agenda sponsors tickets indie_spaces code_of_conduct], opened(site)
+  test "opens only the home page and the code of conduct until the sections are set" do
+    assert_equal %i[home], opened(Site.new)
+    assert Site.new.open?(:code_of_conduct)
   end
 
-  test "opens only the home page and the code of conduct while the year only calls for proposals" do
-    site = Site.new(cfp_only_mode: true, night_market_enabled: true)
+  test "opens each section by its own status" do
+    site = Site.new(agenda_status: "closed", news_status: "open", speakers_status: "to_be_announced", indie_spaces_status: "call_for_submissions")
 
-    assert_equal %i[home code_of_conduct], opened(site)
+    assert_equal %i[home speakers indie_spaces news], opened(site)
   end
 
-  test "closes the indie space it disables and opens the night market it enables" do
-    site = Site.new(indie_space_disabled: true, night_market_enabled: true)
-
-    assert_not site.open?(:indie_spaces)
-    assert site.open?(:night_market)
-  end
-
-  test "calls for proposals on the home page or the agenda as its options say" do
+  test "takes entries in the sections that call for them, several at once" do
     assert_empty proposing(Site.new)
-    assert_equal %i[home], proposing(Site.new(cfp_only_mode: true))
-    assert_equal %i[agenda], proposing(Site.new(cfp_on_agenda_mode: true))
+    assert_equal %i[home agenda indie_spaces],
+                 proposing(Site.new(**%i[home agenda indie_spaces].to_h { |section| [ :"#{section}_status", "call_for_submissions" ] }))
+  end
+
+  test "announces what an open section holds, and not while it is to be announced" do
+    site = Site.new(speakers_status: "open", agenda_status: "to_be_announced")
+
+    assert site.announced?(:speakers)
+    assert_not site.announced?(:agenda)
+    assert_not site.announced?(:news)
+  end
+
+  test "refuses a status the section cannot take" do
+    assert_not_empty errors_for(home_status: "closed")
+    assert_not_empty errors_for(news_status: "to_be_announced")
+    assert_empty errors_for(agenda_status: "to_be_announced")
   end
 
   test "refuses a section it does not know" do
     assert_raises(ArgumentError) { Site.new.open?(:tikcets) }
-    assert_raises(ArgumentError) { Site.new.calls_for_proposals?(:tikcets) }
+    assert_raises(ArgumentError) { Site.new.calls_for_submissions?(:tikcets) }
   end
 
   private
 
-  def opened(site) = Site::SECTIONS.select { |section| site.open?(section) }
+  def opened(site) = Site::SECTION_STATUSES.keys.select { |section| site.open?(section) }
 
-  def proposing(site) = Site::SECTIONS.select { |section| site.calls_for_proposals?(section) }
+  def proposing(site) = Site::SECTION_STATUSES.keys.select { |section| site.calls_for_submissions?(section) }
 
   # The errors the attribute gets when it holds the value.
   def errors_for(**attributes)
@@ -143,11 +149,11 @@ class SiteTest < ActiveSupport::TestCase
   end
 
   test "sells tickets until the section closes or the event streams" do
-    site = Site.new(ticket_buy_link: "https://ticket.example")
+    site = Site.new(ticket_buy_link: "https://ticket.example", tickets_status: "open")
 
     assert_equal "https://ticket.example", site.ticket_sale_url
-    assert_nil Site.new(ticket_buy_link: site.ticket_buy_link, cfp_only_mode: true).ticket_sale_url
-    assert_nil Site.new(ticket_buy_link: site.ticket_buy_link, streaming_enabled: true).ticket_sale_url
+    assert_nil Site.new(ticket_buy_link: site.ticket_buy_link).ticket_sale_url
+    assert_nil Site.new(ticket_buy_link: site.ticket_buy_link, tickets_status: "open", streaming_enabled: true).ticket_sale_url
     assert_nil Site.new.ticket_sale_url
   end
 end

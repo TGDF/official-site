@@ -6,7 +6,7 @@
 <% else -%>
 - <%= t(".when") %>: TBA
 <% end -%>
-<% if @session.speakers.any? -%>
+<% if @session.speakers.any? && helpers.current_site.announced?(:speakers) -%>
 - <%= t(".speakers") %>: <%= @session.speakers.map { |speaker| "[#{speaker.name}](#{helpers.speaker_url(speaker, format: :md)})" }.join(", ") %>
 <% end -%>
 <% if @session.language.present? -%>

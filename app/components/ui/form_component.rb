@@ -74,27 +74,6 @@ module Ui
       def buttons = tag.div(content, class: look(:row, gap: 3, wrap: true, justify: :end))
     end
 
-    # One group of a long form's fields under its title and description, ending in its own submit;
-    # every submit saves the whole form.
-    class SectionComponent < ViewComponent::Base
-      include LooksHelper
-
-      def initialize(title:, description:)
-        super()
-        @title = title
-        @description = description
-      end
-
-      def call
-        tag.section(class: look(:stack, gap: 6)) do
-          safe_join([ tag.div(class: look(:stack, gap: 2)) do
-                        render(Ui::HeadingComponent.new(level: 2, size: :md)) { @title } +
-                          render(Ui::TextComponent.new(size: :md, tag: :p)) { @description }
-                      end,
-                      content ])
-        end
-      end
-    end
 
     def initialize(**options)
       super()

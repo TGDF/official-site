@@ -7,9 +7,9 @@ module Admin
     setup { sign_in admin_users(:admin) }
 
     test "edits the site options" do
-      visit edit_admin_options_path
+      visit edit_admin_ticket_options_path
       fill_in "site_ticket_personal_price", with: "1500"
-      click_on "更新網站", match: :first
+      click_on "儲存"
       # TODO: Improve check to ensure correct field is shown
       visit root_path
 

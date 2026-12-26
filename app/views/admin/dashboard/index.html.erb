@@ -1,1 +1,6 @@
-<%= render Ui::PageHeaderComponent.new(title: t('.dashboard'), description: t('.welcome_message')) %>
+<div class="<%= look(:stack, gap: 6) %>">
+  <%= render Ui::PageHeaderComponent.new(title: t('.dashboard'), description: t('.welcome_message')) %>
+  <% if tenant_site? %>
+    <%= render SectionStatusListComponent.new(site: current_site) %>
+  <% end %>
+</div>

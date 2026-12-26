@@ -100,6 +100,9 @@ Rails.application.routes.draw do
 
     constraints site_host do
       resource :options, only: %w[edit update]
+      resource :section_statuses, only: %w[edit update]
+      resource :proposal_options, only: %w[edit update]
+      resource :ticket_options, only: %w[edit update]
     end
 
     constraints ->(req) { !site_host.call(req) } do

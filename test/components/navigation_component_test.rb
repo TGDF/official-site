@@ -70,13 +70,13 @@ class NavigationComponentTest < ViewComponent::TestCase
   end
 
   test "offers no tickets while the year only calls for proposals" do
-    render_navigation(cfp_only_mode: true, ticket_buy_link: "https://tickets.example")
+    render_navigation(**only_proposals, ticket_buy_link: "https://tickets.example")
 
     assert_no_link "立即購票"
   end
 
   test "offers no streams but still the survey while the year only calls for proposals" do
-    render_navigation(cfp_only_mode: true, streaming_enabled: true, streaming_track_1_url: "https://watch.example",
+    render_navigation(**only_proposals, streaming_enabled: true, streaming_track_1_url: "https://watch.example",
                       survey_url: "https://survey.example", survey_enabled_at: 1.day.ago)
 
     assert_no_link "前往參與"
@@ -119,7 +119,7 @@ class NavigationComponentTest < ViewComponent::TestCase
   def classes(element) = element[:class].split.sort
 
   def render_navigation(open: false, locale: nil, **options)
-    site = Site.new(name: "TGDF", domain: "nav.example.localhost", **options)
+    site = Site.new(name: "TGDF", domain: "nav.example.localhost", tickets_status: "open", **options)
     with_request_url("/") do
       render_inline(NavigationComponent.new(current_site: site, current_locale: locale, open:)) do |navigation|
         navigation.with_primary_item(name: "講者", path: "/speakers")
