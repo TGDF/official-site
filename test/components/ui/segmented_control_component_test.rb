@@ -28,6 +28,7 @@ module Ui
       render_inline(SegmentedControlComponent.new(label: "會議室", name: "room", tone: :primary)) { |control| control.with_item(value: 1) { "R1" } }
 
       assert_equal DesignSystem.registry.look(:segment, tone: :primary), page.find("ui-segmented-control")[:class]
+      assert_equal DesignSystem.registry.look(:segment, :indicator, tone: :primary), page.find("ui-segmented-control-indicator")[:class]
       assert_equal DesignSystem.registry.look(:segment, :item, tone: :primary), page.find("ui-segmented-control-item")[:class]
     end
 

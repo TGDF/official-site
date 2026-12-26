@@ -101,6 +101,19 @@ module Admin
       assert_equal 108, visible_lines
     end
 
+    test "keeps the time scale's fill in place when the page refreshes" do
+      visit admin_agenda_path
+      find("ui-segmented-control-indicator[data-visible]")
+      page.execute_script("addEventListener('turbo:morph', () => document.body.dataset.refreshed = ''); Turbo.session.refresh(location.href)")
+      assert_css "body[data-refreshed]"
+
+      fill, checked = [ "ui-segmented-control-indicator", "ui-segmented-control-item[data-checked]" ].map do |part|
+        page.evaluate_script("arguments[0].getBoundingClientRect().toJSON()", find(part)).slice("left", "width")
+      end
+      assert_in_delta checked["left"], fill["left"], 1
+      assert_in_delta checked["width"], fill["width"], 1
+    end
+
     test "moves between days with the arrow keys" do
       second = Day.create!(label: "Day 2", date: @day.date + 1)
       visit admin_agenda_path

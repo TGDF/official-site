@@ -604,19 +604,22 @@
       }
     },
     "segment": {
-      "base": "inline-flex h-control-md",
+      "base": "relative inline-flex h-control-md",
       "slots": {
-        "item": "inline-flex cursor-pointer items-center justify-center whitespace-nowrap text-body-sm font-semibold text-muted-foreground @focus"
+        "indicator": "peer absolute top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left) h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width) transition-all @motion not-data-visible:hidden",
+        "item": "relative inline-flex cursor-pointer items-center justify-center whitespace-nowrap text-body-sm font-semibold text-muted-foreground @quiet @focus"
       },
       "variants": {
         "tone": {
           "default": {
             "root": "items-center gap-1 bg-track p-1",
-            "item": "px-3 py-1 @quiet data-checked:bg-background data-checked:text-foreground"
+            "indicator": "bg-background",
+            "item": "px-3 py-1 peer-not-data-visible:data-checked:bg-background data-checked:text-foreground"
           },
           "primary": {
             "root": "bg-muted max-lg:h-control-lg",
-            "item": "grow px-4 cut-sm transition-fill @motion hover:text-foreground data-checked:cut-fill-primary data-checked:text-primary-foreground"
+            "indicator": "cut-sm cut-fill-primary",
+            "item": "grow px-4 cut-sm peer-not-data-visible:data-checked:cut-fill-primary data-checked:text-primary-foreground"
           }
         }
       },

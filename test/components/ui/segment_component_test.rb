@@ -13,7 +13,7 @@ module Ui
     test "marks the checked option for its look before the upgrade" do
       render_inline(SegmentComponent.new(value: "30", checked: true)) { "30 分" }
 
-      assert_selector "ui-segmented-control-item[data-checked].data-checked\\:bg-background", text: "30 分"
+      assert_selector "ui-segmented-control-item[data-checked].peer-not-data-visible\\:data-checked\\:bg-background", text: "30 分"
     end
 
     test "draws the registry's segment item" do

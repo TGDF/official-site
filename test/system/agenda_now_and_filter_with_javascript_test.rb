@@ -52,6 +52,19 @@ class AgendaNowAndFilterWithJavaScriptTest < JavaScriptSystemTestCase
     assert_selector "article", text: "First"
   end
 
+  test "slides the filter's fill to the room picked" do
+    visit "/agenda"
+    from, to = [ "全部", "R2" ].map { box(find("ui-segmented-control-item", text: _1)) }
+    fill = find("ui-segmented-control-indicator[data-visible]")
+    assert_in_delta from["left"], box(fill)["left"], 1
+
+    find("ui-segmented-control-item", text: "R2").click
+    page.evaluate_script("Promise.all(arguments[0].getAnimations().map((animation) => animation.finished)).then(() => true)", fill)
+
+    assert_in_delta to["left"], box(fill)["left"], 1
+    assert_in_delta to["width"], box(fill)["width"], 1
+  end
+
   test "hides a start time left without slots on a narrow screen" do
     page.current_window.resize_to(390, 844)
     day = days(:day_one)
