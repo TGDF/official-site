@@ -2,12 +2,12 @@
 
 # @logical_path organisms
 # @display theme front
-# The carousel at the top of the home page, on ui-sdk Carousel. Each
+# The carousel at the top of the home, indie space and night market pages, on ui-sdk Carousel. Each
 # slide shows for its own interval. A page without slides shows the default slide.
 #
 # - Level: Organism
 # - Kind: Domain
-# - Used in: app/views/pages/index.html.erb
+# - Used in: app/views/pages/index.html.erb, app/components/hero_component.html.erb
 class SliderComponentPreview < ViewComponent::Preview
   include PreviewImages
 

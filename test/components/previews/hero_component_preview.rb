@@ -26,6 +26,11 @@ class HeroComponentPreview < ViewComponent::Preview
     render(HeroComponent.new(breadcrumbs: trail("新聞", current: false), slide:))
   end
 
+  # A page with slides of its own, shown whole under its title's panel.
+  def with_slides
+    render(HeroComponent.new(title: "獨立遊戲空間", breadcrumbs: trail("獨立遊戲空間"), sliders: [ slide, slide ]))
+  end
+
   # A year without slides.
   def without_slide
     render(HeroComponent.new(title: "議程表", word: "Agenda", breadcrumbs: trail("議程表")))

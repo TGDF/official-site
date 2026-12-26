@@ -222,6 +222,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Menu, popover, carried copy | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
+| A page's title over its slides | `surface` `brand` | The year's dark colour without its bottom right corner, on a bright plate shifted by 32px and 16px (`shadow-accent`) |
 | Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px (`shadow-offset`) |
 | Topbar | `topbar` | The brand, flat |
 | Sidebar | `sidebar` `frame` | `background`, flat |
@@ -621,7 +622,7 @@ Each organism is one section of a page, built from the molecules above.
 | Organism | ui-sdk component | Use |
 |---|---|---|
 | `Navigation` | Collapsible | The front site's header; below `xl` its menus open over the whole screen |
-| `Hero` | — | The head of a front page: the trail and the title over a faint English word, beside the key visual; lower without a title |
+| `Hero` | — | The head of a front page: the trail and the title over a faint English word, beside the key visual; lower without a title; a page's own slides whole, under a panel with both |
 | `Topbar` | — | The bar across the top of every admin page, in the year's dark colour: the site switch, then the account |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
 | `Footer` | — | The front site's foot: the logo, the header's pages and the copyright line, beside the key visual |
@@ -631,7 +632,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
 | `Agenda::Day` | Segmented Control | A day: a grid of rooms by time, below lg a list under start-time ribbons; a room filter |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid |
-| `Slider` | Carousel | The slides at the top of the home page |
+| `Slider` | Carousel | The slides at the top of the home page, and of the indie space and night market in their `Hero` |
 | `PlanList`, `PartnerGroup` | — | Offers or partners of one kind |
 | `NewsArticle` | — | One news article |
 | `ProposalForm` | — | The call for proposals |

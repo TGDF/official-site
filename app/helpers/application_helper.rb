@@ -20,17 +20,19 @@ module ApplicationHelper
              href: url_for(lang:, only_path: false))
   end
 
-  # The slide whose picture is the year's key visual on every page: the home page's first.
+  # The slide whose picture is the year's key visual on every page: the home page's first, or
+  # the other language's when this one has none.
   def key_slide
     return @key_slide if defined?(@key_slide)
 
-    @key_slide = Slider.localized.home.with_attached_image.first
+    slides = Slider.home.with_attached_image
+    @key_slide = slides.localized.first || slides.first
   end
 
   # What a front page's Hero shows beside its title: the trail to the page and the year's key visual, or the
-  # page's own `slide`.
-  def page_hero(title: nil, word: nil, slide: nil)
-    { title:, word:, breadcrumbs:, slide: slide || key_slide, variant: current_site.slider_variant }
+  # page's own `sliders`.
+  def page_hero(title: nil, word: nil, sliders: [])
+    { title:, word:, breadcrumbs:, slide: key_slide, sliders:, variant: current_site.slider_variant }
   end
 
   # The year's own colours for the theme slots it sets, which outrank the theme's defaults on <body>.

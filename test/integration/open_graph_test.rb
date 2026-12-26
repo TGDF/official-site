@@ -28,7 +28,7 @@ class OpenGraphTest < ActionDispatch::IntegrationTest
       get path
 
       assert_image_address slide.image.variant(:large)
-      assert_shown slide, page == :home ? "ui-carousel" : "main"
+      assert_shown slide, "ui-carousel"
     end
   end
 

@@ -3,20 +3,24 @@
 # Hero: the head of every front page but the home page, whose Slider takes its place. The year's dark
 # plane holds the trail to the page and its title as the h1, over a faint English word, beside the key
 # visual. Without a title it is lower, for a page such as a news article whose own picture and title
-# rest over it.
+# rest over it. A page with slides of its own, such as the indie space, shows them whole in place of the
+# plane, with the trail and the title on a panel over their foot.
 class HeroComponent < ViewComponent::Base
   include LooksHelper
 
-  def initialize(title: nil, word: nil, breadcrumbs: nil, slide: nil, variant: :large)
+  def initialize(title: nil, word: nil, breadcrumbs: nil, slide: nil, sliders: [], variant: :large)
     super()
     @title = title
     @word = word
     @breadcrumbs = breadcrumbs
     @slide = slide
+    @sliders = sliders.to_a
     @variant = variant
   end
 
   private
+
+  def slides? = @sliders.any?
 
   def size = @title ? :lg : :sm
 end

@@ -3,8 +3,9 @@
 module Ui
   # The bare ground a part sits on: its fill, edge and padding, never what it holds
   # (docs/design-system.md#surfaces). An outline surface is a white panel with an edge, a
-  # muted one a quiet ground whose corner the front marks, and an offset one lies on a plate shifted by
-  # 16px, which its parent leaves room for. A place with nothing in it yet is `data-empty`, drawn with a
+  # muted one a quiet ground whose corner the front marks, an offset one lies on a plate shifted by
+  # 16px, which its parent leaves room for, and a brand one is the year's dark colour on a bright plate, an
+  # inverse tone scope. A place with nothing in it yet is `data-empty`, drawn with a
   # dashed edge. What a person may do with a part belongs to the feature that offers it, as in the
   # registry's `agenda_editor`. What floats over the page, such as a menu or a dialog, is its `overlay`.
   #
@@ -20,7 +21,11 @@ module Ui
     end
 
     def call
-      content_tag(@tag, content, **@html, class: look(:surface, **@axes, class: @html[:class]))
+      content_tag(@tag, content, **@html, **tone, class: look(:surface, **@axes, class: @html[:class]))
     end
+
+    private
+
+    def tone = @axes[:variant] == :brand ? { data: { tone: "inverse", **@html.fetch(:data, {}) } } : {}
   end
 end

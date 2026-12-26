@@ -30,12 +30,12 @@ class NightMarketTest < ApplicationSystemTestCase
     assert_css "[data-testid=game-video] a[href='https://www.youtube.com/watch?v=QBYZAZlH9cw']"
   end
 
-  test "shows its own slide in the hero" do
-    slide = Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "night_market")
+  test "shows a slide" do
+    Slider.create!(image: fixture_file_upload("TGDF.png"), language: "zh-TW", page: "night_market")
 
     visit_night_market
 
-    assert_css "main img[src*='#{slide.image.variant(:legacy_large).variation.key}']"
+    assert_css "#slider ui-carousel-item", count: 1
   end
 
   test "shows a text block" do

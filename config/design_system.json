@@ -61,7 +61,7 @@
       "size": ["sm", "md", "lg"],
       "weight": ["regular", "medium", "semibold", "bold"],
       "thickness": ["thin", "thick"],
-      "level": ["floating", "offset"],
+      "level": ["floating", "offset", "accent"],
       "step": ["px", "1", "2", "3", "4", "6", "8", "12", "16", "24", "32"],
       "edge": "gutter",
       "scaled": ["control", "icon"],
@@ -123,6 +123,7 @@
       "variants": {
         "size": {
           "display": "text-display",
+          "display-sm": "text-display-sm",
           "lg": "text-heading-lg",
           "md": "text-heading-md",
           "sm": "text-heading-sm"
@@ -468,6 +469,7 @@
           "outline": "border-thin border-border bg-background",
           "muted": "bg-muted text-foreground corner-br-border @current_time",
           "accent": "bg-secondary",
+          "brand": "bg-secondary cut-fill-background cut-br-md text-foreground shadow-accent",
           "offset": "border-thin border-border bg-background shadow-offset"
         },
         "padding": {
@@ -965,7 +967,9 @@
         "word": [{ "ref": "container" }, "absolute -bottom-6 left-0 whitespace-nowrap md:-bottom-12"],
         "visual": "absolute inset-y-0 right-0 w-3/4 md:w-2/3",
         "text": [{ "ref": "container" }, "relative text-foreground"],
-        "column": "flex w-1/2 flex-col gap-1"
+        "column": "flex w-1/2 flex-col gap-1",
+        "caption": [{ "ref": "container" }, "relative z-raised -mt-4 mb-12 md:-mt-16 md:mb-16"],
+        "panel": "-ml-4 mr-2 flex flex-col gap-1 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
       },
       "variants": {
         "size": {

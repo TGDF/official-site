@@ -110,6 +110,7 @@
 
   --shadow-floating: var(--shadow-lg);
   --shadow-offset: 1rem 1rem 0 var(--theme-border);
+  --shadow-accent: 2rem 1rem 0 var(--theme-secondary);
 
   --z-index-raised: 10;
   --z-index-sticky: 20;

@@ -1,7 +1,7 @@
 <% set_meta_tags og: { image: @sliders.map { |slider| polymorphic_url(slider.image_url(current_site.slider_variant)) } } %>
 <% breadcrumb :night_market %>
 <%= render Templates::LandingComponent.new do |page| %>
-  <% page.with_hero(**page_hero(title: t('shared.nav.night_market'), word: t('shared.nav.night_market', locale: :en), slide: @sliders.first)) %>
+  <% page.with_hero(**page_hero(title: t('shared.nav.night_market'), word: t('shared.nav.night_market', locale: :en), sliders: @sliders)) %>
   <% if @blocks.any? %>
     <% page.with_section(width: :full, spacing: 4, class: look(:stack, gap: 4)) do %>
       <%= render BlockComponent.with_collection(@blocks) %>
