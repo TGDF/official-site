@@ -8,28 +8,26 @@ module Ui
       render_inline(AlertComponent.for_flash("alert", "Failed"))
 
       assert_selector "[role=alert][aria-live=assertive]", text: "Failed"
-      assert_equal look(:alert), classes(page.find("[role=alert][data-tone=destructive]"))
+      assert_selector "[role=alert][data-tone=destructive]"
     end
 
     test "announces other flashes politely" do
       render_inline(AlertComponent.for_flash("unknown", "Note"))
 
       assert_selector "[role=alert][aria-live=polite]", text: "Note"
-      assert_equal look(:alert), classes(page.find("[role=alert][data-tone=info]"))
+      assert_selector "[role=alert][data-tone=info]"
     end
 
     test "shows the status's icon beside its message" do
       render_inline(AlertComponent.for_flash("warning", "Check"))
 
       assert_selector "[role=alert] i.fa-exclamation-triangle + span", text: "Check"
-      assert_equal look(:alert, :message), classes(page.find("span", text: "Check"))
     end
 
     test "lists what it reports under the message and stays until it is fixed" do
       render_inline(AlertComponent.new(tone: :destructive, message: "2 errors")) { "<ul><li>Name is blank</li></ul>".html_safe }
 
       assert_selector "[role=alert] li", text: "Name is blank"
-      assert_equal look(:alert, :content), classes(page.find("div:has(> ul)"))
       assert_no_selector "button"
     end
 
@@ -40,10 +38,5 @@ module Ui
       assert_selector "[role=alert][aria-live=assertive] span", text: record.errors.count.to_s
       assert_selector "[role=alert] li", text: record.errors.full_messages.first
     end
-
-    private
-
-    def look(*, **) = DesignSystem.registry.look(*, **).split.sort
-    def classes(node) = node[:class].split.sort
   end
 end

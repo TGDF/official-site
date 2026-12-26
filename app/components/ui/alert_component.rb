@@ -27,9 +27,5 @@ module Ui
       @tone = tone
       @status = STATUSES.fetch(tone)
     end
-
-    private
-
-    def part(slot) = look(:alert, slot)
   end
 end

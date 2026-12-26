@@ -469,6 +469,7 @@
         "variant": {
           "outline": "border-thin border-border bg-background",
           "muted": "bg-muted text-foreground corner-br-border @current_time",
+          "status": "border-thin border-border bg-muted",
           "accent": "bg-secondary",
           "brand": "bg-secondary cut-fill-background cut-br-md text-foreground shadow-accent",
           "offset": "border-thin border-border bg-background shadow-offset",
@@ -533,12 +534,10 @@
       "base": "flex h-topbar-height shrink-0 items-center justify-between gap-4 bg-background pr-gutter pl-16 text-foreground lg:pl-1"
     },
     "alert": {
-      "base": "flex items-center justify-between gap-3 border-thin border-border p-4 bg-muted text-muted-foreground",
+      "base": [{ "ref": "stack", "gap": "2" }],
       "slots": {
-        "column": "flex min-w-0 flex-col gap-2",
-        "row": "flex min-w-0 items-center gap-2",
-        "message": "min-w-0 break-words text-body font-semibold",
-        "content": "text-body",
+        "row": [{ "ref": "row", "gap": "2", "align": "center" }],
+        "message": "min-w-0",
         "list": "grid list-inside list-disc gap-1"
       }
     },

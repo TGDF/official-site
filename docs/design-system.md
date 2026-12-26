@@ -224,6 +224,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | A page's title over its slides | `surface` `brand` | The year's dark colour without its bottom right corner, on a bright plate shifted by 32px and 16px (`shadow-accent`) |
 | Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px (`shadow-offset`) |
+| Alert | `surface` `status` | `muted` in its tone's tint, a `border` edge |
 | The call for proposals' form | `surface` `offset_accent` | As `offset`, on the year's bright plate (`shadow-accent`) |
 | Topbar | `topbar` | The brand, flat |
 | Sidebar | `sidebar` `frame` | `background`, flat |

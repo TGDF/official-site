@@ -1,11 +1,7 @@
-<%= tag.div(class: part(:root), role: "alert", aria: { live: @status[:live] }, data: { tone: @tone }) do %>
-  <div class="<%= part(:column) %>">
-    <div class="<%= part(:row) %>">
-      <%= render Ui::IconComponent.new(name: @status[:icon], size: :lg, tone: @tone) %>
-      <span class="<%= part(:message) %>"><%= @message %></span>
-    </div>
-    <% if content? %>
-      <div class="<%= part(:content) %>"><%= content %></div>
-    <% end %>
+<%= render Ui::SurfaceComponent.new(variant: :status, padding: :md, class: look(:alert), role: "alert", aria: { live: @status[:live] }, data: { tone: @tone }) do %>
+  <div class="<%= look(:alert, :row) %>">
+    <%= render Ui::IconComponent.new(name: @status[:icon], size: :lg, tone: @tone) %>
+    <%= render(Ui::TextComponent.new(size: :md, weight: :strong, class: look(:alert, :message))) { @message } %>
   </div>
+  <%= render(Ui::TextComponent.new(size: :md, tag: :div)) { content } if content? %>
 <% end %>

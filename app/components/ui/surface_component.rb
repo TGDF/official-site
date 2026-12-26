@@ -2,12 +2,13 @@
 
 module Ui
   # The bare ground a part sits on: its fill, edge and padding, never what it holds
-  # (docs/design-system.md#surfaces). An outline surface is a white panel with an edge, a
-  # muted one a quiet ground whose corner the front marks, an offset one lies on a plate shifted by
-  # 16px, which its parent leaves room for, or on the year's bright colour as `offset_accent`, and a brand one is the year's dark colour on a bright plate, an
-  # inverse tone scope. A place with nothing in it yet is `data-empty`, drawn with a
-  # dashed edge. What a person may do with a part belongs to the feature that offers it, as in the
-  # registry's `agenda_editor`. What floats over the page, such as a menu or a dialog, is its `overlay`.
+  # (docs/design-system.md#surfaces). An outline surface is a white panel with an edge, and a muted one a
+  # quiet ground whose corner the front marks. An offset one lies on a plate shifted by 16px, which its
+  # parent leaves room for, and an `offset_accent` one on the year's bright colour. A status one is tinted
+  # by the status its `data-tone` names. A brand one is the year's dark colour on a bright plate, an
+  # inverse tone scope. A place with nothing in it yet is `data-empty`, drawn with a dashed edge. What a
+  # person may do with a part belongs to the feature that offers it, as in the registry's
+  # `agenda_editor`. What floats over the page, such as a menu or a dialog, is its `overlay`.
   #
   # It never clips: content wider than it breaks its words or scrolls inside its own part, such as a table.
   class SurfaceComponent < ViewComponent::Base
