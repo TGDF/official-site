@@ -62,6 +62,15 @@ module Ui
       assert_no_selector "ui-checkbox#session_room_ids_1[data-checked]"
     end
 
+    test "lists a labelled radio per option in a group sending the checked one" do
+      options = [ %w[draft 草稿], %w[published 發布] ]
+      render_form(News.new(status: :published)) { |f| f.collection_radio_buttons(:status, options, :first, :last, {}, { aria: { label: "狀態" } }) }
+
+      assert_selector "ui-radio-group[name='news[status]'][default-value=published][aria-label=狀態] label", count: 2
+      assert_selector "label:has(ui-radio[value=published][data-checked])", text: "發布"
+      assert_selector "label:has(ui-radio[value=draft]:not([data-checked]))", text: "草稿"
+    end
+
     test "renders selects and file inputs as ui-sdk elements" do
       render_form(Speaker.new) do |f|
         f.select(:name, %w[A B]) + f.collection_select(:slug, [ Room.new(id: 1, name: "A") ], :id, :name) + f.file_field(:avatar)

@@ -382,7 +382,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 
 | Fragment | State | Set by |
 |---|---|---|
-| `focus`, `disabled`, `invalid` | Keyboard focus; unavailable; failed validation | `:focus-visible`, `disabled`, `aria-invalid` |
+| `focus`, `disabled`, `invalid` | Keyboard focus; unavailable; failed validation | `:focus-visible`, `disabled` or `data-disabled`, `aria-invalid` |
 | `motion` | The time and curve of every movement | — |
 | `fade`, `slide_down`, `slide_up`, `slide_left` | Opening or closing | `data-starting-style`, `data-ending-style` |
 | `hover`, `quiet` | Under the pointer | `:hover` |
@@ -592,6 +592,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Button` | Button | Runs an action, or a link drawn as one |
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
+| `Radio` | Radio | Chooses one of a few options, saved with its form; one that takes effect at once is a `SegmentedControl` |
 | `ColorPicker` | Color Picker, Popover | Picks a colour as a hex, or reads a typed one |
 | `Surface`, `Strip` | — | The bare ground a card or panel is built on; the brand or muted strip across the page, or the bar naming a picture |
 
@@ -702,7 +703,7 @@ The behaviour axis decides who drives a part, in this order.
 | ui-sdk part | Keys, focus, ARIA and state attributes for the person's task | Button, Dialog, Menu, Tabs |
 | Stimulus controller | Glue: from a part's events to its properties or to the server | `agenda-editor` |
 
-A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/references/build-interface.md) uses that component, with the native element inside it where ui-sdk wraps one. Checkbox, Select, File Input and Segmented Control join the form once upgraded, so a page with them needs JavaScript, as every admin page does. A task it does not list, such as dragging slots across rooms, gets a primitive of our own. A link or plain content needs no part. A widget `role` such as `menu`, `dialog` or `tablist` comes only from a ui-sdk part.
+A task listed in [ui-sdk's component table](https://unpkg.com/@ui-sdk/core/skills/ui-sdk/references/build-interface.md) uses that component, with the native element inside it where ui-sdk wraps one. Checkbox, Radio Group, Select, File Input and Segmented Control join the form once upgraded, so a page with them needs JavaScript, as every admin page does. A task it does not list, such as dragging slots across rooms, gets a primitive of our own. A link or plain content needs no part. A widget `role` such as `menu`, `dialog` or `tablist` comes only from a ui-sdk part.
 
 ### Glue Controllers
 
@@ -803,6 +804,7 @@ An empty slot dropped on the unscheduled ones changes nothing.
 | `body` | The fields of a dialog or a section, one rhythm apart, in 1–3 columns |
 | `field` | Label, control and hint in `Ui::FieldComponent` |
 | `check_box_field` | A checkbox before its label |
+| `collection_radio_buttons` | A `Ui::RadioComponent` and its label for each option, in one group |
 | `image_field` | File input, the attached image at `variant:` and remove checkbox |
 | `color_field` | `Ui::ColorPickerComponent`, from `default:` when the record has no colour |
 | `errors` | `FormErrors` |

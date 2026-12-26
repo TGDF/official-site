@@ -90,7 +90,7 @@
   },
   "fragments": {
     "focus": "focus-visible:outline-thick focus-visible:outline-offset-1 focus-visible:outline-foreground",
-    "disabled": "disabled:pointer-events-none disabled:opacity-inactive",
+    "disabled": "disabled:pointer-events-none disabled:opacity-inactive data-disabled:pointer-events-none data-disabled:opacity-inactive",
     "invalid": "aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive",
     "motion": "duration-base ease-base",
     "hover": "transition-colors @motion hover:bg-muted-hover hover:text-foreground",
@@ -475,6 +475,13 @@
         "indicator": "group hidden data-checked:inline-flex data-indeterminate:inline-flex",
         "check": "contents group-data-indeterminate:hidden",
         "minus": "hidden group-data-indeterminate:contents"
+      }
+    },
+    "radio": {
+      "base": "peer inline-flex size-icon-md shrink-0 cursor-pointer items-center justify-center rounded-full border-thin border-input bg-background transition-colors @motion data-checked:border-primary in-aria-invalid:border-destructive @focus @disabled",
+      "slots": {
+        "indicator": "hidden size-2 rounded-full bg-primary data-checked:block",
+        "label": "text-body peer-data-checked:font-semibold"
       }
     },
     "file_input": {

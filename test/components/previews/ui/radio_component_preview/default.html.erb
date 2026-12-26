@@ -1,0 +1,4 @@
+<%# locals: (disabled:) %>
+<%= form_with url: "#", builder: Ui::FormBuilder, scope: :site do |f| %>
+  <%= f.collection_radio_buttons(:agenda, [%w[closed 關閉], %w[open 公開]], :first, :last, { checked: "open" }, { disabled: disabled || nil, aria: { label: "議程" } }) %>
+<% end %>

@@ -18,6 +18,7 @@ import "@ui-sdk/web/toolbar"
 // ui-sdk form controls, upgraded from the markup Ui::FormBuilder renders
 import "@ui-sdk/web/field"
 import "@ui-sdk/web/checkbox"
+import "@ui-sdk/web/radio"
 import "@ui-sdk/web/select"
 import "@ui-sdk/web/file-input"
 

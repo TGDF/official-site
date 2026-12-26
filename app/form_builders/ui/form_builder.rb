@@ -47,6 +47,16 @@ module Ui
                                                                   class: @template.look(:stack, gap: 2))
     end
 
+    # A radio and label per option in a ui-sdk Radio Group, which sends the checked value as `method`: the
+    # attribute's own, or `checked`. The options stand in a row, unless `class:` lays them out.
+    def collection_radio_buttons(method, collection, value_method, text_method, options = {}, html_options = {})
+      checked = options.fetch(:checked) { object&.public_send(method) }.to_s
+      radios = collection.map { |item| radio_item(item.public_send(value_method).to_s, item.public_send(text_method), checked) }
+
+      @template.tag.ui_radio_group(@template.safe_join(radios), **html_options, name: field_name(method), "default-value": checked.presence,
+                                                                class: html_options[:class] || @template.look(:row, gap: 8, wrap: true))
+    end
+
     # A colour picker starting from the attribute's colour, else `default`: a picker always holds one.
     def color_field(method, default:, **options)
       @template.render(Ui::ColorPickerComponent.new(object_name: @object_name, method:,
@@ -120,6 +130,12 @@ module Ui
 
     def errors_on(method)
       object.respond_to?(:errors) ? object.errors[method] : []
+    end
+
+    # An option's radio and text in one label, the text strong while the radio is checked.
+    def radio_item(value, text, checked)
+      radio = @template.render(Ui::RadioComponent.new(value:, checked: value == checked))
+      @template.tag.label(radio + @template.tag.span(text, class: @template.look(:radio, :label)), class: @template.look(:row, gap: 2, align: :center))
     end
 
     # A record's checkbox and label in the group, which names it.
