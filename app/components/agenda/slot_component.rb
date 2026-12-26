@@ -12,6 +12,9 @@ module Agenda
   # covers the card; every speaker's name stays above it, underlined under the pointer and opening their
   # own page.
   #
+  # What is still to be announced is kept back by `tba:`: a session's `:speakers`, whom it then neither names,
+  # shows nor links to, or the whole `:session`, of which only its time and rooms stay.
+  #
   # A slot shorter than `compact_below` minutes is `data-compact` and shows only its time and
   # heading, closer to its edge, so a grid scaled to time keeps it readable. The front's rows grow
   # with their content, so by default no slot is compact.
@@ -25,14 +28,19 @@ module Agenda
   class SlotComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(slot:, rooms: nil, untimed: false, featured: false, compact_below: nil, tag: :article, link: nil, **html)
+    TBA = [ nil, :speakers, :session ].freeze
+
+    def initialize(slot:, rooms: nil, untimed: false, featured: false, tba: nil, compact_below: nil, tag: :article, link: nil, **html)
       super()
+      raise ArgumentError, "Unknown part to be announced #{tba.inspect}" unless TBA.include?(tba)
+
       @slot = slot
       @session = slot.session
       @rooms = rooms
       @period = slot.period
       @untimed = untimed
       @featured = featured
+      @tba = tba
       @compact_below = compact_below
       @tag = tag
       @link = link
@@ -59,15 +67,22 @@ module Agenda
 
     def detailed? = !empty? && !compact?
 
-    def speakers = @session&.speakers.to_a
+    # Whether a part is kept back; without its session, a slot has none of the parts it holds.
+    def tba?(part) = @tba == :session || @tba == part
 
-    def tags = @session&.tags.to_a
+    def name = tba?(:session) ? t(".session_tba") : @slot.heading
+
+    def speakers = tba?(:speakers) ? [] : @session&.speakers.to_a
+
+    def tags = tba?(:session) ? [] : @session&.tags.to_a
+
+    def languages = (@session.languages if @session.translated? && !tba?(:session))
 
     # The plain form's heading, linked to the first speaker unless it is inside the slot's own link.
     def heading
-      return @slot.heading if @link || speakers.empty?
+      return name if @link || speakers.empty?
 
-      render(Ui::LinkComponent.new(href: speakers.first, underline: :none, tone: :inherit)) { @slot.heading }
+      render(Ui::LinkComponent.new(href: speakers.first, underline: :none, tone: :inherit)) { name }
     end
 
     # A break's element on the front, which its page's scripts mark while it runs.

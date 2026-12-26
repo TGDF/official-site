@@ -18,4 +18,9 @@ class SpeakerItemComponentPreview < ViewComponent::Preview
   def default(name: "李季弦／器根G刃", title: "Los-muteki 像素美術實驗室 像素藝術創作者／自由接案者")
     render(SpeakerItemComponent.new(speaker: with_image(Speaker.new(name:, title:), :avatar)))
   end
+
+  # The speakers not announced yet, in the last place of the list.
+  def tba
+    render(SpeakerItemComponent.new(speaker: nil))
+  end
 end

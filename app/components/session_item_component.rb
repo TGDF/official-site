@@ -2,21 +2,23 @@
 
 # One of a speaker's sessions on their page: its day (or TBA before it has a slot) on a ribbon, its title,
 # its date, time and rooms, how it is interpreted when it is, its tags and its description. `rooms:` are the
-# venue's, so a session over all of them says so instead of listing them.
+# venue's, so a session over all of them says so instead of listing them. While the agenda is to be announced,
+# `tba:` keeps its day, time and rooms back.
 class SessionItemComponent < ViewComponent::Base
   include LooksHelper
 
   with_collection_parameter :session
 
-  def initialize(session:, rooms: [])
+  def initialize(session:, rooms: [], tba: false)
     super()
     @session = session
     @rooms = rooms
+    @tba = tba
   end
 
   private
 
-  def slot = @session.slot
+  def slot = (@session.slot unless @tba)
 
   # What to know before going, each under the icon that names its kind.
   def facts

@@ -32,6 +32,20 @@ module Ui
       assert_no_selector "a, button"
     end
 
+    test "says in a description what comes next, under a sentence larger than it" do
+      render_inline(EmptyStateComponent.new(description: "公布後會更新在這裡")) { "講者名單尚未公布" }
+
+      assert_selector "p.text-heading-md + p.text-body-sm.text-muted-foreground", text: "公布後會更新在這裡"
+    end
+
+    test "rests on the ground it is given, dashed only as a place to add to" do
+      render_inline(EmptyStateComponent.new) { "尚無新聞" }
+      assert_selector "div[data-empty].data-empty\\:border-dashed"
+
+      render_inline(EmptyStateComponent.new(variant: :muted)) { "講者名單尚未公布" }
+      assert_selector "div[data-empty].bg-muted:not(.data-empty\\:border-dashed)"
+    end
+
     private
 
     def look(*, **) = DesignSystem.registry.look(*, **).split.sort

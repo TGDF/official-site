@@ -35,6 +35,22 @@ class SessionItemComponentTest < ViewComponent::TestCase
     assert_equal "全場", facts["map-pin"]
   end
 
+  test "keeps its day, time and rooms back while they are to be announced" do
+    @session.assign_attributes(language: "EN", translated_language: "ZH", translated_type: "subtitle")
+    @session.slot = Day.new(label: "Day 2", date: Date.new(2026, 7, 16)).slots.build(starts_at: "11:00", ends_at: "12:00")
+    @session.slot.rooms.build(name: "201")
+    render_inline(SessionItemComponent.new(session: @session, tba: true))
+
+    assert_selector "article p", text: "TBA"
+    assert_selector "article h3", text: "開幕演講"
+    assert_equal %w[languages], facts.keys
+    assert_no_text "Day 2"
+
+    markdown = ApplicationController.new.tap { it.request = vc_test_request }.render_to_string(SessionItemComponent.new(session: @session, tba: true), formats: :md, layout: false)
+    assert_includes markdown, "- 時間: TBA"
+    assert_not_includes markdown, "201"
+  end
+
   test "names its languages and how it is interpreted" do
     @session.assign_attributes(language: "EN", translated_language: "ZH", translated_type: "subtitle")
     render_inline(SessionItemComponent.new(session: @session))

@@ -492,10 +492,10 @@
       }
     },
     "surface": {
-      "base": "break-words @empty",
+      "base": "break-words",
       "variants": {
         "variant": {
-          "outline": "border-thin border-border bg-background",
+          "outline": "border-thin border-border bg-background @empty",
           "muted": "bg-muted text-foreground corner-br-border transition-fill @motion record-hover:corner-br-primary record-hover:corner-size-md @current_time",
           "status": "border-thin border-border bg-muted",
           "accent": "bg-secondary",

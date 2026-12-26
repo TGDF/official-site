@@ -14,4 +14,9 @@ class StreamingTrackComponentPreview < ViewComponent::Preview
     site = Site.new(streaming_track_1_url: "#")
     render_with_template(template: "streaming_track_component_preview/on_strip", locals: { track: 1, site: })
   end
+
+  # A track whose link is not announced yet.
+  def tba
+    render_with_template(template: "streaming_track_component_preview/on_strip", locals: { track: 1, site: Site.new })
+  end
 end

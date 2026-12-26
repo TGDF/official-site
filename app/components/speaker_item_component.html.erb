@@ -1,9 +1,9 @@
-<%= render Ui::FigureComponent.new(name: @speaker.name, level: 2, href: url_for(@speaker), tag: :article, class: look(:speaker_item)) do |figure| %>
-  <% figure.with_image(record: @speaker, field: :avatar, variant: :v1) %>
-  <% if @speaker.title.present? %>
+<%= render Ui::FigureComponent.new(name:, level: 2, href:, tag: :article, class: look(:speaker_item)) do |figure| %>
+  <% figure.with_image(record: @speaker || Speaker.new, field: :avatar, variant: :v1) %>
+  <% if title.present? %>
     <div class="<%= look(:speaker_item, :title) %>">
       <%= render Ui::SeparatorComponent.new(tone: :secondary, orientation: :vertical) %>
-      <%= render(Ui::TextComponent.new(size: :sm)) { @speaker.title } %>
+      <%= render(Ui::TextComponent.new(size: :sm)) { title } %>
     </div>
   <% end %>
 <% end %>

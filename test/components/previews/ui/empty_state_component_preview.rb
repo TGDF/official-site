@@ -2,12 +2,12 @@
 
 module Ui
   # @logical_path molecules
-  # What a list shows with nothing in it: a sentence saying so and, where the person may add the
-  # first entry, the button that adds it. Its card is drawn as an empty place.
+  # What a place shows with nothing in it: a sentence saying so, what comes next and, where the person
+  # may add the first entry, the button that adds it.
   #
   # - Level: Molecule
   # - Kind: Frames
-  # - Used in: none yet; lists adopt it in place of an empty table
+  # - Used in: `templates/list_component`, `templates/workspace_component`, `agenda/editor_component`
   class EmptyStateComponentPreview < ViewComponent::Preview
     # An empty list the person can add to.
     # @param message text
@@ -18,6 +18,12 @@ module Ui
     # An empty list nothing can be added to from here.
     def without_action
       render(Ui::EmptyStateComponent.new) { "尚無報名資料" }
+    end
+
+    # What the front says until there is something to show, on the ground of what will fill it.
+    # @param variant select {{ DesignSystem.registry.values(:surface, :variant) }}
+    def with_description(variant: :muted)
+      render(Ui::EmptyStateComponent.new(variant: variant.to_sym, description: "公布後會更新在這裡")) { "講者名單尚未公布" }
     end
   end
 end

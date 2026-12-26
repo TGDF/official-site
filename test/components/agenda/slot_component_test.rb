@@ -46,6 +46,30 @@ module Agenda
       assert_selector "article span.lg\\:hidden", text: "到 13:00"
     end
 
+    test "keeps its speakers back while they are to be announced" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), rooms: "R1", featured: true, tba: :speakers))
+
+      assert_selector "article h3", text: "開幕演講"
+      assert_text "講者尚未公布"
+      assert_text "遊戲設計"
+      assert_no_text speakers(:speaker).name
+      assert_no_selector "a, img"
+    end
+
+    test "keeps the whole session back while it is to be announced, but its time and rooms" do
+      render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), rooms: "R1", tba: :session))
+
+      assert_selector "article h3.text-muted-foreground", text: "議程內容尚未公布"
+      assert_selector "article p", text: "10:00–11:00"
+      assert_selector "article [data-testid=slot-rooms]", text: "R1"
+      [ "開幕演講", speakers(:speaker).name, "遊戲設計", "EN" ].each { |held| assert_no_text held }
+      assert_no_selector "a"
+    end
+
+    test "refuses to keep back a part it does not know" do
+      assert_raises(ArgumentError) { SlotComponent.new(slot: Slot.new, tba: :speaker) }
+    end
+
     test "says on its ribbon that it is the whole venue's, and that it runs" do
       render_inline(SlotComponent.new(slot: place("10:00", "11:00", session_id: @talk.id), aria: { current: "time" }))
 

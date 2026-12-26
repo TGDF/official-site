@@ -1,6 +1,6 @@
 ### <%= @session.subject %>
 
-<% if (slot = @session.slot) -%>
+<% if slot -%>
 - <%= t(".when") %>: <%= slot.day.name %> <%= slot.period %><%= t(".time_zone") %>
 - <%= t(".rooms") %>: <%= slot.rooms.map(&:name).join(", ") %>
 <% else -%>

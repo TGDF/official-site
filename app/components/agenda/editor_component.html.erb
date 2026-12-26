@@ -16,7 +16,7 @@
         <%= session_item(session) %>
       <% end %>
       <% if @unscheduled.none? %>
-        <%= render(Ui::EmptyStateComponent.new) { t(".all_scheduled") } %>
+        <%= render(Ui::EmptyStateComponent.new(description: t(".all_scheduled_description"))) { t(".all_scheduled") } %>
       <% end %>
     <% end %>
     <div class="<%= look(:agenda_editor, :canvas) %>">

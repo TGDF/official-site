@@ -1,10 +1,14 @@
 zh-TW:
   now: 進行中
   separator: 、
+  session_tba: 議程內容尚未公布
+  speakers_tba: 講者尚未公布
   until: 到 %{time}
   whole_venue: 全場
 en:
   now: Now
   separator: ", "
+  session_tba: Session to be announced
+  speakers_tba: Speakers to be announced
   until: until %{time}
   whole_venue: All rooms

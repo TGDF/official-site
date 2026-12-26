@@ -21,8 +21,8 @@ module Ui
     end
 
     # The record's name as a heading, for the item's content; `link` are its link's own attributes.
-    def title(name, level:, size: :sm, href: nil, class: nil, **link)
-      render(HeadingComponent.new(level:, size:, class: binding.local_variable_get(:class))) do
+    def title(name, level:, size: :sm, tone: :inherit, href: nil, class: nil, **link)
+      render(HeadingComponent.new(level:, size:, tone:, class: binding.local_variable_get(:class))) do
         next name if href.blank?
 
         render(LinkComponent.new(href:, underline: :none, tone: :inherit, stretched: true, **link, class: part(:link))) { name }

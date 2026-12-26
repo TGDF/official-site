@@ -16,7 +16,7 @@ module Ui
       render(Ui::SurfaceComponent.new(variant: variant.to_sym, padding: padding.to_sym)) { "內容" }
     end
 
-    # A place with nothing in it yet, drawn with a dashed edge.
+    # An outline surface with nothing in it yet, dashed as a place to add to.
     def empty
       render(Ui::SurfaceComponent.new(variant: :outline, padding: :md, data: { empty: "" })) { "還沒有內容" }
     end

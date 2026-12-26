@@ -34,6 +34,15 @@ class SpeakerItemComponentTest < ViewComponent::TestCase
     assert_no_selector "article hr"
   end
 
+  test "stands for the speakers not announced yet, opening nothing" do
+    render_speaker nil
+
+    assert_selector "article h2", text: "即將公布"
+    assert_text "更多講者陸續公布"
+    assert_selector "svg[data-empty][width='384'][height='384']"
+    assert_no_selector "a, img"
+  end
+
   private
 
   def create_speaker(name, title: nil)

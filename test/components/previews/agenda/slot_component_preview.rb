@@ -29,6 +29,12 @@ module Agenda
       render(SlotComponent.new(slot: keynote, featured: true))
     end
 
+    # A session whose speakers, or whole content, are not announced yet.
+    # @param tba select [speakers, session]
+    def tba(tba: :speakers)
+      render(SlotComponent.new(slot: talk("09:30", "10:30"), rooms: "101AD, 101B", tba: tba.to_sym))
+    end
+
     # Now running: the ribbon and the corner turn to the secondary colour, and a break says so.
     def running
       render_with_template(locals: { talk: talk("09:30", "10:30"), rest: slot("10:30", "11:00", title: "休息") })

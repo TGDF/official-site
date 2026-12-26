@@ -13,7 +13,7 @@
       <% end %>
     <% end %>
     <%= tag.div(class: look(:agenda_slot, :body), data: { density: }) do %>
-      <%= item.title(@slot.heading, level: 3, href: (url_for(speakers.first) if speakers.any?)) %>
+      <%= item.title(name, level: 3, tone: tba?(:session) ? :muted : :inherit, href: (url_for(speakers.first) if speakers.any?)) %>
       <% if speakers.any? %>
         <div>
           <%= render Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, tag: :p) do %>
@@ -23,11 +23,13 @@
             <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { speakers.first.title } %>
           <% end %>
         </div>
+      <% elsif @tba == :speakers %>
+        <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t(".speakers_tba") } %>
       <% end %>
-      <% if @session.translated? || tags.any? %>
+      <% if languages || tags.any? %>
         <p class="<%= look(:agenda_slot, :badges) %>">
-          <% if @session.translated? %>
-            <%= render(Ui::BadgeComponent.new(tone: :secondary, icon: "languages")) { @session.languages } %>
+          <% if languages %>
+            <%= render(Ui::BadgeComponent.new(tone: :secondary, icon: "languages")) { languages } %>
           <% end %>
           <% tags.each do |session_tag| %>
             <%= render(Ui::BadgeComponent.new) { session_tag.name } %>

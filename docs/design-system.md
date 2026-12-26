@@ -622,7 +622,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `RowActions` | — | The actions on one table row |
 | `Toolbar` | Toolbar | Controls acting on one view, one tab stop |
 | `Toast` | Toast | A notice that leaves by itself |
-| `EmptyState` | — | A list with nothing in it, and how to add |
+| `EmptyState` | — | A place with nothing in it, what comes next, and how to add; dashed in the admin, on the ground of what will fill it on the front |
 
 `SectionHeader` is [Wix's](https://dev.wix.com/docs/wix-design-system/components/layout/section-header-component.md) name for a title with a divider, and `Card` with a header, content and footer is [shadcn/ui's](https://ui.shadcn.com/docs/components/card), as is [`Item`](https://ui.shadcn.com/docs/components/item) with its media, title and description. `Figure` is HTML's [`figure`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/figcaption) with its caption. `Callout` is the [USWDS hero's](https://designsystem.digital.gov/templates/landing-page/) name for the box over its picture.
 
@@ -632,10 +632,10 @@ A domain molecule draws one record, the same way on both sites. A record that op
 
 | Molecule | Use |
 |---|---|
-| `Agenda::Slot` | A slot in the agenda: rooms on a ribbon, title, speakers, interpretation and tags as badges; a break as a ruled line; `featured:` adds the speaker's picture |
-| `SessionItem` | A speaker's session: its day on a ribbon, title, date, time, rooms and interpretation under icons, tags, description |
+| `Agenda::Slot` | A slot in the agenda: rooms on a ribbon, title, speakers, interpretation and tags as badges; a break as a ruled line; `featured:` adds the speaker's picture; `tba:` keeps back its speakers or the whole session |
+| `SessionItem` | A speaker's session: its day on a ribbon, title, date, time, rooms and interpretation under icons, tags, description; `tba:` keeps back its day, time and rooms |
 | `NewsItem` | A news entry in a list: its picture under a panel with its date and title; `featured:` is larger, with an excerpt |
-| `SpeakerItem` | A `Figure` of a speaker, then their title |
+| `SpeakerItem` | A `Figure` of a speaker, then their title; without one, those not announced yet |
 | `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
 | `Game` | A `Figure` of a game, then its team, video and description |
 | `SubEventItem` | One event of the year in a description list: its name, its dates large, its place |
@@ -648,7 +648,7 @@ A [recipe](https://bradfrost.com/blog/post/the-art-of-design-system-recipes/) fi
 |---|---|---|
 | `Pass` | `Card` | A ticket type and its price, from the site's options |
 | `Plan` | `Card` | A `Plan` record |
-| `StreamingTrack` | `Card` | A stream's address |
+| `StreamingTrack` | `Card` | A stream's address, or that it is to be announced |
 | `Block` | `Prose` or `Embed` | A `Block` record |
 | `FormErrors` | `Alert` | A record's validation errors |
 
