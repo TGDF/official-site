@@ -47,7 +47,7 @@ export default class PageTransitionController extends Controller {
     this.enter()
   }
 
-  // A part shown again later, as by the agenda's room filter, does not enter again.
+  // A part shown again later, as when the agenda shows another room, does not enter again.
   settle({ target, animationName }) {
     if (animationName === "enter") delete target.dataset[ARRIVED]
   }

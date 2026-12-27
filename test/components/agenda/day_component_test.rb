@@ -89,21 +89,22 @@ module Agenda
 
       render_day
 
-      assert_selector "[data-controller=agenda-filter][data-agenda-now-target=day][data-date='2026-07-16'][data-time-zone='Asia/Taipei']"
+      assert_selector "[data-agenda-filter-target=day][data-agenda-now-target=day][data-date='2026-07-16'][data-time-zone='Asia/Taipei']"
       assert_selector "article[data-starts-at='09:00'][data-ends-at='10:00'][data-rooms='#{@rooms[0].id} #{@rooms[1].id}']", text: "報到"
       assert_selector "div[data-starts-at='09:00'][data-ends-at='10:30'] time", text: "09:00"
     end
 
-    test "offers a room filter only for a day of several rooms" do
-      place("09:00", "10:00", @rooms[0], title: "報到")
+    test "gives each session its languages and tags for the filter, and a break neither" do
+      interpreted = talk("口譯場")
+      interpreted.update!(language: "EN", translated_language: "ZH", tags: [ tags(:game_design) ])
+      place("09:00", "10:00", @rooms[0], session: interpreted)
+      place("10:00", "11:00", @rooms[0], title: "午休")
 
       render_day
 
-      assert_selector "ui-segmented-control[default-value=all][aria-label=依會議室篩選]"
-      assert_equal %w[全部 R1 R2 R3], page.all("ui-segmented-control-item").map { _1.text.strip }
-
-      render_inline(DayComponent.new(day: @day, rooms: @rooms.first(1)))
-      assert_no_selector "ui-segmented-control"
+      assert_selector "article[data-languages='EN ZH'][data-tags='#{tags(:game_design).id}']", text: "口譯場"
+      assert_no_selector "article[data-languages], article[data-tags]", text: "午休"
+      assert_selector "[data-agenda-filter-target=none][hidden]", text: "這天沒有符合的場次", visible: :all
     end
 
     test "heads each start time once, before its slots, below lg" do

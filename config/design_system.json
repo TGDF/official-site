@@ -114,6 +114,7 @@
     "resized": "touch-none data-resizing:absolute data-resizing:m-0 data-resizing:top-(--resize-y) data-resizing:left-(--resize-x) data-resizing:h-(--resize-height) data-resizing:w-(--resize-width) data-resizing:cursor-grabbing",
     "drop_target": "data-active:border-primary data-active:bg-muted data-active:text-foreground",
     "empty": "data-empty:border-thin data-empty:border-dashed data-empty:border-border",
+    "unmatched": "max-lg:data-unmatched:hidden lg:transition-opacity @motion lg:data-[unmatched=session]:not-hover:not-focus-within:opacity-inactive",
     "current_time": "aria-[current=time]:bg-background aria-[current=time]:outline-thick aria-[current=time]:-outline-offset-2 aria-[current=time]:outline-primary aria-[current=time]:corner-br-primary"
   },
   "looks": {
@@ -219,6 +220,12 @@
         "tone": "primary",
         "underline": "hover",
         "stretched": false
+      }
+    },
+    "toggle": {
+      "base": "inline-flex h-control-md cursor-pointer items-center gap-1 bg-muted px-4 text-body-sm font-semibold whitespace-nowrap text-foreground transition-colors @motion hover:bg-muted-hover @focus @disabled data-pressed:bg-transparent data-pressed:cut-sm data-pressed:cut-fill-primary data-pressed:text-primary-foreground",
+      "slots": {
+        "count": "font-regular text-muted-foreground in-data-pressed:text-primary-foreground"
       }
     },
     "badge": {
@@ -363,7 +370,8 @@
     "button": {
       "base": "inline-flex items-center justify-center gap-2 cursor-pointer @focus @disabled font-semibold whitespace-nowrap",
       "slots": {
-        "form": "inline-block"
+        "form": "inline-block",
+        "plate": "inline-flex cut-sm cut-fill-background p-px"
       },
       "variants": {
         "variant": {
@@ -746,16 +754,39 @@
           },
           "@fade fixed inset-0 size-full"
         ],
-        "panel": [
-          {
-            "ref": "overlay",
-            "level": "floating"
-          },
-          "@slide_up p-6 fixed inset-0 m-auto h-fit w-full"
-        ],
-        "body": "flex flex-col gap-6"
+        "panel": "@slide_up w-full",
+        "body": "flex flex-col",
+        "header": null,
+        "content": null,
+        "footer": null
       },
       "variants": {
+        "placement": {
+          "center": {
+            "panel": [
+              {
+                "ref": "overlay",
+                "level": "floating"
+              },
+              "p-6 fixed inset-0 m-auto h-fit"
+            ],
+            "body": "gap-6"
+          },
+          "corner": {
+            "backdrop": "lg:hidden",
+            "panel": "pointer-events-none flex max-h-(--available-height) flex-col justify-end pt-24 lg:fixed lg:inset-0 lg:left-auto lg:right-gutter lg:m-0 lg:h-auto lg:max-h-none lg:pb-24",
+            "body": [
+              {
+                "ref": "overlay",
+                "level": "floating"
+              },
+              "pointer-events-auto min-h-0"
+            ],
+            "header": "py-3 pr-4 pl-6",
+            "content": "min-h-0 overflow-y-auto overscroll-contain p-6",
+            "footer": "p-4"
+          }
+        },
         "width": {
           "lg": {
             "panel": "max-w-lg"
@@ -766,6 +797,7 @@
         }
       },
       "defaults": {
+        "placement": "center",
         "width": "lg"
       }
     },
@@ -873,6 +905,13 @@
         ]
       }
     },
+    "agenda_panel": {
+      "slots": {
+        "tools": "fixed right-gutter bottom-4 z-raised mb-2 flex gap-2",
+        "groups": "flex flex-col gap-6",
+        "show": "flex-1"
+      }
+    },
     "agenda_day": {
       "base": [
         { "ref": "stack", "gap": "8" },
@@ -880,15 +919,14 @@
       ],
       "slots": {
         "grid": "flex flex-col gap-8 lg:grid",
-        "section": "flex gap-x-4 gap-y-6 lg:contents scroll-mt-site-header-height",
+        "section": "flex gap-x-4 gap-y-6 lg:contents scroll-mt-site-header-height max-lg:data-unmatched:hidden",
         "start": "@enter flex max-lg:sticky max-lg:top-site-header-height max-lg:z-raised max-lg:items-center max-lg:gap-4 max-lg:bg-background max-lg:py-2 lg:flex-col",
         "time": "-ml-2 lg:hidden",
         "clock": [{ "ref": "heading", "size": "md" }, "hidden lg:block"],
         "rule": "flex-1 lg:hidden",
         "now": "hidden max-lg:in-aria-[current=time]:inline",
-        "slot": "@enter scroll-mt-site-header-height",
-        "filter": "@enter max-w-full overflow-x-auto lg:self-center",
-        "jump": "fixed right-gutter bottom-4 z-raised mb-8"
+        "slot": "@enter @unmatched scroll-mt-site-header-height",
+        "none": "-mt-2"
       },
       "variants": {
         "line": {

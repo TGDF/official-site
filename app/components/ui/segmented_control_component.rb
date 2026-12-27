@@ -3,7 +3,7 @@
 module Ui
   # A row of options of which one is checked, for a setting that changes the view: the ui-sdk
   # Segmented Control on the registry's `segment` track, each option a Segment. `tone: :primary` fills the
-  # checked option with the year's dark colour, for a filter visitors use on the front. The fill is the ui-sdk
+  # checked option with the year's dark colour, for a choice visitors make on the front. The fill is the ui-sdk
   # indicator, which slides to the option picked; until it is placed, the checked option draws its own.
   # It moves between options with the arrow keys behind a single tab stop, reports a change as `valuechange` with the new `value`,
   # and submits under `name` through ElementInternals. The server writes only where the value starts,

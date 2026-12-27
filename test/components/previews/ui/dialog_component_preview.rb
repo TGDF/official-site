@@ -9,7 +9,7 @@ module Ui
   #
   # - Level: Organism
   # - Kind: Dialogs
-  # - Used in: app/helpers/admin/page_helper.rb
+  # - Used in: app/helpers/admin/page_helper.rb, app/components/agenda/panel_component.html.erb
   class DialogComponentPreview < ViewComponent::Preview
     # The dialog as the agenda editor opens it, with a line of text in place of the form.
     # @param title text
@@ -24,6 +24,18 @@ module Ui
     # @param destroy text
     def with_actions(duplicate: "複製", destroy: "刪除")
       render_with_template(locals: { duplicate:, destroy: })
+    end
+
+    # A dialog that waits for its trigger: in the corner it stands beside the page from lg up and is a sheet
+    # below it.
+    # @param placement select {{ DesignSystem.registry.values(:dialog, :placement) }}
+    # @param title text
+    def triggered(placement: :corner, title: "篩選議程")
+      render(Ui::DialogComponent.new(title:, close: "關閉", placement: placement.to_sym)) do |dialog|
+        dialog.with_trigger { tag.ui_dialog_trigger(render(Ui::ButtonComponent.new) { "篩選" }) }
+        dialog.with_footer { render(Ui::ButtonComponent.new(size: :lg)) { "看 12 場議程" } }
+        "篩選的選項在這裡"
+      end
     end
   end
 end

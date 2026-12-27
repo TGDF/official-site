@@ -12,14 +12,14 @@ module Agenda
   #
   # `tba:` is what every slot keeps back while it is to be announced, as its `:speakers`.
   #
-  # The day carries what its scripts read: each slot's times and rooms, for marking the slots running
-  # now (`agenda-now`) and for showing one room's (`agenda-filter`).
+  # The day carries what its scripts read: each slot's times, for marking the slots running now
+  # (`agenda-now`), and its rooms with its session's languages and tags, for showing what a visitor
+  # picked (`agenda-filter`). A break has neither languages nor tags.
   class DayComponent < ViewComponent::Base
     include LooksHelper
 
     # The forum takes place in Taipei, so slot times are its wall-clock times.
     TIME_ZONE = "Asia/Taipei"
-    ALL_ROOMS = "all"
 
     with_collection_parameter :day
 
@@ -69,7 +69,7 @@ module Agenda
 
     def fills_period?(slot) = periods.include?(slot.starts_at..slot.ends_at)
 
-    # A slot over every room of the day names none: it is the whole venue's, shown whichever room is
+    # A slot over every room of the day names none: it is the whole venue's, shown whichever rooms are
     # picked. Where the venue is one room, its sessions name that.
     def room_names(slot)
       rooms = rooms_of(slot) || (@rooms if @rooms.one? && slot.session)
@@ -77,6 +77,12 @@ module Agenda
     end
 
     def room_ids(slot) = rooms_of(slot)&.map(&:id)&.join(" ")
+
+    def topics(slot)
+      return {} unless slot.session
+
+      { languages: slot.session.spoken_languages.join(" "), tags: slot.session.tags.map(&:id).join(" ") }
+    end
 
     # A session over every room of the day is the one everybody attends.
     def featured?(slot) = @rooms.size > 1 && slot.session.present? && rooms_of(slot).nil?

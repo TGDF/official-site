@@ -1,8 +1,9 @@
-<%= tag.ui_dialog("default-open": true, data: { controller: "dialog", action: "openchangecomplete->dialog#discard" }) do %>
-  <%= tag.ui_dialog_backdrop(hidden: true, class: look(:dialog, :backdrop)) %>
-  <%= tag.ui_dialog_content(hidden: true, class: look(:dialog, :panel)) do %>
-    <div class="<%= look(:dialog, :body) %>">
-      <div class="<%= look(:row, gap: 4, align: :start, justify: :between) %>">
+<%= tag.ui_dialog(**attributes) do %>
+  <%= trigger %>
+  <%= tag.ui_dialog_backdrop(hidden: true, class: part(:backdrop)) %>
+  <%= tag.ui_dialog_content(hidden: true, class: part(:panel)) do %>
+    <div class="<%= part(:body) %>">
+      <div class="<%= look(:row, gap: 4, align: corner? ? :center : :start, justify: :between, class: part(:header)) %>">
         <ui-dialog-title>
           <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { @title } %>
         </ui-dialog-title>
@@ -15,7 +16,12 @@
           </ui-dialog-close>
         </div>
       </div>
-      <div><%= content %></div>
+      <%= render Ui::SeparatorComponent.new if corner? %>
+      <%= tag.div(content, class: part(:content).presence) %>
+      <% if footer? %>
+        <%= render Ui::SeparatorComponent.new %>
+        <div class="<%= part(:footer) %>"><%= footer %></div>
+      <% end %>
     </div>
   <% end %>
 <% end %>

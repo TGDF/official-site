@@ -1,10 +1,8 @@
 zh-TW:
-  all: 全部
-  filter: 依會議室篩選
+  none: 這天沒有符合的場次
   now: 進行中
   until: 到 %{time}
 en:
-  all: All
-  filter: Filter by room
+  none: No session of this day fits
   now: Now
   until: until %{time}

@@ -386,7 +386,7 @@ An atom's entry holds its look: colour, type, shape and state. Every entry above
 |---|---|---|
 | Atom look | `button`, `surface`, `text`, `heading` | The atom |
 | Arrangement | `stack`, `row`, `grid`, `container` | Any level above atoms |
-| Composite placement | `sidebar`, `dialog`, `agenda_editor` | Its composite |
+| Composite placement | `sidebar`, `dialog`, `agenda_panel`, `agenda_editor` | Its composite |
 | Page placement | `landing`, `article`, `profile`, `form_page`, `sign_in_page` | Its template |
 | Shell placement | `shell` | A layout |
 
@@ -409,6 +409,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `reordered`, `resized` | Moved along its row; sized by the drag | `--drag-x`, `--resize-*` |
 | `drop_target`, `empty` | Where a drop lands; nothing in it yet | `data-active`, `data-empty` |
 | `current_time` | Running now | `aria-current="time"` |
+| `unmatched` | Not what the visitor picked: hidden in a list below `lg`, a session set back in the grid above | `data-unmatched` |
 
 Running now turns a strip and a ribbon to the secondary colour, tones text primary, and gives a surface the page's ground inside a primary outline, where a badge takes the quiet ground. The outline marks it in every year's colours; a tint of the secondary colour would sit too close to the ribbon's. What a person may do with a part belongs to the feature that offers it, so `agenda_editor` expands the fragments of its own parts. A collapsed region is `hidden` or `inert`, so the keyboard skips it.
 
@@ -581,10 +582,10 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 
 | Level | Rows | Names a look |
 |---|---|---|
-| Atom | 28 | Yes |
-| Molecule | 19 general, 8 domain | No |
+| Atom | 29 | Yes |
+| Molecule | 20 general, 8 domain | No |
 | Recipe | 5 | No |
-| Organism | 19 | No |
+| Organism | 20 | No |
 | Template | 7 | No |
 
 ### Atom Catalogue
@@ -606,7 +607,8 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
 | `Separator` | Separator | Divides content; `hatch` fills the space beside a title, a `secondary` one marks a line of text |
-| `Button` | Button | Runs an action, or a link drawn as one |
+| `Button` | Button | Runs an action, or a link drawn as one; `floating:` sets it on a plate that keeps it apart from what scrolls beneath |
+| `Toggle` | Toggle | An option that stays pressed until it is pressed again, with how many records it holds |
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `Radio` | Radio | Chooses one of a few options, saved with its form; one that takes effect at once is a `SegmentedControl` |
@@ -632,6 +634,7 @@ Each molecule is one unit both sites use, so one concept is drawn one way.
 | `Card` | — | A card on an offset plate, titled on a ribbon, with an action at its foot |
 | `Callout` | — | What a page says first, on the brand panel over the foot of its slides, or against its `Hero` |
 | `SegmentedControl` | Segmented Control | Picks one setting of a view; `primary` on the front |
+| `ToggleGroup` | Toggle Group | Options of one kind under their label, any number of them pressed; it changes what a page shows and saves nothing |
 | `Tabs` | Tabs | Links between views of one page |
 | `Menu` | Menu | Actions or links from a trigger showing an avatar or a label |
 | `SidebarGroup` | Collapsible | Navigation entries that expand |
@@ -686,8 +689,9 @@ Each organism is one section of a page, built from the molecules above.
 | `Section` | — | A section of a front page under its `SectionHeader`; one led by a figure puts both on a panel over it, and a `split` one sets its title beside a text to read |
 | `Table` | — | Records in rows; below `md` each row is a block, its values beside their columns' names |
 | `Form` | — | A record's errors, fields on panels, and actions |
-| `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task over the page; a confirmation |
-| `Agenda::Day` | Segmented Control | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons; a room filter |
+| `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task: at the `center` over the page, or in the `corner` beside it, a sheet below `lg`; a confirmation |
+| `Agenda::Day` | — | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons |
+| `Agenda::Panel` | Dialog, Toggle Group | Buttons in the corner of the agenda: jump to now, and narrow every day to the rooms, languages and tags picked |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
 | `Slider` | Carousel | The slides at the top of the home page, which shows a `Hero` until it has any, and of the indie space and night market in their `Hero` |
 | `SubEventList` | — | When and where the year's events take place and the way to its tickets, on a `Callout` over the home page's slides; undecided until it has any |
@@ -735,13 +739,14 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Slide interval | The carousel's `pagechange` | Its `interval`, from the slide |
 | Room range | The checkbox group's `valuechange` | Its `value`, with the rooms between |
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
-| Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
+| Agenda filter | The panel's toggle groups' `valuechange` | Every day's slots' `hidden` and `data-unmatched`, `--agenda-columns`, and the picks kept in the browser |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
 | Page transition | Turbo's visits and renders | `data-shared`, `data-entering` and `--enter-delay` |
 | Palette | A preset button | Every picker's value |
 | Section status form | A status group's `valuechange`, a preset button | Its row's notes and the count of changes; every group's value |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |
 | Dialog | The dialog's close | Its frame, emptied |
+| Dialog breakpoint | The `lg` media query | The corner dialog's `modal` and `presentation` |
 | Confirm | `Turbo.config.forms.confirm` | The alert dialog's message and confirm label |
 | Toast | A flash rendered into the region | A toast, timed for a notice |
 | Sidebar, menu breakpoint | The `lg` or `xl` media query | The collapsible, open on a wide screen |

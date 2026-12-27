@@ -1,0 +1,34 @@
+zh-TW:
+  clear: 全部清除
+  close: 關閉
+  jump_to_now: 跳到現在
+  kinds:
+    language: 語言（原文或口譯）
+    room: 會議室
+    tag: 類型
+  languages:
+    en: 英文
+    jp: 日文
+    kr: 韓文
+    zh: 中文
+  open: 篩選
+  show_one: 看 1 場議程
+  show_other: 看 {count} 場議程
+  title: 篩選議程
+en:
+  clear: Clear all
+  close: Close
+  jump_to_now: Jump to now
+  kinds:
+    language: Language (spoken or interpreted)
+    room: Room
+    tag: Topic
+  languages:
+    en: English
+    jp: Japanese
+    kr: Korean
+    zh: Mandarin
+  open: Filter
+  show_one: Show 1 session
+  show_other: "Show {count} sessions"
+  title: Filter the agenda

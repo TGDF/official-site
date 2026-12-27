@@ -2,10 +2,12 @@ import { Turbo } from "@hotwired/turbo-rails"
 import { Application } from "@hotwired/stimulus"
 import "@ui-sdk/web/carousel"
 import "@ui-sdk/web/collapsible"
-import "@ui-sdk/web/segmented-control"
+import "@ui-sdk/web/dialog"
+import "@ui-sdk/web/toggle"
 
 import AgendaFilterController from "./controllers/agenda_filter_controller"
 import AgendaNowController from "./controllers/agenda_now_controller"
+import DialogBreakpointController from "./controllers/dialog_breakpoint_controller"
 import MenuBreakpointController from "./controllers/menu_breakpoint_controller"
 import PageTransitionController from "./controllers/page_transition_controller"
 import SlideIntervalController from "./controllers/slide_interval_controller"
@@ -14,6 +16,7 @@ window.Stimulus = Application.start()
 
 Stimulus.register('agenda-filter', AgendaFilterController)
 Stimulus.register('agenda-now', AgendaNowController)
+Stimulus.register('dialog-breakpoint', DialogBreakpointController)
 Stimulus.register('menu-breakpoint', MenuBreakpointController)
 Stimulus.register('page-transition', PageTransitionController)
 Stimulus.register('slide-interval', SlideIntervalController)

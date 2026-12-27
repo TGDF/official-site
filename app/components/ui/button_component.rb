@@ -5,11 +5,12 @@ module Ui
   # Its look is the registry's `button` (config/design_system.json), three independent axes:
   # how prominent it is (`variant:`), its colour (`tone:`) and its box (`size:`). A primary
   # button has the theme's cut corners. On a strip the inverse tone scope turns it to the secondary
-  # colour, so it needs no variant of its own.
+  # colour, so it needs no variant of its own. `floating:` sets it on a plate of the page's ground, whose
+  # edge keeps it apart from whatever scrolls beneath it.
   class ButtonComponent < ViewComponent::Base
     include LooksHelper
 
-    def initialize(variant: :primary, tone: :default, size: :md, href: nil, method: nil, confirm: nil, icon: nil, type: "button", **html)
+    def initialize(variant: :primary, tone: :default, size: :md, href: nil, method: nil, confirm: nil, icon: nil, floating: false, type: "button", **html)
       super()
       @variant = variant
       @tone = tone
@@ -18,11 +19,18 @@ module Ui
       @method = method
       @confirm = confirm
       @icon = icon
+      @floating = floating
       @type = type
       @html = html
     end
 
     def call
+      @floating ? tag.span(button, class: look(:button, :plate)) : button
+    end
+
+    private
+
+    def button
       if @href && @method
         helpers.button_to(@href, method: @method, form_class: look(:button, :form), **attributes(data: confirm_data)) { label }
       elsif @href
@@ -31,8 +39,6 @@ module Ui
         tag.button(label, type: @type, **attributes)
       end
     end
-
-    private
 
     def label
       return content unless @icon

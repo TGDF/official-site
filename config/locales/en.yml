@@ -34,7 +34,6 @@ en:
     show:
       description: Multi-track session timetables.
       empty: Agenda to be announced
-      jump_to_now: Jump to now
       language: Language
       rooms: Rooms
       session_id: Session ID

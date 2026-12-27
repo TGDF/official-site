@@ -55,8 +55,10 @@ class Session < ApplicationRecord
     translated_language.present? && translated_language != language
   end
 
-  # The language it is given in, and the one it is translated into.
-  def languages = [ language, (translated_language if translated?) ].compact.join(" → ")
+  # The languages it can be followed in: the one it is given in, and the one it is translated into.
+  def spoken_languages = [ language, (translated_language if translated?) ].compact
+
+  def languages = spoken_languages.join(" → ")
 
   # Whether a reader of `locale` needs its languages told: it is interpreted, or not given in theirs.
   def foreign_to?(locale) = translated? || (language.present? && language != locale.to_s.first(2).upcase)

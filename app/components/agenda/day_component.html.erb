@@ -1,15 +1,7 @@
 <%= tag.div(**@html, class: look(:agenda_day, class: @html[:class]),
-                     data: { density: "compact", controller: "agenda-filter", agenda_filter_all_value: ALL_ROOMS, agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
+                     data: { density: "compact", agenda_filter_target: "day", agenda_now_target: "day", date: @day.date.iso8601, time_zone: TIME_ZONE }) do %>
   <%= render Ui::SectionHeaderComponent.new(title: @day.label, note: l(@day.date, format: :weekday), level: 2) %>
-  <% if @rooms.size > 1 %>
-    <%= render Ui::SegmentedControlComponent.new(label: t(".filter"), name: "room", tone: :primary, class: look(:agenda_day, :filter),
-                                                 data: { page_transition_target: "part", action: "valuechange->agenda-filter#show" }) do |control| %>
-      <% control.with_item(value: ALL_ROOMS, checked: true) { t(".all") } %>
-      <% @rooms.each do |room| %>
-        <% control.with_item(value: room.id) { room.name } %>
-      <% end %>
-    <% end %>
-  <% end %>
+  <%= render(Ui::TextComponent.new(tag: :p, class: look(:agenda_day, :none), hidden: true, data: { agenda_filter_target: "none" })) { t(".none") } %>
   <%= tag.div(class: look(:agenda_day, :grid), style: grid_style, data: { agenda_filter_target: "grid", rooms: @rooms.map(&:id).join(" ") }) do %>
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
       <%= tag.div(class: look(:agenda_day, :section, line: line?(starting)), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
@@ -27,7 +19,7 @@
         <% end %>
         <% starting.each do |slot| %>
           <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), tba: @tba, style: placement(slot), class: look(:agenda_day, :slot),
-                                               data: { page_transition_target: "part", starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), agenda_filter_target: "slot" }) %>
+                                               data: { page_transition_target: "part", starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), **topics(slot), agenda_filter_target: "slot" }) %>
         <% end %>
       <% end %>
     <% end %>

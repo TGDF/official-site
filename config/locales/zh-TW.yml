@@ -448,7 +448,6 @@ zh-TW:
     show:
       description: 論壇議程分軌時間總表。
       empty: 議程尚未公布
-      jump_to_now: 跳到現在
       language: 語言
       rooms: 場地
       session_id: 議程 ID

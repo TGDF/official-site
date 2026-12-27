@@ -11,10 +11,12 @@
       <%= render(Ui::EmptyStateComponent.new(variant: :muted, description: t("shared.to_be_announced"))) { t(".empty") } %>
     <% end %>
   <% else %>
-    <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, class: look(:stack, gap: 16), data: { controller: "agenda-now" }) do %>
-      <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, tba: (:speakers unless current_site.announced?(:speakers))) %>
-      <%= render(Ui::ButtonComponent.new(class: look(:agenda_day, :jump), hidden: true,
-                                         data: { agenda_now_target: "jump", action: "agenda-now#jump" })) { t(".jump_to_now") } %>
+    <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, data: { controller: "agenda-now agenda-filter", page_transition_target: nil }) do %>
+      <%# The days enter with the page; the panel stays outside them, fixed to the screen. %>
+      <%= render Templates::LandingComponent::SectionComponent.new(width: :full, class: look(:stack, gap: 16)) do %>
+        <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, tba: (:speakers unless current_site.announced?(:speakers))) %>
+      <% end %>
+      <%= render Agenda::PanelComponent.new(days: @days, rooms: @rooms) %>
     <% end %>
   <% end %>
 <% end %>

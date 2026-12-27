@@ -1,0 +1,38 @@
+<% tools = capture do %>
+  <div class="<%= look(:agenda_panel, :tools) %>">
+    <%= tag.div(hidden: true, data: { agenda_now_target: "jump" }) do %>
+      <%= render(Ui::ButtonComponent.new(size: :lg, floating: true, data: { action: "agenda-now#jump" })) { t(".jump_to_now") } %>
+    <% end %>
+    <% if kinds.any? %>
+      <ui-dialog-trigger>
+        <%= render Ui::ButtonComponent.new(size: :lg, icon: "sliders-horizontal", floating: true) do %>
+          <%= t(".open") %>
+          <%= render Ui::BadgeComponent.new(tone: :secondary, hidden: true, data: { agenda_filter_target: "count" }) %>
+        <% end %>
+      </ui-dialog-trigger>
+    <% end %>
+  </div>
+<% end %>
+<% if kinds.any? %>
+  <%= render Ui::DialogComponent.new(title: t(".title"), close: t(".close"), placement: :corner, data: { agenda_filter_target: "panel" }) do |dialog| %>
+    <% dialog.with_trigger { tools } %>
+    <div class="<%= look(:agenda_panel, :groups) %>">
+      <% kinds.each do |kind, options| %>
+        <%= render Ui::ToggleGroupComponent.new(label: t(".kinds.#{kind}"), data: { agenda_filter_target: "group", kind:, action: "valuechange->agenda-filter#pick" }) do |group| %>
+          <% options.each do |value, name, count| %>
+            <% group.with_toggle(value:, count:) { name } %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+    <% dialog.with_footer do %>
+      <div class="<%= look(:row, gap: 2, align: :center) %>">
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :lg, data: { agenda_filter_target: "clear", action: "agenda-filter#clear" })) { t(".clear") } %>
+        <%= render(Ui::ButtonComponent.new(size: :lg, class: look(:agenda_panel, :show),
+                                           data: { agenda_filter_target: "show", action: "agenda-filter#show", one: t(".show_one"), other: t(".show_other") })) { t(".title") } %>
+      </div>
+    <% end %>
+  <% end %>
+<% else %>
+  <%= tools %>
+<% end %>

@@ -27,6 +27,17 @@ module Ui
       assert_selector "ui-dialog-title + div ui-dialog-close button[aria-label='關閉']", visible: :all
     end
 
+    test "waits for its trigger in the corner, with its footer below what scrolls" do
+      render_inline(DialogComponent.new(title: "篩選", close: "關閉", placement: :corner, data: { panel: "" })) do |dialog|
+        dialog.with_trigger { "開啟" }
+        dialog.with_footer { "套用" }
+        "選項"
+      end
+
+      assert_selector "ui-dialog[data-controller=dialog-breakpoint][data-panel]:not([default-open])", text: "開啟", visible: :all
+      assert_selector "ui-dialog-content .overflow-y-auto + hr + div", text: "套用", visible: :all
+    end
+
     test "opens as it appears, over a scrim, and empties its frame once closed" do
       render_inline(DialogComponent.new(title: "編輯時段", close: "關閉"))
 
