@@ -59,9 +59,6 @@ en:
       month_day: "%b %-d"
       same_month_day: "%-d"
       weekday: "%a, %b %-d"
-  indie_spaces:
-    index:
-      view_video: View trailer
   locale:
     name:
       en: English
@@ -70,8 +67,6 @@ en:
     index:
       empty: No news yet
       title: News
-    news:
-      read_more: Learn more
     show:
       latest_news: Latest News
   pages:
@@ -80,7 +75,6 @@ en:
         heading: About Taipei Game Developers Forum
       news:
         heading: What's New
-        read_more: Learn more
       partner:
         heading: Partner
   shared:

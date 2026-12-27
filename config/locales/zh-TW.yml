@@ -480,9 +480,6 @@ zh-TW:
     passkeys:
       passkey_created: 已新增通行金鑰。
       passkey_deleted: 已刪除通行金鑰。
-  indie_spaces:
-    index:
-      view_video: 觀看影片
   locale:
     name:
       en: English
@@ -491,8 +488,6 @@ zh-TW:
     index:
       empty: 目前還沒有消息
       title: 最新消息
-    news:
-      read_more: 了解更多
     show:
       latest_news: 最新消息
   pages:
@@ -501,7 +496,6 @@ zh-TW:
         heading: 了解台北遊戲開發者論壇
       news:
         heading: 最新消息
-        read_more: 了解更多
       partner:
         heading: 合作夥伴
   shared:
