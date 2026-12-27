@@ -31,7 +31,7 @@ module Ui
     def split(text)
       tag.section(**@html.except(:class), class: look(:section, :split, class: @html[:class])) do
         safe_join([ (render(Ui::SectionHeaderComponent.new(title: @title, level: @level, rule: :narrow)) if @title),
-                    tag.div(text, class: look(:section, :text)) ].compact)
+                    tag.div(text, class: look(:section, :text), data: { page_transition_target: "part" }) ].compact)
       end
     end
 

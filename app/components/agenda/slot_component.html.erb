@@ -1,7 +1,7 @@
 <% if card? %>
   <%= render Ui::ItemComponent.new(tag: @tag, **@html) do |item| %>
     <% if picture? %>
-      <% item.with_media(class: look(:agenda_slot, :picture)) do %>
+      <% item.with_media(class: look(:agenda_slot, :picture), data: { page_transition_target: "picture", record: url_for(speakers.first) }) do %>
         <%= render Ui::ImageComponent.new(record: speakers.first, field: :avatar, variant: :v1, width: :full, cut: :md) %>
       <% end %>
     <% end %>

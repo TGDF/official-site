@@ -4,6 +4,8 @@
 # interval: the carousel starts at the first slide's, and the slide-interval glue sets the next
 # slide's as the page changes. `variant` is the size the year's slides are drawn at. A page without slides shows its Hero instead.
 class SliderComponent < ViewComponent::Base
+  include LooksHelper
+
   # The interval a slide without its own shows for, as the slider's column defaults to.
   DEFAULT_INTERVAL = 5000
 

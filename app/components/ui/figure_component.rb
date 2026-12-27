@@ -23,6 +23,9 @@ module Ui
 
     private
 
+    # A figure that opens a record moves on to its page (docs/design-system.md#page-transitions).
+    def transition(part) = ({ page_transition_target: part, record: @href } if @href)
+
     def title
       return @name if @href.blank?
 

@@ -1,6 +1,6 @@
 <%= content_tag(@tag, **@html, class: look(:figure, class: @html[:class])) do %>
-  <%= image %>
-  <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:figure, :bar, size: @size)) do %>
+  <%= tag.div(image, class: look(:figure, :picture), data: transition("picture")) %>
+  <%= render Ui::StripComponent.new(size: :sm, cut: :sm, class: look(:figure, :bar, size: @size), data: transition("name")) do %>
     <%= render(Ui::HeadingComponent.new(level: @level, size: :sm)) { title } %>
   <% end %>
   <%= content %>

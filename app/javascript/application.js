@@ -7,6 +7,7 @@ import "@ui-sdk/web/segmented-control"
 import AgendaFilterController from "./controllers/agenda_filter_controller"
 import AgendaNowController from "./controllers/agenda_now_controller"
 import MenuBreakpointController from "./controllers/menu_breakpoint_controller"
+import PageTransitionController from "./controllers/page_transition_controller"
 import SlideIntervalController from "./controllers/slide_interval_controller"
 
 window.Stimulus = Application.start()
@@ -14,6 +15,7 @@ window.Stimulus = Application.start()
 Stimulus.register('agenda-filter', AgendaFilterController)
 Stimulus.register('agenda-now', AgendaNowController)
 Stimulus.register('menu-breakpoint', MenuBreakpointController)
+Stimulus.register('page-transition', PageTransitionController)
 Stimulus.register('slide-interval', SlideIntervalController)
 
 // JotForm

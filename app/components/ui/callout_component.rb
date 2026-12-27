@@ -16,7 +16,7 @@ module Ui
     end
 
     def call
-      content_tag(@tag, **@html, class: look(:callout, overlap: @overlap, class: @html[:class])) do
+      content_tag(@tag, **@html, data: { page_transition_target: "hold", **@html.fetch(:data, {}) }, class: look(:callout, overlap: @overlap, class: @html[:class])) do
         render(SurfaceComponent.new(variant: :brand, class: look(:callout, :panel))) { content }
       end
     end

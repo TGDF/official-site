@@ -1,5 +1,5 @@
 <% cache [I18n.locale, @wide, @item] do %>
-  <%= render Ui::ItemComponent.new(wide: @wide) do |item| %>
+  <%= render Ui::ItemComponent.new(wide: @wide, class: look(:partner_item, :item), data: { page_transition_target: "part" }) do |item| %>
     <% item.with_media do %>
       <%= render PartnerLogoComponent.new(item: @item) %>
     <% end %>

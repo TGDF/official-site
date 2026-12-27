@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>">
+<html lang="<%= I18n.locale %>" data-controller="page-transition"
+      data-action="turbo:click->page-transition#choose turbo:visit->page-transition#leave turbo:render->page-transition#arrive animationend->page-transition#settle">
   <head>
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta name="view-transition" content="same-origin">
     <%= alternate_langs %>
     <% if markdown_alternate_url %><%= tag.link(rel: "alternate", type: "text/markdown", href: markdown_alternate_url) %><% end %>
     <%= csrf_meta_tags %>

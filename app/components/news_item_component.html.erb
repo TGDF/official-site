@@ -1,9 +1,10 @@
 <% cache [I18n.locale, @heading_level, @featured, @news] do %>
-  <article class="<%= look(:news_item, **@axes) %>">
-    <div class="<%= look(:news_item, :picture, **@axes) %>">
+  <article class="<%= look(:news_item, **@axes) %>" data-page-transition-target="part">
+    <div class="<%= look(:news_item, :picture, **@axes) %>" data-page-transition-target="picture" data-record="<%= url_for(@news) %>">
       <%= render Ui::ImageComponent.new(record: @news, field: :thumbnail, variant: @featured ? :large : :thumb, width: :full) %>
     </div>
-    <%= render Ui::ItemComponent.new(tag: :div, overlap: true, class: look(:news_item, :panel, **@axes)) do |item| %>
+    <%= render Ui::ItemComponent.new(tag: :div, overlap: true, class: look(:news_item, :panel, **@axes),
+                                         data: { page_transition_target: "name", record: url_for(@news) }) do |item| %>
       <% item.with_label(tag: :time, datetime: created_at.iso8601) { l(created_at, format: t(".date")) } %>
       <div class="<%= look(:news_item, :body, **@axes) %>">
         <%= item.title(@news.title, level: @heading_level, size: @featured ? :md : :sm, href: url_for(@news)) %>

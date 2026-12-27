@@ -7,7 +7,7 @@ module Ui
     test "names its picture with a link over the whole figure" do
       render_figure(href: "/speakers/1", link: { target: "_blank" }, tag: :article)
 
-      assert_selector "article.relative > span img.w-full"
+      assert_selector "article.relative > div > span img.w-full"
       assert_selector "article h3 a[data-stretched][target=_blank][href='/speakers/1']", text: "九日"
       assert_selector "article", text: "Caption"
     end

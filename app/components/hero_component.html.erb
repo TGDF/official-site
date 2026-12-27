@@ -7,7 +7,7 @@
     </div>
   <% end %>
 <% else %>
-  <div class="<%= look(:hero, size:) %>">
+  <div class="<%= look(:hero, size:) %>" data-page-transition-target="hold">
     <div class="<%= look(:hero, :plane, size:) %>" data-tone="inverse">
       <% if @word %>
         <div class="<%= look(:hero, :word, size:) %>" aria-hidden="true"><%= render(Ui::TextComponent.new(size: :"display-lg", tone: :watermark)) { @word.upcase } %></div>

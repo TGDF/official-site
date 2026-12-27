@@ -98,7 +98,7 @@ A token names a design value, and `theme.css` holds only tokens: `@theme inline`
 - (a) Tailwind's scales, and its colours or a hex of our own.
 - (b) `--theme-*`, for a value that a palette or a tone changes. A fixed token, such as `--spacing-4`, has one value and no slot.
 
-`@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base` and the utilities below.
+`@theme inline` resolves a slot where its utility is used, so one build serves both themes ([Tailwind theme variables](https://tailwindcss.com/docs/theme)). `DesignSystem::StylesheetTest` keeps the file to tokens, their scopes, `@layer base`, the utilities below and the `::view-transition` parts, which no class can name.
 
 ### Token Groups
 
@@ -113,7 +113,7 @@ Each group is a Tailwind namespace, so its tokens make that namespace's utilitie
 | Shape | `--border-width-*`, `--cut-*` | `border-thin`, `cut-sm` |
 | Elevation | `--shadow-*`, `--z-index-*` | `shadow-floating`, `z-overlay` |
 | State | `--opacity-*`, `--outline-*` | `opacity-inactive`, `outline-offset-1` |
-| Motion | `--ease-*`, `@utility duration-base` | `ease-base duration-base` |
+| Motion | `--ease-*`, `--animate-*`, `@utility duration-base` | `ease-base duration-base`, `animate-enter` |
 
 `prose-theme` is a utility without a namespace: it points the typography plugin's colours at the theme slots.
 
@@ -225,9 +225,24 @@ Motion shows what answers the pointer and where a part came from. A movement tak
 | A line draws itself under a label or a logo | `sweep-line-*` with `sweep-full` | An entry of the front's header, a partner's logo |
 | The checked fill slides to the option picked | `transition-all` | A segmented control |
 | A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |
+| A part rises 16px into its place as its page opens | `@enter` | A record in a list, a section of a front page |
 | A part is uncovered along the 45-degree slant, behind a bright band | `wipe-*` with `wipe-full` | The front's menu on a phone |
 
 A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant, under the pointer and the keyboard alike. A link inside it stays above the title's and answers too, while the record keeps its own answer. A game's text has several links, so its title covers only its picture and name. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, and ui-sdk waits for the last before hiding the part.
+
+### Page Transitions
+
+From one front page to the next, what both pages show stays or moves, and the rest gives way. Turbo runs the browser's [view transition](https://turbo.hotwired.dev/handbook/drive#view-transitions), which the front shell turns on; the admin does not. A browser without it, and a reader who asks for less motion, change pages at once.
+
+| Part | From the old page to the new | Marked as |
+|---|---|---|
+| Header | Stays | `view-transition-header` |
+| Head of the page and the `Callout` on it | Stays while in the window, its text fading over | `hold` |
+| Picture and name of the record opened | Move to their place on its page, and back | `picture`, `name` |
+| Records and sections | Enter one after another along the 45-degree slant; together on the way back | `part` |
+| Everything else | Fades in 150ms | — |
+
+A mark is a target of the page transition glue, which sets `data-shared` on what the pages share and `data-entering` on what enters. A `picture` and a `name` in a list carry their record's path in `data-record`; on the record's own page they carry none. A part holding other parts leaves the movement to them. The last part waits `--motion-delay`, 200ms, so a page is at rest within half a second. In a grid, `stagger` shifts columns; the wait between parts is a delay.
 
 ### Surfaces
 
@@ -386,6 +401,7 @@ A fragment draws one state from an attribute, so every part shows it the same wa
 | `focus`, `disabled`, `invalid` | Keyboard focus; unavailable; failed validation | `:focus-visible`, `disabled` or `data-disabled`, `aria-invalid` |
 | `motion` | The time and curve of every movement | — |
 | `fade`, `slide_down`, `slide_up`, `slide_left` | Opening or closing | `data-starting-style`, `data-ending-style` |
+| `enter` | Coming in with its page | `data-entering`, `--enter-delay` |
 | `hover`, `quiet` | Under the pointer | `:hover` |
 | `highlighted`, `selected` | Under keys in a list; chosen | `data-highlighted`, `aria-selected` |
 | `current` | The current page or item | `aria-current` |
@@ -721,6 +737,7 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
 | Agenda filter | A day's room control's `valuechange` | Its slots' and rooms' `hidden`, and `--agenda-columns` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
+| Page transition | Turbo's visits and renders | `data-shared`, `data-entering` and `--enter-delay` |
 | Palette | A preset button | Every picker's value |
 | Section status form | A status group's `valuechange`, a preset button | Its row's notes and the count of changes; every group's value |
 | Tabs | The tabs' `valuechange` | A visit to the chosen tab's page |

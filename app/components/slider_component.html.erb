@@ -1,5 +1,5 @@
-<%= tag.ui_carousel(id: @id, class: "block", aria: { label: t(".label") }, loop: loop? || nil, "default-playing": true,
-                    interval: interval_of(@sliders.first), data: { controller: "slide-interval", action: "pagechange->slide-interval#follow" }) do %>
+<%= tag.ui_carousel(id: @id, class: look(:slider, class: "block"), aria: { label: t(".label") }, loop: loop? || nil, "default-playing": true,
+                    interval: interval_of(@sliders.first), data: { page_transition_target: "hold", controller: "slide-interval", action: "pagechange->slide-interval#follow" }) do %>
   <ui-carousel-viewport class="block scrollbar-none">
     <ui-carousel-content class="flex">
       <% @sliders.each do |slider| %>

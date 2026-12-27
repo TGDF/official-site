@@ -1,4 +1,4 @@
-<article class="<%= look(:game) %>">
+<article class="<%= look(:game) %>" data-page-transition-target="part">
   <%= render Ui::FigureComponent.new(name:, level: 3, href: website, link: EXTERNAL, size: :md, **test_id("game-name")) do |figure| %>
     <% figure.with_image(record: @game, field: :thumbnail, variant: :thumb) %>
   <% end %>

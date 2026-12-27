@@ -1,4 +1,4 @@
-<%= render Ui::ItemComponent.new do |item| %>
+<%= render Ui::ItemComponent.new(class: look(:session_item), data: { page_transition_target: "part" }) do |item| %>
   <% item.with_label { slot ? slot.day.label : "TBA" } %>
   <div class="<%= look(:session_item, :body) %>">
     <div class="<%= look(:session_item, :summary) %>">

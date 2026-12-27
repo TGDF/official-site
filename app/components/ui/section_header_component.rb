@@ -18,7 +18,7 @@ module Ui
     end
 
     def call
-      tag.div(**@html, class: look(:section_header, **@axes, class: @html[:class])) do
+      tag.div(**@html, data: { page_transition_target: "part", **@html.fetch(:data, {}) }, class: look(:section_header, **@axes, class: @html[:class])) do
         safe_join([ heading, note, render(Ui::SeparatorComponent.new(variant: :hatch, class: look(:section_header, :rule, **@axes))) ].compact)
       end
     end

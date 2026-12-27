@@ -12,7 +12,7 @@ module Templates
 
       assert_selector "h1.sr-only", text: "合作夥伴"
       assert_equal look(:landing, width: :contained), page.find("div", text: "Partners")[:class]
-      assert_nil page.find("div", text: "Strip")[:class]
+      assert_equal look(:landing, width: :full), page.find("div", text: "Strip")[:class]
     end
 
     test "leaves the h1 to a section that carries it" do

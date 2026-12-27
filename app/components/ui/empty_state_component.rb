@@ -19,7 +19,8 @@ module Ui
     end
 
     def call
-      render(Ui::SurfaceComponent.new(variant: @variant, **@html, data: { **@html.fetch(:data, {}), empty: "" })) do
+      render(Ui::SurfaceComponent.new(variant: @variant, **@html, data: { page_transition_target: "part", **@html.fetch(:data, {}), empty: "" },
+                                  class: look(:empty_state, :ground, class: @html[:class]))) do
         tag.div(class: look(:empty_state)) do
           safe_join([ render(Ui::TextComponent.new(size: :"heading-md", tone: :inherit, tag: :p)) { content }, description, action ].compact)
         end

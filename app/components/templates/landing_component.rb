@@ -19,7 +19,7 @@ module Templates
       end
 
       def call
-        content_tag(@tag, content, **@html, class: look(:landing, **@axes, class: @html[:class]).presence)
+        content_tag(@tag, content, **@html, data: { page_transition_target: "part", **@html.fetch(:data, {}) }, class: look(:landing, **@axes, class: @html[:class]))
       end
     end
 

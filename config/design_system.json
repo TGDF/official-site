@@ -32,6 +32,11 @@
       "transition-opacity",
       "transition-all",
       "transition",
+      "view-transition-header",
+      "view-transition-hero",
+      "view-transition-callout",
+      "view-transition-picture",
+      "view-transition-name",
       "opacity-0",
       "decoration-transparent",
       "decoration-current",
@@ -70,7 +75,8 @@
       "scaled": ["control", "icon"],
       "bar": ["topbar", "site-header", "site-logo"],
       "measure": ["height", "width"],
-      "width": ["3xs", "2xs", "sm", "md", "lg"]
+      "width": ["3xs", "2xs", "sm", "md", "lg"],
+      "movement": "enter"
     },
     "names": {
       "color": ["role", "role-on", "role-state", "role-state-on"],
@@ -83,7 +89,8 @@
       "text-decoration-thickness": ["thickness"],
       "outline-offset": ["step"],
       "cut": ["size"],
-      "shadow": ["level"]
+      "shadow": ["level"],
+      "animate": ["movement"]
     }
   },
   "fragments": {
@@ -97,6 +104,7 @@
     "slide_left": "transition @motion data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:translate-x-8 data-ending-style:translate-x-8",
     "slide_up": "transition @motion data-starting-style:opacity-0 data-ending-style:opacity-0 data-starting-style:translate-y-4 data-ending-style:translate-y-4",
     "fade": "transition-opacity @motion data-starting-style:opacity-0 data-ending-style:opacity-0",
+    "enter": "data-entering:animate-enter",
     "highlighted": "data-highlighted:bg-muted data-highlighted:text-foreground",
     "selected": "aria-selected:bg-selected aria-selected:text-selected-foreground",
     "current": "aria-current:bg-selected aria-current:text-selected-foreground",
@@ -873,13 +881,13 @@
       "slots": {
         "grid": "flex flex-col gap-8 lg:grid",
         "section": "flex gap-x-4 gap-y-6 lg:contents scroll-mt-site-header-height",
-        "start": "flex max-lg:sticky max-lg:top-site-header-height max-lg:z-raised max-lg:items-center max-lg:gap-4 max-lg:bg-background max-lg:py-2 lg:flex-col",
+        "start": "@enter flex max-lg:sticky max-lg:top-site-header-height max-lg:z-raised max-lg:items-center max-lg:gap-4 max-lg:bg-background max-lg:py-2 lg:flex-col",
         "time": "-ml-2 lg:hidden",
         "clock": [{ "ref": "heading", "size": "md" }, "hidden lg:block"],
         "rule": "flex-1 lg:hidden",
         "now": "hidden max-lg:in-aria-[current=time]:inline",
-        "slot": "scroll-mt-site-header-height",
-        "filter": "max-w-full overflow-x-auto lg:self-center",
+        "slot": "@enter scroll-mt-site-header-height",
+        "filter": "@enter max-w-full overflow-x-auto lg:self-center",
         "jump": "fixed right-gutter bottom-4 z-raised mb-8"
       },
       "variants": {
@@ -909,7 +917,7 @@
         "line": "flex min-w-0 items-baseline gap-2 text-start",
         "lines": "flex flex-col gap-1",
         "tags": "flex flex-wrap justify-center gap-1",
-        "picture": "lg:w-1/6",
+        "picture": "lg:w-1/6 data-shared:view-transition-picture",
         "body": "flex flex-col gap-2 p-4",
         "badges": "flex flex-wrap gap-1 pt-1",
         "break": "flex flex-col",
@@ -920,10 +928,10 @@
       }
     },
     "news_item": {
-      "base": "relative flex flex-col",
+      "base": "@enter relative flex flex-col",
       "slots": {
-        "picture": "mr-8",
-        "panel": null,
+        "picture": "mr-8 data-shared:view-transition-picture",
+        "panel": "data-shared:view-transition-name",
         "body": "flex flex-col gap-3 p-6"
       },
       "variants": {
@@ -943,6 +951,9 @@
     },
     "partner_item": {
       "base": "mb-4 px-4 pt-4",
+      "slots": {
+        "item": "@enter"
+      },
       "variants": {
         "wide": {
           "false": null,
@@ -954,12 +965,13 @@
       }
     },
     "speaker_item": {
-      "base": "self-start",
+      "base": "@enter self-start",
       "slots": {
         "title": "mt-3 flex gap-3"
       }
     },
     "session_item": {
+      "base": "@enter",
       "slots": {
         "body": "flex flex-col gap-4 p-6 lg:grid lg:grid-cols-5 lg:items-baseline lg:gap-12",
         "summary": "flex flex-col gap-4 lg:col-span-2",
@@ -970,7 +982,7 @@
       }
     },
     "game": {
-      "base": "flex flex-col",
+      "base": "@enter flex flex-col",
       "slots": {
         "body": "-mt-6 flex grow flex-col gap-4 px-6 pt-12 pb-6",
         "credits": "flex justify-between gap-4",
@@ -979,7 +991,7 @@
     },
     "navigation": {
       "slots": {
-        "header": "sticky top-0 z-sticky -mb-px bg-background text-foreground xl:-top-16 xl:has-focus-visible:top-0",
+        "header": "view-transition-header sticky top-0 z-sticky -mb-px bg-background text-foreground xl:-top-16 xl:has-focus-visible:top-0",
         "tools": "hidden bg-muted xl:block",
         "tools_row": [{ "ref": "container" }, "flex h-16 items-center justify-end gap-2"],
         "language": "pr-2",
@@ -1004,7 +1016,7 @@
         "title": "-mt-4 -ml-2 flex lg:-ml-8",
         "prose": "p-6 lg:p-12",
         "split": [{ "ref": "container" }, "mt-16 first:mt-0 lg:mt-24 lg:grid lg:grid-cols-3 lg:items-start lg:gap-12"],
-        "text": "flex flex-col gap-4 not-first:mt-6 lg:col-span-2 lg:col-start-2 lg:not-first:mt-0",
+        "text": "@enter flex flex-col gap-4 not-first:mt-6 lg:col-span-2 lg:col-start-2 lg:not-first:mt-0",
         "notice": "px-6 lg:px-8"
       }
     },
@@ -1019,8 +1031,11 @@
         ]
       }
     },
+    "slider": {
+      "base": "data-shared:view-transition-hero"
+    },
     "hero": {
-      "base": "relative isolate pb-8 md:pb-16",
+      "base": "data-shared:view-transition-hero relative isolate pb-8 md:pb-16",
       "slots": {
         "plane": "absolute inset-x-0 top-0 bottom-8 overflow-hidden bg-background text-foreground md:bottom-16",
         "word": [{ "ref": "container" }, "absolute -bottom-6 left-0 whitespace-nowrap md:-bottom-12"],
@@ -1039,7 +1054,7 @@
       }
     },
     "callout": {
-      "base": [{ "ref": "container" }, "relative z-raised mb-12 md:mb-16"],
+      "base": [{ "ref": "container" }, "data-shared:view-transition-callout relative z-raised mb-12 md:mb-16"],
       "slots": {
         "panel": "-ml-4 mr-4 py-6 pr-16 pl-4 md:mr-0 md:-ml-8 md:w-fit md:pl-8"
       },
@@ -1122,7 +1137,8 @@
     "figure": {
       "base": "relative flex flex-col",
       "slots": {
-        "bar": "z-raised -mt-8 -ml-2 px-4",
+        "picture": "data-shared:view-transition-picture",
+        "bar": "z-raised -mt-8 -ml-2 px-4 data-shared:view-transition-name",
         "link": "after:-left-2"
       },
       "variants": {
@@ -1165,7 +1181,7 @@
       }
     },
     "card": {
-      "base": "flex flex-col",
+      "base": "@enter flex flex-col",
       "slots": {
         "title": "-mt-3 -ml-2 flex",
         "body": "flex grow flex-col gap-4 p-6",
@@ -1187,7 +1203,7 @@
       }
     },
     "section_header": {
-      "base": "flex items-center gap-4",
+      "base": "@enter flex items-center gap-4",
       "slots": {
         "title": "-ml-2 flex min-w-0",
         "rule": "flex-1"
@@ -1206,7 +1222,10 @@
       "base": "-mx-3 flex flex-wrap items-center gap-1 whitespace-nowrap md:flex-nowrap"
     },
     "empty_state": {
-      "base": "flex flex-col items-center gap-4 p-6 text-center"
+      "base": "flex flex-col items-center gap-4 p-6 text-center",
+      "slots": {
+        "ground": "@enter"
+      }
     },
     "form": {
       "slots": {
@@ -1237,6 +1256,7 @@
       }
     },
     "landing": {
+      "base": "@enter",
       "variants": {
         "width": {
           "contained": [{ "ref": "container" }],
@@ -1263,20 +1283,20 @@
     "news_article": {
       "base": "flex flex-col",
       "slots": {
-        "picture": "mr-8 lg:mr-0 lg:w-2/3",
-        "panel": "lg:ml-auto lg:w-1/2",
+        "picture": "mr-8 lg:mr-0 lg:w-2/3 data-shared:view-transition-picture",
+        "panel": "lg:ml-auto lg:w-1/2 data-shared:view-transition-name",
         "title": "p-6 lg:p-12",
-        "content": "mt-12 lg:mt-16 lg:ml-32"
+        "content": "@enter mt-12 lg:mt-16 lg:ml-32"
       }
     },
     "speaker_profile": {
       "base": "flex flex-col items-start lg:flex-row",
       "slots": {
-        "picture": "relative z-raised w-2/3 max-w-sm shrink-0",
+        "picture": "relative z-raised w-2/3 max-w-sm shrink-0 data-shared:view-transition-picture",
         "panel": "-mt-12 ml-4 w-full max-w-full self-stretch px-4 pt-4 pb-6 max-lg:w-auto lg:mt-32 lg:-ml-8 lg:min-w-0 lg:flex-1 lg:pt-8 lg:pr-12 lg:pb-12 lg:pl-16",
-        "name": "relative z-raised -ml-8 w-fit max-w-full px-4 lg:-mt-16 lg:-ml-24 lg:px-8",
-        "title": "mt-4 flex gap-3 lg:mt-6",
-        "description": "mt-4 lg:mt-6"
+        "name": "relative z-raised -ml-8 w-fit max-w-full px-4 lg:-mt-16 lg:-ml-24 lg:px-8 data-shared:view-transition-name",
+        "title": "@enter mt-4 flex gap-3 lg:mt-6",
+        "description": "@enter mt-4 lg:mt-6"
       }
     },
     "profile": {

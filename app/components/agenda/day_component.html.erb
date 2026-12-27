@@ -3,7 +3,7 @@
   <%= render Ui::SectionHeaderComponent.new(title: @day.label, note: l(@day.date, format: :weekday), level: 2) %>
   <% if @rooms.size > 1 %>
     <%= render Ui::SegmentedControlComponent.new(label: t(".filter"), name: "room", tone: :primary, class: look(:agenda_day, :filter),
-                                                 data: { action: "valuechange->agenda-filter#show" }) do |control| %>
+                                                 data: { page_transition_target: "part", action: "valuechange->agenda-filter#show" }) do |control| %>
       <% control.with_item(value: ALL_ROOMS, checked: true) { t(".all") } %>
       <% @rooms.each do |room| %>
         <% control.with_item(value: room.id) { room.name } %>
@@ -14,7 +14,7 @@
     <% slots.chunk_while { |slot, following| slot.starts_at == following.starts_at }.each do |starting| %>
       <%= tag.div(class: look(:agenda_day, :section, line: line?(starting)), data: { agenda_filter_target: "section", agenda_now_target: "section" }) do %>
         <% period = period_from(starting.first.starts_at) %>
-        <%= tag.div(class: look(:agenda_day, :start, line: line?(starting), opens: period.present?), style: start_placement(starting), data: { starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
+        <%= tag.div(class: look(:agenda_day, :start, line: line?(starting), opens: period.present?), style: start_placement(starting), data: { page_transition_target: "part", starts_at: clock(starting.first.starts_at), ends_at: clock(starting.map(&:ends_at).max) }) do %>
           <%= render(Ui::RibbonComponent.new(size: :lg, tag: :time, datetime: clock(starting.first.starts_at), class: look(:agenda_day, :time))) { clock(starting.first.starts_at) } %>
           <%= tag.time(clock(starting.first.starts_at), datetime: clock(starting.first.starts_at), class: look(:agenda_day, :clock)) %>
           <% if period %>
@@ -27,7 +27,7 @@
         <% end %>
         <% starting.each do |slot| %>
           <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), tba: @tba, style: placement(slot), class: look(:agenda_day, :slot),
-                                               data: { starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), agenda_filter_target: "slot" }) %>
+                                               data: { page_transition_target: "part", starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), agenda_filter_target: "slot" }) %>
         <% end %>
       <% end %>
     <% end %>
