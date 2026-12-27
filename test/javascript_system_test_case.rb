@@ -8,6 +8,8 @@ class JavaScriptSystemTestCase < ApplicationSystemTestCase
     # Capybara's own headless Chrome passes this too: with site isolation on, Chrome can drop a node
     # mid-query with "Node with given id does not belong to the document".
     options.add_argument("--disable-site-isolation-trials")
+    # A host without a mouse would keep every `hover:` style from applying.
+    options.add_argument("--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4")
     options.add_option("goog:loggingPrefs", { browser: "ALL" })
   end
 

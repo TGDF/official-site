@@ -34,7 +34,11 @@ module Admin
       find("agenda-room", text: "R2").send_keys(:space, :left, :space)
 
       assert_css "agenda-room:first-of-type", text: "R2"
-      assert_equal %w[R2 R1], Room.where(id: [ @first.id, @second.id ]).map(&:name)
+      # The room is drawn in its new column before it is saved.
+      page.document.synchronize do
+        names = Room.where(id: [ @first.id, @second.id ]).map(&:name)
+        raise Capybara::ExpectationNotMet, "Rooms are saved as #{names}" unless names == %w[R2 R1]
+      end
       assert_css "agenda-room:focus", text: "R2"
     end
 

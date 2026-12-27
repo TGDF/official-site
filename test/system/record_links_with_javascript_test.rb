@@ -68,12 +68,11 @@ class RecordLinksWithJavaScriptTest < JavaScriptSystemTestCase
 
   # Waits until every value has left its resting one and stopped moving.
   def assert_no_resting(resting)
-    page.document.synchronize(Capybara.default_max_wait_time, errors: [ Minitest::Assertion ]) do
+    page.document.synchronize do
       before = yield
       sleep 0.05
       after = yield
-      assert_equal before, after
-      resting.zip(after).each { |old, new| assert_not_equal old, new }
+      raise Capybara::ExpectationNotMet, "Still #{after}, resting at #{resting}" if before != after || resting.zip(after).any? { |old, new| old == new }
     end
   end
 
