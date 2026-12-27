@@ -372,6 +372,9 @@ zh-TW:
       source_site: 來源年份
       unscheduled: 尚未排入
       'yes': 是
+    sites:
+      form:
+        logo_hint: 顯示在頁首和頁尾的深色底上，請用白色或亮色、去背的 PNG
     slots:
       form:
         all_rooms: 全部場地

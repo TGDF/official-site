@@ -20,8 +20,6 @@
     "keywords": [
       "list-inside",
       "list-disc",
-      "brightness-0",
-      "invert",
       "underline",
       "underline-offset-4",
       "antialiased",
@@ -294,10 +292,6 @@
             "frame": "w-full"
           }
         },
-        "tone": {
-          "default": null,
-          "inverse": "brightness-0 invert"
-        },
         "cut": {
           "none": null,
           "md": {
@@ -311,7 +305,6 @@
         }
       },
       "defaults": {
-        "tone": "default",
         "width": "auto",
         "cut": "none"
       }

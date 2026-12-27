@@ -4,7 +4,7 @@
 
     <%= f.panels do |panels| %>
       <% panels.with_aside do %>
-        <%= f.field(:logo) { f.file_field :logo } %>
+        <%= f.field(:logo, hint: t('admin.sites.form.logo_hint')) { f.file_field :logo } %>
       <% end %>
       <% panels.with_aside do %>
         <%= f.field(:figure) { f.file_field :figure } %>

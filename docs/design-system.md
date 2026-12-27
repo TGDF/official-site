@@ -585,7 +585,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Ribbon` | — | A label on a slanted band: on a card's edge, as a section's title or the current page |
 | `StatusIndicator` | — | A record's state: a word behind a filled or hollow square |
 | `Icon` | — | A Lucide icon beside the text naming it |
-| `Image` | — | An attached picture at its variant's size, its corner cut or not; a logo white on a dark ground; hatching in the same box without a picture |
+| `Image` | — | An attached picture at its variant's size, its corner cut or not; hatching in the same box without a picture |
 | `KeyVisual` | — | The year's slide behind a bright slanted band, a decoration; without one hatching, or a flat colour where it is `full` |
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
