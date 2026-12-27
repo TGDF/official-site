@@ -583,7 +583,7 @@ The catalogue is the finite set of parts: one row each, with its behaviour and i
 | Level | Rows | Names a look |
 |---|---|---|
 | Atom | 29 | Yes |
-| Molecule | 20 general, 8 domain | No |
+| Molecule | 20 general, 10 domain | No |
 | Recipe | 5 | No |
 | Organism | 20 | No |
 | Template | 7 | No |
@@ -607,8 +607,8 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
 | `Separator` | Separator | Divides content; `hatch` fills the space beside a title, a `secondary` one marks a line of text |
-| `Button` | Button | Runs an action, or a link drawn as one; `floating:` sets it on a plate that keeps it apart from what scrolls beneath |
-| `Toggle` | Toggle | An option that stays pressed until it is pressed again, with how many records it holds |
+| `Button` | Button | Runs an action, or a link drawn as one; `floating:` sets it on a plate that keeps it apart from what scrolls beneath; bright while what it leads to is in effect |
+| `Toggle` | Toggle | An option that stays pressed until it is pressed again, with how many records it holds; with an `icon:` it stands alone, such as a star |
 | `Input` | Input, Number, Date, Time, Password Input | Enters text, a number, a date or a time |
 | `Select`, `Checkbox`, `FileInput` | Select, Checkbox, File Input | Chooses from a list, an option, a file |
 | `Radio` | Radio | Chooses one of a few options, saved with its form; one that takes effect at once is a `SegmentedControl` |
@@ -654,6 +654,7 @@ A domain molecule draws one record, the same way on both sites. A record that op
 | Molecule | Use |
 |---|---|
 | `Agenda::Slot` | A slot in the agenda: rooms on a ribbon, title, speakers, interpretation and tags as badges; a break as a ruled line; `featured:` adds the speaker's picture; `tba:` keeps back its speakers or the whole session |
+| `Agenda::Favorite` | A session in the list of a visitor's favourites: its time, rooms and title, whether it overlaps another, and its star |
 | `SessionItem` | A speaker's session: its day on a ribbon, title, date, time, rooms and interpretation under icons, tags, description; `tba:` keeps back its day, time and rooms |
 | `NewsItem` | A news entry in a list: its picture under a panel with its date and title; `featured:` is larger, with an excerpt |
 | `SpeakerItem` | A `Figure` of a speaker, then their title; without one, those not announced yet |
@@ -691,7 +692,7 @@ Each organism is one section of a page, built from the molecules above.
 | `Form` | — | A record's errors, fields on panels, and actions |
 | `Dialog`, `AlertDialog` | Dialog, Alert Dialog | A focused task: at the `center` over the page, or in the `corner` beside it, a sheet below `lg`; a confirmation |
 | `Agenda::Day` | — | A day: a grid of rooms by time beside a column of periods, below lg a list under start-time ribbons |
-| `Agenda::Panel` | Dialog, Toggle Group | Buttons in the corner of the agenda: jump to now, and narrow every day to the rooms, languages and tags picked |
+| `Agenda::Panel` | Dialog, Toggle Group, Segmented Control | Buttons in the corner of the agenda: jump to now, narrow every day to the rooms, languages and tags picked, and the favourites, with a link that carries them to another device |
 | `Agenda::Editor` | Our own primitive | One day of the agenda as an editable grid; on a phone a slot scrolls the page and opens its form, and drags from `md` |
 | `Slider` | Carousel | The slides at the top of the home page, which shows a `Hero` until it has any, and of the indie space and night market in their `Hero` |
 | `SubEventList` | — | When and where the year's events take place and the way to its tickets, on a `Callout` over the home page's slides; undecided until it has any |
@@ -740,6 +741,8 @@ A Stimulus controller listens to a part's documented events, or to a media query
 | Room range | The checkbox group's `valuechange` | Its `value`, with the rooms between |
 | Agenda editor | The editor's change events and its scale's `valuechange` | A request to the server |
 | Agenda filter | The panel's toggle groups' `valuechange` | Every day's slots' `hidden` and `data-unmatched`, `--agenda-columns`, and the picks kept in the browser |
+| Agenda favourites | The stars' `pressedchange`, a link's fragment | Every star's `pressed`, `data-favorite`, the list's `hidden`, and the favourites kept in the browser |
+| Agenda panel | The panel's buttons and tabs | The page in view, by `hidden` |
 | Agenda now | The clock, each minute, in the day's time zone | `aria-current="time"`, and the jump's `hidden` |
 | Page transition | Turbo's visits and renders | `data-shared`, `data-entering` and `--enter-delay` |
 | Palette | A preset button | Every picker's value |

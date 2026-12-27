@@ -18,8 +18,13 @@
           <% end %>
         <% end %>
         <% starting.each do |slot| %>
-          <%= render Agenda::SlotComponent.new(slot:, rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), tba: @tba, style: placement(slot), class: look(:agenda_day, :slot),
-                                               data: { page_transition_target: "part", starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), **topics(slot), agenda_filter_target: "slot" }) %>
+          <%= render Agenda::SlotComponent.new(slot:, id: anchor(slot), rooms: room_names(slot), untimed: fills_period?(slot), featured: featured?(slot), tba: @tba, style: placement(slot), class: look(:agenda_day, :slot),
+                                               data: { page_transition_target: "part", starts_at: clock(slot.starts_at), ends_at: clock(slot.ends_at), rooms: room_ids(slot), **topics(slot), agenda_filter_target: "slot" }) do %>
+            <% if slot.session %>
+              <%= render Ui::ToggleComponent.new(icon: "star", aria: { label: t(".favorite", name: slot.heading) }, class: look(:agenda_day, :star),
+                                                 data: { agenda_favorites_target: "star", session: slot.session.id, action: "pressedchange->agenda-favorites#pick" }) %>
+            <% end %>
+          <% end %>
         <% end %>
       <% end %>
     <% end %>

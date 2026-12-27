@@ -132,13 +132,13 @@ class AgendaNowAndFilterWithJavaScriptTest < JavaScriptSystemTestCase
     talks
     visit "/agenda"
     click_on "篩選"
-    assert_selector "ui-dialog-content", text: "篩選議程"
+    assert_selector "ui-dialog-content", text: "會議室"
     assert_not page.evaluate_script("document.querySelector('article').closest('[inert]') !== null")
 
     on_phone do
       visit "/agenda"
       click_on "篩選"
-      assert_selector "ui-dialog-content[data-presentation=sheet]", text: "篩選議程"
+      assert_selector "ui-dialog-content[data-presentation=sheet]", text: "會議室"
       page.send_keys :escape
       assert_no_selector "ui-dialog-content"
     end

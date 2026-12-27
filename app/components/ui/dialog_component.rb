@@ -8,13 +8,14 @@ module Ui
   # the page; the dialog controller empties that frame once it closes. In the `corner` it waits for its
   # `trigger`: from lg up it stands beside the page, which stays in use, and below it is a sheet from the
   # foot of the screen that a swipe closes; the dialog breakpoint controller picks between the two. Its content
-  # scrolls between its title and its `footer`.
+  # scrolls between its title and its `footer`. With `tabs`, which name its pages, the title is heard only.
   class DialogComponent < ViewComponent::Base
     include LooksHelper
 
     BESIDE_PAGE = "(min-width: 64rem)"
 
     renders_one :trigger
+    renders_one :tabs
     renders_many :actions
     renders_one :footer
 

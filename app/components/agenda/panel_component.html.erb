@@ -3,9 +3,17 @@
     <%= tag.div(hidden: true, data: { agenda_now_target: "jump" }) do %>
       <%= render(Ui::ButtonComponent.new(size: :lg, floating: true, data: { action: "agenda-now#jump" })) { t(".jump_to_now") } %>
     <% end %>
+    <% if sessions? %>
+      <ui-dialog-trigger payload="favorites">
+        <%= render Ui::ButtonComponent.new(size: :lg, icon: "star", floating: true, data: { agenda_filter_target: "favorites", action: "agenda-panel#turn", agenda_panel_page_param: "favorites" }) do %>
+          <%= tag.span(t(".favorites"), class: "sr-only") %>
+          <%= tag.span(hidden: true, data: { agenda_favorites_target: "count" }) %>
+        <% end %>
+      </ui-dialog-trigger>
+    <% end %>
     <% if kinds.any? %>
-      <ui-dialog-trigger>
-        <%= render Ui::ButtonComponent.new(size: :lg, icon: "sliders-horizontal", floating: true) do %>
+      <ui-dialog-trigger payload="picks">
+        <%= render Ui::ButtonComponent.new(size: :lg, icon: "sliders-horizontal", floating: true, data: { action: "agenda-panel#turn", agenda_panel_page_param: "picks" }) do %>
           <%= t(".open") %>
           <%= render Ui::BadgeComponent.new(tone: :secondary, hidden: true, data: { agenda_filter_target: "count" }) %>
         <% end %>
@@ -13,10 +21,18 @@
     <% end %>
   </div>
 <% end %>
-<% if kinds.any? %>
-  <%= render Ui::DialogComponent.new(title: t(".title"), close: t(".close"), placement: :corner, data: { agenda_filter_target: "panel" }) do |dialog| %>
+<% if sessions? || kinds.any? %>
+  <%= render Ui::DialogComponent.new(title: t(".title"), close: t(".close"), placement: :corner, data: { agenda_filter_target: "panel", agenda_panel_target: "panel" }) do |dialog| %>
     <% dialog.with_trigger { tools } %>
-    <div class="<%= look(:agenda_panel, :groups) %>">
+    <% if sessions? && kinds.any? %>
+      <% dialog.with_tabs do %>
+        <%= render Ui::SegmentedControlComponent.new(label: t(".title"), name: "agenda-panel", tone: :primary, data: { agenda_panel_target: "tabs", action: "valuechange->agenda-panel#choose" }) do |tabs| %>
+          <% tabs.with_item(value: "picks", checked: true) { t(".open") } %>
+          <% tabs.with_item(value: "favorites") { t(".favorites") } %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= tag.div(**page(:picks), class: look(:agenda_panel, :page)) do %>
       <% kinds.each do |kind, options| %>
         <%= render Ui::ToggleGroupComponent.new(label: t(".kinds.#{kind}"), data: { agenda_filter_target: "group", kind:, action: "valuechange->agenda-filter#pick" }) do |group| %>
           <% options.each do |value, name, count| %>
@@ -24,13 +40,47 @@
           <% end %>
         <% end %>
       <% end %>
-    </div>
+    <% end %>
+    <%= tag.div(**page(:favorites), class: look(:agenda_panel, :page)) do %>
+      <%= tag.div(data: { agenda_favorites_target: "empty" }) do %>
+        <%= render(Ui::EmptyStateComponent.new(variant: :muted, description: t(".empty_description"))) { t(".empty") } %>
+      <% end %>
+      <% schedule.each do |day, slots| %>
+        <%= tag.section(hidden: true, class: look(:stack, gap: 2), data: { agenda_favorites_target: "day" }) do %>
+          <%= render(Ui::HeadingComponent.new(level: 3, size: :sm)) { safe_join([ day.label, l(day.date, format: :weekday) ], " ") } %>
+          <ul class="<%= look(:stack, gap: 2) %>">
+            <% slots.each do |slot| %>
+              <%= render Agenda::FavoriteComponent.new(slot:, rooms: room_names(slot), hidden: true) %>
+            <% end %>
+          </ul>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= tag.div(**page(:carry), class: look(:agenda_panel, :page)) do %>
+      <p><%= t(".carry_description") %></p>
+      <%= render Ui::TextComponent.new(size: :sm, tag: :p, class: look(:agenda_panel, :link), data: { agenda_favorites_target: "link" }) %>
+      <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t(".carry_once") } %>
+    <% end %>
+    <%= tag.div(**page(:receive), class: look(:agenda_panel, :page)) do %>
+      <%= tag.p(data: { agenda_favorites_target: "incoming", **counted(:receive) }) %>
+    <% end %>
     <% dialog.with_footer do %>
-      <div class="<%= look(:row, gap: 2, align: :center) %>">
+      <%= tag.div(**page(:picks), class: look(:agenda_panel, :actions)) do %>
         <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :lg, data: { agenda_filter_target: "clear", action: "agenda-filter#clear" })) { t(".clear") } %>
-        <%= render(Ui::ButtonComponent.new(size: :lg, class: look(:agenda_panel, :show),
-                                           data: { agenda_filter_target: "show", action: "agenda-filter#show", one: t(".show_one"), other: t(".show_other") })) { t(".title") } %>
-      </div>
+        <%= render(Ui::ButtonComponent.new(size: :lg, class: look(:agenda_panel, :main), data: { agenda_filter_target: "show", action: "agenda-filter#show", **counted(:show) })) { t(".title") } %>
+      <% end %>
+      <%= tag.div(**page(:favorites), class: look(:agenda_panel, :actions)) do %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :lg, disabled: true, data: { agenda_favorites_target: "carry", action: "agenda-panel#turn", agenda_panel_page_param: "carry" })) { t(".carry") } %>
+        <%= render(Ui::ButtonComponent.new(size: :lg, disabled: true, class: look(:agenda_panel, :main), data: { agenda_filter_target: "only", action: "agenda-filter#toggleOnly", on: t(".all"), off: t(".only") })) { t(".only") } %>
+      <% end %>
+      <%= tag.div(**page(:carry), class: look(:agenda_panel, :actions)) do %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :lg, icon: "chevron-left", data: { action: "agenda-panel#turn", agenda_panel_page_param: "favorites" })) { t(".back") } %>
+        <%= render(Ui::ButtonComponent.new(size: :lg, class: look(:agenda_panel, :main), data: { agenda_favorites_target: "copy", action: "agenda-favorites#copy", copy: t(".copy"), copied: t(".copied") })) { t(".copy") } %>
+      <% end %>
+      <%= tag.div(**page(:receive), class: look(:agenda_panel, :actions)) do %>
+        <%= render(Ui::ButtonComponent.new(variant: :ghost, size: :lg, data: { action: "agenda-favorites#decline" })) { t(".decline") } %>
+        <%= render(Ui::ButtonComponent.new(size: :lg, class: look(:agenda_panel, :main), data: { action: "agenda-favorites#accept" })) { t(".accept") } %>
+      <% end %>
     <% end %>
   <% end %>
 <% else %>

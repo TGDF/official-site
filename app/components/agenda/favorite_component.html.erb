@@ -1,0 +1,11 @@
+<%= render Ui::ItemComponent.new(tag: :li, **@html, data:, class: look(:agenda_favorite)) do |item| %>
+  <div class="<%= look(:agenda_favorite, :body) %>">
+    <p class="<%= look(:agenda_favorite, :facts) %>">
+      <%= render(Ui::TextComponent.new(size: :sm)) { safe_join([ @slot.period, @rooms || t(".whole_venue") ], " ") } %>
+      <%= render(Ui::BadgeComponent.new(tone: :secondary, hidden: true, data: { overlap: "" })) { t(".overlap") } %>
+    </p>
+    <%= item.title(@slot.heading, level: 4, href: "#session-#{@session.id}", data: { action: "agenda-filter#reveal" }) %>
+  </div>
+  <%= render Ui::ToggleComponent.new(icon: "star", aria: { label: t(".favorite", name: @slot.heading) }, class: look(:agenda_favorite, :star),
+                                     data: { agenda_favorites_target: "star", session: @session.id, action: "pressedchange->agenda-favorites#pick" }) %>
+<% end %>

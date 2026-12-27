@@ -94,6 +94,17 @@ module Agenda
       assert_selector "div[data-starts-at='09:00'][data-ends-at='10:30'] time", text: "09:00"
     end
 
+    test "gives each session a star and an anchor, and a break neither" do
+      place("09:00", "10:00", @rooms[0], session: talk("短講"))
+      place("10:00", "11:00", @rooms[0], title: "午休")
+
+      render_day
+
+      id = Session.find_by!(slot: Slot.find_by!(starts_at: "09:00")).id
+      assert_selector "article#session-#{id}[data-session='#{id}'] ui-toggle[data-session='#{id}'] button[aria-label='收藏：短講']"
+      assert_selector "ui-toggle", count: 1
+    end
+
     test "gives each session its languages and tags for the filter, and a break neither" do
       interpreted = talk("口譯場")
       interpreted.update!(language: "EN", translated_language: "ZH", tags: [ tags(:game_design) ])

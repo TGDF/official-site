@@ -4,9 +4,10 @@
   <%= tag.ui_dialog_content(hidden: true, class: part(:panel)) do %>
     <div class="<%= part(:body) %>">
       <div class="<%= look(:row, gap: 4, align: corner? ? :center : :start, justify: :between, class: part(:header)) %>">
-        <ui-dialog-title>
+        <%= tabs %>
+        <%= tag.ui_dialog_title(class: ("sr-only" if tabs?)) do %>
           <%= render(Ui::HeadingComponent.new(level: 2, size: :md)) { @title } %>
-        </ui-dialog-title>
+        <% end %>
         <div class="<%= look(:row, gap: 1, align: :center) %>">
           <% actions.each do |action| %>
             <%= action %>

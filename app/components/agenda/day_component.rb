@@ -14,7 +14,8 @@ module Agenda
   #
   # The day carries what its scripts read: each slot's times, for marking the slots running now
   # (`agenda-now`), and its rooms with its session's languages and tags, for showing what a visitor
-  # picked (`agenda-filter`). A break has neither languages nor tags.
+  # picked (`agenda-filter`). A break has neither languages nor tags. A session has a star, which keeps it
+  # among the visitor's favourites (`agenda-favorites`), and an anchor the list of those leads to.
   class DayComponent < ViewComponent::Base
     include LooksHelper
 
@@ -78,10 +79,12 @@ module Agenda
 
     def room_ids(slot) = rooms_of(slot)&.map(&:id)&.join(" ")
 
+    def anchor(slot) = ("session-#{slot.session.id}" if slot.session)
+
     def topics(slot)
       return {} unless slot.session
 
-      { languages: slot.session.spoken_languages.join(" "), tags: slot.session.tags.map(&:id).join(" ") }
+      { session: slot.session.id, languages: slot.session.spoken_languages.join(" "), tags: slot.session.tags.map(&:id).join(" ") }
     end
 
     # A session over every room of the day is the one everybody attends.

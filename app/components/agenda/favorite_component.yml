@@ -1,0 +1,8 @@
+zh-TW:
+  favorite: 收藏：%{name}
+  overlap: 時間重疊
+  whole_venue: 全場
+en:
+  favorite: "Favorite: %{name}"
+  overlap: Overlaps
+  whole_venue: All rooms

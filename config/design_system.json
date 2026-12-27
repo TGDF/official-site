@@ -223,9 +223,18 @@
       }
     },
     "toggle": {
-      "base": "inline-flex h-control-md cursor-pointer items-center gap-1 bg-muted px-4 text-body-sm font-semibold whitespace-nowrap text-foreground transition-colors @motion hover:bg-muted-hover @focus @disabled data-pressed:bg-transparent data-pressed:cut-sm data-pressed:cut-fill-primary data-pressed:text-primary-foreground",
+      "base": "inline-flex cursor-pointer items-center transition-colors @motion @focus @disabled",
       "slots": {
         "count": "font-regular text-muted-foreground in-data-pressed:text-primary-foreground"
+      },
+      "variants": {
+        "variant": {
+          "option": "h-control-md gap-1 bg-muted px-4 text-body-sm font-semibold whitespace-nowrap text-foreground hover:bg-muted-hover data-pressed:bg-transparent data-pressed:cut-sm data-pressed:cut-fill-primary data-pressed:text-primary-foreground",
+          "icon": "size-control-lg justify-center text-muted-foreground hover:text-primary data-pressed:text-primary data-pressed:*:fill-secondary"
+        }
+      },
+      "defaults": {
+        "variant": "option"
       }
     },
     "badge": {
@@ -400,7 +409,7 @@
             "variant": "primary",
             "tone": "default"
           },
-          "class": "cut-fill-primary sweep-primary-hover text-primary-foreground hover:text-primary-hover-foreground"
+          "class": "cut-fill-primary sweep-primary-hover text-primary-foreground hover:text-primary-hover-foreground data-active:cut-fill-secondary data-active:text-secondary-foreground"
         },
         {
           "when": {
@@ -905,11 +914,21 @@
         ]
       }
     },
+    "agenda_favorite": {
+      "base": "data-removed:opacity-inactive",
+      "slots": {
+        "body": "flex flex-col gap-1 p-4 pr-12",
+        "facts": "flex flex-wrap items-center gap-2",
+        "star": "absolute top-0 right-0"
+      }
+    },
     "agenda_panel": {
       "slots": {
-        "tools": "fixed right-gutter bottom-4 z-raised mb-2 flex gap-2",
-        "groups": "flex flex-col gap-6",
-        "show": "flex-1"
+        "tools": "pointer-events-none fixed inset-x-gutter bottom-4 z-raised mb-2 flex flex-wrap justify-end gap-2 *:pointer-events-auto",
+        "page": "flex flex-col gap-6",
+        "actions": "flex items-center gap-2",
+        "main": "flex-1",
+        "link": "break-words"
       }
     },
     "agenda_day": {
@@ -926,7 +945,8 @@
         "rule": "flex-1 lg:hidden",
         "now": "hidden max-lg:in-aria-[current=time]:inline",
         "slot": "@enter @unmatched scroll-mt-site-header-height",
-        "none": "-mt-2"
+        "none": "-mt-2",
+        "star": "absolute top-0 right-0"
       },
       "variants": {
         "line": {
@@ -957,6 +977,7 @@
         "tags": "flex flex-wrap justify-center gap-1",
         "picture": "lg:w-1/6 data-shared:view-transition-picture",
         "body": "flex flex-col gap-2 p-4",
+        "title": "pr-8",
         "badges": "flex flex-wrap gap-1 pt-1",
         "break": "flex flex-col",
         "break_line": "flex flex-wrap items-baseline gap-x-4 lg:px-4 lg:py-3",

@@ -1,6 +1,18 @@
 zh-TW:
+  accept: 加入收藏
+  all: 顯示全部議程
+  back: 回到收藏
+  carry: 帶到其他裝置
+  carry_description: 把這個連結傳到另一台裝置打開，確認後就會加進那台的收藏。
+  carry_once: 這是目前的收藏，之後的變動不會自動同步。
   clear: 全部清除
   close: 關閉
+  copied: 已複製
+  copy: 複製連結
+  decline: 不用
+  empty: 還沒有收藏
+  empty_description: 點議程右上角的星星，就會依時間排在這裡。
+  favorites: 我的收藏
   jump_to_now: 跳到現在
   kinds:
     language: 語言（原文或口譯）
@@ -11,13 +23,28 @@ zh-TW:
     jp: 日文
     kr: 韓文
     zh: 中文
+  only: 議程表只看收藏
   open: 篩選
+  receive_one: 連結裡有 1 場還沒收藏的議程，要加入這台裝置的收藏嗎？
+  receive_other: 連結裡有 {count} 場還沒收藏的議程，要加入這台裝置的收藏嗎？
   show_one: 看 1 場議程
   show_other: 看 {count} 場議程
-  title: 篩選議程
+  title: 篩選與收藏
 en:
+  accept: Add to favorites
+  all: Show all sessions
+  back: Back
+  carry: To another device
+  carry_description: Open this link on your other device and confirm there to add these sessions to its favorites.
+  carry_once: It holds your favorites as they are now; later changes are not synced.
   clear: Clear all
   close: Close
+  copied: Copied
+  copy: Copy link
+  decline: Not now
+  empty: No favorites yet
+  empty_description: Press the star on a session and it is listed here by time.
+  favorites: My favorites
   jump_to_now: Jump to now
   kinds:
     language: Language (spoken or interpreted)
@@ -28,7 +55,10 @@ en:
     jp: Japanese
     kr: Korean
     zh: Mandarin
+  only: Show only these
   open: Filter
+  receive_one: This link holds 1 session you have not favorited. Add it to this device?
+  receive_other: "This link holds {count} sessions you have not favorited. Add them to this device?"
   show_one: Show 1 session
   show_other: "Show {count} sessions"
-  title: Filter the agenda
+  title: Filter and favorites

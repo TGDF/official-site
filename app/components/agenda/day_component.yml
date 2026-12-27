@@ -1,8 +1,10 @@
 zh-TW:
+  favorite: 收藏：%{name}
   none: 這天沒有符合的場次
   now: 進行中
   until: 到 %{time}
 en:
+  favorite: "Favorite: %{name}"
   none: No session of this day fits
   now: Now
   until: until %{time}

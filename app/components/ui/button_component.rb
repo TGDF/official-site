@@ -6,7 +6,8 @@ module Ui
   # how prominent it is (`variant:`), its colour (`tone:`) and its box (`size:`). A primary
   # button has the theme's cut corners. On a strip the inverse tone scope turns it to the secondary
   # colour, so it needs no variant of its own. `floating:` sets it on a plate of the page's ground, whose
-  # edge keeps it apart from whatever scrolls beneath it.
+  # edge keeps it apart from whatever scrolls beneath it. A primary one is bright while what it leads to is
+  # in effect, by its `data-active`.
   class ButtonComponent < ViewComponent::Base
     include LooksHelper
 

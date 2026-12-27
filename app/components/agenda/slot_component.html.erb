@@ -13,7 +13,7 @@
       <% end %>
     <% end %>
     <%= tag.div(class: look(:agenda_slot, :body), data: { density: }) do %>
-      <%= item.title(name, level: 3, tone: tba?(:session) ? :muted : :inherit, href: (url_for(speakers.first) if speakers.any?)) %>
+      <%= item.title(name, level: 3, tone: tba?(:session) ? :muted : :inherit, class: look(:agenda_slot, :title), href: (url_for(speakers.first) if speakers.any?)) %>
       <% if speakers.any? %>
         <div>
           <%= render Ui::TextComponent.new(size: :sm, weight: :strong, tone: :inherit, tag: :p) do %>

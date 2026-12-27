@@ -11,7 +11,10 @@
       <%= render(Ui::EmptyStateComponent.new(variant: :muted, description: t("shared.to_be_announced"))) { t(".empty") } %>
     <% end %>
   <% else %>
-    <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, data: { controller: "agenda-now agenda-filter", page_transition_target: nil }) do %>
+    <% page.with_section(tag: :section, id: "agenda", width: :full, spacing: 8, data: {
+      controller: "agenda-now agenda-filter agenda-favorites agenda-panel", page_transition_target: nil,
+      action: "agenda-favorites:change->agenda-filter#refresh agenda-favorites:open->agenda-panel#open agenda-favorites:close->agenda-panel#close agenda-panel:show->agenda-favorites#settle"
+    }) do %>
       <%# The days enter with the page; the panel stays outside them, fixed to the screen. %>
       <%= render Templates::LandingComponent::SectionComponent.new(width: :full, class: look(:stack, gap: 16)) do %>
         <%= render Agenda::DayComponent.with_collection(@days, rooms: @rooms, tba: (:speakers unless current_site.announced?(:speakers))) %>
