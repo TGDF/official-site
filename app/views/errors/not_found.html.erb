@@ -1,0 +1,10 @@
+<% title t('.title') %>
+<%= render Templates::LandingComponent.new do |page| %>
+  <% page.with_hero(**page_hero(title: t('.title'), word: "404")) %>
+  <% page.with_section(spacing: 8) do %>
+    <%= render Ui::EmptyStateComponent.new(variant: :muted, description: t('.description')) do |empty| %>
+      <% empty.with_action(href: root_path).with_content(t('.home')) %>
+      <%= t('.empty') %>
+    <% end %>
+  <% end %>
+<% end %>

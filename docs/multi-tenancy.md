@@ -38,6 +38,17 @@ A new year has its home page open and every other section closed. `code_of_condu
 
 Two sections name each other's content. The agenda keeps speakers back until they are announced, and a speaker's page keeps session times back until the agenda is.
 
+## Error Pages
+
+A visitor who meets a 404 on a year's site stays in that year: the page keeps its colours, key visual and menu. `ErrorPages` answers an address no route knows, and `ApplicationController#not_found` answers a closed section or a missing record. Every other error gets a static page in `public/`, which stands when the application does not.
+
+| Request | Answer |
+|---|---|
+| 404 on a year's public pages | `errors/not_found`, in the language of the path |
+| 404 in the admin, or on a host without a site | `public/404.html` |
+| 404 for a closed section or missing record in another format | `public/404.html` |
+| 400, 422, 500 | The static page of that status, in both languages |
+
 ## Tenant Scope
 
 Models that belong to one year declare `acts_as_tenant :site`, so their queries and new rows take the current site. The association is required, so a row without a site fails validation.

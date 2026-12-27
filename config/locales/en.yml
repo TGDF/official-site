@@ -59,6 +59,12 @@ en:
       month_day: "%b %-d"
       same_month_day: "%-d"
       weekday: "%a, %b %-d"
+  errors:
+    not_found:
+      description: The address may be wrong, or the page may have moved
+      empty: This page does not exist, or is not open this year
+      home: Back to home
+      title: Page not found
   locale:
     name:
       en: English

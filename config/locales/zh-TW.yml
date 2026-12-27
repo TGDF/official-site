@@ -480,6 +480,12 @@ zh-TW:
     passkeys:
       passkey_created: 已新增通行金鑰。
       passkey_deleted: 已刪除通行金鑰。
+  errors:
+    not_found:
+      description: 網址可能有誤，也可能已經移到別的地方
+      empty: 這個頁面不存在，或今年沒有開放
+      home: 回首頁
+      title: 查無頁面
   locale:
     name:
       en: English

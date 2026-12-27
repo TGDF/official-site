@@ -13,15 +13,17 @@ class ApplicationController < ActionController::Base
 
   layout :layout_by_resource
 
-  # TODO: Create 404 page with common style
   rescue_from ActiveRecord::RecordNotFound, with: :not_found
 
   def default_url_options(options = {})
     { lang: current_locale }.merge(options)
   end
 
-  # TODO: Use Rails to handler errors
+  # A year's front answers in its own look. The admin, a host without a site and a request for another
+  # format have no such page, so they take the static one.
   def not_found
+    return render("errors/not_found", status: :not_found) if tenant_site? && !admin_portal? && request.format.html?
+
     render(file: "public/404.html", status: :not_found, layout: false)
   end
 

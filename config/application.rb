@@ -49,6 +49,9 @@ module Tgdf
     config.action_dispatch.trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES +
       Settings.proxy.trusted_ranges.to_s.split(/[\s,]+/).compact_blank.map { IPAddr.new(it) }
 
+    # An address no route knows answers with the year's own page.
+    config.exceptions_app = ->(env) { ErrorPages.call(env) }
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
