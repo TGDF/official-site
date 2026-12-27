@@ -2,7 +2,8 @@
 
 # @logical_path organisms
 # @display theme front
-# The sticky site header: the logo, the page links, the language switch and the calls to action.
+# The sticky site header: the logo and the page links, under a row with the language switch and the calls to
+# action, which scrolls away with the page.
 # Below xl the first call to action stays in the bar and the menus open from the toggle over the whole
 # screen, on ui-sdk Collapsible.
 #

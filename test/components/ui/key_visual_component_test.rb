@@ -13,6 +13,13 @@ module Ui
       assert_includes page.find("img")[:src], slide.image.variant(:legacy_large).variation.key
     end
 
+    test "shows one flat colour without a slide where it runs behind other parts" do
+      render_inline(KeyVisualComponent.new(edge: :full))
+
+      assert_no_selector "img, .hatch"
+      assert_equal DesignSystem.registry.look(:key_visual, :picture, edge: :full, filled: false).split.sort, page.find("div > span:last-child")[:class].split.sort
+    end
+
     test "shows hatching without a slide" do
       render_inline(KeyVisualComponent.new)
 

@@ -39,13 +39,9 @@ class HomeWithJavaScriptTest < JavaScriptSystemTestCase
     visit "/"
 
     assert_no_selector "button[aria-label='選單']"
-    within("#main-menu-items") do
-      assert_link "首頁"
-      assert_link "English"
-    end
-    home, english = [ "首頁", "English" ].map { |name| find_by_id("main-menu-items").find_link(name).rect }
+    home, news = [ "首頁", "新聞" ].map { |name| find_by_id("main-menu-items").find_link(name).rect }
 
-    assert_equal home.y, english.y
+    assert_equal home.y, news.y
   end
 
   test "folds the menu back behind the toggle below extra large" do

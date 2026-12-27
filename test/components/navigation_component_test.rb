@@ -57,7 +57,8 @@ class NavigationComponentTest < ViewComponent::TestCase
   test "offers the ticket link as a button while streaming is off" do
     render_navigation(ticket_buy_link: "https://tickets.example")
 
-    assert_equal look(:button), classes(page.find("li a[href='https://tickets.example'][target=_blank]", text: "立即購票"))
+    assert_equal look(:button, size: :sm), classes(tools.find("a[href='https://tickets.example'][target=_blank]", text: "立即購票"))
+    assert_equal look(:button), classes(menu.find("a[href='https://tickets.example'][target=_blank]", text: "立即購票"))
   end
 
   test "offers the streams instead of tickets while streaming" do
@@ -92,7 +93,7 @@ class NavigationComponentTest < ViewComponent::TestCase
   test "switches to the other language" do
     render_navigation
 
-    assert_link "English", href: "/en"
+    [ tools, menu ].each { |place| assert_equal "/en", place.find("a", text: "English")[:href] }
   end
 
   test "switches to Traditional Chinese from English" do
@@ -102,12 +103,10 @@ class NavigationComponentTest < ViewComponent::TestCase
   end
 
   test "draws the visible secondary items as buttons" do
-    render_navigation do |navigation|
-      navigation.with_secondary_item(name: "志工招募", path: "/volunteers", visible: true)
-      navigation.with_secondary_item(name: "隱藏", path: "/hidden", visible: false)
-    end
+    render_navigation(secondary_items: [ { name: "志工招募", path: "/volunteers", visible: true }, { name: "隱藏", path: "/hidden", visible: false } ])
 
-    assert_equal look(:button), classes(page.find("li a[href='/volunteers']", text: "志工招募"))
+    assert_equal look(:button, size: :sm), classes(tools.find("a[href='/volunteers']", text: "志工招募"))
+    assert_equal look(:button), classes(menu.find("a[href='/volunteers']", text: "志工招募"))
     assert_no_link "隱藏"
   end
 
@@ -116,14 +115,17 @@ class NavigationComponentTest < ViewComponent::TestCase
   # The classes the registry gives a look, as the component asks for them.
   def look(...) = ApplicationController.helpers.look(...).split.sort
 
+  # The row above the page links from xl, and the menu that holds the same below it.
+  def tools = page.find("[data-testid=header-tools]")
+  def menu = page.find_by_id("main-menu-items")
+
   def classes(element) = element[:class].split.sort
 
-  def render_navigation(open: false, locale: nil, **options)
+  def render_navigation(open: false, locale: nil, secondary_items: [], **options)
     site = Site.new(name: "TGDF", domain: "nav.example.localhost", tickets_status: "open", **options)
     with_request_url("/") do
-      render_inline(NavigationComponent.new(current_site: site, current_locale: locale, open:)) do |navigation|
+      render_inline(NavigationComponent.new(current_site: site, current_locale: locale, secondary_items:, open:)) do |navigation|
         navigation.with_primary_item(name: "講者", path: "/speakers")
-        yield navigation if block_given?
       end
     end
   end

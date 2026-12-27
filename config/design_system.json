@@ -986,13 +986,17 @@
     },
     "navigation": {
       "slots": {
-        "header": "sticky top-0 z-sticky -mb-px bg-background text-foreground",
+        "header": "sticky top-0 z-sticky -mb-px bg-background text-foreground xl:-top-16 xl:has-focus-visible:top-0",
+        "tools": "hidden bg-muted xl:block",
+        "tools_row": [{ "ref": "container" }, "flex h-16 items-center justify-end gap-2"],
+        "language": "pr-2",
         "bar": [{ "ref": "container" }, "group/menu flex items-center gap-4 py-2"],
         "logo": "flex h-site-logo-height items-center",
-        "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex max-xl:transition max-xl:duration-base max-xl:ease-base max-xl:data-starting-style:flex max-xl:data-ending-style:flex max-xl:data-starting-style:opacity-0 max-xl:data-ending-style:opacity-0 max-xl:data-starting-style:-translate-y-2 max-xl:data-ending-style:-translate-y-2 xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
+        "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex max-xl:wipe-secondary max-xl:duration-slow max-xl:ease-base max-xl:data-open:not-data-starting-style:wipe-full max-xl:data-starting-style:flex max-xl:data-ending-style:flex xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
+        "content": "relative isolate flex min-h-full shrink-0 flex-col xl:contents",
         "items": "flex flex-col max-xl:px-gutter max-xl:pt-4 xl:flex-row",
-        "actions": "flex flex-wrap items-center gap-4 max-xl:px-gutter max-xl:py-6 xl:ml-auto xl:flex-nowrap",
-        "visual": "relative min-h-32 flex-1 xl:hidden"
+        "actions": [{ "ref": "container" }, "relative z-raised flex flex-wrap items-center gap-4 pt-6 pb-24 xl:hidden"],
+        "visual": "pointer-events-none absolute inset-0 xl:hidden"
       }
     },
     "section": {
@@ -1088,18 +1092,23 @@
       "slots": {
         "band": "absolute inset-0 bg-secondary",
         "picture": "absolute inset-0 overflow-hidden",
-        "image": "absolute w-auto max-w-none object-cover"
+        "image": "absolute max-w-none object-cover"
       },
       "variants": {
         "edge": {
-          "top": { "band": "slant-band-top-md md:slant-band-top-lg", "picture": "slant-picture-top-md md:slant-picture-top-lg", "image": "slide-crop-top" },
-          "bottom": { "band": "slant-band-bottom-md md:slant-band-bottom-lg", "picture": "slant-picture-bottom-md md:slant-picture-bottom-lg", "image": "slide-crop-bottom" }
+          "top": { "band": "slant-band-top-md md:slant-band-top-lg", "picture": "slant-picture-top-md md:slant-picture-top-lg", "image": "slide-crop-top w-auto" },
+          "bottom": { "band": "slant-band-bottom-md md:slant-band-bottom-lg", "picture": "slant-picture-bottom-md md:slant-picture-bottom-lg", "image": "slide-crop-bottom w-auto" },
+          "full": { "band": "slant-band-full-md md:slant-band-full-lg", "picture": "slant-picture-bottom-md md:slant-picture-bottom-lg", "image": "inset-0 size-full" }
         },
         "filled": {
           "true": null,
-          "false": { "picture": "bg-muted hatch" }
+          "false": { "picture": "bg-muted" }
         }
       },
+      "compound": [
+        { "when": { "edge": "top", "filled": false }, "slot": "picture", "class": "hatch" },
+        { "when": { "edge": "bottom", "filled": false }, "slot": "picture", "class": "hatch" }
+      ],
       "defaults": {
         "edge": "top",
         "filled": true

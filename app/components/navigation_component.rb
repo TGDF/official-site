@@ -1,9 +1,11 @@
 # frozen_string_literal: true
 
-# Navigation: the sticky site header on the year's dark colour, with the logo, the page links, the language switch and the
-# calls to action. Below xl the first call to action stays in the bar and the menus open from
-# the toggle over the whole screen, on ui-sdk Collapsible, ending in the key visual; from xl the menu-breakpoint glue keeps them open
-# as one row. `open` renders them expanded, as the toggle shows them.
+# Navigation: the sticky site header on the year's dark colour, with the logo and the page links, under a
+# row of tools: the language switch and the calls to action. The tools scroll away with the page and come back
+# while the keyboard is in the header. Below xl the first call to action stays in the bar and the menus open from
+# the toggle over the whole screen with the tools under them, on ui-sdk Collapsible, before the key visual; from
+# xl the menu-breakpoint glue keeps the page links open as one row. `secondary_items:` are the calls to action of the
+# site's own secondary menu; a hidden or incomplete one is left out. `open` renders them expanded, as the toggle shows them.
 class NavigationComponent < ViewComponent::Base
   include LooksHelper
 
@@ -11,21 +13,15 @@ class NavigationComponent < ViewComponent::Base
   ROW_MEDIA = "(min-width: 80rem)"
 
   renders_many :primary_items, ->(**item) { Ui::NavItemComponent.new(**item, marker: :ribbon) }
-  # A call to action from the site's secondary menu, as a Button; a hidden or incomplete item renders
-  # nothing.
-  renders_many :secondary_items, lambda { |name:, path:, visible: true, target: nil|
-    next "" unless visible == true && name.present? && path.present?
-
-    Ui::ButtonComponent.new(href: path, target:).with_content(name)
-  }
 
   attr_reader :current_site, :current_locale
 
-  def initialize(current_site:, current_locale:, slide: nil, open: false)
+  def initialize(current_site:, current_locale:, secondary_items: [], slide: nil, open: false)
     super()
 
     @current_site = current_site
     @current_locale = current_locale
+    @secondary_items = secondary_items
     @slide = slide
     @open = open
   end
@@ -41,7 +37,14 @@ class NavigationComponent < ViewComponent::Base
     (current_locale || :"zh-TW") == :"zh-TW" ? :en : :"zh-TW"
   end
 
-  # The links out of the site in its header, each a Button: while tickets are open, watching
+  # Every call to action as a Button: the site's own, then the links out of it.
+  def buttons(size:)
+    own = @secondary_items.select { |item| item.fetch(:visible, true) && item[:name].present? && item[:path].present? }
+    own.map { |item| Ui::ButtonComponent.new(size:, href: item[:path]).with_content(item[:name]) } +
+      calls_to_action.map { |key, url| Ui::ButtonComponent.new(size:, href: url, target: "_blank").with_content(t(".#{key}")) }
+  end
+
+  # The links out of the site in its header: while tickets are open, watching
   # or pre-registering while it streams and buying a ticket otherwise; the survey once it opens.
   def calls_to_action
     links = current_site.open?(:tickets) ? ticket_links : {}

@@ -4,7 +4,8 @@ module Ui
   # The year's key visual behind a bright band, both slanted, as the front marks the head and the foot of
   # a page and its open menu. It is a decoration drawn from a slide, so it has no text of its own; a year
   # without a slide shows hatching. `edge:` is the edge it hangs from or stands on, and its parent gives
-  # it a height.
+  # it a height; `full` runs from the top edge to the bottom one behind other parts, so without a slide it
+  # is one flat colour.
   class KeyVisualComponent < ViewComponent::Base
     include LooksHelper
 

@@ -125,17 +125,24 @@
 /* Tailwind has no theme namespace for durations. */
 :root {
   --motion-duration: 150ms;
+  --motion-duration-slow: 300ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration: 0ms;
+    --motion-duration-slow: 0ms;
   }
 }
 
 @utility duration-base {
   --tw-duration: var(--motion-duration);
   transition-duration: var(--motion-duration);
+}
+
+@utility duration-slow {
+  --tw-duration: var(--motion-duration-slow);
+  transition-duration: var(--motion-duration-slow);
 }
 
 /* A shape's fill is a gradient, which moves only through properties the browser knows the type of. */
@@ -169,6 +176,34 @@
 
 @utility sweep-full {
   --tw-sweep: 100%;
+}
+
+/* How far a wipe has come along the part's top and left edges; the band at its front reads it too. */
+@property --tw-wipe {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Uncovers a part fixed to the screen from its top left corner on, behind a band along the 45-degree slant,
+   until it is `wipe-full`. */
+@utility wipe-* {
+  transition-property: --tw-wipe;
+  clip-path: polygon(0 0, var(--tw-wipe) 0, 0 var(--tw-wipe));
+
+  &::after {
+    --tw-wipe-back: max(0px, var(--tw-wipe) - var(--theme-cut-lg));
+    position: fixed;
+    inset: inherit;
+    pointer-events: none;
+    content: "";
+    background: --value(--color-*);
+    clip-path: polygon(var(--tw-wipe-back) 0, var(--tw-wipe) 0, 0 var(--tw-wipe), 0 var(--tw-wipe-back));
+  }
+}
+
+@utility wipe-full {
+  --tw-wipe: calc(100vw + 100vh + var(--theme-cut-lg));
 }
 
 /* A line under a label, drawn from its start. */
@@ -222,7 +257,8 @@
 
 /*
  * The year's picture behind a bright band, both slanted by their frame's own height. At the head of a
- * page they hang from the top edge, the band ending first; at its foot they stand on the bottom edge.
+ * page they hang from the top edge, the band ending first; at its foot they stand on the bottom edge; a
+ * full one runs the band from the top edge to the bottom one.
  * The picture shows its slide larger than the frame, and moves left in a narrow one so the figure a
  * slide usually draws at its left third stays clear of the slant.
  */
@@ -248,6 +284,11 @@
 @utility slant-picture-bottom-* {
   --tw-slant: --value(--cut-*);
   clip-path: polygon(calc(100cqh + 0.45 * var(--tw-slant)) 0, 100% 0, 100% 100%, calc(0.45 * var(--tw-slant)) 100%);
+}
+
+@utility slant-band-full-* {
+  --tw-slant: --value(--cut-*);
+  clip-path: polygon(100cqh 0, calc(100cqh + 1.4 * var(--tw-slant)) 0, calc(1.4 * var(--tw-slant)) 100%, 0 100%);
 }
 
 @utility slide-crop-top {

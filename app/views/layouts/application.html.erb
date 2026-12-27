@@ -13,9 +13,8 @@
     <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>
   </head>
   <body data-theme="front" class="flex min-h-screen flex-col" <%= tag.attributes(style: palette_style) %>>
-    <%= render NavigationComponent.new(current_site: current_site, current_locale: current_locale, slide: key_slide) do |c| %>
+    <%= render NavigationComponent.new(current_site: current_site, current_locale: current_locale, secondary_items: secondary_menu_items, slide: key_slide) do |c| %>
       <% c.with_primary_items(primary_menu_items) %>
-      <% c.with_secondary_items(secondary_menu_items) %>
     <% end %>
     <main class="flex-1">
       <%= yield %>

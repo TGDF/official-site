@@ -1,5 +1,15 @@
 <header class="<%= look(:navigation, :header) %>" data-tone="inverse">
   <nav id="main-menu">
+    <div class="<%= look(:navigation, :tools) %>" data-testid="header-tools">
+      <ul class="<%= look(:navigation, :tools_row) %>">
+        <li class="<%= look(:text, size: :sm, class: look(:navigation, :language)) %>">
+          <%= render(Ui::LinkComponent.new(href: url_for(lang: other_locale), tone: :inherit)) { t("locale.name.#{other_locale}") } %>
+        </li>
+        <% buttons(size: :sm).each do |button| %>
+          <li><%= render button %></li>
+        <% end %>
+      </ul>
+    </div>
     <%= tag.ui_collapsible(class: look(:navigation, :bar), "default-open": open? || nil,
                            data: { open: open? || nil, controller: "menu-breakpoint", menu_breakpoint_media_value: ROW_MEDIA }) do %>
       <%= render Ui::LinkComponent.new(href: root_path, underline: :none, class: "inline-block min-w-0 mr-auto xl:shrink-0 xl:mr-0") do %>
@@ -17,21 +27,20 @@
         <% end %>
       </ui-collapsible-trigger>
       <%= tag.ui_collapsible_panel(id: "main-menu-items", class: look(:navigation, :panel)) do %>
-        <ul class="<%= look(:navigation, :items) %>">
-          <% primary_items.map(&:to_s).compact_blank.each do |item| %>
-            <li><%= item %><%= render Ui::SeparatorComponent.new(class: "xl:hidden") %></li>
-          <% end %>
-        </ul>
-        <ul class="<%= look(:navigation, :actions) %>">
-          <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale), marker: :ribbon) %></li>
-          <% secondary_items.map(&:to_s).compact_blank.each do |button| %>
-            <li><%= button %></li>
-          <% end %>
-          <% calls_to_action.each do |key, url| %>
-            <li><%= render(Ui::ButtonComponent.new(href: url, target: "_blank")) { t(".#{key}") } %></li>
-          <% end %>
-        </ul>
-        <%= render Ui::KeyVisualComponent.new(slide: @slide, variant: current_site.slider_variant, edge: :bottom, class: look(:navigation, :visual)) %>
+        <div class="<%= look(:navigation, :content) %>">
+          <ul class="<%= look(:navigation, :items) %>">
+            <% primary_items.map(&:to_s).compact_blank.each do |item| %>
+              <li><%= item %><%= render Ui::SeparatorComponent.new(class: "xl:hidden") %></li>
+            <% end %>
+          </ul>
+          <ul class="<%= look(:navigation, :actions) %>">
+            <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale), marker: :ribbon) %></li>
+            <% buttons(size: :md).each do |button| %>
+              <li><%= render button %></li>
+            <% end %>
+          </ul>
+          <%= render Ui::KeyVisualComponent.new(slide: @slide, variant: current_site.slider_variant, edge: :full, class: look(:navigation, :visual)) %>
+        </div>
       <% end %>
     <% end %>
   </nav>

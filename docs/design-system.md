@@ -206,7 +206,7 @@ The front cuts corners and slants labels at 45 degrees; the admin keeps every pa
 | `corner-tl-*` | The bright mark in that corner, on the picture's frame, and the page's ground up to the cut | 0.64 of the cut |
 | `corner-br-*` | The mark in a quiet surface's corner | 16px, grown to 32px |
 | `ribbon-*` with `ribbon-corner-*` | A slanted band, its mark and the page's ground between them, 8px taller than its lines | — |
-| `slant-band-*`, `slant-picture-*` in a `slant-frame` | The key visual behind its bright band, hanging from the top edge or standing on the bottom one | As steep as its frame is high |
+| `slant-band-*`, `slant-picture-*` in a `slant-frame` | The key visual behind its bright band, hanging from the top edge or standing on the bottom one; `slant-band-full-*` runs between both | As steep as its frame is high |
 | `slide-crop-top`, `slide-crop-bottom` | The part of a slide the key visual shows | — |
 | `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
 
@@ -214,7 +214,7 @@ A fill is a gradient, not a clipped box, so a focus outline stays whole.
 
 ### Motion
 
-Motion shows what answers the pointer and where a part came from. Every movement takes 150ms on one curve, which the fragment `@motion` sets. Tailwind has no namespace for durations, so `duration-base` reads `--motion-duration`, `0ms` under `prefers-reduced-motion`.
+Motion shows what answers the pointer and where a part came from. A movement takes 150ms on one curve, which the fragment `@motion` sets; one that covers the screen takes 300ms with `duration-slow`, as its edge has further to go. Tailwind has no namespace for durations, so both read a `--motion-duration*` variable, `0ms` under `prefers-reduced-motion`.
 
 | Movement | Utility | Used by |
 |---|---|---|
@@ -224,7 +224,8 @@ Motion shows what answers the pointer and where a part came from. Every movement
 | A corner's mark grows and turns to the primary colour | `corner-size-*` | A quiet surface holding a record |
 | A line draws itself under a label or a logo | `sweep-line-*` with `sweep-full` | An entry of the front's header, a partner's logo |
 | The checked fill slides to the option picked | `transition-all` | A segmented control |
-| A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog, toast and the front's menu on a phone |
+| A part fades, or slides as it fades | `@fade`, `@slide_down`, `@slide_up`, `@slide_left` | A backdrop, menu, dialog and toast |
+| A part is uncovered along the 45-degree slant, behind a bright band | `wipe-*` with `wipe-full` | The front's menu on a phone |
 
 A cut fill is a gradient, so `transition-fill` moves its colour and its sweep through registered properties. The admin's `--theme-sweep` starts the sweep across the whole part, so there the same button only fades. A record answers as a whole: its title is a `stretched` link over the record, and the part holding that title reacts through the `record-hover` variant, under the pointer and the keyboard alike. A link inside it stays above the title's and answers too, while the record keeps its own answer. A game's text has several links, so its title covers only its picture and name. What opens moves on the frames ui-sdk marks with `data-starting-style` and `data-ending-style`, and ui-sdk waits for the last before hiding the part.
 
@@ -585,7 +586,7 @@ Each atom is one part a person sees or uses, so it is the only component that na
 | `StatusIndicator` | — | A record's state: a word behind a filled or hollow square |
 | `Icon` | — | A Lucide icon beside the text naming it |
 | `Image` | — | An attached picture at its variant's size, its corner cut or not; a logo white on a dark ground; hatching in the same box without a picture |
-| `KeyVisual` | — | The year's slide behind a bright slanted band, a decoration; hatching without one |
+| `KeyVisual` | — | The year's slide behind a bright slanted band, a decoration; without one hatching, or a flat colour where it is `full` |
 | `Embed` | — | A video, a stream or a form from another site |
 | `Avatar` | Avatar | A round picture of a person |
 | `Separator` | Separator | Divides content; `hatch` fills the space beside a title, a `secondary` one marks a line of text |
@@ -660,7 +661,7 @@ Each organism is one section of a page, built from the molecules above.
 
 | Organism | ui-sdk component | Use |
 |---|---|---|
-| `Navigation` | Collapsible | The front site's header; below `xl` its menus open over the whole screen |
+| `Navigation` | Collapsible | The front site's header: the logo and page links under a row of tools that scrolls away; below `xl` its menus open over the whole screen, before the key visual |
 | `Hero` | — | The head of a front page: the trail and the title over a faint English word, beside the key visual; lower without a title; a page's own slides whole, under a `Callout` with both |
 | `Topbar` | — | The bar across the top of every admin page, in the year's dark colour: the site switch, then the account |
 | `Sidebar` | Collapsible | The admin's navigation, in `SidebarSection`s, over a footer line |
