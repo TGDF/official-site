@@ -103,6 +103,26 @@ module Ui
       assert_no_selector "img"
     end
 
+    test "tells the size to upload an image at and what becomes of another ratio" do
+      { [ News, :thumbnail ] => [ "1024 × 576", "裁切" ], [ Sponsor, :logo ] => [ "288 × 128", "不會裁切" ] }.each do |(model, field), texts|
+        render_form(model.new) { |f| f.field(field) { f.file_field(field) } }
+
+        texts.each { |text| assert_selector "ui-field p", text: }
+      end
+    end
+
+    test "asks for the size of the variant the year uses" do
+      render_form(Slider.new) { |f| f.field(:image, hint: f.image_size_hint(:image, :legacy_large)) { f.file_field(:image) } }
+
+      assert_selector "ui-field p", text: "1920 × 850"
+    end
+
+    test "gives a field that is no image no size" do
+      render_form(Room.new) { |f| f.field(:name) { f.text_field :name } }
+
+      assert_no_selector "ui-field p"
+    end
+
     test "sends a form with a file input as multipart" do
       render_form(Speaker.new) { |f| f.image_field :avatar, variant: :v1 }
 

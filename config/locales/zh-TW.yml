@@ -486,6 +486,10 @@ zh-TW:
       empty: 這個頁面不存在，或今年沒有開放
       home: 回首頁
       title: 查無頁面
+  helpers:
+    image_size:
+      resize_and_pad: 建議至少 %{width} × %{height}，會完整放進白底的框，不會裁切
+      resize_to_fill: 建議至少 %{width} × %{height}，比例不同時會裁切邊緣
   locale:
     name:
       en: English

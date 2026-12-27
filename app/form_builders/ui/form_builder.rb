@@ -80,8 +80,9 @@ module Ui
 
     # A labelled control: `f.field(:title) { f.text_field :title }`. `label:` replaces the
     # attribute's name, such as an association's name for its foreign key.
-    # The attribute's errors show under the control and mark it invalid.
-    def field(method, label: nil, hint: nil, &)
+    # The attribute's errors show under the control and mark it invalid. An image's hint is the size to upload,
+    # unless `hint:` says something else.
+    def field(method, label: nil, hint: image_size_hint(method), &)
       @template.render(Ui::FieldComponent.new(label: self.label(method, label), hint:, errors: errors_on(method)), &)
     end
 
@@ -96,6 +97,17 @@ module Ui
         field.with_remove { check_box_field(:"remove_#{method}") } if object.respond_to?(:"remove_#{method}")
         file_field(method)
       end
+    end
+
+    # The size to upload an image at, the largest the site shows it, and what becomes of another ratio. `variant`
+    # names the one to ask for where the largest depends on the record's year. Nothing for any other attribute.
+    def image_size_hint(method, variant = nil)
+      variants = object.class.try(:reflect_on_attachment, method)&.named_variants
+      return if variants.blank?
+
+      crops = variants.values.map { |named| named.transformations.first }
+      crop, (width, height) = variant ? variants.fetch(variant).transformations.first : crops.max_by { |_, (w, h)| w * h }
+      I18n.t(crop, scope: "helpers.image_size", width:, height:)
     end
 
     # The Form's body, its fields one rhythm apart: `f.body { f.field(:title) { … } }`.

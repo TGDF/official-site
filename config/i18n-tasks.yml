@@ -31,4 +31,5 @@ ignore_missing:
     - "admin_users.*"
     - "admin_user_mailer.*"
     - "activerecord.*"
+    - "helpers.image_size.*"
     - "helpers.placeholder.*"

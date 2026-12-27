@@ -808,7 +808,7 @@ An empty slot dropped on the unscheduled ones changes nothing.
 |---|---|
 | `panels` | A page's fields on `Surface`s: what the record is about, and beside it an `aside` for each group set once, such as a picture or the order |
 | `body` | The fields of a dialog or a group, one rhythm apart, in 1–3 columns |
-| `field` | Label, control and hint in `Ui::FieldComponent` |
+| `field` | Label, control and hint in `Ui::FieldComponent`; an image's hint is the size to upload, read from its variants |
 | `check_box_field` | A checkbox before its label |
 | `collection_radio_buttons` | A `Ui::RadioComponent` and its label for each option, in one group |
 | `image_field` | File input, the attached image at `variant:` and remove checkbox |
