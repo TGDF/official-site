@@ -6,6 +6,7 @@
     <%= alternate_langs %>
     <% if markdown_alternate_url %><%= tag.link(rel: "alternate", type: "text/markdown", href: markdown_alternate_url) %><% end %>
     <%= csrf_meta_tags %>
+    <%= render 'shared/icons' %>
     <%= seo_tags(current_site) %>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <%= stylesheet_link_tag    'plex', media: 'all' %>
