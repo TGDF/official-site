@@ -1,5 +1,9 @@
-<% cache [I18n.locale, @item] do %>
-  <%= render Ui::LinkComponent.new(href: url, tone: :monochrome, underline: :sweep, target: "_blank") do %>
-    <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :small, alt: name) %>
+<% cache [I18n.locale, @linked, @item] do %>
+  <% if @linked %>
+    <%= render Ui::LinkComponent.new(href: url, tone: :monochrome, underline: :sweep, target: "_blank") do %>
+      <%= logo(alt: name) %>
+    <% end %>
+  <% else %>
+    <%= logo %>
   <% end %>
 <% end %>

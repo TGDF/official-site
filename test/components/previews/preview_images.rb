@@ -10,7 +10,7 @@ module PreviewImages
     record.tap do |r|
       r.define_singleton_method(:"#{field}_url") do |variant = nil|
         transformations = (variants[variant] || variants.values.first).transformations
-        PreviewImages.placeholder(*transformations.values_at(:resize_to_fill, :resize_to_fit).compact.first)
+        PreviewImages.placeholder(*transformations.values_at(:resize_to_fill, :resize_to_fit, :resize_and_pad).compact.first.first(2))
       end
     end
   end

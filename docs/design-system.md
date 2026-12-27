@@ -280,7 +280,7 @@ An image's box comes from its variant in `ImageVariants`, so every size an image
 | 1:1 | Speaker | 384×384 |
 | 16:9 | News, game, site figure | 1920×1080, 1024×576, 640×360 |
 | 2:1 | Slider | 1920×960; 384×192, 128×64 in the admin |
-| 9:4 | Partner logo, the box partners draw for | 288×128, 144×64 |
+| 9:4 | Partner logo, fitted whole on white | 288×128 |
 
 An earlier year's slides stay off the ratios, because its key visuals are drawn at 1920×850. The site's `slider_two_to_one` option chooses 2:1, and `Site#slider_variant` gives the front and the admin the same crop.
 
@@ -638,7 +638,8 @@ A domain molecule draws one record, the same way on both sites. A record that op
 | `SessionItem` | A speaker's session: its day on a ribbon, title, date, time, rooms and interpretation under icons, tags, description; `tba:` keeps back its day, time and rooms |
 | `NewsItem` | A news entry in a list: its picture under a panel with its date and title; `featured:` is larger, with an excerpt |
 | `SpeakerItem` | A `Figure` of a speaker, then their title; without one, those not announced yet |
-| `PartnerItem`, `PartnerLogo` | A partner with its description, `wide:` across its level's row; its logo alone |
+| `PartnerItem` | A partner's `PartnerLogo` with its name and description, `wide:` across its level's row |
+| `PartnerLogo` | A partner's logo in its frame; `linked:` stands alone and opens the partner |
 | `Game` | A `Figure` of a game, then its team, video and description |
 | `SectionStatusItem` | A section in a `SectionStatusForm`: what it holds, a radio for each status it can take, what it was before a change and where a missing form is set |
 | `SubEventItem` | One event of the year in a description list: its name, its dates large, its place |

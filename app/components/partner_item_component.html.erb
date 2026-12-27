@@ -1,9 +1,7 @@
 <% cache [I18n.locale, @wide, @item] do %>
   <%= render Ui::ItemComponent.new(wide: @wide) do |item| %>
     <% item.with_media do %>
-      <%= render Ui::SurfaceComponent.new(padding: :sm) do %>
-        <%= render Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, width: :full) %>
-      <% end %>
+      <%= render PartnerLogoComponent.new(item: @item) %>
     <% end %>
     <%= item.title(name, level: 3, href: url, target: "_blank", class: look(:partner_item, wide: @wide)) %>
     <% if description.present? %>

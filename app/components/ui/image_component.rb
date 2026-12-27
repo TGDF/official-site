@@ -42,10 +42,10 @@ module Ui
 
     def url = @record.public_send(:"#{@field}_url", @variant)
 
-    # A filled variant has exactly its box; a fitted one only fits inside it, so it gets none.
+    # A filled or padded variant has exactly its box; a fitted one only fits inside it, so it gets none.
     def dimensions
       transformations = @record.class.reflect_on_attachment(@field).named_variants.fetch(@variant).transformations
-      width, height = transformations[:resize_to_fill]
+      width, height = transformations[:resize_to_fill] || transformations[:resize_and_pad]
       width ? { width:, height: } : {}
     end
   end

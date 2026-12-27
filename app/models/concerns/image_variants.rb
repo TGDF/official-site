@@ -30,11 +30,9 @@ module ImageVariants
     large: { resize_to_fill: [ 1024, 576 ] }
   }.freeze
 
-  # Partners draw their logos for a 9:4 box, so another ratio would cut their names.
+  # Partners send logos of every ratio, so each is fitted whole into the 9:4 box on white, never cropped.
   LOGO = {
-    v1: { resize_to_fill: [ 288, 128 ] },
-    # A partner's logo among the others on the home page.
-    small: { resize_to_fill: [ 144, 64 ] }
+    v1: { resize_and_pad: [ 288, 128, { extend: :white } ] }
   }.freeze
 
   # The front header keeps its logo this tall (--spacing-site-logo-height), so change both together.
