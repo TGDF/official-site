@@ -7,7 +7,8 @@ module Agenda
   # - Picks: the rooms, languages and tags to show. Options of one kind widen each other, and the kinds
   #   narrow each other. A kind with a single option has nothing to pick and is left out.
   # - Favourites: the starred sessions by day and time, a switch that leaves only them in the agenda, and a
-  #   link that carries them to another device, which asks before it adds them.
+  #   link that carries them to another device, which asks before it adds them. The link is a QR code too,
+  #   for a phone's own camera: an app that scans it would keep them in a browser of its own.
   #
   # It only offers the parts; `agenda-filter`, `agenda-favorites`, `agenda-panel` and `agenda-now` on an
   # ancestor do the work.

@@ -3,10 +3,11 @@ zh-TW:
   all: 顯示全部議程
   back: 回到收藏
   carry: 帶到其他裝置
-  carry_description: 把這個連結傳到另一台裝置打開，確認後就會加進那台的收藏。
+  carry_description: 用手機內建的相機掃描，或把連結傳到另一台裝置，用平常的瀏覽器打開。確認後才會加進那台的收藏。
   carry_once: 這是目前的收藏，之後的變動不會自動同步。
   clear: 全部清除
   close: 關閉
+  code: 收藏連結的 QR Code
   copied: 已複製
   copy: 複製連結
   decline: 不用
@@ -35,10 +36,11 @@ en:
   all: Show all sessions
   back: Back
   carry: To another device
-  carry_description: Open this link on your other device and confirm there to add these sessions to its favorites.
+  carry_description: Scan this with your phone's own camera, or send the link to your other device and open it in the browser you use. It asks before adding these sessions.
   carry_once: It holds your favorites as they are now; later changes are not synced.
   clear: Clear all
   close: Close
+  code: QR code of the link to your favorites
   copied: Copied
   copy: Copy link
   decline: Not now

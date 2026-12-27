@@ -58,6 +58,9 @@
     <% end %>
     <%= tag.div(**page(:carry), class: look(:agenda_panel, :page)) do %>
       <p><%= t(".carry_description") %></p>
+      <%= tag.svg(role: "img", fill: "currentColor", aria: { label: t(".code") }, class: look(:agenda_panel, :code), data: { agenda_favorites_target: "code" }) do %>
+        <path />
+      <% end %>
       <%= render Ui::TextComponent.new(size: :sm, tag: :p, class: look(:agenda_panel, :link), data: { agenda_favorites_target: "link" }) %>
       <%= render(Ui::TextComponent.new(size: :sm, tag: :p)) { t(".carry_once") } %>
     <% end %>

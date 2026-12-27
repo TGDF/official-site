@@ -99,6 +99,7 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
     open_favorites
     click_on "帶到其他裝置"
     address = find("p", text: "#favorites=").text
+    assert_selector "svg[aria-label='收藏連結的 QR Code'] path[d^=M]"
     assert_equal "/agenda#favorites=#{@early.id},#{@evening.id}", address[%r{/agenda.*}]
 
     page.execute_script("localStorage.clear()")
@@ -112,6 +113,25 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
     click_on "加入收藏"
     assert_equal %w[Early Evening], all("li h4").map(&:text)
     assert_no_match "favorites=", page.current_url
+  end
+
+  test "follows what another page of the browser keeps, instead of writing over it" do
+    visit "/agenda"
+    star "Early"
+    first = page.current_window
+    second = page.open_new_window
+    page.within_window(second) do
+      visit "/agenda"
+      star "Evening"
+    end
+
+    page.switch_to_window(first)
+    assert_selector "article[data-favorite]", text: "Evening"
+    star "Late"
+    visit "/agenda"
+    assert_selector "article[data-favorite]", count: 3
+  ensure
+    second&.close
   end
 
   test "adds nothing from a link the visitor turns down, or that names no session of the year" do

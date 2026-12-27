@@ -928,6 +928,7 @@
         "page": "flex flex-col gap-6",
         "actions": "flex items-center gap-2",
         "main": "flex-1",
+        "code": "w-2/3 self-center bg-background text-foreground",
         "link": "break-words"
       }
     },

@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import encodeQR from "qr"
 import { count } from "../lib/counted"
 import { keep, read } from "../lib/kept"
 
@@ -8,15 +9,18 @@ const LINK = /^#favorites=([\d,]+)$/
 // Agenda favourites: glue from the stars to the list of the sessions they keep
 // (docs/design-system.md#glue-controllers). The kept ones are the `saved` value, in the page and in the
 // browser for the next visit; a session among them is `data-favorite`, which `agenda-filter` reads. A link
-// carries them to another device in its fragment, which never reaches a server; opened there, the page
-// asks before it adds them.
+// carries them to another device in its fragment, which never reaches a server, as text or as a QR code;
+// opened there, the page asks before it adds them. Scanning opens a page of its own, so every open page
+// follows what another keeps.
 export default class AgendaFavoritesController extends Controller {
-  static targets = ["star", "row", "day", "empty", "count", "link", "copy", "carry", "incoming"]
+  static targets = ["star", "row", "day", "empty", "count", "link", "code", "copy", "carry", "incoming"]
   static values = { saved: Array, incoming: Array }
 
   async connect() {
     this.receive = this.receive.bind(this)
+    this.follow = this.follow.bind(this)
     window.addEventListener("hashchange", this.receive)
+    window.addEventListener("storage", this.follow)
     this.savedValue = read(STORE, []).filter((id) => this.offers(id))
     this.draw()
     this.settle()
@@ -30,6 +34,16 @@ export default class AgendaFavoritesController extends Controller {
 
   disconnect() {
     window.removeEventListener("hashchange", this.receive)
+    window.removeEventListener("storage", this.follow)
+  }
+
+  // Another page of this browser kept something.
+  follow({ key }) {
+    if (key !== STORE) return
+
+    this.savedValue = read(STORE, [])
+    this.draw()
+    this.dispatch("change")
   }
 
   pick({ currentTarget, detail }) {
@@ -42,7 +56,10 @@ export default class AgendaFavoritesController extends Controller {
   settle() {
     this.rowTargets.forEach((row) => { row.hidden = !this.savedValue.includes(row.dataset.session) })
     this.draw()
-    if (this.hasCopyTarget) this.copyTarget.textContent = this.copyTarget.dataset.copy
+    if (!this.hasCopyTarget) return
+
+    this.copyTarget.textContent = this.copyTarget.dataset.copy
+    this.drawCode()
   }
 
   async copy() {
@@ -108,6 +125,14 @@ export default class AgendaFavoritesController extends Controller {
     this.countTarget.textContent = saved.size
     this.carryTarget.disabled = saved.size === 0
     this.linkTarget.textContent = this.address
+  }
+
+  // One square of the path per dark module, inside the quiet zone of four a camera needs.
+  drawCode() {
+    const modules = encodeQR(this.address, "raw", { ecc: "medium", border: 4 })
+    const squares = modules.flatMap((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : "")))
+    this.codeTarget.setAttribute("viewBox", `0 0 ${modules.length} ${modules.length}`)
+    this.codeTarget.querySelector("path").setAttribute("d", squares.join(""))
   }
 
   offers(id) {
