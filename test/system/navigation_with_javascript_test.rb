@@ -39,7 +39,7 @@ class NavigationWithJavaScriptTest < JavaScriptSystemTestCase
     find("button[aria-controls=main-menu-items]").click
 
     assert_selector "#main-menu-items[data-open]:not([data-starting-style])"
-    assert_equal evaluate_script("innerWidth"), find_by_id("main-menu-items").rect.width
+    assert_equal evaluate_script("document.documentElement.clientWidth"), find_by_id("main-menu-items").rect.width
     assert_empty words_on_the_band
 
     find("button[aria-controls=main-menu-items]").click
