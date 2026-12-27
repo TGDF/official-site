@@ -100,7 +100,7 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
     click_on "帶到其他裝置"
     address = find("p", text: "#favorites=").text
     assert_selector "svg[aria-label='收藏連結的 QR Code'] path[d^=M]"
-    assert_equal "/agenda#favorites=#{@early.id},#{@evening.id}", address[%r{/agenda.*}]
+    assert_equal "/agenda?openExternalBrowser=1#favorites=#{@early.id},#{@evening.id}", address[%r{/agenda.*}]
 
     page.execute_script("localStorage.clear()")
     visit "/agenda"
@@ -112,7 +112,7 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
     settle
     click_on "加入收藏"
     assert_equal %w[Early Evening], all("li h4").map(&:text)
-    assert_no_match "favorites=", page.current_url
+    assert_equal "/agenda", page.current_url[%r{/agenda.*}]
   end
 
   test "follows what another page of the browser keeps, instead of writing over it" do

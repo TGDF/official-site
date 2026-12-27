@@ -4,6 +4,9 @@ import { count } from "../lib/counted"
 import { keep, read } from "../lib/kept"
 
 const STORE = "agenda-favorites"
+// LINE opens a link carrying this in the phone's own browser instead of its built-in one, which keeps
+// favourites of its own (https://developers.line.biz/en/docs/line-login/using-line-url-scheme/).
+const EXTERNAL = "openExternalBrowser"
 const LINK = /^#favorites=([\d,]+)$/
 
 // Agenda favourites: glue from the stars to the list of the sessions they keep
@@ -88,10 +91,13 @@ export default class AgendaFavoritesController extends Controller {
     this.dispatch("close")
   }
 
-  // The link is answered once: without its fragment, a reload does not ask again.
+  // The link is answered once: without what it carried, a reload does not ask again.
   forget(page) {
     this.incomingValue = []
-    history.replaceState(history.state, "", location.pathname + location.search)
+    const here = new URL(location.href)
+    here.hash = ""
+    here.searchParams.delete(EXTERNAL)
+    history.replaceState(history.state, "", here)
     if (page) this.dispatch("open", { detail: { page } })
   }
 
@@ -140,7 +146,7 @@ export default class AgendaFavoritesController extends Controller {
   }
 
   get address() {
-    return `${location.origin}${location.pathname}#favorites=${this.savedValue.join(",")}`
+    return `${location.origin}${location.pathname}?${EXTERNAL}=1#favorites=${this.savedValue.join(",")}`
   }
 }
 
