@@ -71,7 +71,7 @@
       "edge": "gutter",
       "scaled": ["control", "icon"],
       "bar": ["topbar", "site-header", "site-logo"],
-      "measure": "height",
+      "measure": ["height", "width"],
       "width": ["3xs", "2xs", "sm", "md", "lg"]
     },
     "names": {
@@ -991,7 +991,7 @@
         "tools_row": [{ "ref": "container" }, "flex h-16 items-center justify-end gap-2"],
         "language": "pr-2",
         "bar": [{ "ref": "container" }, "group/menu flex items-center gap-4 py-2"],
-        "logo": "flex h-site-logo-height items-center",
+        "logo": "flex h-site-logo-height items-center xl:min-w-site-logo-width",
         "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex max-xl:wipe-secondary max-xl:duration-slow max-xl:ease-base max-xl:data-open:not-data-starting-style:wipe-full max-xl:data-starting-style:flex max-xl:data-ending-style:flex xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
         "content": "relative isolate flex min-h-full shrink-0 flex-col xl:contents",
         "items": "flex flex-col max-xl:px-gutter max-xl:pt-4 xl:flex-row",

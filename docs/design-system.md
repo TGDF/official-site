@@ -186,7 +186,7 @@ A token's name is a combination its namespace allows. The registry file's `token
 | Outline offset | A step | `1` |
 | Cut | A size | `sm` |
 | Shadow | A level | `floating` |
-| Spacing | A step, the page's edge, a scaled part and its size, a bar and its `height` | `4`, `gutter`, `control-md`, `topbar-height` |
+| Spacing | A step, the page's edge, a scaled part and its size, a bar and its `height` or `width` | `4`, `gutter`, `control-md`, `topbar-height` |
 | Container | A width | `3xs` |
 
 A value gets a name of its own when changing it must change other parts too, even if it equals another today: `gutter` is not `4`, `control-md` keeps a button and an input in line, and `selected-foreground` is not `primary-hover`. A size only one part has needs none: its slot in the registry names it, so the slot takes a step. Ask this before merging or removing a name, since the check sees how a name is written, not what it decides.

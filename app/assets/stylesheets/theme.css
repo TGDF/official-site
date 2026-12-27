@@ -92,6 +92,8 @@
   /* The front header holds the site logo, from md as tall as its variant (ImageVariants::SITE_LOGO). */
   --spacing-site-logo-height: var(--theme-site-logo-height);
   --spacing-site-header-height: calc(var(--theme-site-logo-height) + 1rem);
+  /* The widest year's logo, so the page links start at one place every year. */
+  --spacing-site-logo-width: 13.5rem;
 
   --container-3xs: 16rem;
   --container-2xs: 18rem;

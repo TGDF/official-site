@@ -23,6 +23,18 @@ class NavigationWithJavaScriptTest < JavaScriptSystemTestCase
     end
   end
 
+  test "starts the page links at one place whatever the width of the year's logo" do
+    starts = [ 90, 200 ].map do |width|
+      logo = Vips::Image.black(width, 64).copy(interpretation: :srgb).write_to_buffer(".png")
+      sites(:main).logo.attach(io: StringIO.new(logo), filename: "logo.png")
+      visit "/"
+      assert_equal width, find("#main-menu img").rect.width
+      find_by_id("main-menu-items").rect.x
+    end
+
+    assert_equal 1, starts.uniq.size, starts.inspect
+  end
+
   test "lets the tools scroll away and the page links stay, until the keyboard reaches the tools" do
     visit "/"
     scroll_to 0, 600
