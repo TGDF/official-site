@@ -65,7 +65,7 @@ class MarkdownPagesTest < ActionDispatch::IntegrationTest
     second.update!(slot: Slot.create!(day: days(:day_one), starts_at: "17:00", ends_at: "17:30", room_ids: [ rooms(:main_hall).id ]))
 
     [ "/speakers/sample-speaker.md", "/speakers/sample-speaker" ].each do |path|
-      assert_queries_match(/"(session_id|slot_id)" = \$\d/, count: 0) { get path }
+      assert_queries_match(/"(session_id|slot_id)" = \$\d|COUNT\(.*"rooms"/, count: 0) { get path }
     end
     assert_includes response.body, "閉幕座談"
   end

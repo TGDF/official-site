@@ -27,7 +27,7 @@ class SessionItemComponent < ViewComponent::Base
   end
 
   def place
-    return t(".whole_venue") if @rooms.many? && slot.rooms.size == @rooms.size
+    return t(".whole_venue") if slot.rooms.many? && slot.rooms.size == @rooms.size
 
     slot.rooms.map(&:name).join(", ")
   end

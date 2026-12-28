@@ -35,6 +35,14 @@ class SessionItemComponentTest < ViewComponent::TestCase
     assert_equal "全場", facts["map-pin"]
   end
 
+  test "names its rooms when it leaves one of the venue's out" do
+    rooms = %w[201 202 203].map { |name| Room.new(name:) }
+    @session.slot = Day.new(label: "Day 2", date: Date.new(2026, 7, 16)).slots.build(starts_at: "11:00", ends_at: "12:00", rooms: rooms.first(2))
+    render_inline(SessionItemComponent.new(session: @session, rooms:))
+
+    assert_equal "201, 202", facts["map-pin"]
+  end
+
   test "keeps its day, time and rooms back while they are to be announced" do
     @session.assign_attributes(language: "EN", translated_language: "ZH", translated_type: "subtitle")
     @session.slot = Day.new(label: "Day 2", date: Date.new(2026, 7, 16)).slots.build(starts_at: "11:00", ends_at: "12:00")
