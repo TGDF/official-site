@@ -14,6 +14,7 @@ class McpThrottleTest < ActionDispatch::IntegrationTest
   end
 
   test "limits each client to 60 requests a minute" do
+    freeze_time # Rack::Attack counts by clock minute, so the requests stay within one.
     60.times { assert_equal 200, list_tools_from("203.0.113.1") }
 
     assert_equal 429, list_tools_from("203.0.113.1")
