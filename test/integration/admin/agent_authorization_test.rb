@@ -20,7 +20,8 @@ module Admin
         sign_in_with_passkey @admin
 
         get oauth_authorization_path, params: authorization_request(agent)
-        assert_select "p", text: /#{Regexp.escape(URI(agent.redirect_uri).host)}/
+        assert_select "body", text: /#{Regexp.escape(URI(agent.redirect_uri).host)}/
+        assert_select "p", text: Doorkeeper::Application.sole.name
 
         post oauth_authorization_path, params: authorization_request(agent)
         assert response.location.start_with?("#{agent.redirect_uri}?")

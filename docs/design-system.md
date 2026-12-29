@@ -737,7 +737,7 @@ Each template is one kind of page, shared by both sites.
 |---|---|---|
 | `List` | `PageHeader`, a `Table` in a `Surface` | Admin indexes |
 | `Form` | `PageHeader`, a `Form` on its panels | Admin new and edit |
-| `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in and passkey enrolment |
+| `SignIn` | A narrow `Surface` holding `PageHeader`, a `Form` and a secondary action | Sign-in, passkey enrolment, agent approval |
 | `Workspace` | `PageHeader`, a `Toolbar` above one work area | The agenda editor |
 | `Article` | An article over the foot of its `Hero`, above related entries | A news article |
 | `Profile` | A person over the foot of its `Hero`, then their sessions | A speaker |

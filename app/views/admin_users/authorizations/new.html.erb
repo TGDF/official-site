@@ -1,14 +1,19 @@
-<%= render Templates::SignInComponent.new(title: t('.title'), description: t('.hint', agent: @pre_auth.client.name)) do |page| %>
+<%= render Templates::SignInComponent.new(title: t('.title'), description: t('.hint')) do |page| %>
   <% page.with_secondary_action do %>
     <%= render Ui::FormComponent.new(url: oauth_authorization_path, method: :delete, data: { turbo: false }) do %>
       <%= render 'request', pre_auth: @pre_auth %>
       <%= render(Ui::ButtonComponent.new(variant: :ghost, type: 'submit')) { t('admin_users.authorizations.new.deny') } %>
     <% end %>
   <% end %>
+  <div class="text-center">
+    <%= render(Ui::TextComponent.new(tag: :p, tone: :inherit, weight: :strong)) { @pre_auth.client.name } %>
+    <% unless local_agent? %>
+      <%= render(Ui::TextComponent.new(tag: :p, size: :sm)) { t('.returns_to', address: return_address) } %>
+    <% end %>
+  </div>
   <% if local_agent? %>
     <%= render Ui::AlertComponent.new(tone: :warning, message: t('.local', address: return_address)) %>
   <% end %>
-  <%= render(Ui::TextComponent.new(tag: :p, size: :sm)) { t('.returns_to', address: return_address) } %>
   <%= render Ui::FormComponent.new(url: oauth_authorization_path, data: { turbo: false }) do |f| %>
     <%= render 'request', pre_auth: @pre_auth %>
     <%= f.submit t('admin_users.authorizations.new.approve'), size: :lg, class: 'w-full' %>
