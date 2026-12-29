@@ -1,11 +1,13 @@
 # Agent Access
 
-AI agents read the public content of each year as Markdown, either from `.md` pages or from the MCP endpoint at `/mcp`. Both render the same `*.md.erb` templates, so a page and a tool answer with the same text.
+AI agents read the public content of each year as Markdown, either from `.md` pages or from the MCP endpoint at `/mcp`. Both render the same `*.md.erb` templates, so a page and a tool answer with the same text. An administrator's agent signs in to `/mcp/admin` instead.
 
 ```
-.md page  ──┐
-            ├──▶ *.md.erb templates ──▶ Markdown text
-/mcp tool ──┘
+.md page   ──┐
+/mcp tool  ──┼──▶ *.md.erb templates ──▶ Markdown text
+/mcp/admin ──┘
+   ▲
+   └── token an administrator approved
 ```
 
 ## Discovery
@@ -58,3 +60,45 @@ Each tool lives in `app/tools` and reads through the same model scopes as its pa
 | Method | `GET` gets 405, as no stream is kept open |
 
 Each request logs one `[MCP]` line with its method, tool and arguments. A tool that raises reaches Sentry with its tool, action and event.
+
+## Admin Endpoint
+
+`/mcp/admin` serves an administrator's agent on the default domain. Its tools are those `/mcp` has there, and it adds none of its own. `AdminMcpController` shares the public endpoint's transport and adds the token check.
+
+| Aspect | `/mcp` | `/mcp/admin` |
+|---|---|---|
+| Hosts | Default domain and every year | Default domain |
+| Flipper flag | `mcp` | `mcp_admin`, which also opens the sign-in |
+| Caller | Anyone | An agent with a token |
+| Answers may be cached | For everyone | For that administrator only |
+| Listed in `/llms.txt` and the catalog | Yes | No |
+
+The rate limit counts both endpoints and the token URL together.
+
+## Agent Sign-In
+
+Doorkeeper is the authorization server, configured in `config/initializers/doorkeeper.rb`. An agent finds it from the endpoint's 401 answer.
+
+```
+agent ──▶ /mcp/admin ──▶ 401 names the resource metadata
+      ──▶ /.well-known/oauth-protected-resource/mcp/admin
+      ──▶ /.well-known/oauth-authorization-server
+      ──▶ /admin/oauth/authorize ──▶ passkey ──▶ approval ──▶ code
+      ──▶ /admin/oauth/token ──▶ access and refresh token
+```
+
+An agent's client id is the URL of the metadata document it publishes (CIMD). Any agent that publishes one can ask, and there is no registration endpoint. The approval page names the agent, its document's host and the host the code goes to. It warns when that host is the administrator's own computer, where any program can claim to be the agent.
+
+## Agent Tokens
+
+`AdminTokenVerifier` checks the token on every request. Only hashes of tokens are stored.
+
+| Rule | Value |
+|---|---|
+| Opens | `/mcp/admin` only, named by the agent as `resource` |
+| Access token | One hour, renewed with a refresh token |
+| Refresh token | Replaced at each renewal; the old one ends when the new token is used |
+| Cut off | When the administrator is deactivated or their sign-in is reset |
+| Used-up codes and tokens | Deleted a day later, whenever a new token is given (`StaleAuthorizations`) |
+
+A connection has no end date of its own: it lasts while the agent keeps renewing.

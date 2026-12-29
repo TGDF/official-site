@@ -13,6 +13,7 @@ Passkeys belong to `Settings.site.default_domain`, which is the WebAuthn relying
 | Page | Host |
 |---|---|
 | Sign-in, enrollment link, passkey check, passkey registration | Default domain; a GET elsewhere redirects there |
+| Agent approval | Default domain; 404 elsewhere |
 | Admin content | Any host; after sign-in the administrator returns to it |
 
 Turbo cannot follow a redirect to another host, so a Turbo visit gets a page asking for a full reload instead. A change submitted as a form redirects to a page on its own host, which then moves to the default domain.
@@ -36,7 +37,7 @@ An enrollment link signs an administrator in once, to register a passkey. It exp
 | Source | When |
 |---|---|
 | Super admin creates an administrator | Mails a link after saving |
-| Super admin resets sign-in | Deletes their passkeys, ends their sessions, mails a new link |
+| Super admin resets sign-in | Deletes their passkeys, ends their sessions and agents, mails a new link |
 | `rake 'admin:create[EMAIL]'` | Creates an administrator, mails a link and prints it |
 | `rake 'admin:enroll[EMAIL]'` | Resets an administrator, mails a link and prints it |
 
@@ -44,7 +45,7 @@ The link goes only to the administrator's mailbox, through Amazon SES as `Settin
 
 ## Passkey Check
 
-A change to who can sign in asks for a passkey used within the last 5 minutes. A stolen session alone therefore cannot add a passkey, delete one, or reset another administrator.
+A change to who can sign in asks for a passkey used within the last 5 minutes. A stolen session alone therefore cannot add a passkey, delete one, reset another administrator, or approve an agent ([mcp.md](mcp.md#agent-sign-in)).
 
 1. Send the administrator to the passkey check on the default domain.
 2. Verify one of their own passkeys there.

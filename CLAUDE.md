@@ -94,7 +94,7 @@ Each layer has one library, so a new feature reaches for these first.
 | Frontend | Turbo, Stimulus, TailwindCSS 4.0, esbuild |
 | File uploads | ActiveStorage |
 | Internationalization | Mobility, zh-TW (default) and en, with fallbacks |
-| Authentication | Devise, devise-webauthn passkeys for admin users |
+| Authentication | Devise, devise-webauthn passkeys for admin users; Doorkeeper for their agents |
 | View layer | ERB templates and ViewComponent |
 | Feature flags | Flipper |
 
@@ -157,7 +157,7 @@ TailwindCSS 4.0 is configured in CSS, so there is no `tailwind.config.js`.
 - `docs/design-system.md` - Levels, tokens, themes and the checks every view follows
 - `docs/data-sharing.md` - Which per-site data should be shared across years
 - `docs/admin-sign-in.md` - Passkey sign-in, enrollment links and the passkey check
-- `docs/mcp.md` - Markdown pages and the public MCP endpoint (`app/tools`) that agents read
+- `docs/mcp.md` - Markdown pages, the public MCP endpoint (`app/tools`) that agents read, and the admin one they sign in to
 
 ### Development Notes
 
