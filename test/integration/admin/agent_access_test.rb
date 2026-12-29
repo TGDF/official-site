@@ -95,6 +95,15 @@ module Admin
       assert_response :ok
     end
 
+    test "cuts an agent off when its code is used a second time, as a stolen one would be" do
+      code = approval_code(agent)
+      token = exchange(agent, code)
+
+      assert_equal "invalid_grant", exchange(agent, code)["error"]
+      list_tools(token)
+      assert_response :unauthorized
+    end
+
     test "sweeps away the codes and tokens of earlier days when it gives a new one" do
       renewed = refresh(agent, @token["refresh_token"])
       list_tools(renewed)
