@@ -1,0 +1,7 @@
+<%# The agent's request, which the answer repeats so it is checked again. %>
+<% %i[client_id redirect_uri response_type response_mode scope state code_challenge code_challenge_method].each do |name| %>
+  <%= hidden_field_tag name, name == :client_id ? pre_auth.client.uid : pre_auth.public_send(name), id: nil %>
+<% end %>
+<% pre_auth.resource_indicators.each do |resource| %>
+  <%= hidden_field_tag 'resource[]', resource, id: nil %>
+<% end %>

@@ -13,10 +13,7 @@ module Admin
       @authenticator = add_virtual_authenticator
     end
 
-    teardown do
-      @authenticator.remove!
-      Capybara.app_host = "http://#{TEST_SITE_DOMAIN}"
-    end
+    teardown { @authenticator.remove! }
 
     test "registers a first passkey through an enrollment link" do
       editor = AdminUser.create!(email: "editor@example.com")

@@ -421,6 +421,17 @@ zh-TW:
       greeting: "%{email} 您好，"
       subject: 設定台北遊戲開發者論壇後台的通行金鑰
   admin_users:
+    authorizations:
+      error:
+        hint: 請回到 AI 工具重新連線；若仍然失敗，請告訴網站的開發人員
+        title: 無法連接 AI 工具
+      new:
+        approve: 允許連線
+        deny: 拒絕
+        hint: "%{agent} 想以你的身分使用 TGDF 的管理 MCP。只允許你剛才自己發起的連線。"
+        local: 這個 AI 工具在 %{host} 等候結果，也就是這台電腦上的程式，無法確認它的身分。請確定是你自己開啟的。
+        returns_to: 允許後會回到 %{host}
+        title: 連接 AI 工具
     enrollments:
       expired: 設定連結已失效，請向超級管理員索取新的連結
       show:

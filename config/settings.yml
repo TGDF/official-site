@@ -1,5 +1,7 @@
 site:
-  default_domain: <%= ENV.fetch('SITE_DEFAULT_DOMAIN', 'tgdf.tw') %>
+  default_domain: <%= domain = ENV.fetch('SITE_DEFAULT_DOMAIN', 'tgdf.tw') %>
+  # The default domain as browsers and agents address it, the one origin sign-in happens on.
+  default_origin: <%= Rails.env.local? ? "http://#{domain}:#{ENV.fetch('PORT', 3000)}" : "https://#{domain}" %>
   session_key: <%= ENV.fetch('SETTINGS__SITE__SESSION_KEY', '_tgdf_session') %>
 news:
   latest:

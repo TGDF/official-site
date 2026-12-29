@@ -1,0 +1,16 @@
+<%= render Templates::SignInComponent.new(title: t('.title'), description: t('.hint', agent: @pre_auth.client.name)) do |page| %>
+  <% page.with_secondary_action do %>
+    <%= render Ui::FormComponent.new(url: oauth_authorization_path, method: :delete, data: { turbo: false }) do %>
+      <%= render 'request', pre_auth: @pre_auth %>
+      <%= render(Ui::ButtonComponent.new(variant: :ghost, type: 'submit')) { t('admin_users.authorizations.new.deny') } %>
+    <% end %>
+  <% end %>
+  <% if local_agent? %>
+    <%= render Ui::AlertComponent.new(tone: :warning, message: t('.local', host: agent_host)) %>
+  <% end %>
+  <%= render(Ui::TextComponent.new(tag: :p, size: :sm)) { t('.returns_to', host: agent_host) } %>
+  <%= render Ui::FormComponent.new(url: oauth_authorization_path, data: { turbo: false }) do |f| %>
+    <%= render 'request', pre_auth: @pre_auth %>
+    <%= f.submit t('admin_users.authorizations.new.approve'), size: :lg, class: 'w-full' %>
+  <% end %>
+<% end %>

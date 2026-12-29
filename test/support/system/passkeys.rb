@@ -4,6 +4,13 @@ module System
   # A browser test's Chrome gets a virtual authenticator that holds passkeys for the
   # default domain and passes user verification, as a device with a fingerprint would.
   module Passkeys
+    def self.included(test)
+      test.teardown do
+        Capybara.app_host = "http://#{TEST_SITE_DOMAIN}"
+        WebAuthn.configuration.allowed_origins = [ Settings.site.default_origin ]
+      end
+    end
+
     def add_virtual_authenticator
       options = Selenium::WebDriver::VirtualAuthenticatorOptions.new(
         user_verification: true, user_verified: true, resident_key: true

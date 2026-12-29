@@ -1,0 +1,3 @@
+<%= render Templates::SignInComponent.new(title: t('.title'), description: t('.hint')) do %>
+  <%= render Ui::AlertComponent.new(tone: :destructive, message: error_response.body[:error_description]) %>
+<% end %>

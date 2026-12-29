@@ -2,6 +2,8 @@
 
 Rails.application.routes.draw do
   site_host = ->(req) { Site.exists?(domain: req.host) }
+  # Administrators sign in on the default domain only, so their agents do too.
+  admin_mcp = ->(req) { req.host == Settings.site.default_domain && Flipper.enabled?(:mcp_admin) }
 
   # Every upload goes through the server, so Active Storage's direct-upload endpoint has no
   # caller; open, it hands any visitor a signed blob id. Drawn before Active Storage's routes,
@@ -32,6 +34,14 @@ Rails.application.routes.draw do
 
   # The public MCP endpoint; the transport answers each method, refusing what a stateless server does not serve.
   match "mcp", to: "mcp#handle", via: %i[get post delete], format: false
+
+  # An administrator's agent signs in through Doorkeeper, then calls the admin MCP endpoint.
+  constraints admin_mcp do
+    use_doorkeeper scope: "admin/oauth" do
+      controllers authorizations: "admin_users/authorizations"
+      skip_controllers :applications, :authorized_applications, :token_info
+    end
+  end
 
   # Agents start here: an index of the Markdown pages, and the API catalog naming the MCP endpoint.
   get "llms.txt", to: "agents#llms", format: false, as: :llms

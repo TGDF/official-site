@@ -11,10 +11,7 @@ module Admin
       @authenticator = add_virtual_authenticator
     end
 
-    teardown do
-      @authenticator.remove!
-      Capybara.app_host = "http://#{TEST_SITE_DOMAIN}"
-    end
+    teardown { @authenticator.remove! }
 
     test "signs in with a passkey alone, recording when that passkey was used" do
       passkey = add_passkey(@authenticator, admin_users(:admin))
