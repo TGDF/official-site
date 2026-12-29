@@ -479,6 +479,18 @@ zh-TW:
     passkeys:
       passkey_created: 已新增通行金鑰。
       passkey_deleted: 已刪除通行金鑰。
+  doorkeeper:
+    errors:
+      messages:
+        invalid_code_challenge_method:
+          one: code_challenge_method 必須是 %{challenge_methods}
+          other: code_challenge_method 必須是 %{challenge_methods} 其中之一
+          zero: 授權伺服器沒有可用的 code_challenge_method，因此不支援 PKCE
+        invalid_request:
+          invalid_code_challenge: 缺少必要的 code_challenge
+          multiple_access_token_methods: 請求用了一種以上的方式傳送 access token
+          multiple_client_auth_methods: 請求用了一種以上的方式驗證應用程式
+        invalid_target: 請求的資源無效、遺漏、未知或格式錯誤
   errors:
     not_found:
       description: 網址可能有誤，也可能已經移到別的地方

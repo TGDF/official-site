@@ -11,6 +11,8 @@ data:
     - "<%= %x[bundle info rails-i18n --path].chomp %>/rails/locale/%{locale}.yml"
     - "<%= %x[bundle info devise-i18n --path].chomp %>/rails/locales/%{locale}.yml"
     - "<%= %x[bundle info devise-webauthn --path].chomp %>/config/locales/%{locale}.yml"
+    - "<%= %x[bundle info doorkeeper --path].chomp %>/config/locales/%{locale}.yml"
+    - "<%= %x[bundle info doorkeeper-i18n --path].chomp %>/rails/locales/%{locale}.yml"
 
 search:
   paths:

@@ -69,6 +69,9 @@ gem "flipper-ui"
 
 # Agents
 gem "mcp", "~> 1.14"
+# Signs an agent in as an administrator, who approves it on the consent page.
+gem "doorkeeper", "~> 6.0"
+gem "doorkeeper-i18n", "~> 5.2"
 # Action Text gains to_markdown in Rails 8.2; until then rich text converts through this.
 gem "reverse_markdown", "~> 3.1"
 

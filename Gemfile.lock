@@ -172,6 +172,10 @@ GEM
     devise-webauthn (0.6.0)
       devise (>= 4.9)
       webauthn (~> 3.0)
+    doorkeeper (6.0.0)
+      railties (>= 5)
+    doorkeeper-i18n (5.2.9)
+      doorkeeper (>= 5.2)
     dotenv (3.2.0)
     dotenv-rails (3.2.0)
       dotenv (= 3.2.0)
@@ -547,6 +551,8 @@ DEPENDENCIES
   devise
   devise-i18n
   devise-webauthn (~> 0.6.0)
+  doorkeeper (~> 6.0)
+  doorkeeper-i18n (~> 5.2)
   dotenv-rails
   flipper-active_record
   flipper-active_support_cache_store
