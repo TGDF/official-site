@@ -10,7 +10,7 @@ The versions below are the floors the code relies on.
 
 | Dependency | Version |
 |---|---|
-| Ruby | ~> 3.4.0 |
+| Ruby | ~> 4.0.0 |
 | Rails | ~> 8.1 |
 | PostgreSQL | 15+, for `NULLS NOT DISTINCT` indexes |
 | Node.js | latest LTS |

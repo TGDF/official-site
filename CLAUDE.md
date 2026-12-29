@@ -90,7 +90,7 @@ Each layer has one library, so a new feature reaches for these first.
 
 | Layer | Choice |
 |---|---|
-| Backend | Rails 8.1, Ruby 3.4, PostgreSQL |
+| Backend | Rails 8.1, Ruby 4.0, PostgreSQL |
 | Frontend | Turbo, Stimulus, TailwindCSS 4.0, esbuild |
 | File uploads | ActiveStorage |
 | Internationalization | Mobility, zh-TW (default) and en, with fallbacks |

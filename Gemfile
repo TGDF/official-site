@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-ruby "~> 3.4.0"
+ruby "~> 4.0.0"
 
 git_source(:github) do |repo_name|
   repo_name = "#{repo_name}/#{repo_name}" unless repo_name.include?("/")
@@ -92,7 +92,7 @@ gem "store_attribute", "~> 2.3"
 gem "bootsnap", require: false
 
 group :development, :test do
-  gem "byebug", platforms: %i[mri mingw x64_mingw]
+  gem "byebug", platforms: %i[mri windows]
 
   gem "i18n-tasks", "~> 1.2", require: false
   gem "simplecov", require: false
@@ -122,7 +122,7 @@ group :test do
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
-gem "tzinfo-data", platforms: %i[mingw mswin x64_mingw jruby]
+gem "tzinfo-data", platforms: %i[windows jruby]
 
 gem "lexxy", "~> 1.0"
 
