@@ -1,0 +1,96 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+module Admin
+  # The admin MCP endpoint answers an agent only with a token its administrator approved for it.
+  class AgentAccessTest < ActionDispatch::IntegrationTest
+    include AgentSignIn
+    include PasskeyDevice
+
+    setup do
+      host! Settings.site.default_domain
+      Flipper.enable(:mcp_admin)
+      add_device_passkey(@admin = admin_users(:admin))
+      sign_in_with_passkey @admin
+      @token = approve(agent)
+    end
+
+    test "serves every year's public tools to an approved agent, for it alone to keep" do
+      list_tools(@token)
+
+      assert_response :ok
+      assert_equal %w[events tickets agenda speakers news code_of_conduct], response.parsed_body.dig("result", "tools").pluck("name")
+      assert_equal "private", response.parsed_body.dig("result", "cacheScope")
+    end
+
+    test "tells an agent without a token where to sign in" do
+      list_tools(nil)
+
+      assert_response :unauthorized
+      metadata_url = response.headers["WWW-Authenticate"][/resource_metadata="([^"]+)"/, 1]
+      get metadata_url
+      assert_equal AgentSignIn::RESOURCE, response.parsed_body["resource"]
+      assert_equal [ Settings.site.default_origin ], response.parsed_body["authorization_servers"]
+    end
+
+    test "refuses a made-up token" do
+      list_tools("access_token" => "made-up")
+
+      assert_response :unauthorized
+    end
+
+    test "refuses a token after an hour, and takes the one it is refreshed for" do
+      travel 1.hour + 1.second
+      list_tools(@token)
+      assert_response :unauthorized
+
+      list_tools(refresh(agent, @token["refresh_token"]))
+      assert_response :ok
+    end
+
+    test "refuses a token given for another resource" do
+      Doorkeeper::AccessToken.sole.update!(resource: "#{Settings.site.default_origin}/mcp")
+
+      list_tools(@token)
+
+      assert_response :unauthorized
+    end
+
+    test "refuses a token whose administrator is no longer active" do
+      @admin.update_columns(deactivated_at: Time.current)
+
+      list_tools(@token)
+
+      assert_response :unauthorized
+    end
+
+    test "takes a refresh token once the token it brought is used, no more" do
+      renewed = refresh(agent, @token["refresh_token"])
+      list_tools(renewed)
+
+      assert_equal "invalid_grant", refresh(agent, @token["refresh_token"])["error"]
+    end
+
+    test "answers nowhere but on the default domain, while the flag is on" do
+      host! TEST_SITE_DOMAIN
+      list_tools(@token)
+      assert_response :not_found
+
+      host! Settings.site.default_domain
+      Flipper.disable(:mcp_admin)
+      list_tools(@token)
+      assert_response :not_found
+    end
+
+    private
+
+    def agent = AGENTS[:claude]
+
+    def list_tools(token)
+      post "/mcp/admin", params: { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }.to_json,
+                         headers: { "Content-Type" => "application/json", "Accept" => "application/json, text/event-stream",
+                                    "Authorization" => ("Bearer #{token['access_token']}" if token) }.compact
+    end
+  end
+end

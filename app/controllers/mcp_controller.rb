@@ -23,12 +23,13 @@ class McpController < ActionController::API
 
   def site = @site ||= Site.find_by(domain: request.host)
 
-  def transport
-    MCP::Server::Transports::StreamableHTTPTransport.new(
-      PublicServer.build(site: (site unless apex?)),
-      stateless: true, enable_json_response: true, serve_subscriptions_listen: false,
-      allowed_hosts: [ request.host ], allowed_origins:
-    )
+  def server = PublicServer.build(site: (site unless apex?))
+
+  def transport = MCP::Server::Transports::StreamableHTTPTransport.new(server, **transport_options)
+
+  def transport_options
+    { stateless: true, enable_json_response: true, serve_subscriptions_listen: false,
+      allowed_hosts: [ request.host ], allowed_origins: }
   end
 
   def allowed_origins

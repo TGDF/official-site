@@ -41,6 +41,8 @@ Rails.application.routes.draw do
       controllers authorizations: "admin_users/authorizations"
       skip_controllers :applications, :authorized_applications, :token_info
     end
+    match "mcp/admin", to: "admin_mcp#handle", via: %i[get post delete], format: false
+    get ".well-known/oauth-protected-resource/mcp/admin", to: "admin_mcp#metadata", format: false
   end
 
   # Agents start here: an index of the Markdown pages, and the API catalog naming the MCP endpoint.
