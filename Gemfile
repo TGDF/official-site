@@ -116,8 +116,6 @@ group :development do
   gem "web-console", ">= 3.3.0"
 
   gem "amazing_print"
-
-  gem "boxing"
 end
 
 group :test do

@@ -119,9 +119,6 @@ GEM
     bindex (0.8.1)
     bootsnap (1.27.1)
       msgpack (~> 1.5)
-    boxing (0.11.0)
-      bundler (~> 2.0)
-      zeitwerk (~> 2.6)
     brakeman (8.1.1)
       racc
     builder (3.3.0)
@@ -539,7 +536,6 @@ DEPENDENCIES
   aws-actionmailer-ses (~> 1.2)
   aws-sdk-s3
   bootsnap
-  boxing
   brakeman
   bundler-audit
   byebug
