@@ -61,6 +61,18 @@ class AdminServerTest < ActiveSupport::TestCase
     assert_includes session, "Opening"
   end
 
+  test "reads the drafts among the news, each with its status, and no deleted article" do
+    sites(:main).update!(news_status: "closed")
+    news(:published).update_columns(status: "deleted")
+
+    list = answer("news")
+
+    assert_includes list, "- [議程草稿](https://#{TEST_SITE_DOMAIN}/admin/news/agenda-draft/edit)（slug: agenda-draft, 草稿, "
+    assert_not_includes list, "報名開始"
+    assert_includes answer("news", action: "get", slug: "agenda-draft"), "# 議程草稿\n\n- slug: agenda-draft\n- 狀態: 草稿"
+    assert call_result(AdminServer.build, "news", event: TEST_SITE_DOMAIN, action: "get", slug: "registration-opens")["isError"]
+  end
+
   private
 
   def slot(starts_at, ends_at, **) = Slot.create!(day: days(:day_one), starts_at:, ends_at:, room_ids: [ rooms(:main_hall).id ], **)

@@ -11,14 +11,18 @@ class NewsTool < ApplicationTool
   self.actions = %w[list get]
   argument :slug, "string", "The article's slug, the last part of its link in list; get needs it."
 
-  def list(**) = render(template: "news/index", assigns: { news: with_tenant { News.published.latest.to_a } })
+  def list(**) = render(template: "news/index", assigns: { news: with_tenant { articles.latest.to_a } })
 
   def get(slug: nil)
     return error("get needs slug. Call news with action list for the article links.") unless slug
 
-    news = with_tenant { News.published.friendly.find(slug, allow_nil: true) }
-    return error("No published article #{slug} in #{@site.domain}. Call news with action list for the article links.") unless news
+    news = with_tenant { articles.friendly.find(slug, allow_nil: true) }
+    return error("No article #{slug} in #{@site.domain}. Call news with action list for the article links.") unless news
 
     render(template: "news/show", assigns: { news: })
   end
+
+  private
+
+  def articles = News.published
 end

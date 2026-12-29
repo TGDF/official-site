@@ -1,0 +1,8 @@
+# <%= News.model_name.human %> - <%= current_site.name %>
+
+<% if @news.none? -%>
+<%= t("admin.shared.empty", model: News.model_name.human) %>
+<% end -%>
+<% @news.each do |news| -%>
+- [<%= news.title %>](<%= edit_admin_news_url(news, lang: nil) %>)（slug: <%= news.slug %>, <%= News.human_attribute_name("status.#{news.status}") %>, <%= news.created_at.to_date %>）
+<% end -%>
