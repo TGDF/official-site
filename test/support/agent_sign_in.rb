@@ -33,9 +33,11 @@ module AgentSignIn
   end
 
   # The signed-in administrator approves the agent, which trades the code it gets for a token.
-  def approve(agent)
+  def approve(agent) = exchange(agent, approval_code(agent))
+
+  def approval_code(agent)
     post oauth_authorization_path, params: authorization_request(agent)
-    exchange(agent, authorization_answer.fetch("code"))
+    authorization_answer.fetch("code")
   end
 
   def authorization_answer = Rack::Utils.parse_query(URI(response.location).query)

@@ -413,7 +413,7 @@ zh-TW:
         deactivate_confirm: 確定要停用這個管理員嗎？
         reactivate: 恢復
         reset_sign_in: 重設登入方式
-        reset_sign_in_confirm: 確定要重設嗎？這會刪除他所有的通行金鑰並登出所有裝置，再寄出新的設定連結。
+        reset_sign_in_confirm: 確定要重設嗎？這會刪除他所有的通行金鑰、登出所有裝置並中斷他連接的 AI 工具，再寄出新的設定連結。
   admin_user_mailer:
     enrollment:
       body: 請用下方連結設定登入用的通行金鑰：

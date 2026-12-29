@@ -18,6 +18,10 @@ class AdminUser < ApplicationRecord
   # Administrators are deactivated, never deleted, so every news keeps its author.
   has_many :news, as: :author, dependent: :restrict_with_error, inverse_of: :author
 
+  # What agents were given to act for the administrator.
+  has_many :access_grants, class_name: "Doorkeeper::AccessGrant", foreign_key: :resource_owner_id
+  has_many :access_tokens, class_name: "Doorkeeper::AccessToken", foreign_key: :resource_owner_id
+
   scope :active, -> { where(deactivated_at: nil) }
   scope :super_admins, -> { where(super_admin: true) }
 
@@ -35,11 +39,12 @@ class AdminUser < ApplicationRecord
 
   def authenticatable_salt = session_token
 
-  # Ends every session and enrollment link, so a lost device or a leaked link is cut off.
+  # Ends every session, enrollment link and agent, so a lost device or a leaked link is cut off.
   def reset_sign_in!
     transaction do
       webauthn_credentials.destroy_all
       regenerate_session_token
+      revoke_agents
     end
   end
 
@@ -47,8 +52,9 @@ class AdminUser < ApplicationRecord
     deactivated_at.present?
   end
 
+  # Agents are cut off for good: a reactivated administrator approves them again.
   def deactivate
-    update(deactivated_at: Time.current)
+    transaction { update(deactivated_at: Time.current).tap { |deactivated| revoke_agents if deactivated } }
   end
 
   def reactivate
@@ -65,6 +71,10 @@ class AdminUser < ApplicationRecord
   end
 
   private
+
+  def revoke_agents
+    [ access_grants, access_tokens ].each { |given| given.where(revoked_at: nil).update_all(revoked_at: Time.current) }
+  end
 
   def active_super_admin?
     super_admin? && !deactivated?

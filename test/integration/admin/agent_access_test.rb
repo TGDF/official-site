@@ -72,6 +72,29 @@ module Admin
       assert_equal "invalid_grant", refresh(agent, @token["refresh_token"])["error"]
     end
 
+    test "cuts agents off for good once their administrator is deactivated" do
+      AdminUser.create!(email: "successor@example.com", super_admin: true)
+      code = approval_code(agent)
+      @admin.deactivate
+      @admin.reactivate
+
+      assert_cut_off code
+    end
+
+    test "cuts agents off once their administrator's sign-in is reset" do
+      code = approval_code(agent)
+      @admin.reset_sign_in!
+
+      assert_cut_off code
+    end
+
+    test "keeps the agents of an administrator who cannot be deactivated" do
+      assert_not @admin.deactivate
+
+      list_tools(@token)
+      assert_response :ok
+    end
+
     test "answers nowhere but on the default domain, while the flag is on" do
       host! TEST_SITE_DOMAIN
       list_tools(@token)
@@ -86,6 +109,13 @@ module Admin
     private
 
     def agent = AGENTS[:claude]
+
+    def assert_cut_off(unused_code)
+      list_tools(@token)
+      assert_response :unauthorized
+      assert_equal "invalid_grant", refresh(agent, @token["refresh_token"])["error"]
+      assert_equal "invalid_grant", exchange(agent, unused_code)["error"]
+    end
 
     def list_tools(token)
       post "/mcp/admin", params: { jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }.to_json,
