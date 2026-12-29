@@ -1,0 +1,14 @@
+# <%= Speaker.model_name.human %> - <%= current_site.name %>
+
+<% if @speakers.none? -%>
+<%= t("admin.shared.empty", model: Speaker.model_name.human) %>
+<% end -%>
+<% @speakers.each do |speaker| -%>
+- [<%= speaker.name %>](<%= edit_admin_speaker_url(speaker, lang: nil) %>)<% if speaker.title.present? %>: <%= speaker.title %><% end %>（slug: <%= speaker.slug %>）
+<% if speaker.sessions.empty? -%>
+  - <%= t("admin.speakers.speaker.no_sessions") %>
+<% end -%>
+<% speaker.schedule.each do |session| -%>
+  - <%= Session.model_name.human %>: <%= session.subject %>（ID: <%= session.id %>, <%= session.slot ? "#{session.slot.day.name} #{session.slot.period}" : t("admin.shared.unscheduled") %>）
+<% end -%>
+<% end -%>

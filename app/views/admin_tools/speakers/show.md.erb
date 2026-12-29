@@ -1,0 +1,20 @@
+# <%= @speaker.name %>
+
+<% if @speaker.title.present? -%>
+<%= @speaker.title %>
+
+<% end -%>
+- slug: <%= @speaker.slug %>
+- <%= t("admin.shared.edit") %>: <%= edit_admin_speaker_url(@speaker, lang: nil) %>
+
+<%= markdown(@speaker.description) %>
+
+## <%= Speaker.human_attribute_name(:sessions) %>
+<% if @speaker.sessions.empty? -%>
+
+<%= t("admin.speakers.speaker.no_sessions") %>
+<% end -%>
+<% @speaker.schedule.each do |session| -%>
+
+<%= render("admin_tools/sessions/session", session:).strip %>
+<% end -%>

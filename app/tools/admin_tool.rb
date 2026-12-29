@@ -13,6 +13,11 @@ module AdminTool
 
   def refuse(_action) = nil
 
+  # An administrator's template sits under admin_tools at the path of the public one it stands in for.
+  def render(*, template: nil, **)
+    template ? super(template: "admin_tools/#{template}", **) : super(*, **)
+  end
+
   def text(markdown) = super("#{section_status}\n\n#{markdown}")
 
   def section_status
