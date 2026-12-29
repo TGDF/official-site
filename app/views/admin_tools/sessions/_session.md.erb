@@ -6,13 +6,7 @@
 <% if session.slot -%>
 - <%= Slot.human_attribute_name(:rooms) %>: <%= session.slot.rooms.map(&:name).join(", ") %>
 <% end -%>
-- <%= Session.human_attribute_name(:speakers) %>: <%= session.speakers.map { |speaker| "#{speaker.name}（slug: #{speaker.slug}）" }.join(", ").presence || t("admin.shared.empty", model: Speaker.model_name.human) %>
-<% if session.language.present? -%>
-- <%= Session.human_attribute_name(:language) %>: <%= session.languages %><% if session.translated? && session.translated_type.present? %>（<%= Session.human_attribute_name("translated_type.#{session.translated_type}") %>）<% end %>
-<% end -%>
-<% if session.tags.any? -%>
-- <%= Session.human_attribute_name(:tags) %>: <%= session.tags.map(&:name).join(", ") %>
-<% end -%>
+<%= render("admin_tools/sessions/facts", session:) -%>
 - <%= t("admin.shared.edit") %>: <%= edit_admin_session_url(session, lang: nil) %>
 
 <%= markdown(session.description) %>

@@ -9,7 +9,7 @@
 <% @days.each do |day| -%>
 
 ## <%= day.name %>
-<% day.slots.select(&:heading).sort_by { |slot| [ slot.starts_at, slot.rooms.map(&:order).min || 0 ] }.each do |slot| -%>
+<% day.timetable.select(&:heading).each do |slot| -%>
 
 ### <%= slot.period %> <%= slot.heading %>
 

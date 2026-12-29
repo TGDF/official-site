@@ -19,6 +19,10 @@ class AgendaTool < ApplicationTool
     session = with_tenant { Session.with_details.find_by(id:) }
     return error("No session #{id} in #{@site.domain}. Call agenda with action list for the session IDs.") unless session
 
-    render(SessionItemComponent.new(session:))
+    show(session)
   end
+
+  private
+
+  def show(session) = render(SessionItemComponent.new(session:))
 end

@@ -36,6 +36,31 @@ class AdminServerTest < ActiveSupport::TestCase
     assert_includes speaker, "Opening"
   end
 
+  test "lists the empty slots and the unscheduled sessions of an agenda that still takes proposals" do
+    sites(:main).update!(agenda_status: "call_for_submissions", speakers_status: "closed")
+    sessions(:keynote).update!(speakers: [ speakers(:speaker) ], description: "<p>Opening</p>", slot: slot("09:00", "09:30"))
+    slot("10:00", "10:30")
+    slot("08:30", "09:00", title: "報到")
+    talk = Session.create!(subject: "閉幕座談", description: "<p>Closing</p>")
+
+    agenda = answer("agenda")
+
+    assert_match(/### 08:30–09:00 報到.+### 09:00–09:30 開幕演講.+### 10:00–10:30 尚無議程/m, agenda)
+    assert_includes agenda, "- 講者: 範例講者（slug: sample-speaker）"
+    assert_match(/## 尚未排入\n\n- 閉幕座談（ID: #{talk.id}, 還沒有講者）\Z/, agenda)
+  end
+
+  test "gives a session with its speakers while neither is public" do
+    sites(:main).update!(agenda_status: "closed", speakers_status: "to_be_announced")
+    sessions(:keynote).update!(speakers: [ speakers(:speaker) ], description: "<p>Opening</p>")
+
+    session = answer("agenda", action: "get", id: sessions(:keynote).id)
+
+    assert_includes session, "- 時段: 尚未排入"
+    assert_includes session, "- 講者: 範例講者（slug: sample-speaker）"
+    assert_includes session, "Opening"
+  end
+
   private
 
   def slot(starts_at, ends_at, **) = Slot.create!(day: days(:day_one), starts_at:, ends_at:, room_ids: [ rooms(:main_hall).id ], **)

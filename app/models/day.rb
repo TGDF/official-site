@@ -11,6 +11,9 @@ class Day < ApplicationRecord
 
   validates :label, presence: true
 
+  # Its slots in the order they run, those that start together by their first room.
+  def timetable = slots.sort_by { |slot| [ slot.starts_at, slot.rooms.map(&:order).min || 0 ] }
+
   def name
     "#{label} (#{date})"
   end

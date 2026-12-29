@@ -1,0 +1,8 @@
+<%# locals: (session:) -%>
+- <%= Session.human_attribute_name(:speakers) %>: <%= session_speakers(session) %>
+<% if session.language.present? -%>
+- <%= Session.human_attribute_name(:language) %>: <%= session.languages %><% if session.translated? && session.translated_type.present? %>（<%= Session.human_attribute_name("translated_type.#{session.translated_type}") %>）<% end %>
+<% end -%>
+<% if session.tags.any? -%>
+- <%= Session.human_attribute_name(:tags) %>: <%= session.tags.map(&:name).join(", ") %>
+<% end -%>

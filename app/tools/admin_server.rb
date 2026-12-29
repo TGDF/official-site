@@ -3,7 +3,7 @@
 # The MCP server administrators sign their agents in to. It lives on the default domain, where
 # passkeys do, and serves every year with the tools of the public server, reading what an administrator may.
 module AdminServer
-  TOOLS = [ AdminTicketsTool, AgendaTool, AdminSpeakersTool, NewsTool, CodeOfConductTool ].freeze
+  TOOLS = [ AdminTicketsTool, AdminAgendaTool, AdminSpeakersTool, NewsTool, CodeOfConductTool ].freeze
   SCOPES = %w[admin].freeze
 
   # The address agents connect to, which names the audience of their tokens.
