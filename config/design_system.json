@@ -572,7 +572,7 @@
       },
       "compound": [
         { "when": { "tone": "brand", "cut": "none" }, "class": "bg-background" },
-        { "when": { "tone": "brand", "cut": "sm" }, "class": "cut-fill-background cut-br-sm sweep-primary transition-fill @motion record-hover:sweep-full record-hover:text-primary-foreground" },
+        { "when": { "tone": "brand", "cut": "sm" }, "class": "cut-fill-background dark:cut-fill-muted-hover cut-br-sm sweep-primary transition-fill @motion record-hover:sweep-full record-hover:text-primary-foreground" },
         { "when": { "tone": "muted", "cut": "none" }, "class": "bg-muted" },
         { "when": { "tone": "muted", "cut": "lg" }, "class": "cut-fill-muted cut-bl-lg" }
       ],

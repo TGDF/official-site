@@ -329,6 +329,7 @@ The `dark` variant in `theme.css` covers both ways to a dark page, and each slot
 | `primary`, `link` | The brand's hue, light, under dark text; near white for a brand without colour |
 | An `inverse` region's `background` | The brand's hue, dark |
 | `accent` | The bright colour, never darker than a set lightness |
+| The bar naming a picture | `inverse` `muted-hover`, since its ground would sink into the card under it |
 | Greys, status | Values of their own; a quiet surface is lighter than the page |
 
 A browser that cannot derive a colour from another stays light, and so does paper. A part follows its tokens, so a look names `dark:` only for what no token reaches, such as a picture.
