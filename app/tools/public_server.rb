@@ -12,13 +12,13 @@ module PublicServer
     and the code of conduct. Answers are Markdown text in zh-TW or en, without images; times are
     Taipei time (Asia/Taipei, UTC+08:00). Each answer covers one year only.
   TEXT
-  APEX_INSTRUCTIONS = "#{INSTRUCTIONS} Call events first and pass the year's domain as event to every other tool.".freeze
+  APEX_INSTRUCTIONS = "Call events first and pass the year's domain as event to every other tool."
 
-  def self.build(site:, tools: TOOLS, cache_scope: "public")
+  def self.build(site:, tools: TOOLS, instructions: INSTRUCTIONS, cache_scope: "public")
     apex = site.nil?
     tools = (apex ? [ EventsTool, *tools ] : tools).map { |tool| tool.to_mcp(apex:) }
     MCP::Server.new(name: "tgdf", title: site&.name || "Taipei Game Developers Forum",
-                    instructions: apex ? APEX_INSTRUCTIONS : INSTRUCTIONS, tools:, server_context: { site: },
+                    instructions: [ instructions, (APEX_INSTRUCTIONS if apex) ].compact.join(" "), tools:, server_context: { site: },
                     ttl_ms: TTL.in_milliseconds.to_i, cache_scope:)
   end
 end

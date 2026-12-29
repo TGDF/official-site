@@ -1,11 +1,12 @@
 # Agent Access
 
-AI agents read the public content of each year as Markdown, either from `.md` pages or from the MCP endpoint at `/mcp`. Both render the same `*.md.erb` templates, so a page and a tool answer with the same text. An administrator's agent signs in to `/mcp/admin` instead.
+AI agents read the public content of each year as Markdown, either from `.md` pages or from the MCP endpoint at `/mcp`. Both render the same `*.md.erb` templates, so a page and a tool answer with the same text. An administrator's agent signs in to `/mcp/admin` instead, which also reads what is not public yet.
 
 ```
 .md page   ──┐
-/mcp tool  ──┼──▶ *.md.erb templates ──▶ Markdown text
-/mcp/admin ──┘
+/mcp tool  ──┴──▶ *.md.erb templates ──────▶ Markdown text
+
+/mcp/admin ─────▶ admin_tools templates ───▶ Markdown text
    ▲
    └── token an administrator approved
 ```
@@ -63,17 +64,31 @@ Each request logs one `[MCP]` line with its method, tool and arguments. A tool t
 
 ## Admin Endpoint
 
-`/mcp/admin` serves an administrator's agent on the default domain. Its tools are those `/mcp` has there, and it adds none of its own. `AdminMcpController` shares the public endpoint's transport and adds the token check.
+`/mcp/admin` serves an administrator's agent on the default domain. Its tools have the names `/mcp` gives them there and also read what is not public yet. `AdminMcpController` shares the public endpoint's transport and adds the token check.
 
 | Aspect | `/mcp` | `/mcp/admin` |
 |---|---|---|
 | Hosts | Default domain and every year | Default domain |
 | Flipper flag | `mcp` | `mcp_admin`, which also opens the sign-in |
 | Caller | Anyone | An agent with a token |
+| Reads | Public content | Unpublished content too, never writes |
 | Answers may be cached | For everyone | For that administrator only |
 | Listed in `/llms.txt` and the catalog | Yes | No |
 
 The rate limit counts both endpoints and the token URL together.
+
+## Admin Tools
+
+An admin tool extends the public one of its name with `AdminTool`. It answers whatever the status of its section and states that status first, so an agent can tell what is public.
+
+| Tool | Reads beyond the public one |
+|---|---|
+| `tickets` | Nothing more |
+| `agenda` | Empty slots and sessions without a slot |
+| `speakers` | Every session with its time and rooms |
+| `news` | Drafts, each article with its status |
+
+`agenda`, `speakers` and `news` also name the fields without English, which the front fills with Chinese. Their templates sit in `app/views/admin_tools` at the path of the public ones. Under `app/views/admin` they would count as Markdown versions of the admin's own pages.
 
 ## Agent Sign-In
 

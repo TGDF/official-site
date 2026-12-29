@@ -4,6 +4,14 @@
 # passkeys do, and serves every year with the tools of the public server, reading what an administrator may.
 module AdminServer
   TOOLS = [ AdminTicketsTool, AdminAgendaTool, AdminSpeakersTool, AdminNewsTool, CodeOfConductTool ].freeze
+  INSTRUCTIONS = <<~TEXT.squish
+    Read-only access for administrators of the Taipei Game Developers Forum (TGDF) to its tickets,
+    agenda, speakers and news, whether public yet or not, and its code of conduct. An answer from a
+    section starts with that section's status: only content of an open section is public, and a draft
+    article never is. Do not present anything else as announced. Answers are Markdown text, without
+    images, with labels in Chinese; times are Taipei time (Asia/Taipei, UTC+08:00). Each answer
+    covers one year only.
+  TEXT
   SCOPES = %w[admin].freeze
 
   # The address agents connect to, which names the audience of their tokens.
@@ -17,5 +25,5 @@ module AdminServer
   end
 
   # An answer to one administrator is not to be kept for another.
-  def self.build = PublicServer.build(site: nil, tools: TOOLS, cache_scope: "private")
+  def self.build = PublicServer.build(site: nil, tools: TOOLS, instructions: INSTRUCTIONS, cache_scope: "private")
 end

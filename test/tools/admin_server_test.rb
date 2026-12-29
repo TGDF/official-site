@@ -13,6 +13,15 @@ class AdminServerTest < ActiveSupport::TestCase
     assert call_result(PublicServer.build(site: sites(:main)), "tickets")["isError"]
   end
 
+  test "tells an agent that what it reads may not be public yet" do
+    server = AdminServer.build
+
+    assert_includes server.instructions, "whether public yet or not"
+    assert_includes server.instructions, "Call events first"
+    assert_includes list(server).find { |tool| tool["name"] == "news" }["description"], "drafts included"
+    assert_not_includes list(PublicServer.build(site: nil)).pluck("description").join, "drafts"
+  end
+
   test "lists every speaker with their sessions while they are to be announced" do
     sites(:main).update!(speakers_status: "to_be_announced")
     sessions(:keynote).update!(speakers: [ speakers(:speaker) ], description: "<p>Opening</p>")
