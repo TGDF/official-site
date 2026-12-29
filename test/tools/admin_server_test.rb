@@ -47,7 +47,7 @@ class AdminServerTest < ActiveSupport::TestCase
 
     assert_match(/### 08:30–09:00 報到.+### 09:00–09:30 開幕演講.+### 10:00–10:30 尚無議程/m, agenda)
     assert_includes agenda, "- 講者: 範例講者（slug: sample-speaker）"
-    assert_match(/## 尚未排入\n\n- 閉幕座談（ID: #{talk.id}, 還沒有講者）\Z/, agenda)
+    assert_match(/## 尚未排入\n\n- 閉幕座談（ID: #{talk.id}, 還沒有講者）\n  - 尚無英文: 主題, 描述\Z/, agenda)
   end
 
   test "gives a session with its speakers while neither is public" do
@@ -71,6 +71,22 @@ class AdminServerTest < ActiveSupport::TestCase
     assert_not_includes list, "報名開始"
     assert_includes answer("news", action: "get", slug: "agenda-draft"), "# 議程草稿\n\n- slug: agenda-draft\n- 狀態: 草稿"
     assert call_result(AdminServer.build, "news", event: TEST_SITE_DOMAIN, action: "get", slug: "registration-opens")["isError"]
+  end
+
+  test "names the fields that have no English, whatever language it answers in" do
+    speakers(:speaker).update!(name_en: "Sample Speaker", description: "<p>講者介紹</p>", description_en: "<p></p>")
+    sessions(:keynote).update!(description: "<p>Opening</p>", description_en: "<p>Opening</p>", slot: slot("09:00", "09:30"))
+
+    %w[zh-TW en].each do |locale|
+      assert_includes answer("speakers", locale:), "\n  - 尚無英文: 職稱, 簡介\n"
+      assert_includes answer("speakers", action: "get", slug: "sample-speaker", locale:), "\n- 尚無英文: 職稱, 簡介\n"
+      assert_includes answer("agenda", locale:), "\n- 尚無英文: 主題"
+      assert_match(/\[報名開始\].+\n  - 尚無英文: 標題, 內容$/, answer("news", locale:))
+    end
+
+    # Without a title in either language there is nothing to translate.
+    speakers(:speaker).update!(title: nil, description_en: "<p>Bio</p>")
+    assert_not_includes answer("speakers"), "尚無英文"
   end
 
   private

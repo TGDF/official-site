@@ -5,4 +5,7 @@
 <% end -%>
 <% @news.each do |news| -%>
 - [<%= news.title %>](<%= edit_admin_news_url(news, lang: nil) %>)（slug: <%= news.slug %>, <%= News.human_attribute_name("status.#{news.status}") %>, <%= news.created_at.to_date %>）
+<% if (fields = untranslated_fields(news)).present? -%>
+  - <%= t("admin.shared.untranslated") %>: <%= fields %>
+<% end -%>
 <% end -%>

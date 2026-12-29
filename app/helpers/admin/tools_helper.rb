@@ -9,5 +9,12 @@ module Admin
 
       session.speakers.map { |speaker| "#{speaker.name}（slug: #{speaker.slug}）" }.join(", ")
     end
+
+    # The fields a record gives in Chinese only, which its English pages fill with the Chinese text.
+    def untranslated_fields(record)
+      record.class.mobility_attributes.select { |field|
+        record.public_send(field, locale: I18n.default_locale).present? && record.public_send(field, locale: :en).blank?
+      }.map { |field| record.class.human_attribute_name(field) }.join(", ")
+    end
   end
 end

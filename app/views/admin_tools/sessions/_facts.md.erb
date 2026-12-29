@@ -6,3 +6,6 @@
 <% if session.tags.any? -%>
 - <%= Session.human_attribute_name(:tags) %>: <%= session.tags.map(&:name).join(", ") %>
 <% end -%>
+<% if (fields = untranslated_fields(session)).present? -%>
+- <%= t("admin.shared.untranslated") %>: <%= fields %>
+<% end -%>

@@ -2,6 +2,9 @@
 
 - slug: <%= @news.slug %>
 - <%= News.human_attribute_name(:status) %>: <%= News.human_attribute_name("status.#{@news.status}") %>
+<% if (fields = untranslated_fields(@news)).present? -%>
+- <%= t("admin.shared.untranslated") %>: <%= fields %>
+<% end -%>
 - <%= t("admin.shared.edit") %>: <%= edit_admin_news_url(@news, lang: nil) %>
 
 <%= markdown(@news.content) %>

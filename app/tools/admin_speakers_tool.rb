@@ -5,5 +5,5 @@ class AdminSpeakersTool < SpeakersTool
 
   private
 
-  def speakers = Speaker.with_schedule
+  def speakers = Speaker.with_schedule.with_rich_text_translations
 end

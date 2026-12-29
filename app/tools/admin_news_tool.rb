@@ -6,5 +6,5 @@ class AdminNewsTool < NewsTool
   private
 
   # Deleted articles stay hidden, as the admin hides them.
-  def articles = News.all
+  def articles = News.with_rich_text_translations.strict_loading
 end

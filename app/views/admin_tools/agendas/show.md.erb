@@ -21,5 +21,8 @@
 
 <% @unscheduled.each do |session| -%>
 - <%= session.subject %>（ID: <%= session.id %>, <%= session_speakers(session) %>）
+<% if (fields = untranslated_fields(session)).present? -%>
+  - <%= t("admin.shared.untranslated") %>: <%= fields %>
+<% end -%>
 <% end -%>
 <% end -%>

@@ -5,6 +5,9 @@
 
 <% end -%>
 - slug: <%= @speaker.slug %>
+<% if (fields = untranslated_fields(@speaker)).present? -%>
+- <%= t("admin.shared.untranslated") %>: <%= fields %>
+<% end -%>
 - <%= t("admin.shared.edit") %>: <%= edit_admin_speaker_url(@speaker, lang: nil) %>
 
 <%= markdown(@speaker.description) %>

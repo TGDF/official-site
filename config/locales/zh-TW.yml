@@ -371,6 +371,7 @@ zh-TW:
         view_all_sites: 檢視全部網站
       source_site: 來源年份
       unscheduled: 尚未排入
+      untranslated: 尚無英文
       'yes': 是
     sites:
       form:

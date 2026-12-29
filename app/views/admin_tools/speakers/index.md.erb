@@ -5,6 +5,9 @@
 <% end -%>
 <% @speakers.each do |speaker| -%>
 - [<%= speaker.name %>](<%= edit_admin_speaker_url(speaker, lang: nil) %>)<% if speaker.title.present? %>: <%= speaker.title %><% end %>（slug: <%= speaker.slug %>）
+<% if (fields = untranslated_fields(speaker)).present? -%>
+  - <%= t("admin.shared.untranslated") %>: <%= fields %>
+<% end -%>
 <% if speaker.sessions.empty? -%>
   - <%= t("admin.speakers.speaker.no_sessions") %>
 <% end -%>
