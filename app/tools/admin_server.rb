@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 # The MCP server administrators sign their agents in to. It lives on the default domain, where
-# passkeys do, and serves every year with the tools of the public server.
+# passkeys do, and serves every year with the tools of the public server, reading what an administrator may.
 module AdminServer
+  TOOLS = [ AdminTicketsTool, AgendaTool, SpeakersTool, NewsTool, CodeOfConductTool ].freeze
   SCOPES = %w[admin].freeze
 
   # The address agents connect to, which names the audience of their tokens.
@@ -16,5 +17,5 @@ module AdminServer
   end
 
   # An answer to one administrator is not to be kept for another.
-  def self.build = PublicServer.build(site: nil, cache_scope: "private")
+  def self.build = PublicServer.build(site: nil, tools: TOOLS, cache_scope: "private")
 end

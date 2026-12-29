@@ -3,6 +3,8 @@
 require "test_helper"
 
 class PublicServerTest < ActiveSupport::TestCase
+  include McpCalls
+
   test "lists the years and asks for one on the apex" do
     tools = list(apex)
 
@@ -138,14 +140,4 @@ class PublicServerTest < ActiveSupport::TestCase
   def apex = PublicServer.build(site: nil)
 
   def year = PublicServer.build(site: sites(:main))
-
-  def list(server) = rpc(server, "tools/list").dig("result", "tools")
-
-  def call(server, name, **arguments) = call_result(server, name, **arguments).dig("content", 0, "text")
-
-  def call_result(server, name, **arguments) = rpc(server, "tools/call", name:, arguments:)["result"]
-
-  def rpc(server, method, params = {})
-    JSON.parse(server.handle_json({ jsonrpc: "2.0", id: 1, method:, params: }.to_json))
-  end
 end

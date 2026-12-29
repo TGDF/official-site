@@ -46,8 +46,9 @@ class ApplicationTool
   def call(event: nil, locale: I18n.default_locale.to_s, action: actions.first, **arguments)
     @site ||= Site.find_by(domain: event)
     return error("No event at #{event}. Call the events tool for the event domains.") unless @site
-    return error("The #{section.to_s.humanize(capitalize: false)} section of #{@site.domain} is not open yet.") unless @site.open?(section)
-    return error("The #{section} of #{@site.domain} is still to be announced.") if action == "get" && !@site.announced?(section)
+
+    refusal = refuse(action)
+    return error(refusal) if refusal
 
     Rails.error.set_context(mcp_tool: self.class.tool_name, mcp_action: action, mcp_event: @site.domain)
     @locale = locale
@@ -55,6 +56,13 @@ class ApplicationTool
   end
 
   private
+
+  # Why the year keeps the answer to an action from the public, if it does.
+  def refuse(action)
+    return "The #{section.to_s.humanize(capitalize: false)} section of #{@site.domain} is not open yet." unless @site.open?(section)
+
+    "The #{section} of #{@site.domain} is still to be announced." if action == "get" && !@site.announced?(section)
+  end
 
   def render(*, **options)
     with_tenant do

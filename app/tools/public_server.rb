@@ -14,9 +14,9 @@ module PublicServer
   TEXT
   APEX_INSTRUCTIONS = "#{INSTRUCTIONS} Call events first and pass the year's domain as event to every other tool.".freeze
 
-  def self.build(site:, cache_scope: "public")
+  def self.build(site:, tools: TOOLS, cache_scope: "public")
     apex = site.nil?
-    tools = (apex ? [ EventsTool, *TOOLS ] : TOOLS).map { |tool| tool.to_mcp(apex:) }
+    tools = (apex ? [ EventsTool, *tools ] : tools).map { |tool| tool.to_mcp(apex:) }
     MCP::Server.new(name: "tgdf", title: site&.name || "Taipei Game Developers Forum",
                     instructions: apex ? APEX_INSTRUCTIONS : INSTRUCTIONS, tools:, server_context: { site: },
                     ttl_ms: TTL.in_milliseconds.to_i, cache_scope:)
