@@ -28,6 +28,8 @@ Doorkeeper.configure do
   use_refresh_token
   hash_token_secrets
   allow_token_introspection false
+  # Nothing runs on a schedule here, so each new token sweeps away what the earlier ones left.
+  after_successful_strategy_response { StaleAuthorizations.delete }
 
   # An agent learns why it was refused, except when its own address cannot be trusted.
   handle_auth_errors :redirect

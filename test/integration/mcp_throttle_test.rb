@@ -21,6 +21,22 @@ class McpThrottleTest < ActionDispatch::IntegrationTest
     assert_equal 200, list_tools_from("203.0.113.2")
   end
 
+  test "counts signing an agent in and calling the admin endpoint together" do
+    Flipper.enable(:mcp_admin)
+    host! Settings.site.default_domain
+    freeze_time
+    30.times do
+      post "/admin/oauth/token", env: { "REMOTE_ADDR" => "203.0.113.1" }
+      post "/mcp/admin", env: { "REMOTE_ADDR" => "203.0.113.1" }
+      assert_response :unauthorized
+    end
+
+    [ "/admin/oauth/token", "/mcp/admin" ].each do |path|
+      post path, env: { "REMOTE_ADDR" => "203.0.113.1" }
+      assert_response :too_many_requests
+    end
+  end
+
   private
 
   def list_tools_from(client)

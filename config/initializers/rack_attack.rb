@@ -9,9 +9,11 @@ Rack::Attack.throttle("admin/sign_in", limit: 20, period: 1.hour) do |req|
   ActionDispatch::Request.new(req.env).remote_ip if sign_in_paths.match?(req.path) && !req.get?
 end
 
-# Anyone may read the MCP endpoint; this keeps one client from taking the server for itself.
+# Anyone may reach the MCP endpoints and ask for a token; this keeps one client from taking the server for itself.
+agent_paths = %w[/mcp /mcp/admin /admin/oauth/token]
+
 Rack::Attack.throttle("mcp", limit: 60, period: 1.minute) do |req|
-  ActionDispatch::Request.new(req.env).remote_ip if req.path == "/mcp"
+  ActionDispatch::Request.new(req.env).remote_ip if agent_paths.include?(req.path)
 end
 
 ActiveSupport::Notifications.subscribe("rack.attack") do |_name, _start, _finish, _request_id, payload|

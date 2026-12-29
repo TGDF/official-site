@@ -95,6 +95,17 @@ module Admin
       assert_response :ok
     end
 
+    test "sweeps away the codes and tokens of earlier days when it gives a new one" do
+      renewed = refresh(agent, @token["refresh_token"])
+      list_tools(renewed)
+
+      travel StaleAuthorizations::KEPT_FOR + 1.second
+      refresh(agent, renewed["refresh_token"])
+
+      assert_equal 0, Doorkeeper::AccessGrant.count
+      assert_equal 2, Doorkeeper::AccessToken.count
+    end
+
     test "answers nowhere but on the default domain, while the flag is on" do
       host! TEST_SITE_DOMAIN
       list_tools(@token)
