@@ -130,6 +130,7 @@ Each colour role has one use, with a `-foreground` pair for the text on it, foll
 | `muted`, `track` | A quiet or hovered surface, and a recessed one |
 | `selected` | The current or selected item and its text: the bright colour on the front, the dark one in the admin |
 | `border` | A rule, or the edge of a panel |
+| `accent` | The edge of a card on its plate: a rule on a light page, the year's bright colour on a dark one |
 | `input` | The edge of a control, which must show at 3:1 against the page |
 | `destructive`, `success`, `warning`, `info` | Status |
 | `scrim` | The shade behind a dialog |
@@ -208,6 +209,7 @@ The front cuts corners and slants labels at 45 degrees; the admin keeps every pa
 | `ribbon-*` with `ribbon-corner-*` | A slanted band, its mark and the page's ground between them, 8px taller than its lines | — |
 | `slant-band-*`, `slant-picture-*` in a `slant-frame` | The key visual behind its bright band, hanging from the top edge or standing on the bottom one; `slant-band-full-*` runs between both | As steep as its frame is high |
 | `slide-crop-top`, `slide-crop-bottom` | The part of a slide the key visual shows | — |
+| `reversed` | A logo drawn for white paper, in greys and light on a dark ground | — |
 | `hatch` | Diagonal stripes in the `border` colour | 4px in 12px |
 
 A fill is a gradient, not a clipped box, so a focus outline stays whole.
@@ -255,7 +257,7 @@ A part rests on the page on a `Surface`, picked by its `variant:`, or floats ove
 | Dialog | `overlay` `floating` | `background`, `shadow-floating` |
 | Dialog backdrop | `overlay` `scrim` | `scrim`, flat |
 | A page's title over its slides | `surface` `brand` | The year's dark colour without its bottom right corner, on a bright plate shifted by 32px and 16px, each a layer of its own so neither shows at the other's edge |
-| Ticket card | `surface` `offset` | As `outline`, on a plate shifted by 16px, 8px on a phone so it stays off the screen's edge (`shadow-offset`) |
+| Ticket card | `surface` `offset` | `background`, an `accent` edge, on a plate shifted by 16px, 8px on a phone so it stays off the screen's edge (`shadow-offset`) |
 | Alert | `surface` `status` | `muted` in its tone's tint, a `border` edge |
 | The call for proposals' form | `surface` `offset_accent` | As `offset`, on the year's bright plate (`shadow-accent`) |
 | Topbar | `topbar` | The brand, flat |
@@ -295,7 +297,7 @@ An image's box comes from its variant in `ImageVariants`, so every size an image
 | 1:1 | Speaker | 384×384 |
 | 16:9 | News, game, site figure | 1920×1080, 1024×576, 640×360 |
 | 2:1 | Slider | 1920×960; 384×192, 128×64 in the admin |
-| 9:4 | Partner logo, fitted whole on white | 288×128 |
+| 9:4 | Partner logo, fitted whole on `background`, `reversed` on a dark page | 288×128 |
 
 An earlier year's slides stay off the ratios, because its key visuals are drawn at 1920×850. The site's `slider_two_to_one` option chooses 2:1, and `Site#slider_variant` gives the front and the admin the same crop.
 
@@ -310,6 +312,27 @@ A theme is a palette: the four colours a year may change. A year is a dark colou
 
 `[data-theme]` sets every other slot once for both, and the admin replaces those that keep it plain. Each shell sets `data-theme` on `<body>`, and `@layer base` paints that body with `bg-background font-body text-foreground`. A layout sets no colour of its own.
 
+### Colour Schemes
+
+The front has a light and a dark set of colours, and follows the system until the reader picks one. The button in the header turns from auto to light, to dark and back. The admin is always light.
+
+| `data-color-scheme` on `<html>` | Colours |
+|---|---|
+| `auto` | The system's, as it changes |
+| `light`, `dark` | The one picked, kept in this browser for this year's site |
+| None, as in the admin | Light |
+
+The `dark` variant in `theme.css` covers both ways to a dark page, and each slot's dark value is written in it once. A year picks no dark colours, since they derive from its own.
+
+| Slot | On a dark page |
+|---|---|
+| `primary`, `link` | The brand's hue, light, under dark text; near white for a brand without colour |
+| An `inverse` region's `background` | The brand's hue, dark |
+| `accent` | The bright colour, never darker than a set lightness |
+| Greys, status | Values of their own; a quiet surface is lighter than the page |
+
+A browser that cannot derive a colour from another stays light, and so does paper. A part follows its tokens, so a look names `dark:` only for what no token reaches, such as a picture.
+
 ### Tone Scope
 
 A `data-tone` gives one region its own colours, so every atom in it keeps its default look.
@@ -321,7 +344,7 @@ A `data-tone` gives one region its own colours, so every atom in it keeps its de
 | `inverse` | `primary`, `primary-hover` | The secondary colour; the brand's foreground |
 | `inverse` | `muted` | The brand with 8% of its foreground |
 | `inverse` | `muted-hover` | The brand with 15% of its foreground, so it shows in every year |
-| `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A light tint and a dark shade of the status |
+| `destructive`, `success`, `warning`, `info` | `muted`, `muted-foreground` | A tint of the page and a shade of the text in the status, `--theme-tint` strong |
 | `default` | Every slot above | The page's own again |
 
 The `Strip` atom and the `Topbar` set `inverse`, so a primary button on the strip turns bright and rich text follows through `prose-theme`. The `Alert` sets its status, so its frame is the same for each. A `Menu`'s panel floats over the page, so it is `default` even when its trigger sits on the bar.

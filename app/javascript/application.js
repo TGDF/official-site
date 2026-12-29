@@ -10,6 +10,7 @@ import AgendaFilterController from "./controllers/agenda_filter_controller"
 import AgendaFavoritesController from "./controllers/agenda_favorites_controller"
 import AgendaNowController from "./controllers/agenda_now_controller"
 import AgendaPanelController from "./controllers/agenda_panel_controller"
+import ColorSchemeController from "./controllers/color_scheme_controller"
 import DialogBreakpointController from "./controllers/dialog_breakpoint_controller"
 import MenuBreakpointController from "./controllers/menu_breakpoint_controller"
 import PageTransitionController from "./controllers/page_transition_controller"
@@ -21,6 +22,7 @@ Stimulus.register('agenda-filter', AgendaFilterController)
 Stimulus.register('agenda-favorites', AgendaFavoritesController)
 Stimulus.register('agenda-now', AgendaNowController)
 Stimulus.register('agenda-panel', AgendaPanelController)
+Stimulus.register('color-scheme', ColorSchemeController)
 Stimulus.register('dialog-breakpoint', DialogBreakpointController)
 Stimulus.register('menu-breakpoint', MenuBreakpointController)
 Stimulus.register('page-transition', PageTransitionController)

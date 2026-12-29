@@ -108,7 +108,7 @@ class PageTransitionWithJavaScriptTest < JavaScriptSystemTestCase
 
   def open_and_record(path)
     visit path
-    assert_selector "html[data-controller=page-transition]"
+    assert_selector "html[data-controller~=page-transition]"
     page.execute_script(RECORD)
   end
 

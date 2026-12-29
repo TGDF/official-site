@@ -32,15 +32,16 @@
   --color-muted-hover: var(--theme-muted-hover);
   --color-border: var(--theme-border);
   --color-input: var(--theme-input);
-  --color-track: #e5e5e5;
+  --color-accent: var(--theme-accent);
+  --color-track: var(--theme-track);
   --color-selected: var(--theme-selected);
   --color-selected-foreground: var(--theme-selected-foreground);
-  --color-destructive: #b91c1c;
-  --color-destructive-foreground: var(--color-white);
-  --color-destructive-hover: #991b1b;
-  --color-success: #15803d;
-  --color-warning: #92400e;
-  --color-info: #1d4ed8;
+  --color-destructive: var(--theme-destructive);
+  --color-destructive-foreground: var(--theme-destructive-foreground);
+  --color-destructive-hover: var(--theme-destructive-hover);
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-info: var(--theme-info);
   --color-scrim: color-mix(in oklab, var(--color-black) 50%, transparent);
 
   --text-display: var(--theme-text-display);
@@ -421,9 +422,19 @@
   --theme-muted-foreground: #525252;
   --theme-muted-hover: #e5e5e5;
   --theme-border: #d4d4d4;
+  --theme-accent: var(--theme-border);
   --theme-input: #737373;
+  --theme-track: #e5e5e5;
   --theme-selected: var(--theme-secondary);
   --theme-selected-foreground: var(--theme-secondary-foreground);
+  --theme-destructive: #b91c1c;
+  --theme-destructive-foreground: var(--color-white);
+  --theme-destructive-hover: #991b1b;
+  --theme-success: #15803d;
+  --theme-warning: #92400e;
+  --theme-info: #1d4ed8;
+  --theme-tint: 7%;
+  --theme-tint-text: var(--color-black);
 }
 
 [data-theme] {
@@ -558,27 +569,80 @@
 
 /* A status tints its region's quiet surface and text from its one colour. */
 [data-tone="destructive"] {
-  --theme-muted: color-mix(in oklab, var(--color-destructive) 7%, var(--color-white));
-  --theme-muted-foreground: color-mix(in oklab, var(--color-destructive) 62%, var(--color-black));
+  --theme-muted: color-mix(in oklab, var(--theme-destructive) var(--theme-tint), var(--theme-background));
+  --theme-muted-foreground: color-mix(in oklab, var(--theme-destructive) 62%, var(--theme-tint-text));
 }
 
 [data-tone="success"] {
-  --theme-muted: color-mix(in oklab, var(--color-success) 7%, var(--color-white));
-  --theme-muted-foreground: color-mix(in oklab, var(--color-success) 62%, var(--color-black));
+  --theme-muted: color-mix(in oklab, var(--theme-success) var(--theme-tint), var(--theme-background));
+  --theme-muted-foreground: color-mix(in oklab, var(--theme-success) 62%, var(--theme-tint-text));
 }
 
 [data-tone="warning"] {
-  --theme-muted: color-mix(in oklab, var(--color-warning) 7%, var(--color-white));
-  --theme-muted-foreground: color-mix(in oklab, var(--color-warning) 62%, var(--color-black));
+  --theme-muted: color-mix(in oklab, var(--theme-warning) var(--theme-tint), var(--theme-background));
+  --theme-muted-foreground: color-mix(in oklab, var(--theme-warning) 62%, var(--theme-tint-text));
 }
 
 [data-tone="info"] {
-  --theme-muted: color-mix(in oklab, var(--color-info) 7%, var(--color-white));
-  --theme-muted-foreground: color-mix(in oklab, var(--color-info) 62%, var(--color-black));
+  --theme-muted: color-mix(in oklab, var(--theme-info) var(--theme-tint), var(--theme-background));
+  --theme-muted-foreground: color-mix(in oklab, var(--theme-info) 62%, var(--theme-tint-text));
+}
+
+/*
+ * The front's dark colours, on a page whose <html> asks for them (docs/design-system.md#colour-schemes).
+ * A year sets no dark colour of its own: its brand keeps its hue and trades lightness with the text on
+ * it, and as the ground of a region it turns dark. A brand with next to no colour, which would come out
+ * grey and look inactive, turns near white: --theme-neutral is 1 for such a brand and 0 for any other.
+ */
+[data-theme="front"], [data-theme="front"] [data-tone="default"] {
+  @variant dark {
+    --theme-neutral: clamp(0, (0.02 - c) * 1000, 1);
+    --theme-background: #141414;
+    --theme-foreground: #e6e6e6;
+    --theme-primary: oklch(from var(--theme-brand) calc(0.82 + 0.135 * var(--theme-neutral)) calc(min(c, 0.11) * (1 - var(--theme-neutral))) h);
+    --theme-primary-foreground: oklch(from var(--theme-brand) 0.24 min(c, 0.07) h);
+    --theme-link: var(--theme-primary);
+    --theme-muted: #242424;
+    --theme-muted-foreground: #b3b3b3;
+    --theme-muted-hover: #333333;
+    --theme-border: #454545;
+    --theme-accent: oklch(from var(--theme-secondary) max(l, 0.6) c h);
+    --theme-input: #8f8f8f;
+    --theme-track: #3d3d3d;
+    --theme-destructive: #fd8c7f;
+    --theme-destructive-foreground: #1a1a1a;
+    --theme-destructive-hover: #febdb4;
+    --theme-success: #6ac982;
+    --theme-warning: #e7b551;
+    --theme-info: #8bb0fe;
+    --theme-tint: 14%;
+    --theme-tint-text: var(--color-white);
+  }
+}
+
+[data-theme="front"] [data-tone="inverse"] {
+  @variant dark {
+    --theme-background: oklch(from var(--theme-brand) 0.27 min(c, 0.055) h);
+    --theme-foreground: #ececec;
+    --theme-primary-hover: #ececec;
+    --theme-primary-hover-foreground: #141414;
+    --theme-link: #ececec;
+    --theme-muted: oklch(from var(--theme-brand) 0.32 min(c, 0.06) h);
+    --theme-muted-foreground: #ececec;
+    --theme-muted-hover: oklch(from var(--theme-brand) 0.38 min(c, 0.07) h);
+    --theme-border: #ececec;
+    --theme-input: #ececec;
+  }
 }
 
 /* Each theme paints the page it names; layouts set no colour of their own. */
 @layer base {
+  :root {
+    @variant dark {
+      color-scheme: dark;
+    }
+  }
+
   [data-theme] {
     @apply bg-background font-body text-body text-foreground;
   }
@@ -589,6 +653,23 @@
 
   [data-theme="admin"] {
     @apply antialiased;
+  }
+}
+
+/* A page whose <html> asks for dark colours, or leaves it to the system. Paper stays light, and so does a
+   browser that cannot derive a colour from another, since a year's dark colours are derived. */
+@custom-variant dark {
+  @media screen {
+    @supports (color: oklch(from white l c h)) {
+      &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
+        @slot;
+      }
+      @media (prefers-color-scheme: dark) {
+        &:where([data-color-scheme="auto"], [data-color-scheme="auto"] *) {
+          @slot;
+        }
+      }
+    }
   }
 }
 
@@ -606,6 +687,12 @@
   &:has([data-stretched]:focus-visible) {
     @slot;
   }
+}
+
+/* A logo drawn for white paper, reversed out of a dark ground: in greys, light where it was dark. */
+@utility reversed {
+  filter: grayscale(1) invert(1) contrast(1.35) brightness(1.35);
+  mix-blend-mode: screen;
 }
 
 /* Rich text colours follow the theme tokens, so on the strip they follow its inverse scope. */

@@ -41,7 +41,7 @@ class NavigationWithJavaScriptTest < JavaScriptSystemTestCase
     assert_equal [ false, true ], [ "會後問卷", "新聞" ].map { in_view?(it) }
 
     find("body").send_keys(:tab)
-    assert_selector "[data-testid=header-tools] a:focus-visible"
+    assert_selector "[data-testid=header-tools] button:focus-visible"
     assert_equal [ true, true ], [ "會後問卷", "新聞" ].map { in_view?(it) }
   end
 
@@ -56,6 +56,21 @@ class NavigationWithJavaScriptTest < JavaScriptSystemTestCase
 
     find("button[aria-controls=main-menu-items]").click
     assert_no_selector "#main-menu-items"
+  end
+
+  test "stacks the calls to action under the language and the colours on a phone" do
+    page.current_window.resize_to(500, 900)
+    visit "/"
+    find("button[aria-label='選單']").click
+
+    within("#main-menu-items") do
+      settings = [ find_link("English"), find_button("外觀：自動") ].map(&:rect)
+      calls = %w[前往參與 事前登錄 會後問卷].map { find_link(it).rect }
+
+      assert_operator settings.map { it.y + it.height }.max, :<=, calls.first.y
+      assert_equal 1, calls.map(&:x).uniq.size
+      assert_equal calls.map(&:y).sort.uniq, calls.map(&:y)
+    end
   end
 
   private

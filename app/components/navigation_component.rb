@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 # Navigation: the sticky site header on the year's dark colour, with the logo and the page links, under a
-# row of tools: the language switch and the calls to action. The tools scroll away with the page and come back
+# row of tools: the colour scheme, the language switch and the calls to action. The tools scroll away with the page and come back
 # while the keyboard is in the header. Below xl the first call to action stays in the bar and the menus open from
-# the toggle over the whole screen with the tools under them, on ui-sdk Collapsible, before the key visual; from
+# the toggle over the whole screen, on ui-sdk Collapsible, before the key visual. The tools stand under them, the
+# calls to action one below another, as the visual's slant leaves less width the lower they are; from
 # xl the menu-breakpoint glue keeps the page links open as one row. `secondary_items:` are the calls to action of the
 # site's own secondary menu; a hidden or incomplete one is left out. `open` renders them expanded, as the toggle shows them.
 class NavigationComponent < ViewComponent::Base

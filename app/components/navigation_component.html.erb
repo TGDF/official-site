@@ -2,6 +2,7 @@
   <nav id="main-menu">
     <div class="<%= look(:navigation, :tools) %>" data-testid="header-tools">
       <ul class="<%= look(:navigation, :tools_row) %>">
+        <li><%= render ColorSchemeComponent.new(size: :sm) %></li>
         <li class="<%= look(:text, size: :sm, class: look(:navigation, :language)) %>">
           <%= render(Ui::LinkComponent.new(href: url_for(lang: other_locale), tone: :inherit)) { t("locale.name.#{other_locale}") } %>
         </li>
@@ -33,8 +34,11 @@
               <li><%= item %><%= render Ui::SeparatorComponent.new(class: "xl:hidden") %></li>
             <% end %>
           </ul>
-          <ul class="<%= look(:navigation, :actions) %>">
+          <ul class="<%= look(:navigation, :settings) %>">
             <li><%= render Ui::NavItemComponent.new(name: t("locale.name.#{other_locale}"), path: url_for(lang: other_locale), marker: :ribbon) %></li>
+            <li><%= render ColorSchemeComponent.new(labelled: true) %></li>
+          </ul>
+          <ul class="<%= look(:navigation, :actions) %>">
             <% buttons(size: :md).each do |button| %>
               <li><%= render button %></li>
             <% end %>

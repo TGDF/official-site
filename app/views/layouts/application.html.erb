@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" data-controller="page-transition"
+<html lang="<%= I18n.locale %>" data-color-scheme="auto" data-controller="page-transition color-scheme"
       data-action="turbo:click->page-transition#choose turbo:visit->page-transition#leave turbo:render->page-transition#arrive animationend->page-transition#settle">
   <head>
     <meta content="width=device-width, initial-scale=1" name="viewport">
@@ -11,6 +11,7 @@
     <%= render 'shared/icons' %>
     <%= seo_tags(current_site) %>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <%= render 'shared/color_scheme' %>
     <%= stylesheet_link_tag    'plex', media: 'all' %>
     <%= stylesheet_link_tag    'theme', media: 'all', 'data-turbo-track': 'reload' %>
     <%= javascript_include_tag 'application', 'data-turbo-track': 'reload', defer: true %>

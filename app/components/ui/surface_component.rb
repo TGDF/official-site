@@ -2,7 +2,7 @@
 
 module Ui
   # The bare ground a part sits on: its fill, edge and padding, never what it holds
-  # (docs/design-system.md#surfaces). An outline surface is a white panel with an edge, and a muted one a
+  # (docs/design-system.md#surfaces). An outline surface is a panel of the page's ground with an edge, and a muted one a
   # quiet ground whose corner the front marks. An offset one lies on a plate shifted by 16px, which its
   # parent leaves room for, and an `offset_accent` one on the year's bright colour. A status one is tinted
   # by the status its `data-tone` names. A brand one is the year's dark colour on a bright plate, an

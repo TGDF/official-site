@@ -32,6 +32,7 @@
       "transition-opacity",
       "transition-all",
       "transition",
+      "reversed",
       "view-transition-header",
       "view-transition-hero",
       "view-transition-callout",
@@ -59,7 +60,7 @@
   "tokens": {
     "parts": {
       "role": [
-        "background", "foreground", "muted", "track", "border", "input", "primary",
+        "background", "foreground", "muted", "track", "border", "accent", "input", "primary",
         "secondary", "selected", "link", "scrim", "destructive", "success",
         "warning", "info"
       ],
@@ -525,7 +526,7 @@
           "status": "border-thin border-border bg-muted",
           "accent": "bg-secondary",
           "brand": "relative isolate text-foreground before:absolute before:top-4 before:-right-8 before:-bottom-4 before:left-8 before:-z-raised before:bg-secondary after:absolute after:inset-0 after:-z-raised after:cut-fill-background after:cut-br-md",
-          "offset": "border-thin border-border bg-background shadow-offset",
+          "offset": "border-thin border-accent bg-background shadow-offset",
           "offset_accent": "border-thin border-border bg-background shadow-accent"
         },
         "padding": {
@@ -1009,6 +1010,20 @@
         "featured": false
       }
     },
+    "partner_logo": {
+      "base": "dark:not-data-empty:reversed"
+    },
+    "color_scheme": {
+      "base": "items-center gap-2",
+      "variants": {
+        "scheme": {
+          "auto": "inline-flex in-data-[color-scheme=light]:hidden in-data-[color-scheme=dark]:hidden",
+          "light": "hidden in-data-[color-scheme=light]:inline-flex",
+          "dark": "hidden in-data-[color-scheme=dark]:inline-flex"
+        }
+      },
+      "required": ["scheme"]
+    },
     "partner_item": {
       "base": "mb-4 px-4 pt-4",
       "slots": {
@@ -1060,7 +1075,8 @@
         "panel": "fixed inset-x-0 top-site-header-height bottom-0 hidden flex-col overflow-y-auto overscroll-contain bg-background group-data-open/menu:flex max-xl:wipe-secondary max-xl:duration-slow max-xl:ease-base max-xl:data-open:not-data-starting-style:wipe-full max-xl:data-starting-style:flex max-xl:data-ending-style:flex xl:static xl:flex xl:min-w-0 xl:flex-1 xl:flex-row xl:items-center xl:overflow-visible",
         "content": "relative isolate flex min-h-full shrink-0 flex-col xl:contents",
         "items": "flex flex-col max-xl:px-gutter max-xl:pt-4 xl:flex-row",
-        "actions": [{ "ref": "container" }, "relative z-raised flex flex-wrap items-center gap-4 pt-6 pb-24 xl:hidden"],
+        "settings": [{ "ref": "container" }, "relative z-raised flex items-center pt-6 xl:hidden"],
+        "actions": [{ "ref": "container" }, "relative z-raised flex flex-col items-start gap-4 pt-4 pb-24 xl:hidden"],
         "visual": "pointer-events-none absolute inset-0 xl:hidden"
       }
     },

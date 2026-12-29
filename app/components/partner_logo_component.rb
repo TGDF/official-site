@@ -3,6 +3,8 @@
 # A partner's logo in its frame, as wide as its place. A `linked` one stands alone, as in the home page's
 # grid: it names the partner and opens it.
 class PartnerLogoComponent < ViewComponent::Base
+  include LooksHelper
+
   with_collection_parameter :item
 
   delegate_missing_to :@item
@@ -17,7 +19,7 @@ class PartnerLogoComponent < ViewComponent::Base
 
   def logo(alt: "")
     render(Ui::SurfaceComponent.new(padding: :sm)) do
-      render(Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, width: :full, alt:))
+      render(Ui::ImageComponent.new(record: @item, field: :logo, variant: :v1, width: :full, alt:, class: look(:partner_logo)))
     end
   end
 end

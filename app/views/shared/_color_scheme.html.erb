@@ -1,0 +1,4 @@
+<%# The colours the reader chose, set before anything is drawn (docs/design-system.md#colour-schemes) %>
+<script>
+  try { document.documentElement.dataset.colorScheme = localStorage.getItem("color-scheme") || "auto" } catch {}
+</script>
