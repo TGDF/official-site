@@ -37,9 +37,11 @@ Rails.application.routes.draw do
 
   # An administrator's agent signs in through Doorkeeper, then calls the admin MCP endpoint.
   constraints admin_mcp do
-    use_doorkeeper scope: "admin/oauth" do
-      controllers authorizations: "admin_users/authorizations"
-      skip_controllers :applications, :authorized_applications, :token_info
+    scope format: false do
+      use_doorkeeper scope: "admin/oauth" do
+        controllers authorizations: "admin_users/authorizations"
+        skip_controllers :applications, :authorized_applications, :token_info
+      end
     end
     match "mcp/admin", to: "admin_mcp#handle", via: %i[get post delete], format: false
     get ".well-known/oauth-protected-resource/mcp/admin", to: "admin_mcp#metadata", format: false

@@ -35,6 +35,9 @@ class McpThrottleTest < ActionDispatch::IntegrationTest
       post path, env: { "REMOTE_ADDR" => "203.0.113.1" }
       assert_response :too_many_requests
     end
+
+    post "/admin/oauth/token.json", env: { "REMOTE_ADDR" => "203.0.113.1" }
+    assert_response :not_found
   end
 
   private
