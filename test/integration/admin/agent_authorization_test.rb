@@ -98,6 +98,16 @@ module Admin
       assert_select "[role=alert][data-tone=warning]", count: 0
     end
 
+    test "warns about an app that returns through a scheme of its own, naming the scheme" do
+      app = AgentSignIn::Agent.new("https://app.example/client.json", "com.example.app:/callback")
+      publish(client_id: app.client_id, client_name: "App", redirect_uris: [ app.redirect_uri ], token_endpoint_auth_method: "none")
+      sign_in_with_passkey @admin
+
+      get oauth_authorization_path, params: authorization_request(app)
+
+      assert_select "[role=alert][data-tone=warning]", text: /com\.example\.app:/
+    end
+
     test "tells the agent when it is denied" do
       sign_in_with_passkey @admin
 

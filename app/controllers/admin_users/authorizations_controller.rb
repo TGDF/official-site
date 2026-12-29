@@ -11,7 +11,7 @@ module AdminUsers
     skip_before_action :ensure_site_created!
     prepend_before_action :require_verified_administrator
 
-    helper_method :agent_host, :local_agent?
+    helper_method :return_address, :local_agent?
 
     private
 
@@ -27,10 +27,13 @@ module AdminUsers
       redirect_to new_admin_user_session_path
     end
 
-    # Where the approval is sent, which an agent cannot make up as it can its name.
-    def agent_host = URI(pre_auth.redirect_uri).host
+    # Where the approval is sent, which an agent cannot make up as it can its name: a host, or the
+    # scheme an app on the device opens for.
+    def return_address = redirect_uri.is_a?(URI::HTTP) ? redirect_uri.host : "#{redirect_uri.scheme}:"
 
-    # Any program on the administrator's computer can claim to be a local agent.
-    def local_agent? = Doorkeeper::OAuth::Helpers::URIChecker.loopback_uri?(URI(pre_auth.redirect_uri))
+    # Any program on the administrator's device can listen on it or open for a scheme.
+    def local_agent? = !redirect_uri.is_a?(URI::HTTP) || Doorkeeper::OAuth::Helpers::URIChecker.loopback_uri?(redirect_uri)
+
+    def redirect_uri = URI(pre_auth.redirect_uri)
   end
 end

@@ -6,9 +6,9 @@
     <% end %>
   <% end %>
   <% if local_agent? %>
-    <%= render Ui::AlertComponent.new(tone: :warning, message: t('.local', host: agent_host)) %>
+    <%= render Ui::AlertComponent.new(tone: :warning, message: t('.local', address: return_address)) %>
   <% end %>
-  <%= render(Ui::TextComponent.new(tag: :p, size: :sm)) { t('.returns_to', host: agent_host) } %>
+  <%= render(Ui::TextComponent.new(tag: :p, size: :sm)) { t('.returns_to', address: return_address) } %>
   <%= render Ui::FormComponent.new(url: oauth_authorization_path, data: { turbo: false }) do |f| %>
     <%= render 'request', pre_auth: @pre_auth %>
     <%= f.submit t('admin_users.authorizations.new.approve'), size: :lg, class: 'w-full' %>

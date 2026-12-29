@@ -19,11 +19,15 @@ module AgentSignIn
 
   def self.included(test)
     test.setup do
-      published = PublishedDocuments.new(file_fixture("agent_metadata.json").read.then { JSON.parse(it) }.index_by { it["client_id"] })
-      Doorkeeper::HttpFetcher.define_singleton_method(:new) { |*| published }
+      publish(*JSON.parse(file_fixture("agent_metadata.json").read, symbolize_names: true))
       Doorkeeper::OAuth::ClientIdMetadataDocument.cache.clear
     end
     test.teardown { Doorkeeper::HttpFetcher.singleton_class.remove_method(:new) }
+  end
+
+  def publish(*documents)
+    published = PublishedDocuments.new(documents.index_by { it[:client_id] })
+    Doorkeeper::HttpFetcher.define_singleton_method(:new) { |*| published }
   end
 
   def authorization_request(agent, **changes)

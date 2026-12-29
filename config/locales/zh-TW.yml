@@ -429,8 +429,8 @@ zh-TW:
         approve: 允許連線
         deny: 拒絕
         hint: "%{agent} 想以你的身分使用 TGDF 的管理 MCP。只允許你剛才自己發起的連線。"
-        local: 這個 AI 工具在 %{host} 等候結果，也就是這台電腦上的程式，無法確認它的身分。請確定是你自己開啟的。
-        returns_to: 允許後會回到 %{host}
+        local: 這個 AI 工具是這台裝置上的程式（%{address}），無法確認它的身分。請確定是你自己開啟的。
+        returns_to: 允許後會回到 %{address}
         title: 連接 AI 工具
     enrollments:
       expired: 設定連結已失效，請向超級管理員索取新的連結
@@ -450,7 +450,7 @@ zh-TW:
         login: 使用通行金鑰登入
     verifications:
       create:
-        verified: 已確認身分，請在 %{minutes} 分鐘內再執行一次剛才的變更
+        verified: 已確認身分，請在 %{minutes} 分鐘內繼續剛才的操作
       new:
         hint: 這項變更會影響誰能登入，請先用你的通行金鑰再驗證一次
         submit: 使用通行金鑰驗證

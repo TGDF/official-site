@@ -49,6 +49,6 @@ A change to who can sign in asks for a passkey used within the last 5 minutes. A
 
 1. Send the administrator to the passkey check on the default domain.
 2. Verify one of their own passkeys there.
-3. Return them to the page they came from, with a message asking them to repeat the change within that window.
+3. Return them to the page they came from, with a message asking them to go on within that window.
 
 Rack::Attack throttles sign-in, enrollment links and passkey checks to 20 attempts per IP per hour.

@@ -87,7 +87,7 @@ agent ──▶ /mcp/admin ──▶ 401 names the resource metadata
       ──▶ /admin/oauth/token ──▶ access and refresh token
 ```
 
-An agent's client id is the URL of the metadata document it publishes (CIMD). Any agent that publishes one can ask, and there is no registration endpoint. The approval page names the agent, its document's host and the host the code goes to. It warns when that host is the administrator's own computer, where any program can claim to be the agent.
+An agent's client id is the URL of the metadata document it publishes (CIMD). Any agent that publishes one can ask, and there is no registration endpoint. The approval page names the agent, its document's host and the address the code goes to. It warns when that address is on the administrator's own device, where any program can claim to be the agent.
 
 ## Agent Tokens
 
