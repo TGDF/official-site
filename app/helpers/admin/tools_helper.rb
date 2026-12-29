@@ -10,6 +10,11 @@ module Admin
       session.speakers.map { |speaker| "#{speaker.name}（slug: #{speaker.slug}）" }.join(", ")
     end
 
+    # The day and hours a session has, or that it has no slot yet.
+    def session_time(session)
+      session.slot ? "#{session.slot.day.name} #{session.slot.period}" : t("admin.shared.unscheduled")
+    end
+
     # The fields a record gives in Chinese only, which its English pages fill with the Chinese text.
     def untranslated_fields(record)
       record.class.mobility_attributes.select { |field|

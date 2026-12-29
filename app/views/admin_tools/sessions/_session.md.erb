@@ -2,7 +2,7 @@
 ### <%= session.subject %>
 
 - ID: <%= session.id %>
-- <%= Slot.model_name.human %>: <%= session.slot ? "#{session.slot.day.name} #{session.slot.period}" : t("admin.shared.unscheduled") %>
+- <%= Slot.model_name.human %>: <%= session_time(session) %>
 <% if session.slot -%>
 - <%= Slot.human_attribute_name(:rooms) %>: <%= session.slot.rooms.map(&:name).join(", ") %>
 <% end -%>

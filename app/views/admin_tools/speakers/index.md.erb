@@ -12,6 +12,6 @@
   - <%= t("admin.speakers.speaker.no_sessions") %>
 <% end -%>
 <% speaker.schedule.each do |session| -%>
-  - <%= Session.model_name.human %>: <%= session.subject %>（ID: <%= session.id %>, <%= session.slot ? "#{session.slot.day.name} #{session.slot.period}" : t("admin.shared.unscheduled") %>）
+  - <%= Session.model_name.human %>: <%= session.subject %>（ID: <%= session.id %>, <%= session_time(session) %>）
 <% end -%>
 <% end -%>
