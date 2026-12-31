@@ -97,7 +97,7 @@ gem "bootsnap", require: false
 group :development, :test do
   gem "byebug", platforms: %i[mri windows]
 
-  gem "i18n-tasks", "~> 1.2", require: false
+  gem "i18n-tasks", "~> 1.3", require: false
   gem "simplecov", require: false
 
   gem "capybara", require: false
