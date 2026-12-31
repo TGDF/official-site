@@ -30,6 +30,21 @@ class JavaScriptSystemTestCase < ApplicationSystemTestCase
     JS
   end
 
+  # Once the part has kept its place and its opacity for some frames, so a move about to start counts too.
+  def settle(part)
+    page.evaluate_async_script(<<~JS, part)
+      const [part, done] = arguments
+      const look = () => JSON.stringify([part.getBoundingClientRect(), getComputedStyle(part).opacity])
+      let last, still = 0
+      const watch = () => {
+        still = look() === last ? still + 1 : 0
+        last = look()
+        still > 10 ? done() : requestAnimationFrame(watch)
+      }
+      watch()
+    JS
+  end
+
   def save_failed_console_log
     lines = page.driver.browser.logs.get(:browser).map { |entry| "#{entry.time.iso8601(3)} #{entry.level} #{entry.message}" }
     path = Rails.root.join("tmp/screenshots/failures_#{name}.console.log")

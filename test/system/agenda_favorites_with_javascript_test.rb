@@ -78,7 +78,7 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
     visit "/agenda"
     star "Evening"
     click_on "篩選"
-    settle
+    settle find("ui-dialog-content")
     within("ui-dialog-content") { click_on "R2" }
     assert_no_selector "article", text: "Evening", visible: :visible
     page.send_keys :escape
@@ -109,7 +109,7 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
     visit address
 
     assert_text "連結裡有 1 場還沒收藏的議程"
-    settle
+    settle find("ui-dialog-content")
     click_on "加入收藏"
     assert_equal %w[Early Evening], all("li h4").map(&:text)
     assert_equal "/agenda", page.current_url[%r{/agenda.*}]
@@ -137,7 +137,7 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
   test "adds nothing from a link the visitor turns down, or that names no session of the year" do
     visit "/agenda#favorites=#{@late.id}"
     assert_text "連結裡有 1 場還沒收藏的議程"
-    settle
+    settle find("ui-dialog-content")
     click_on "不用"
     assert_no_selector "ui-dialog-content"
     assert_no_selector "article[data-favorite]"
@@ -162,21 +162,6 @@ class AgendaFavoritesWithJavaScriptTest < JavaScriptSystemTestCase
 
   def open_favorites
     find("[data-agenda-panel-page-param=favorites]", match: :first).click
-    settle
-  end
-
-  # Once the panel has kept its place for some frames.
-  def settle
-    page.evaluate_async_script(<<~JS, find("ui-dialog-content"))
-      const [part, done] = arguments
-      let last, still = 0
-      const watch = () => {
-        const now = JSON.stringify([part.getBoundingClientRect(), getComputedStyle(part).opacity])
-        still = now === last ? still + 1 : 0
-        last = now
-        still > 10 ? done() : requestAnimationFrame(watch)
-      }
-      watch()
-    JS
+    settle find("ui-dialog-content")
   end
 end

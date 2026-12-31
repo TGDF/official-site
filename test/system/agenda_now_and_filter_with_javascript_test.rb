@@ -180,20 +180,5 @@ class AgendaNowAndFilterWithJavaScriptTest < JavaScriptSystemTestCase
     page.evaluate_script("getComputedStyle(arguments[0]).opacity", slot)
   end
 
-  # Once the part has kept its place and its opacity for some frames, so a move about to start counts too.
-  def settle(part)
-    page.evaluate_async_script(<<~JS, part)
-      const [part, done] = arguments
-      const look = () => JSON.stringify([part.getBoundingClientRect(), getComputedStyle(part).opacity])
-      let last, still = 0
-      const watch = () => {
-        still = look() === last ? still + 1 : 0
-        last = look()
-        still > 10 ? done() : requestAnimationFrame(watch)
-      }
-      watch()
-    JS
-  end
-
   def box(element) = page.evaluate_script("arguments[0].getBoundingClientRect().toJSON()", element)
 end

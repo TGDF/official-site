@@ -24,6 +24,8 @@ module Admin
 
       visit oauth_authorization_path(authorization_request(AGENTS[:claude_code], redirect_uri:))
       click_on "使用通行金鑰登入"
+      # Reading the page only after the URL changes keeps the query off the page being replaced.
+      assert_current_path oauth_authorization_path, ignore_query: true
       assert_text "claude.ai: Claude Code"
       click_on "允許連線"
 

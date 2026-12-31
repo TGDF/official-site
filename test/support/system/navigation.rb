@@ -27,8 +27,10 @@ module System
       within 'nav[aria-label="側邊選單"]' do
         group_button = find("button", text: group)
         expand_sidebar_group(group_button)
-        # The submenu becomes visible once the group expands.
-        within("##{group_button['aria-controls']}") { click_on item }
+        # The submenu becomes visible once the group expands, and its items move until it is fully open.
+        submenu = find("##{group_button['aria-controls']}")
+        settle submenu if browser?
+        within(submenu) { click_on item }
       end
     end
 
