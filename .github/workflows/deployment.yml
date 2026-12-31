@@ -99,7 +99,7 @@ jobs:
         fi
 
     - name: Deploy Amazon ECS task definition
-      uses: aws-actions/amazon-ecs-deploy-task-definition@cbf54ec46642b86ff78c2f5793da6746954cf8ff # v2
+      uses: aws-actions/amazon-ecs-deploy-task-definition@9063232df05ea8445e5f7a43715a5e9b8a5cfa9f # v2
       with:
         task-definition: ${{ steps.task-def.outputs.task-definition }}
         service: ${{ secrets.DEPLOY_SERVICE }}
