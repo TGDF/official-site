@@ -1,12 +1,10 @@
 # Trivy 漏洞忽略清單
 #
-# 這些 CVE 來自 base image `ruby:3.3-alpine` 內建的 net-imap default gem
-# (net-imap-0.4.21.gemspec)，並非應用程式實際載入的版本——bundle 已鎖定
-# net-imap >= 0.6.4.1（已含修復），執行期不會用到有漏洞的 default gem。
+# 這些 CVE 來自 base image `ruby:4.0-slim` 內建的 debug bundled gem（debug-1.11.1.gemspec）。
+# 漏洞在遠端除錯（rdbg）的 cookie 驗證，正式環境不載入 debug，也不開啟遠端除錯。
 #
-# 移除條件：當上游 ruby:3.3-alpine 重建並更新內建 net-imap default gem 後，
-# 重新掃描確認 0.4.21 不再出現，即可刪除本檔。
+# 移除條件：base image 內建的 debug 升到 1.11.2 以上後，即可刪除本檔。
 
-# net-imap: Net::IMAP 任意 IMAP 指令注入（fixed in >= 0.6.4）
-CVE-2026-42257
-CVE-2026-42258
+# debug: 遠端除錯的 cookie 驗證可被繞過（fixed in >= 1.11.2）
+CVE-2026-162279
+CVE-2026-162280
